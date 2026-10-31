@@ -82,11 +82,33 @@ Measured on the first build (2026-10-31):
 
 Open it with `/understand-dashboard`. Follow a path from a term note to its lesson map, then to the lesson page and the lab code.
 
+### 6. Build the domain graph and overlay S1–S9
+
+```
+/understand-domain
+node tools/ua-scenario-overlay.mjs
+```
+
+`/understand-domain` writes `.ua/domain-graph.json` from the merged graph, so it scans no source files. It groups flows by lab. The integration scenario steps S1–S9 cut across labs, so the domain graph alone never mentions them.
+
+The overlay adds the steps without a hand-made mapping. It follows links the repo already keeps:
+
+| Link | Source |
+|---|---|
+| Flow to lab folder | The `filePath` of the flow's steps |
+| Lab folder to lessons | The `lab:` field of each lesson map |
+| Lesson to S-steps | The lesson's mission callout, which Article II.2 requires to name its steps |
+
+It writes S-tags and `domainMeta.scenarioSteps` on each flow, and replaces the empty tour with nine stops, S1 to S9. Each stop takes its text from `wiki/course/hermes-integration.md`. A shared lab gives its flows the union of its lessons' steps: lab 07 serves lessons 0008–0011, so its flows carry S5, S6 and S7. Search the dashboard for `S6` to see every flow behind budget enforcement.
+
+The script is idempotent. Run it after every `/understand-domain`, which rewrites the file.
+
+Measured on the first build (2026-10-31): 27 of 27 flows tagged, every step has at least one flow, and the plugin's `validateGraph` passes with no issues.
+
 ## Optional, after the merge
 
 | Command | Result | Note |
 |---|---|---|
-| `/understand-domain` | The S1–S9 integration scenario as a flow graph | Derived from the merged graph, so it is cheap |
 | `/understand-onboard` | One written guide built from the merged graph | Run `node tools/lesson-lint.mjs <file>` before you save it under `wiki/` |
 | `/understand-chat <question>` | Answers grounded in the graph | For study sessions |
 | `/understand-explain <path>` | A deep dive into one file | For example, one lab module |
@@ -94,7 +116,7 @@ Open it with `/understand-dashboard`. Follow a path from a term note to its less
 ## Refreshing after new lessons
 
 1. Run `node tools/build-wiki-index.mjs` and commit.
-2. Repeat steps 1–4. `/understand` updates only what changed since the recorded commit.
+2. Repeat steps 1–4 and step 6. `/understand` updates only what changed since the recorded commit.
 
 ## What git tracks
 
