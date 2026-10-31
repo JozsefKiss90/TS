@@ -24,6 +24,11 @@ agent-transcripts/
 NOTES.md
 lessons_review.md
 
+# Docs about the graph itself. UA_ONBOARDING.md is generated from the graph,
+# so analyzing it would feed the graph's own output back into it.
+docs/understand-anything.md
+docs/UA_ONBOARDING.md
+
 # Authoring tooling and lesson page plumbing.
 tools/
 assets/

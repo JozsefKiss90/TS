@@ -118,6 +118,18 @@ Measured on the first build (2026-10-31): 27 of 27 flows tagged, every step has 
 1. Run `node tools/build-wiki-index.mjs` and commit.
 2. Repeat steps 1–4 and step 6. `/understand` updates only what changed since the recorded commit.
 
+## Clearing the "may be stale" banner
+
+The dashboard shows a banner with no close button whenever a graph's recorded commit differs from HEAD and any file changed. It also counts uncommitted and untracked files. It does not apply `.understandignore`, so a commit to `tools/` raises it although the graph is still accurate.
+
+```
+node tools/ua-restamp.mjs
+```
+
+The script filters the changed files through the plugin's own ignore rules. If none is in scope, it sets the recorded commit to HEAD in `knowledge-graph.json`, `domain-graph.json` and `meta.json`. If any is in scope, it writes nothing, lists those files, and exits 1. Refresh the graphs then.
+
+Commit first. Uncommitted files keep the banner up even after a restamp.
+
 ## What git tracks
 
 `.gitignore` ignores everything in `.ua/` except `.understandignore`, and all of `wiki/.ua/`. The graphs are rebuilt, never committed.
