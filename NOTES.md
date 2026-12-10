@@ -1241,6 +1241,1337 @@ prose, two diagrams, render-verified 3× in headless Edge (2 SVGs each run, no M
   Lab 10's uncommitted `evidence.ts` whitespace change (one trailing space in a comment)
   pre-dated this session and is left as found.
 
+## Update 2026-09-30 — lesson 0016 shipped: evidence enters the loop; Phase 2 complete
+
+Lesson 0016 (*Evidence Enters the Loop*) opens lab `11-evidence-in-the-loop` and closes Phase 2.
+**1,999 words, 0 errors, 0 warnings** from `tools/lesson-lint.mjs`; the map note and the one new
+term note also pass 0/0. **One new Technical Name** against a budget of six: `evidence-port` (registered as `evidence-source` and renamed on review, see below).
+Zero em-dashes in prose, two diagrams, render-verified 3× in headless Edge (2 SVGs each run, no
+"Syntax error" text; the `error-icon` matches in the DOM are mermaid's own injected CSS classes,
+not failures).
+
+- **The design decision of the session: the supervisor is handed text and a reference, never the
+  evidence schema.** `runTask`'s new option is `pack?: AdmittedPack` = `{ text, queries,
+  snapshot, assembledAt, ids }`. The pack schema, the port and the assembler live in lab 11
+  (`src/context-pack.ts`), which imports lab 07 and lab 10; neither imports lab 11. The
+  alternative — putting `ContextPackSchema` in `07-tool-loop/src` — would have made lab 07 import
+  lab 10's `evidence.ts`, i.e. an earlier lab depending on a later one. The split also earns a
+  real teaching line: the supervisor cannot query anything and never learns what a source kind or
+  a confidence label is.
+- **S2 is a parse with four rules, and the fourth was inherited rather than written.**
+  `items.min(1)` is "no pack, no dispatch"; `assembledFrom.min(1)`; one snapshot per pack
+  (refinement); each id once (refinement). The fourth is lesson 0014's `confirmed needs at least
+  two sources`, which runs because `ContextPackSchema` nests `EvidenceItemSchema`. Both new
+  refinements were proved load-bearing by relaxing them and watching exactly two tests go red,
+  then restoring.
+- **Where the pack enters, decided against two alternatives.** Not a tool result (evidence is
+  input to planning, not an answer to a model request) and not a system prompt (the port carries
+  no such field, and the wire body measured shows one `user` message). It renders in front of the
+  operator's instruction in the first turn. Measured body: 1,005 bytes, `messages[0].role ==
+  "user"`.
+- **Measured before taught** (`@modelcontextprotocol/client` 2.0.0, server 2.0.0,
+  `@anthropic-ai/sdk` 0.113.0, zod 4.4.3, vitest 3.2.7, Node 22.14.0): two queries return one
+  item each from snapshot `dev-graph-2026-09-09`; the pack renders to 509 characters; the grounded
+  job spends 494 tokens against the bare job's 236; input tokens per call are 162 then 248 against
+  33 then 119. **Both differences are 129**, which is the finding — the pack is charged on every
+  call, because the whole transcript is resent. A spec that names queries with no pack ends at
+  `no_evidence` with 0 model calls and the fake recorded 0 calls. Each rule's refusal text and
+  path were captured from `pnpm job d`.
+- **Honest limit on the token number, disclosed in the lesson and the README:** the mock estimates
+  `input_tokens` as `ceil(JSON.stringify(messages).length / 4)`, so 129 is the mock's arithmetic.
+  The per-call repetition is the part that does not depend on the estimator.
+- **Changes to lab 07 are additive, and exercise 08's 29 tests are the proof.** `task-spec.ts`
+  gained `evidenceQueries` and `evidenceLimit`, both `.default([])`/`.default(5)`;
+  `supervisor.ts` gained the option, the `AdmittedPack` type and the `no_evidence` outcome;
+  `trace.ts` gained the `evidence_used` event and one enum value; `trace-story.ts` gained its
+  case, which TypeScript demanded as soon as the union grew. With nothing wired, every earlier
+  part runs unchanged.
+- **The knowledge/trace separation is now an assertion, not a promise.** `evidence_used` carries
+  queries, snapshot, ids and a character count. One test serializes the events and asserts that
+  `MOD-004` is present and `Job supervisor loop is implemented` is absent. To read the claims back
+  you take the ids and the snapshot to the graph.
+- **TDD at the agreed seam.** `tests/context-pack.test.ts` was written before
+  `src/context-pack.ts`. The red run was not captured before the implementation landed, so the red
+  state was proved afterwards by relaxing the two new refinements (2 of 11 tests failed) and
+  restoring. Recorded here rather than claimed as a clean red-green cycle.
+- **Not registered, on purpose:** "pack" (ordinary English, and [[context-pack]] already carries
+  the Technical Name), "grounded" and "bare" (ordinary English, used of the two runs), "assembler"
+  (ordinary English for the function). Term count held at one.
+- **Judged rather than measured, per Article VIII.6:** SENT-3 read by eye; SENT-2, PARA-2, PARA-4,
+  PARA-5, PARA-6, TERM-2, TERM-3, TERM-5, TERM-6, BAN-6 to BAN-14 and BAN-18 judged. Budget was hit
+  by cutting: the first draft was 2,054 words, and the cuts were four over-long sentences split, a
+  "six layers see the change" line, one status-table row's wording, the "Gathering is not
+  admitting" flourish (also a SENT-5 warning), and "That last parse is not optional" (implied by
+  the sentence after it). Nothing was compressed into denser prose.
+- **Recall debt paid:** the user's lesson 0015 say-it answers were in the repo as
+  `learning-records/0018`, evaluated this session and appended. Answers 2 and 3 are correct at
+  mechanism level. Answer 1 misplaces two of the three guards: it adds the tool *input* guard,
+  which guards the request and was not one of the three, and it merges the server's output parse
+  with the client's schema check while concluding refinements are not to be relied on. The
+  server's output parse *is* Zod and does run the refinement; only the middle guard is blind to
+  it. **Promoted to `demonstrated` (2):** [[mcp-client]] and [[in-memory-transport]]. **Held at
+  `introduced`:** [[transport]] (its two rules still unstated), [[json-rpc]] (id matching
+  untouched), [[evidence-item]] (its meaning still not said back). Still held from earlier:
+  [[json-lines]], [[default-deny]] — lesson 0016's classification exercise is the next workout for
+  the second.
+- **Ops notes:** `pnpm -r typecheck` green across all eleven packages. Lab 11 holds 21 tests in
+  three files; lab 10's 32 and lab 08's 29 were re-run green this session, 82 in total. Lab 10's
+  three uncommitted fixture files and lab 10's `evidence.ts` whitespace change pre-dated this
+  session; the fixtures were left as found. Learning records are outside Article VIII's scope, so
+  `0018` is not linted to the profile.
+- Bookkeeping: ROADMAP row 0016 ✅ with the measured win named, Phase 2 header *complete, 4 of 4
+  shipped*, Phase 2 exit criteria marked met, Phase 3 header *next up*; module graph synced (phase
+  graph, N16 detail, the artifact graph's new Context Pack node, the S2 row, lesson-map lists).
+
+### What the two-axis review caught, and what I did about it
+
+- **Spec axis, the real defect: `evidenceQueries` was a demand and not an authority.** The
+  supervisor gated only "the spec named queries and no pack arrived". It never compared the pack
+  against the spec, so a pack assembled for other questions, or a pack handed to a spec that asked
+  for none, was rendered into turn 1 and logged as evidence the job used. `packFault(spec, pack)`
+  now answers one comparison for three faults: nothing arrived, the wrong questions were answered,
+  or the spec asked for none. A pack that fails it is never rendered and never recorded, because
+  the check runs before the transcript is built. **The new rule immediately failed one of my own
+  tests**, which had assembled a two-query pack for a one-query spec. Fixed, plus two tests for the
+  rule: 19 tests became 21. Part c now prints all three refusals, 0 model calls across them. The
+  order-sensitivity is deliberate and recorded as untested in the map note, with break experiment 4
+  aimed at it.
+- **Spec axis: the mission callout had the direction backwards.** It read "What the job was shown
+  goes to the knowledge graph", which describes a merge, against the guardrail it was meant to
+  state. Now: the claims stay in the graph, and the trace keeps only the ids of the ones a job
+  used.
+- **Spec axis, partial: the status table cited the record's nine checks without its grade.** Row 4
+  of `hermes-job-control-plane.md` grades Context-Pack Assembly **scaffolded**, which is the
+  closest analogue to what the lab built. The status row now says "accepted in the record,
+  scaffolded as a component" and cites row 4.
+- **Standards axis, TERM-3: the course was overloading "source" three ways** — the port
+  (`EvidenceSource`), `provenance.sources` from lesson 0014, and `PackSourceSchema`. The profile's
+  answer to a self-inflicted overload is to rename, not to add a collision table, so: `EvidencePort`
+  (which also matches `ApprovalPort` and `TracePort` in the same loop), `McpEvidenceAdapter` (after
+  `JsonExportAdapter`), and `PackQuerySchema`. *Source* now means one thing in the course: who
+  stands behind a claim. The term note moved to `wiki/terms/evidence-port.md`.
+- **Standards axis, TERM-3 again: `wiki/terms/context-pack.md` still carried the 0006b meaning
+  only** (8-step protocol, 9 checks), while the lesson defined a four-rule pack. One Technical Name,
+  two meanings. The note now states one meaning at two scopes, with the record's scope and the
+  lesson's scope as sections. Editing it put the file under Article VIII, and it failed the linter
+  on inherited 0006b-era prose (4 em-dashes, a 48-word sentence, an ungloss S2). I repaired the
+  mechanics without changing a single claim, rather than ship a file I had touched that fails the
+  gate. Not a content retro-edit, and recorded here as the bounded decision it is.
+- **Standards axis, Article III.4: `AdmittedPack` was named but never shown.** It is the session's
+  central design decision and §4 asked the learner to name its fields. It now appears as a
+  declaration beside its measured value. Code blocks sit outside the word count, so this cost
+  nothing.
+- **Standards axis, TERM-6: two metaphors.** "the pack rides in the first turn" → "goes into";
+  "the graph still owns what it said" → "the graph keeps the claims".
+- **Standards axis, smells, all fixed:** `main.ts` read the trace back by matching
+  `'"kind":"reply"'` against raw lines, which is the skipped parse this course spends its length
+  refusing — now `parseTrace`. `renderPack` and `packForDispatch` each carried their own
+  unreachable fallback for `assembledFrom[0]`; one `packHeader` helper now holds it, with a comment
+  saying why the compiler still needs it. Part d's hand-built candidates stay hand-built, because
+  a typed builder cannot express three of the four faults, and a comment now says so.
+- **Standards axis, judged and acted on:** SENT-2 in the mission callout (three statements in one
+  sentence, split); SENT-3 passives ("the pack is charged again each time" → "every call pays for
+  the pack again", "whether the job may be dispatched" → "whether the supervisor may dispatch the
+  job"); PARA-5 (the token table stated four numbers and the finding sat in the paragraph below —
+  the table gained a "the pack's own cost" row reading "129 then 129, so once per call", and the
+  paragraph lost the restatement). SENT-8, found by hand rather than by the linter, which treats
+  semicolons as a warning: one semicolon joined two independent clauses in the callout.
+- **Declined, with reasons:** `@anthropic-ai/sdk` stays `^0.113.0` in lab 11's `package.json`,
+  matching labs 07 and 08, with the exact version pinned in the README and the footer where
+  Article IV.1 asks for it. Making lab 11 the one lab that pins it differently would be a
+  workspace inconsistency for no gain.
+- **Budget held through all of it:** 1,999 words. The fifth rule's paragraph and the `AdmittedPack`
+  prose were paid for by cuts, not by compression: the S1/S2 parallel left the callout (it is
+  already made in §2), "That placement has a price", "Five layers of the loop change", the
+  restatement under the token table, and eight short trims. The lesson ends 0 errors, 0 warnings,
+  diagrams re-verified 3× after the edits.
+
+## Update 2026-10-05 — Phase 3 lessons defined (provisional ids 0017–0021)
+
+ROADMAP's Phase 3 section goes from three bullets to a five-row table, same shape as Phases 0–2.
+No lesson is authored; 0017 is marked ▶ and the rest ○. The why:
+
+- **Hand-written graph before the framework.** The original three bullets put LangGraph.js in the
+  second lesson. That would have had the learner meet checkpointing and interruption as framework
+  features, which is the "SDK first" order Phase 0 refused. 0017–0019 build the graph as Zod-parsed
+  data with a small interpreter, a file checkpoint, and a parked `awaiting_approval` node; 0020 then
+  meets `StateGraph` the way 0003 met the client SDK, with a which-layer-moved table. Lab 13 holds
+  the framework so lab 12 stays framework-free, the way lab 02 sat beside lab 01.
+- **Five lessons, not three.** Each original bullet carried two or three wins ("port the loop;
+  checkpointing, interruption, resume"), and Article II.4 is one win per lesson. The split is where
+  the measurable wins fall: replay-proves-legal-path (0017), kill-and-resume from a checkpoint
+  (0018), verdict from a second process (0019), same tests behind the port (0020), per-job graph
+  from the spec (0021). 0018/0019 are the likeliest to merge and 0020 the likeliest to split; the
+  table says so.
+- **The approval queue lands in 0019.** Lesson 0010 shipped the H-approval as a blocking prompt and
+  its status table deferred the browsable queue to Phase 3 (update 2026-08-20). A parked checkpoint
+  at `awaiting_approval` is that queue, so the debt gets a row rather than staying in a note.
+- **Checkpoint is not trace.** 0011 already resumes from the trace file by rebuilding the ledger.
+  0018 adds a second resume path and must say what each recovers, or the learner will read the
+  checkpoint as a trace copy and the three-graphs rule loses its edge. Recorded as a Phase guardrail
+  in the header alongside "the graph holds no claims and no events", which 0017 turns into a test.
+- **The Hermes lifecycle is graded, not assumed.** `hermes-job-control-plane.md` §4 offers a state
+  set as a *proposed clarification* with no accepted enumeration. Phase 3's graph is built against
+  it and labeled so under Article III.9; it does not ratify it.
+- **Prerequisite added:** exact LangGraph.js version pinned and its checkpoint/interrupt surfaces
+  verified against current docs in-session before 0020 is authored (Article IV.1–2). RESOURCES
+  already lists the two LangGraph.js pages and the Mastra exclusion; nothing added there.
+- Module graph not touched: no status flipped and the phase has not opened. Its Phase 3 detail is
+  drawn when 0017 ships, per the sync duty in the note itself.
+
+## Update 2026-10-06 — lesson 0017 shipped: thinking in state graphs; Phase 3 opens
+
+Lesson 0017 (*Thinking in State Graphs*) opens lab `12-workflow-graph` and Phase 3.
+**1,984 words, 0 errors, 2 warnings** from `tools/lesson-lint.mjs`; the map note and the three new
+term notes pass 0/0. **Three new Technical Names** against a budget of six: `workflow-graph`,
+`guard`, `terminal-node`. One em-dash, in the `<title>`. Two diagrams, render-verified 3× in
+headless Edge (2 SVGs each run, no "Syntax error" text).
+
+- **The design decision of the session: a guard is a name in the file and a function in code.**
+  The graph file declares `guards: [...]` and an edge cites one by name; `src/guards.ts` holds a
+  `GuardTable` keyed by those names; `walk` refuses, before reading any event, a graph that names
+  a guard the table lacks. The alternative — expressions in the JSON (`"stop != wants_tool"`) —
+  would have made the file a language and the parse an interpreter. The split also gives the
+  lesson its Article III.3 line for free: the file is the signature, the table the implementation.
+- **The graph is strict, and that is the "no claims, no events" test.** `z.strictObject` on six
+  fields (name, nodes, start, terminal, guards, edges), every one a name or a list of names. A
+  `claims` key or an `events` key fails at the root with `unrecognized_keys` before any
+  refinement runs. One test reads `WorkflowGraphSchema.shape` and asserts the six keys. Four
+  cross-field refinements: start declared, edges join declared nodes, guards declared, no edge
+  out of a terminal.
+- **Every guard reads the event being left.** The branch in `supervisor.ts` is decided by the
+  reply's stop reason, the gate's decision, or the approval's verdict, and each of those is on
+  the event that put the run in the node it is leaving. So the walker holds only the current
+  node and no guard needs the spec, the ledger or the clock. A rule that needs those (the
+  BEFORE-call ceiling check, max calls) is an unguarded edge today and is where 0018's
+  interpreter state goes; the lesson says so in its status table.
+- **Node names come from the trace, not from Hermes's proposal.** `nodeFor` maps the eight event
+  kinds to `started`, `grounded`, `calling`, `replied`, `gating`, `awaiting_approval`,
+  `tool_ran`, and `job_ended` to its outcome (six terminals). §4 of
+  `hermes-job-control-plane.md` is a *proposed clarification* and is labeled so in the status
+  table; the one accepted fact the graph already holds (gate rejection = typed refusal, no
+  ledger row) is `no_evidence` at 0 model calls.
+- **Measured before taught** (zod 4.4.3, vitest 3.2.7, Node 22.14.0): 13 nodes, 26 edges, 6
+  guards from reading the supervisor. Six recordings (lab 07's four, lab 11's two) are legal and
+  complete, 0 model calls, and together take **10 of 26 edges**. The tests walk four more through
+  the real supervisor against `FakeModelGateway`: held tool approved, held tool with no channel,
+  spec with queries and no pack, throttled provider. Twelve edges remain drawn and unwalked, and
+  the README's break experiment 3 shows the price of a graph that only describes: an added edge
+  `calling > grounded` is not caught by replay.
+- **TDD at the agreed seam, red captured this time.** Three test files were written first and the
+  red run was recorded (three files fail to load, no source). Implementation went green on the
+  first run, so two rules were then proved load-bearing by mutation: guards ignored → 2 tests
+  fail; terminal rule removed → 1 fails; restored → 32 green.
+- **Not registered, on purpose:** "walker" (ordinary English for the function that walks a trace
+  along the graph, named by its code identifier `walk` where it matters), "node" and "edge"
+  (ordinary graph vocabulary; the collision table covers `node` against `KnowledgeGraph.node`),
+  "legal path" (ordinary English). The collision table is the lesson's one Article III.5 table:
+  knowledge graph / workflow graph / node-the-state / `node(id)`.
+- **Judged rather than measured, per Article VIII.6:** SENT-3 read by eye; SENT-2, PARA-2, PARA-4,
+  PARA-5, PARA-6, TERM-2, TERM-3, TERM-5, TERM-6, BAN-6 to BAN-14 and BAN-18 judged. The two
+  remaining warnings: the title's "Thinking" (SENT-5 on a title) and one SENT-6 false positive.
+  Budget was hit by cutting: the first draft was 2,124 words, and the cuts were a
+  seven-sentence paragraph reduced to four, the `graph_health` row of the collision table, the
+  "one test reads six keys" sentence (kept in this note and the README), the 0018 pointer in the
+  guards paragraph, the compression's fifth sentence folded into its second, and (after review
+  added a signature table) the event table's third column and the list of the four in-process
+  runs. Nothing was compressed into denser prose.
+- **Lab 11's supervisor is unchanged.** Lab 12 imports lab 07's trace, supervisor and fake; it
+  adds no field and no event. Exercise 08's 29 and exercise 11's 21 re-run green, 82 with lab
+  12's 32; `pnpm -r typecheck` passes across all twelve packages.
+- **Recall debt:** lesson 0016's say-it answers are not in the repo as a learning record yet.
+  Collect them with lesson 0018's lab, per Article V.3. No promotions this session.
+- Bookkeeping: ROADMAP row 0017 ✅ with the measured win named, 0018 ▶, Phase 3 header *underway,
+  1 of 5*; module graph synced (phase node, new Phase 3 detail section, the artifact graph's
+  workflow-graph node now fed by the trace, the S3 row, lesson-map list).
+
+### What the two-axis review caught, and what I did about it
+
+- **Standards axis, the real defect: "holds nothing but the current node" was false.** `walk`
+  also accumulates `path` and `edgesTaken`. The claim appeared in §3, diagram 2, the
+  compression, the map note and the walker's header comment. All five now say "holds no event",
+  which is the claim that matters (the walker reads two records and keeps neither).
+- **Standards: "the three records" was `the three graphs` renamed.** Coined in the mission
+  callout and the `workflow-graph` term note; both now name the knowledge graph, the workflow
+  graph and the trace outright.
+- **Standards: "Lesson 0011 gave the trace eight event kinds."** 0011 gave seven, 0016 added
+  `evidence_used`. Now "The trace has eight event kinds". The spec axis found the mirror error in
+  the ROADMAP header I had written the day before ("a seven-kind trace"); fixed to eight.
+- **Standards, Article III.3:** `walk(graph, guards, events)` had a type-and-value pairing but no
+  signature table. Added a four-row part / meaning / at-run-time table, paid for by cutting the
+  event table's third column and the list of the four in-process runs (now "listed in the
+  README"). Lesson ends at 1,984 words.
+- **Standards, lab:** the `Guard` type took an `entering` event no guard read (speculative
+  generality) — removed. `RECORDINGS` and `readRecording` were duplicated between `main.ts` and
+  the recorded-runs test — extracted to `src/recordings.ts`, with `GROUNDED_RECORDING` replacing
+  the `RECORDINGS[4]` index. The three edge-rule `error` callbacks shared one shape — one
+  `edgeRule` helper. `tests/helpers.ts` copied lab 11's `spec` while the tsconfig comment said
+  nothing is copied — now a re-export. `workflow-graph.ts`'s header named `walker.ts` as where
+  guard functions live; it is `guards.ts`. 32 tests still green after each change.
+- **Standards, footer disclosure (Article IV.3):** the lesson's refusal cells drop the
+  `[custom]` / `(root): [unrecognized_keys]` prefixes the README quotes verbatim; the footer now
+  says so. Four passives with a known actor rewritten.
+- **Spec axis: nothing missing against the row.** It verified 32 tests, the 13/26/6 counts, the
+  six recordings, 10 of 26, line-3 refusal and an untouched supervisor by running them. It noted
+  the walker also replays lab 07's four recordings where the row said "lab 11's"; the row text
+  was widened to say so, since the 10-of-26 figure depends on all six. Its word-count nit
+  (1,987 vs the note's 1,988) is moot after the review edits; the number above is the final run.
+- **Not done, recorded:** the Article II.2 "spine thread" name in the mission callout. The thread
+  names in `course-spine.md` ("the six responsibilities", "the boundary rule", "the three
+  graphs") are themselves unregistered phrases, and one is a banned coinage. 0016 omitted them
+  for the same reason. Flagged for the spine note, not fixed in the lesson. "walker" is kept as
+  ordinary English for the function; the reviewer called it borderline.
+
+## Update 2026-10-07 — lesson 0018 shipped: the loop walks the graph; Phase 3 is 2 of 5
+
+Lesson 0018 (*The Loop Walks the Graph*) continues lab `12-workflow-graph` with parts d to f.
+**1,997 words, 0 errors, 1 warning** from `tools/lesson-lint.mjs` (a SENT-6 false positive inside
+a quiz option); the map note and the three new term notes pass 0 errors. **Three new Technical
+Names** against a budget of six: `node-handler`, `graph-interpreter`, `checkpoint`. One em-dash,
+in the `<title>`. Two diagrams, render-verified 3× in headless Edge (2 SVGs each run, no "Syntax
+error" text).
+
+- **The design decision of the session: handlers name a node, the interpreter makes the move.**
+  `runGraph<S, C>(graph, guards, handlers, from, ctx)` is generic and knows nothing about jobs. A
+  `NodeHandler` returns `{ to, state, event }`; the interpreter calls `findOpenEdge` (extracted
+  from the walker so both ask the same question of the same graph), refuses with a typed
+  `Refusal` if none opens, else writes a checkpoint `{ job, step, node, state }` and moves.
+  Terminal nodes have no handler: `startJob`/`resumeJob` in `handlers.ts` write `job_ended` with
+  `outcome = node name` (the walker's `nodeFor` read backwards) and build the `JobReport`.
+- **The checkpoint names the node entered NEXT, written after the step.** So a resume runs that
+  node's handler and nothing is replayed twice. Consequence worth recording: a handler that
+  records its event and then crashes (`calling`, by design — `call_started` before the I/O so a
+  crash leaves evidence, lesson 0011's rule) leaves an event the checkpoint never saw. Resumed
+  into the same trace file, the record holds `call_started` twice and the walker refuses it at
+  line 7, `no edge calling > calling`. I kept that as a measured finding rather than "fixing" it:
+  the refusal is the diagnosis (a call went out and never came back), and papering over it would
+  need either a resume event in the trace vocabulary (lab 07 unchanged — regression rule) or a
+  checkpoint written mid-handler (then a checkpoint holds an event). Disclosed in the footer, the
+  map note, and the README.
+- **The BEFORE-call checks (cap, then ceiling) live in one helper, `nextCall`, called from three
+  handlers** (`started`, `grounded`, `tool_ran`), because the graph draws them as three nodes'
+  out-edges. This is where 0017's note said the interpreter's state would go, and it did: the
+  checks read `state.modelCalls` and `state.tokensSpent`, not the clock.
+- **`JobState` is a Zod schema, not an interface**, because a checkpoint is read back from disk.
+  Fields: transcript (a `Turn` schema, three arms), ledger, toolRuns, alerts, evidenceIds, plus
+  the in-between values the supervisor kept on the stack: `reply` (received, not booked),
+  `pending` (asked, not answered), `results` (answered, not sent), `gate`, `verdict`, `exit`.
+  Not in it: the timer, the controller, the in-flight call — `armBounds` in `handlers.ts` arms a
+  fresh one per process, as 0011's resume restarted the clock.
+- **Measured before taught** (zod 4.4.3, vitest 3.2.7, Node 22.14.0): nine scenarios through
+  `runTask` and `startJob` give `toEqual` reports and `at`-stripped-equal events (one tool call,
+  held/approved, held/no channel, grounded, no evidence, throttled, call cap, ceiling mid-call,
+  deadline mid-call — the last two via a test-local `SlowFakeGateway` that reports progress and
+  waits for the abort, so the in-flight bounds are measured without the mock). Edge
+  `tool_ran > calling` removed → `{ no_edge, step 5 }`, 1 of 2 scripted calls, last checkpoint
+  step 4. Two kills: during the approval wait (approver throws) the checkpoint resume lands at 2
+  calls / 80 tokens vs the trace resume's 3 / 110, continuing the same trace file which walks
+  legal and complete; inside call 2 (script exhausted) both land, 2 vs 3 calls, 80 tokens each,
+  and neither knows the dead call's cost. grep counts for the lesson's claim: `supervisor.ts` 2
+  `for`, 3 `continue`, 15 `return report(`; `handlers.ts` 0, 0, 27 node-naming returns (the `if`s
+  that classify a failure remain and can only name a node — the lesson says so).
+- **TDD at the agreed seams, red captured.** Three test files written first (checkpoint parse,
+  interpreter with toy handlers on the small graph, graph-run against the supervisor); red run
+  recorded (three files fail to load). Implementation went 54/57 green first run; the three
+  failures were test-side (a spec override that broke `maxTokens <= costCeilingTokens`, and two
+  toy handler tables missing a node the up-front wiring check requires — I kept the check and
+  fixed the tests). Mutation: edge check skipped → 4 fail; checkpoint save removed → 7 fail;
+  restored → 57 green. 107 across labs 08/11/12; `pnpm -r typecheck` passes on twelve packages.
+- **Not registered, on purpose:** "step" (ordinary; the collision table separates the scenario
+  step from the interpreter's), "refusal" (the course's ordinary word since 0005), "handler"
+  alone (the Technical Name is `node handler`; "handler" is its registered alias). The collision
+  table is one Article III.5 table: state-the-node / `JobState`, scenario step / interpreter
+  step.
+- **Judged rather than measured, per Article VIII.6:** SENT-3 read by eye; SENT-2, PARA-2, PARA-4,
+  PARA-5, PARA-6, TERM-2, TERM-3, TERM-5, TERM-6, BAN-6 to BAN-14 and BAN-18 judged. Budget was
+  hit by cutting, in three passes from 2,216 words: the nine-scenario table became one paragraph
+  (the table lives in the README), the collision table lost its two "resume" rows, the footer was
+  split and shortened, and several `data-why` feedbacks were tightened. One PARA-4 catch on my
+  own draft: "This lesson moves…" → "Here each moment's work becomes…".
+- **Lab 07's supervisor is unchanged** and is the oracle the handlers are measured against. The
+  lesson's status table says so, and the README's regression line too.
+- **Recall debt:** lessons 0016 and 0017's say-it answers are still not in the repo as learning
+  records. Collect them with lesson 0019's lab, per Article V.3. No promotions this session.
+- Bookkeeping: ROADMAP row 0018 ✅ with the measured win, 0019 ▶, Phase 3 header *2 of 5*;
+  module graph synced (phase node, Q18 ✅ / Q19 ▶, the artifact graph's workflow-graph node, the
+  S3 row, lesson-map list); README restructured as two lessons' sections.
+
+### What the two-axis review caught, and what I did about it
+
+- **Standards, the real defect: "the supervisor's bodies, moved" hid one behaviour change.**
+  `raceBounds` in the handlers has a rejection arm; the supervisor's `void decision.then(...)`
+  has none, so an approver that throws would hang the supervisor's wait and nothing in part f
+  would work against it. Fixed by disclosure, not by reverting: the function's comment names it,
+  the lesson's footer and status table say "one change in the footer", the map note and README
+  say which line. Article IV.3.
+- **Standards: `checkpoints/audit-atlas.json` was a run artifact about to be committed.** Lab 12
+  now has a `.gitignore` for `checkpoints/`; the README says it is written and read back in the
+  same run. The recordings in lab 07's `traces/` stay committed because the walker replays them.
+- **Standards: "27 places name a node" counted the helpers' own calls.** 23 handler returns
+  through three helpers; term note, map note and README now say so (the lesson never quoted 27).
+- **Standards, Duplicated Code:** `wantsTool`/`done` were declared three times (main.ts and two
+  test files). Extracted to `src/scripted-replies.ts`. `memoryTrace` in main.ts still duplicates
+  `tests/helpers.collector` because `src` does not import from `tests`; left as is.
+- **Standards, Primitive Obsession:** `outcome.node as JobReport["outcome"]` became `asOutcome`,
+  which checks the terminal name against the six outcomes and throws a wiring error otherwise.
+- **Standards, PARA-4:** "Two words now carry two meanings each across the course." deleted; the
+  collision table stands on its own.
+- **Standards, TERM-3, needs the user's decision:** "step" (scenario step / interpreter step)
+  and "state" (a node / `JobState`) are overloads the course created itself, which TERM-3 says a
+  collision table does not excuse. "state" was already 0017's word for a node, and `JobState` is
+  a `<code>` identifier; "step" is the ordinary word for one handler run and the scenario's own
+  word. I kept both with the collision table and did not rename. Flagged here for the user.
+- **Spec: "killed" is a thrown error inside one process**, with the checkpoint read back from disk
+  and the trace continued in memory. Disclosed in the footer and README; a resume from a separate
+  process is 0019's measured claim.
+- **Spec: "what neither can recover" named only the dead call's cost.** Added the row "a tool that
+  already ran: runs again / runs again" to the comparison table, paid for by cuts elsewhere.
+- **Spec: the module graph's S7 row had put the checkpoint "beside the trace".** Reworded: the
+  checkpoint is a separate record under S3, not part of the trace. The Phase 3 guardrail stands.
+- **Spec: Article V.1 equal-length options.** Q3's first two options were 19 and 14 words;
+  rebalanced to 16 and 16.
+- **Spec, noted and kept:** the checkpoint holds the node entered *next*, not the ROADMAP's
+  "current node"; the lesson defines it that way and the reason (nothing replays twice) is in
+  this note. The `guards` override on `startJob` and the generic `runGraph<S, C>` are beyond "a
+  small interpreter"; the override is what the guard-refusal test uses, and the generic is what
+  keeps `interpreter.ts` free of job vocabulary.
+- After the review edits the lesson is back under budget (see the final lint line in the
+  commit); 57 tests still green.
+
+## Update 2026-10-13 — lesson 0019 shipped: interruption is a state; Phase 3 is 3 of 5
+
+Lesson 0019 (*Interruption Is a State*) continues lab `12-workflow-graph` with parts g to j.
+**1,991 words, 0 errors, 0 warnings** from `tools/lesson-lint.mjs` after the review edits below; the map note and the two term notes pass 0 errors. **Two new Technical Names** against
+a budget of six: `parked-run`, `approval-queue`. Zero em-dashes in the body, one in the `<title>`.
+One diagram, render-verified in headless Edge (1 SVG, no "Syntax error" text).
+
+- **The design decision of the session: a park is a second handler answer, not a new node.**
+  `Step<S>` is now `Move<S> | Park`, with `Park = { park: true }`. The interpreter returns
+  `{ ok: false, kind: "parked", step, node, state }` and writes nothing: no edge asked, no event,
+  no checkpoint, because the one written after the previous step already names this node. The
+  graph file and the six guards are untouched, which is the lesson's title: the interruption is
+  the run standing at an existing node with no process behind it. I considered `ok: true` with a
+  `parked` flag and rejected it, because every 0018 test reads `result.report` after `!result.ok`
+  and would stop compiling. `ok` now means "a report exists"; the lesson says so in one line.
+- **The verdict is state first, event later.** `answerParked` writes `"approved"`/`"denied"` into
+  the checkpoint's `state.verdict` and nothing else; the handler that runs on resume reads it and
+  records the `approval` event. So the trace reads as it did in-process, and the walker's path is
+  0018's. The alternative, a separate verdict file passed as a one-shot approver, would have made
+  the checkpoint a second-class record. The handler's branch order is: verdict in state →
+  in-process approver → park → default deny. The default deny of 0010 stands when `park` is not
+  set, so 0018's "held tool with nobody to ask" scenario is unchanged (that was the regression
+  risk, and the test for it never moved).
+- **The queue is a filter, not a file.** `parkedJobs` keeps checkpoints at `awaiting_approval`
+  with `verdict === null`. Part h reads the whole directory through `admitCheckpoint` and lists
+  refused files rather than hiding them. The "`--no-writeback` jobs never visit the node" claim
+  from the roadmap row is measured as: the same audit with nothing in `approvalRequired`, run
+  under the same `park: true` wiring, lands at step 7 and leaves no checkpoint at the node. The
+  reason is the guard: `gate_held` never opens because the gate never says hold. The edge still
+  exists in the file; removing it per job is 0021's claim, labelled planned.
+- **Measured across four real processes** (zod 4.4.3, vitest 3.2.7, Node 22.14.0): g parks at
+  step 4 after 1 of 2 scripted calls; h lists 1 of 2 files; j before any answer parks again and
+  writes nothing; i writes the verdict and the trace file is untouched; j lands at 2 calls / 80
+  tokens, 0018's in-process numbers, with one nine-line trace file that walks legal and complete.
+  The `at` gap between the `gate` and `approval` lines was 18,819 ms. A second `pnpm job i` after
+  landing refuses: "the job stands at landed, not at awaiting_approval". The lab's trace sink for
+  this is new in `main.ts`: it appends and does not truncate on open, unlike lab 07's, because the
+  resume continues the first process's file. `traces/` joined `checkpoints/` in the lab's
+  `.gitignore`.
+- **TDD at three seams, red captured:** `park.test.ts` (toy handlers on the small graph),
+  `queue.test.ts` (both pure functions), `parked-run.test.ts` (the audit through a JSON round trip
+  standing in for the file). Red run: three files fail to load. Green on first implementation
+  run, 74/74. Mutation: park check replaced by a throw → 8 fail; verdict-in-state branch disabled
+  → 2 fail; restored → 74. 124 across labs 08/11/12; `pnpm -r typecheck` passes on twelve
+  packages.
+- **Not registered, on purpose:** "park" as a verb (ordinary English; the Technical Name is
+  `parked run`, with `park` and `parked` as aliases), "verdict" (the state field and the event
+  field since 0010; the three-row term table separates hold / park / verdict without calling it
+  a collision, because they are three words). "process" is ordinary.
+- **Judged rather than measured, per Article VIII.6:** SENT-3 read by eye (two passives with a
+  known actor rewritten: "is written back" → "written back over the file" is in a table cell and
+  kept; "is refused" kept where the refuser is the function just named). SENT-2, PARA-2, PARA-4,
+  PARA-5, PARA-6, TERM-2, TERM-3, TERM-5, TERM-6, BAN-6 to BAN-14 and BAN-18 judged. The 20-word
+  lab-instruction limit judged: the longest exercise step is 12 words. Budget was met without a
+  cutting pass; the first draft came in at 1,956 and the review edits took it to 1,991.
+- **Recall debt, unchanged and growing:** lessons 0016, 0017 and 0018's say-it answers are not in
+  the repo as learning records. This session ran autonomously with no user in the chat, so none
+  were collected. Collect with lesson 0020's lab, per Article V.3. No promotions this session.
+- **Flagged, not fixed:** the Article II.2 "spine thread" name is still omitted from the mission
+  callout, as in 0016 to 0018, for the reason recorded on 2026-10-06. The 0018 note's TERM-3 flag
+  on "step" and "state" still awaits the user.
+- Bookkeeping: ROADMAP row 0019 ✅ with the measured win, 0020 ▶, Phase 3 header *3 of 5*;
+  module graph synced (phase node, Q19 ✅ / Q20 ▶, the workflow-graph artifact node, the S3 and
+  S5 rows, lesson-map list); README gains a lesson 0019 section with parts g to j, the measured
+  outputs, four break experiments and the not-done list.
+
+### What the two-axis review caught, and what I did about it
+
+- **Standards, SENT-3:** the park/move table was all passive with a known actor ("An edge is
+  asked for"). Rewritten with the interpreter and the handler as subjects; two more passives in
+  prose rewritten the same way.
+- **Standards, Article III.4:** the runtime value beside `Step<S>` was a `Parked<S>`, whose
+  declaration never appeared. Added to the code block.
+- **Standards, TERM-3 "answer":** the handler's "second answer" (park) and the operator's answer
+  (verdict) shared a word, and `queue.ts` exports `type Answer`. Prose now says a handler returns
+  a park instead of a move, and "answer" is the operator's alone. The code name stays.
+- **Standards, BAN-7:** the closing of §3 ("What changed is that…") cut to a plain statement.
+- **Standards, TERM-1 "walker":** flagged as unregistered. Kept, as 0018's note recorded: the
+  course's ordinary word for the function in `walker.ts` since 0017. Still borderline; the user's
+  call.
+- **Standards, lab smells:** `Verdict` re-declared a subset of the state's enum → now derived with
+  `Exclude<NonNullable<JobState["verdict"]>, "no_channel">`; a redundant `as Verdict` after a
+  narrowing guard removed; the two result-printing cascades in parts G and J became one
+  `describe(result)`; the test helper `at` renamed `checkpointAt`.
+- **Spec, the real catch: the "`--no-writeback` job" was substituted without saying so.** Lab 07's
+  spec has no writeback flag, so the measured job that never visits the node is a spec with an
+  empty `approvalRequired`. Now stated in the footer, the map note and the README, not only
+  reworded in the roadmap row. The mission callout no longer calls the held call a "writeback"
+  call; the held tool is the read-only `graph_health`.
+- **Spec, Article V.1:** the correct option was the longest in Q1 to Q3. Rebalanced; measured
+  after: Q1 84 of max 86 chars, Q2 92 tied with 92, Q3 88 of max 90, Q4 79 tied.
+- **Spec, an overclaim:** "crosses the same strict parse on its way back to disk" was true on the
+  read-back only; part i writes the typed value unparsed. Prose now says the resume reads it back
+  through the same boundary.
+- **Spec, the gap figure:** the reviewer's run gave 8,757 ms against my 18,819. Both are the
+  operator's time, not the code's; lesson, map note and README now say so and quote both.
+- **Spec, stale text:** "six runnable parts" in the README table and "Six parts" in `main.ts`'s
+  header → ten.
+- Two PARA-1 breaks from the added disclosure sentences fixed by splitting paragraphs. After the
+  review edits: 5 course files at 0 errors / 0 warnings, 74 tests green, parts g to j re-run with
+  the same outputs, 1 SVG rendered.
+
+## Update 2026-10-22 — lesson 0020 shipped: LangGraph.js, evaluated; Phase 3 is 4 of 5
+
+Lesson 0020 (*LangGraph.js, Evaluated*) opens lab `13-graph-orchestration`.
+**1,994 words, 0 errors, 0 warnings** from `tools/lesson-lint.mjs`; the map note and the three term
+notes pass 0 errors (one SENT-6 warning on the map note, judged a false positive). **Three new
+Technical Names** against a budget of six: `conditional-edge`, `checkpointer`, `thread`. Zero
+em-dashes in the body, one in the `<title>`. Two diagrams, render-verified 3× in headless Edge (2
+SVGs each run, no "Syntax error" text).
+
+- **Prerequisite met (ROADMAP Phase 3):** `@langchain/langgraph` pinned exact at 1.4.21 (published
+  2026-10-07, two weeks before authoring; 1.5.x is ten days old and was not taken) and its peer
+  `@langchain/core` at 1.2.17. Checkpoint and interrupt surfaces verified three ways: the Context7
+  docs for the interrupts and graph API pages, the installed `.d.ts` (`interrupt<I, R = any>`, the
+  two `addConditionalEdges` overloads), and `dist/interrupt.js` (no checkpointer → `GraphValueError
+  "No checkpointer set"`; a Zod `responseSchema` parses the resume value).
+- **The design decision of the session: the port is `typeof Lab12.runGraph`, and the swap is a
+  test-runner plugin.** The runner is declared with lab 12's own type, so the compiler holds it to
+  the signature. `vitest.config.ts` has a `resolveId` plugin that hands any importer of lab 12's
+  `interpreter.ts` the runner instead, and includes lab 12's test files. That reaches lab 12's
+  tests and lab 12's `handlers.ts` (which `startJob` drives through), so the 74 tests run byte for
+  byte. A green run proves nothing if the swap failed, so `tests/port.test.ts` checks the imported
+  module's identity and a run counter. The alternatives were parameterising lab 12's tests (they
+  would no longer be "unchanged") or copying them (two suites free to drift).
+- **How lab 12 maps onto the framework.** Framework state is two fields, `at` (Position) and
+  `wanted` (the move asked for). One framework node per lab 12 node, same name. One conditional edge
+  per non-terminal node: its router calls lab 12's `findOpenEdge`; its targets are the file's edges
+  plus `END`. The move is made by the node the router picks, on arrival (step + 1, save through lab
+  12's port), so a refused move saves nothing. A router cannot write state, so the runner names a
+  refusal by asking `findOpenEdge` again after the run; disclosed. A park calls
+  `interrupt(position)`, which forces a checkpointer even under the port: each `runGraph` call gets
+  a fresh `MemorySaver` and a random thread nobody continues. `recursionLimit` raised to 10,000
+  because lab 12 has no step limit; the framework's default 25 is measured as a new rule.
+- **The evaluation's finding, which 0021 inherits: under the port, only traversal moved.** The
+  roadmap row expected "traversal, checkpoint storage, the resume protocol" absorbed. Measured:
+  traversal moved; the guards did not (the router asks Hermes); checkpoint storage and resume
+  stayed Hermes's under the port. They move only under the framework's own resume
+  (`Command({ resume })` on the same thread), and then the verdict lives in the framework's thread
+  while lab 12's queue reads lab 12's files: two records say the job waits. The lesson states this
+  rather than claiming the roadmap's list.
+- **Measured before taught** (versions above, zod 4.4.3, vitest 3.2.7, Node 22.14.0): 83 tests in
+  lab 13 (lab 12's 74 + 9). 30 of lab 12's 74 reach `runGraph` (interpreter 7, park 3, graph-run 13,
+  parked-run 7). Part a: landed 2 calls / 80 tokens, 7 lab 12 checkpoints vs 10 framework ones.
+  Part b: parks at step 4 after 1 call; framework `next` = `["awaiting_approval"]` and lab 12's
+  queue lists the job; `Command` resume in a fresh context lands at 2 / 80 with a nine-line legal
+  and complete trace; lab 12 steps 1, 2, 3, 4, 4, 5, 6, 7, 8 (the paused node restarts from its
+  first line, as the docs say); 11 framework checkpoints. Part c: `"maybe"` refused with
+  `invalid_value`, trace unchanged, thread still waiting. A 40-step toy loop lands through the
+  runner and throws `GraphRecursionError` at 25. A router naming a target outside its list throws
+  "Branch condition returned unknown or null destination" (checked in a throwaway test).
+- **TDD at three seams, red captured:** `port.test.ts`, `native-resume.test.ts`, `bound.test.ts`
+  written first. Red run: 7 files failed to load (lab 12's four that reach the interpreter, lab
+  13's three), and the error already named the redirected path, so the plugin worked before the
+  runner existed. Green on the first implementation run, 82/82. One test added after: a resume sent
+  to the wrong thread failed deep in the framework with `TypeError ... reading 'node'` (found while
+  verifying a README break experiment); now `resume` refuses a thread with nothing paused. 83.
+- **Mutation, and a measurement error caught.** The first mutation pass stacked: the backup went to
+  `/tmp` and the restore read `../`, so three mutations accumulated and the "plugin off" run
+  reported 6 failures. Re-run cleanly with a verified restore: router question removed → 2 fail;
+  arrival save removed → 14; pause bypassed → 13; plugin off → 2 (the port tests; lab 12's 74 pass
+  on lab 12's interpreter). The lesson, map note and README carry the clean numbers.
+- **Lab 12 changed, by extraction only:** `handlers.ts` exports `jobContext` and `finishJob`,
+  split out of the private `drive`, so lab 13's thread wiring builds the same context and report
+  without copying them. `Bounds` exported for the type. Lab 12's 74 re-run green after the split;
+  exercise 08's 29 and exercise 11's 21 green; `pnpm -r typecheck` passes on thirteen packages.
+- **Not registered, on purpose:** "router" (ordinary English for the function a conditional edge
+  calls, and an alias in the `conditional-edge` note), "LangGraph.js" (a library's name),
+  "framework" (ordinary). The collision table is one Article III.5 table with two rows: node,
+  checkpoint. "state" was left out of it; the prose says the framework's state wraps `JobState`.
+- **Judged rather than measured, per Article VIII.6:** SENT-3 read by eye; SENT-2, PARA-2, PARA-4,
+  PARA-5, PARA-6, TERM-2, TERM-3, TERM-5, TERM-6, BAN-6 to BAN-14 and BAN-18 judged. The 20-word
+  lab-instruction limit judged: the longest exercise step is 12 words. Budget was hit by cutting
+  from 2,125 words: the fifth classification item, the lifecycle status row, the sentence above the
+  collision table, the mission callout's pointer to 0021 (kept in the footer), and duplicated
+  explanations of the 44 untouched tests and of part c. The compression went from five sentences
+  to four, because the linter counts the lead sentence.
+- **Recall debt, unchanged and growing:** say-it answers for lessons 0016 to 0019 are still not in
+  the repo as learning records. This session had no learner answers in the chat. Collect with
+  lesson 0021's lab, per Article V.3. No promotions this session.
+- **Flagged, not fixed:** the Article II.2 thread name is still omitted from the mission callout, as
+  in 0016 to 0019. The 0018 TERM-3 flag on "step" and "state" still awaits the user; this lesson
+  adds a framework sense of "checkpoint" and handles it in the collision table.
+- Bookkeeping: ROADMAP row 0020 ✅ with the measured win, 0021 ▶, Phase 3 header *4 of 5*; module
+  graph synced (phase node, Q20 ✅ / Q21 ▶, the workflow-graph artifact node, the S3 row,
+  lesson-map list). Lab 13's README has the measured outputs, five break experiments and the
+  not-done list.
+
+### What the two-axis review caught, and what I did about it
+
+- **Standards, Article V.1, the real defect:** the correct quiz option was the shortest in three of
+  four questions on the reviewer's count, and Q2's was the only one carrying `<code>`. Rebalanced
+  (no correct option is now the longest or the only one with `<code>`; Q2's distractor names
+  `addConditionalEdges`). My earlier length check stripped tags and missed the format clue.
+- **Standards, Article I.4:** lab 13's `.gitignore` carried lab 12's comment about parts c and d
+  writing `checkpoints/`. Lab 13 writes nothing to disk, so the file is deleted rather than
+  reworded.
+- **Standards, PARA-4:** the mission callout opened "This lesson runs…". Now the scenario step is
+  the subject. (0019 has the same opening; not retro-edited.)
+- **Standards, lab:** `handlers.ts`'s new comment named the runner as `jobContext`'s consumer; it is
+  `job-thread.ts`. The `Bounds` export was unneeded and is reverted. `wire`'s inline return type
+  became `ThreadWiring`. `main.ts`'s `describe` (shadowing the vitest name) became `summarize`.
+- **Standards, kept and judged:** the refusal shape rebuilt in `outcome()` (a shared helper would
+  mean another lab 12 export for one caller); `waitingAt` passing `undefined as never` as a context
+  (commented: `next` reads the saver only); `ENGINE` and the run counter as test hooks (they are
+  the swap's proof); "router" as ordinary English with an alias in the term note; the status table
+  in §4, as in 0019; `Command`'s value shown only as a call. The spine-thread omission stands,
+  flagged as before.
+- **Spec, a wrong number:** the ROADMAP row's "207 across labs 08/11/12/13" counted lab 12's 74
+  twice. Now "133 distinct tests … lab 12's 74 run on both engines".
+- **Spec, a contradiction:** the README said nothing is copied from lab 12, and its mapping table
+  said the wiring checks are copied. The intro now names that one repetition and why.
+- **Spec, two undisclosed runtime facts:** under `Command` the paused handler runs three times
+  (park, park again as the node restarts, then with the answer), and a refusal re-runs the guards,
+  safe only because they are pure. Both now in the lesson footer, the map note, the README's
+  not-done list and the runner's comments. The lesson paid 13 words for this by dropping two footer
+  sentences already carried by the README (the `.d.ts` reading, the fake gateway). Final: 1,998
+  words, 0 errors, 0 warnings.
+- **Spec, confirmed and kept:** only traversal moved under the port, which the row's wording
+  overclaimed and the lesson, row and this note now state; `bound.test.ts` is small extra scope
+  that measures a which-layer row.
+
+## Update 2026-10-30 — lesson 0021 shipped: the spec decides the graph; ADR 0001; Phase 3 complete
+
+Lesson 0021 (*The Spec Decides the Graph*) continues lab `13-graph-orchestration` and closes Phase 3.
+**1,943 words, 0 errors, 0 warnings** from `tools/lesson-lint.mjs`; the map note, both term notes and
+the module graph pass 0 errors (one SENT-6 warning on the ADR term note, "records one design
+decision", judged a verb phrase). **Two new Technical Names** against a budget of six: `job-graph`,
+`architecture-decision-record`. One em-dash, in the `<title>`. Two diagrams, render-verified 3× in
+headless Edge (2 SVGs each run, no "Syntax error" text, both removed nodes carry the dashed `cut`
+class).
+
+- **Three decisions, all the user's, taken before writing:**
+  - **Scope: one lesson, decision in an ADR.** The row carried two wins (the per-job graph, and the
+    adopt / wrap / skip decision). Offered the split into 0021 + 0022; the user chose one lesson with
+    the full argument in a decision record and a short §4 (about 240 words) in the lesson.
+  - **Title: "The Spec Decides the Graph", not "The Workflow Graph Is Policy".** ste-profile TERM-3
+    names "a whole rule set drawn as a graph" as one of the three meanings of *policy* to rename. The
+    lesson does not use the word. Also avoided: *derive*, because `wiki/terms/derivation.md` already
+    registers *derivation* for provenance (TERM-3); the code says `graphForSpec`, the prose says
+    "build" and "remove".
+  - **ADR verdict: skip, keep the port** (`docs/adr/0001-skip-langgraph-js-keep-the-port.md`, the
+    repo's first `docs/adr/` file). Offered with the 0020 measurements; the user picked the
+    recommended option. The record is a course decision, numbered separately from Hermes OS's
+    ADR-0001..0021; the term note says so.
+- **The design decision of the session: three removal rules, each a fact about lab 12's handlers.**
+  Empty `approvalRequired` → no `awaiting_approval` (the gate answers `hold` only for a listed tool);
+  empty `evidenceQueries` → no `grounded` (only a pack matching the queries enters it); listed
+  `evidenceQueries` → no edge `started > calling` (S2's "no pack, no dispatch" becomes a missing
+  edge). Nothing is removed for an empty `allowedTools`, because the model's reply may name a tool
+  the spec never offered and the gate must refuse it; `no_evidence` always stays, because a stray
+  pack still ends there. The result is re-admitted through `admitWorkflowGraph`, so a job graph is
+  still names only (the "no claims, no events" guardrail holds by the same parse). Guards no
+  remaining edge cites are dropped.
+- **`--no-writeback` is an empty `approvalRequired`.** Lab 07's TaskSpec has no writeback flag (lab
+  12's README already said so). The Hermes record's line "awaiting_approval only on paths that
+  mutate; --no-writeback jobs skip it" (`hermes-job-control-plane.md` §4) is a proposed
+  clarification and is labelled so in the status table. The row's "permission levels" reduce to the
+  one level that changes edges, `hold`; the lesson says why `not_permitted` and `auto` change none.
+- **Measured before taught** (`@langchain/langgraph` 1.4.21, `@langchain/core` 1.2.17, zod 4.4.3,
+  vitest 3.2.7, Node 22.14.0): full graph 13 nodes / 26 edges / 6 guards; audit 11 / 17 / 3; held
+  12 / 22 / 6; grounded 12 / 20 / 3. A held spec on the audit's job graph: `no_edge gating >
+  awaiting_approval` at step 4, 1 of 2 scripted calls, 4 trace lines, last checkpoint at `gating`. A
+  pack-less run on the evidence job's graph: `no_edge started > calling` at step 1, 0 calls. Both on
+  lab 12's interpreter (`pnpm job e`, tsx has no swap) and on LangGraph.js (`pnpm test`, through
+  0020's plugin). All seven recorded traces walk legal and complete on their own spec's job graph;
+  the parked audit's is refused at line 5 on the audit's, the grounded one at line 2.
+- **TDD at two seams, red captured:** `graph-for-spec.test.ts` (19) and `job-graph-run.test.ts` (5)
+  written first; red run: both files failed to load (`Cannot find module '../src/dispatch.js'`).
+  Green on the first implementation run, 24/24, with the predicted counts. Mutations of
+  `graph-for-spec.ts`, restored and verified with `cmp` after each (0020's stacked-mutation mistake
+  not repeated): approval rule off → 6 fail; `grounded` rule off → 4; `started > calling` rule off
+  → 2; unused guards kept → 1. README break experiments 1 and 2 run and confirmed (the hold parks
+  instead; the pack-less run makes 1 call).
+- **ADR evidence measured this session:** code lines without comments or blanks, `interpreter.ts` 66,
+  `langgraph-runner.ts` 157, `job-thread.ts` 80; the two pinned packages bring 19 more into
+  `pnpm-lock.yaml` (transitive closure over `snapshots:`, zod excluded). Everything else in the ADR
+  cites lesson 0020's measurements.
+- **Totals:** lab 13 107 tests (lab 12's 74 + 0020's 9 + 24 new); lab 12 74, exercise 11 21, exercise
+  08 29, all green; 157 distinct tests across labs 08/11/12/13; `pnpm -r typecheck` passes. Lab 12
+  unchanged.
+- **Not registered, on purpose:** "engine" (ordinary English, defined in a sentence in §3 as the code
+  that runs the graph), "full graph" (ordinary; the collision table separates it from the atlas
+  graph and the job graph).
+- **Article II.2 thread now named:** the mission callout says the workflow graph stays apart from the
+  knowledge graph and the trace, without the banned coinage. Lessons 0016 to 0020 still omit it.
+- **Judged rather than measured, per Article VIII.6:** SENT-3 read by eye; SENT-2, PARA-2, PARA-4,
+  PARA-5, PARA-6, TERM-2, TERM-3, TERM-5, TERM-6, BAN-6 to BAN-14 and BAN-18 judged. Lab
+  instructions judged against 20 words: the longest step is 13. Article III.3's third sentence ("the
+  SDK abstracts chores…") left out: `graphForSpec` is the course's own function and no SDK is
+  involved. Article III.1 (wire) not applicable: nothing crosses the network.
+- **Recall debt, unchanged and growing:** say-it answers for lessons 0016 to 0020 are still not in
+  the repo. No learner answers in this session's chat. No promotions.
+- Bookkeeping: ROADMAP row 0021 ✅ with the measured win and the ADR link, Phase 3 header *complete*,
+  exit criteria *met*, Phase 4 header *next, lessons not yet defined*; module graph synced (P3 ✅, P4
+  ▶, Q21 ✅, the workflow-graph artifact node, the S3 row, lesson-map list). Lab 13 README gained a
+  0021 section with outputs, mutations, break experiments and the not-done list.
+
+### What the two-axis review caught, and what I did about it
+
+- **Standards, PARA-7, a real defect:** the compression said "keeps the port", and *port* is defined
+  in 0020, not here. Now "keeps lab 12's `runGraph` signature".
+- **Standards, Article I.5:** NOTES not yet updated at review time (by design); this entry.
+- **Standards, TERM-3 / BAN-6:** "the evidence pack (0016)" gave the Context Pack a second name; now
+  "the Context Pack". "engine / interpreter / framework / runner" cycled: "runner" removed from the
+  lesson, "engine" defined once in ordinary words.
+- **Standards, TERM-1 / III.4:** "read the arm of the result" → "check which side of the union came
+  back"; `JobGraph`'s value cell is now a value, not a description.
+- **Standards, BAN-3 / PARA-6:** "The win: …" colon reveal rewritten (0020's precedent not
+  followed); "Hermes OS's proposed lifecycle" in prose → "A Hermes OS design note", and the grade
+  stays in the one status table.
+- **Standards, V.1:** Q4's correct option began "Wrapped", echoing the question; now "Behind the
+  port…". Lengths rechecked: no correct option is the longest.
+- **Standards, a factual error:** `job-graph-run.test.ts` said `pnpm job d` runs the cases; it is
+  part e.
+- **Standards, smells:** the unwrap-or-throw around `graphForSpec` appeared five times; now one
+  exported `requireJobGraph`, used by `dispatch`, `main.ts` and both test files (`main.ts` part d
+  still calls `graphForSpec`, because it prints the cuts). The held and grounded specs are named
+  once in `main.ts`. `goes` → `isRemoved`. Tests and typecheck re-run green, outputs unchanged.
+- **Spec, a number stated two ways:** "21 packages" in the lesson, ROADMAP and map vs "19 more" in
+  the ADR and README. Now "two packages that bring 19 more" in the body; the 21 survives only in
+  quiz feedback and the footer, which gives the breakdown.
+- **Spec, an ADR row mixing options:** the 80 `job-thread.ts` lines belong to Adopt, not Wrap; split
+  into their own row.
+- **Spec, judged and kept:** the two evidence rules go beyond the row's "permission levels and
+  `--no-writeback`". Kept, because they are the same mechanism, cost two short rules and six tests,
+  and give the S2 missing edge. `dispatch.ts` kept as the one place where one spec value feeds both
+  sides. The ADR's third revisit trigger (multi-agent, Phase 6) is not repeated in the lesson. The
+  "kept apart" thread is carried by the mission callout, one paragraph and the collision table,
+  which the reviewer called thin but present.
+
+## Update 2026-10-30 — Phase 4 lessons defined (provisional ids 0022–0027)
+
+ROADMAP's Phase 4 section goes from three bullets to a six-row table, same shape as Phases 0–3.
+No lesson is authored; 0022 is marked ▶ and the rest ○. The why:
+
+- **Hand-written before the library, again.** The old first bullet put OpenTelemetry in the first
+  lesson. 0022 computes spans, durations and dollars from the trace file with no package; 0023 then
+  meets OpenTelemetry JS with a which-layer-moved table and a course ADR, the way 0020 met LangGraph.js.
+  Lab 15 holds the library so lab 14 stays library-free.
+- **Six lessons, not three.** Each bullet carried two or three wins. The split follows the measurable
+  ones: per-step sums equal `job_ended`'s totals (0022), OTel spans equal hand spans (0023), every run
+  lands an artifact (0024), a planted defect drops a named grader (0025), the verdict stabilises after
+  *k* trials (0026), a planted regression is refused by the gate (0027).
+- **S8 gets a lesson.** The module graph has assigned S8 (landing) to Phase 4 since the start and no
+  lab has code for it. It comes before golden tasks because graders read the landed artifact.
+- **The 80% alert already exists.** Lab 07 and lab 12 push it into `job_ended.notes` as a string.
+  0022's win is placing it at the call that crossed it, not inventing it.
+- **Three guardrails recorded in the header:** the JSON Lines trace stays the one record (spans and
+  exports are views, tested equal); grader ≠ graded (Hermes ADR-0009); a benchmark on fakes measures
+  the harness, not the model, so a Phase 6 ceiling claim needs live runs.
+- **Prerequisites added:** OTel versions pinned and GenAI semconv status checked before 0023; the
+  eval-source gap vetted before 0025 (candidates named, none vetted); the run source for 0026.
+- **Run source decided the same day (user): no budget, a seeded fake model.** The fake is a
+  `ModelGateway` adapter picking among recorded reply variants by seed, so variation is injected at a
+  known rate and every trial reruns from its seed. Consequences written into ROADMAP: every 0026/0027
+  number is labelled a harness measurement; the Phase 6 entry criterion cannot be met in Phase 4,
+  because a fake's ceiling is whatever its variants were written to do. Phase 5's adopt / wrap / skip
+  argument still works on fakes, since it compares harnesses, not models.
+- Module graph not touched: no status flipped. Its Phase 4 detail is drawn when 0022 ships.
+
+## Update 2026-10-30 — lesson 0022 shipped: what the run cost; Phase 4 opens
+
+Lesson 0022 (*What the Run Cost*) opens Phase 4 with lab `14-reliability`. **1,991 words, 0 errors,
+0 warnings** from `tools/lesson-lint.mjs`; the term note, the map note and the module graph pass 0
+errors and 0 warnings. **One new Technical Name** against a budget of six: `span`. One em-dash, in
+the `<title>`. Two diagrams, render-verified 3× in headless Edge (2 SVGs each run, no "Syntax
+error" text).
+
+- **Scope: one lesson, no split.** The row's four parts (spans, sums equal `job_ended`, the pack's
+  share, the alert's call) share one function and fit the budget.
+- **Three things the row assumed that the trace does not hold, found by reading the seven files
+  before writing:**
+  - *A cut-off call has no reply line.* tight-budget and tight-deadline stop inside call 2, and the
+    supervisor books that call's estimated spend only into `job_ended.tokensSpent`. The report
+    books the remainder (126 and 118) to that call as `source: "remainder"`, priced at the output
+    rate as an upper bound ("$0.003150 at most", more than audit-atlas's completed call 2 at
+    $0.001600). Consequence, stated in the lesson, the ROADMAP row and the code: on those two runs
+    the totals match by construction, and the only token check left is the zero floor. The row's
+    "a test fails if they ever differ" holds fully on five of seven.
+  - *The trace records the pack's characters, not tokens.* The pack's share is estimated at the
+    mock's rule, four characters per token: 509 chars → 128 per call, within 1 of 0016's paired 129.
+    At the supervisor's output rule (3) it would be 170, and both pack tests fail.
+  - *No trace line names a model.* The price is an argument. Default claude-opus-4-8, lab 07's
+    `MODEL`; `--model claude-opus-5-5` also priced.
+  - Not changed: lab 07's trace schema. Adding a model id or pack tokens would change the schema
+    every earlier lab reads; the README lists both gaps.
+- **Prices pinned from the `claude-api` skill's model table, cached 2026-10-06** (Article IV.2):
+  claude-opus-4-8 $5 / $25 per MTok, claude-opus-5-5 $4 / $20. Stored as integer micro-dollars per
+  token, so sums compare with `===`.
+- **Measured** (zod 4.4.3, vitest 3.2.7, tsx 4.23.1, Node 22.14.0): all seven recordings agree
+  (217, 191, 183, 335, 494, 236, 80 tokens); audit-atlas $0.002765, 2,671 ms wall against 2,668 ms
+  of spans; the parked audit's tool span 6,803 ms, 6,802 of them waiting for a verdict (this
+  machine's times; parts g to j rewrite that file). The tight budget's alert is placed at call 2
+  (191 ≥ 152), on the estimated remainder, and labelled so; on all seven runs a placed alert
+  matches a noted one.
+- **TDD at one seam, red captured:** `tests/cost-report.test.ts` written first; red run: the file
+  failed to load (`Failed to load url ../src/cost-report.js`). Green on the first implementation
+  run, 26/26. One test added after review (two holds on one tool), 27. Mutations, each restored and
+  checked with `cmp`: zero floor removed → 1 fails; remainder never booked → 5; alert skips
+  estimated calls → 2; tool span starts after the wait → 1; every held gate takes the newest
+  verdict → 1. README break experiments 1–3 run and confirmed (exit 1 on a changed count, exit 1
+  with no `job_ended`, two pack tests fail at 3 chars per token).
+- **Totals:** lab 14 27 tests; lab 13 107, lab 12 74, exercise 11 21, exercise 08 29, all green;
+  `pnpm -r typecheck` passes (14 packages). Labs 07, 11, 12 and 13 unchanged.
+- **Found, not fixed, out of scope:** every recorded trace is gitignored (`hermes-sdk-lab/.gitignore`
+  excludes `traces/`, and lab 12's own ignore file excludes its `traces/`). Labs 12, 13 and now 14
+  test against local files a fresh clone does not have. Disclosed in the lesson footer, the README
+  and the map note. Committing them as fixtures is the user's decision.
+- **Article II.2 thread:** carried as in 0021, "the one record of what happened, apart from the
+  workflow graph and the knowledge graph". The spec reviewer read it as implied, not named; the
+  standards reviewer read it as correct, since "the three graphs" is a banned coinage. Kept.
+- **Judged rather than measured, per Article VIII.6:** SENT-3 read by eye (two passives fixed after
+  review); SENT-2, PARA-2, PARA-4, PARA-5, PARA-6, TERM-2, TERM-3, TERM-5, TERM-6, BAN-6 to BAN-14 and
+  BAN-18 judged. Lab instructions judged against 20 words: the longest step is 16. Article III.1:
+  no network in this lab; the which-field table names the wire source of each count
+  (`message_start`, `message_delta`). Quiz option lengths checked by script; no correct option is
+  the uniquely longest.
+- **Recall debt, unchanged and growing:** say-it answers for lessons 0016 to 0021 are not in the
+  repo. No learner answers in this session. No promotions.
+- Bookkeeping: ROADMAP row 0022 ✅ with the measured win, 0023 ▶, Phase 4 header *open, 1 of 6
+  shipped*; module graph synced (P4 open, new Phase 4 module detail, the cost-report artifact node,
+  the S6 and S7 rows).
+
+### What the two-axis review caught, and what I did about it
+
+- **Standards, hard, a real bug:** approvals were joined to gates through one `lastApproval`
+  variable, so two holds on one tool would both take the newest verdict. Now each held gate takes
+  the oldest unanswered verdict for its tool, the order rule results already used. New test with
+  both gates written before either verdict: fails on the old join, passes now.
+- **Standards, hard, III.9:** the footer said "Lesson 0023 emits…", present tense for planned
+  work. Now "is planned to emit".
+- **Standards, Article I.4:** `tsconfig.json`'s comment said the lab imports nothing from earlier
+  labs but the trace parse; it also imports lab 12's recordings. Comment corrected.
+- **Standards, smells:** the `ModelSpan` literal built twice → one `modelSpan` helper; the 80% rule
+  in three places → `ALERT_SHARE` plus `alertThreshold` on the report; unused `Recording` type
+  removed. A negative remainder printed negative dollars → it is booked as zero, which also made a
+  separate remainder check dead code (the zero floor already leaves the totals unequal), so the
+  check was deleted and the floor is the rule a mutation now breaks.
+- **Standards, prose:** "the plain audit" (coined) → audit-atlas, the file's name; "bill" removed
+  (one name, the cost report); "call" as invoking the function → "pass"; two passives made active;
+  `ToolSpan` and `CostReport` declarations added beside values (III.4, inside code blocks); Q3's
+  feedback "lower" → "no higher"; map-note headings "Hermes anchoring" and "What the lesson does
+  not claim" renamed.
+- **Spec, a teaching error:** the say-it prompt asked why the sum test "is not true by definition",
+  which is false on two runs. Prompt now asks on which runs the check can catch a fault; §3 says
+  the totals match by construction there.
+- **Spec, a teaching error:** "the report checks recorded counts" was false for the one run with
+  an alert. §4 now says the placement rests on the estimated remainder, and the report prints
+  "placed on an estimate".
+- **Spec, a wrong answer key:** the README's mutation row named the wrong failing test, and lab
+  step 4 asked learners to predict it. Both now name the zero floor and its one failing test.
+- **Spec, IV.1:** `tsx` 4.23.1 added to every version pin.
+- **Spec, judged and kept:** `--model`, `heldMs` and `wallMs` go beyond the row. Kept: `--model`
+  follows from the missing model id, and `heldMs` is what makes the parked run's 6.8 s readable as
+  a human's time rather than the tool's.
+
+## Update 2026-10-30 — lesson 0023 shipped: OpenTelemetry, evaluated; ADR 0002
+
+Lesson 0023 (*OpenTelemetry, Evaluated*) opens lab `15-opentelemetry`. **1,821 words, 0 errors, 0
+warnings** from `tools/lesson-lint.mjs`; the three term notes, the map note and the module graph pass
+0 errors and 0 warnings. **Three new Technical Names** against a budget of six: `exporter`, `otlp`,
+`semantic-convention`. One em-dash, in the `<title>`. Two diagrams, render-verified 3× in headless
+Edge (2 SVGs each run, no "Syntax error" text).
+
+- **Two decisions, both the user's, taken after measuring and before writing:**
+  - **Scope: one lesson, decision in an ADR,** as 0021 did. ROADMAP had flagged 0023 as the likeliest
+    split (export, then decision). §4 is the decision in about 200 words; the evidence lives in
+    `docs/adr/0002-adopt-otlp-as-the-export-format.md`.
+  - **ADR verdict: adopt OTLP as the export format, keep the trace as the record.** Offered with the
+    measurements; the user picked the recommended option. Wrap was rejected because the spans are
+    already Hermes's own type (`CostReport`), so a port would carry one adapter and nothing to swap.
+- **Prerequisite met (ROADMAP Phase 4):** versions pinned exact. `@opentelemetry/api` 1.9.1 (1.10.0 is
+  ten days old and not taken; `sdk-trace` 2.12.0 also requires api below 1.10.0),
+  `@opentelemetry/sdk-trace` 2.12.0, `@opentelemetry/resources` 2.12.0,
+  `@opentelemetry/otlp-transformer` 0.223.0; transitively `core` 2.12.0 and `semantic-conventions`
+  1.44.0 (two days old, but pinned by the lockfile and not imported). Verified through Context7, the
+  installed `.d.ts` (`Tracer.startSpan`, three `startActiveSpan` overloads, `TimeInput = HrTime | number
+  | Date`, `SimpleSpanProcessor({ exporter })`) and the shipped JS (`core`'s `timeInputToHrTime`,
+  `Span._getTime`). The GenAI conventions moved to `open-telemetry/semantic-conventions-genai`; every
+  attribute and document read there on 2026-10-30 has status Development.
+- **Found while installing:** `sdk-trace-base` 2.12.0, the package most guides name, is now a shim over
+  the newer `@opentelemetry/sdk-trace` (first published 2.9.0, July 2026). Lab 15 depends on
+  `sdk-trace` directly. Adding OpenTelemetry to the workspace also made lab 13's `@langchain/core`
+  resolve its optional `@opentelemetry/api` peer: a cross-lab lockfile change. Lab 13's 107 tests
+  re-run green.
+- **The design decision of the session: `exportRun` does not pair lines.** It calls lab 14's
+  `costReport` and emits what it returns, with every recorded start and end time. The comparison
+  therefore needed a second, independent route: `readBack` rebuilds lab 14's span objects from the
+  exporter alone, and the test compares with `toEqual`. This is also what makes the which-layer table
+  measurable: anything Hermes decides stays in `costReport`, and the export cannot change it.
+- **Measured before taught** (versions above, zod 4.4.3, vitest 3.2.7, tsx 4.23.1, Node 22.14.0): all
+  seven recordings read back equal, totals and `agrees` too; one trace id and one root per run, every
+  step's parent the root; fresh ids per export; audit-atlas's job span 2,671 ms; the OTLP JSON body
+  3,733 bytes (the serializer's own bytes) from a 1,268-byte trace file (about 3×); with no SDK registered, the API's span id is
+  sixteen zeros. Two traps, each now a test: a span with a given start and no given end ends at
+  `Date.now()`; the SDK's default `service.name` is `unknown_service:` plus the Node binary's path
+  (fixed with `service.name = "hermes"`, test written first and seen red). Code lines without comments
+  or blanks: emit side 147 (`export-run.ts` 90, `conventions.ts` 36, `telemetry.ts` 21),
+  `read-back.ts` 97 (test only), against lab 14's `cost-report.ts` 183. Packages: 4 pinned bring 5
+  more, 9 new lockfile names; 3 of the 5 (`api-logs`, `sdk-logs`, `sdk-metrics`) come from
+  `otlp-transformer`, which calls itself internal and experimental.
+- **Attribute names:** 8 `gen_ai.*`, 22 `hermes.*`, all strings in `conventions.ts` rather than the
+  `semantic-conventions/incubating` entry point, because the names are Development. A cut-off call
+  gets no `gen_ai.usage.*` (the provider never reported the remainder), only `hermes.tokens` with
+  `source: "remainder"`. The `requestId` is the HTTP request id, not the response's message id, so it
+  goes to `hermes.request_id`, not `gen_ai.response.id`. The job span uses `invoke_workflow` with a
+  static `gen_ai.workflow.name` of `hermes_job`, since the convention asks for a static name; the
+  title has its own attribute. The 80% alert is a span event on the call `costReport` placed it at.
+- **Hermes OS evidence for the ADR:** Phoenix is in the tool catalogue (Core v1), in component 12's
+  row of `hermes-job-control-plane.md` ("Phoenix Core v1", partially scaffolded) and in the Wave 0
+  Compose stack. Phoenix's tracing docs: "Phoenix accepts traces over the OpenTelemetry protocol
+  (OTLP)." Not checked: whether Phoenix displays `gen_ai.*` names (it documents OpenInference names).
+  Graded in the lesson's status table as scaffolded, not accepted: the catalogue is not a decision
+  record.
+- **TDD at one seam, red captured:** `tests/export-run.test.ts` (25) written first; red run: the file
+  failed to load (`Cannot find module '../src/export-run.js'`). Green on the first implementation run,
+  25/25. One test added after, before its fix (`service.name`), seen failing, then 26/26. Mutations of
+  `export-run.ts`, each restored and checked with `cmp`: steps end with no time → 8 fail; no parent
+  context → 7; usage attributes on a remainder → 3; start times rounded to the second → 7. README break
+  experiments run: renaming `gen_ai.usage.input_tokens` fails 1 (only the test that names the string;
+  the round trip reads the same constant); a batch processor fails 23.
+- **Totals:** lab 15 26 tests; lab 14 27, lab 13 107, lab 12 74, exercise 11 21, exercise 08 29, all
+  green; `pnpm -r typecheck` passes. Labs 07, 12, 13 and 14 unchanged in source.
+- **Not registered, on purpose:** "OpenTelemetry" (a project's name, like LangGraph.js). `Tracer`,
+  `TracerProvider` and `SimpleSpanProcessor` appear only as `<code>` (after review; see below).
+  "Provider" in prose means the model provider only, as in every earlier lesson. The OpenTelemetry
+  senses of trace, span and event are handled by one Article III.5 collision table; the prose keeps the
+  course senses. The word "resource" is avoided in prose, because `wiki/terms/resource.md` is the MCP
+  sense; the code says `resourceFromAttributes`, the prose says "service name".
+- **Article III.1:** nothing crosses the network, and the lesson shows the OTLP/HTTP JSON body that
+  would, built offline. **Article III.3:** all three sentences used, since an SDK is involved this time.
+- **Judged rather than measured, per Article VIII.6:** SENT-3 read by eye; SENT-2, PARA-2, PARA-4,
+  PARA-5, PARA-6, TERM-2, TERM-3, TERM-5, TERM-6, BAN-6 to BAN-14 and BAN-18 judged. Two
+  writing-about-the-writing sentences cut in the detect pass ("The next question is…", "The course
+  keeps its meaning…"), and "The cost is real." cut as a dramatic fragment. Lab instructions judged
+  against 20 words: the longest step is 13. Quiz option lengths checked by script after rebalancing
+  three questions where the correct option was the longest.
+- **Recall debt, unchanged and growing:** say-it answers for lessons 0016 to 0022 are not in the repo.
+  No learner answers in this session. No promotions.
+- Bookkeeping: ROADMAP row 0023 ✅ with the measured win and the ADR link, 0024 ▶, Phase 4 header *2 of
+  6 shipped*, the 0023 prerequisite marked met, a Phase 4 lesson-maps line; module graph synced (P4
+  text, R23 ✅, R24 ▶, an OTLP export artifact node, the S7 row, lesson-map list).
+
+### What the two-axis review caught, and what I did about it
+
+- **Standards, TERM-1 / TERM-3, a real defect:** "tracer", "provider", "processor" and "collector"
+  stood in plain prose, unregistered, and "provider" meant both `TracerProvider` and Anthropic. Now
+  `Tracer`, `TracerProvider`, `SimpleSpanProcessor` and `BatchSpanProcessor` appear as code,
+  "collector" is gone from the lesson and the OTLP note, and "provider" keeps its course meaning. My
+  earlier NOTES claim that these were "always `<code>`" was false when written.
+- **Standards and Spec, III.9, two wrong grades:** §4 called Phoenix "Hermes OS's chosen trace viewer",
+  and the status table graded component 12 "scaffolded" with "partially" dropped. Now Phoenix is "the
+  trace viewer Hermes OS names"; the table splits Phoenix's container (scaffolded, README Wave 0),
+  Phoenix traces in component 12 (planned, "Phoenix Core v1") and the rest of the Trace Recorder
+  (scaffolded, partially). The planned export row cites ROADMAP row 0023, which now says so.
+- **Spec, IV.2, a wrong measurement:** the "bytes" were `JSON.stringify(...).length` of re-serialized
+  events, a character count and not the file. Now `main.ts` reports the serializer's `Uint8Array`
+  length and the trace file's size on disk. Re-serialized lines differ from the file (1,212 against
+  1,214 for tight-budget), so the earlier 1,267 was wrong in two ways. Audit-atlas is 3,733 from 1,268.
+- **Spec, field for field at job level:** the round trip compared only totals and `agrees`. Now
+  `readBack` also returns title, ceiling, carried, outcome and the alert (read from the span event),
+  and the seven round-trip tests compare the whole job object; seen red (7 fail) before the change.
+- **Standards, III.1:** the body now comes with its method and header, `POST /v1/traces` and
+  `Content-Type: application/json`, in the lesson, the OTLP note, the README and `otlpBody`'s comment.
+- **Standards, prose:** the mission callout's "apart from the workflow graph" read as an exception;
+  now "never merges with". The sentence above the collision table was about the words; cut. The
+  classification item on `endTimeUnixNano` was ambiguous against the layer table; replaced by the span
+  name, which `exportRun` chose. Q4's correct option echoed the table; reworded and rebalanced.
+- **Spec, ADR reasoning:** "a port would have one adapter" did not answer what a port is for. The ADR
+  now says later replacement is already met twice: `CostReport` is Hermes's own type, and the API
+  package lets the SDK, processor and exporter change without touching `exportRun`.
+- **Smells fixed:** `emitModel` took the whole report for two fields; now it takes `model` and
+  `alert`. The tests' `: ""` and `: -1` fallbacks became a narrowing guard. `zod` was declared and
+  never imported; removed.
+- **Judged and kept:** the model/tool ↔ CLIENT/INTERNAL mapping appears once in each direction, because
+  the round trip needs both. `main.ts`'s `if (!l.ok)` inside the refused loop is lab 14's narrowing
+  idiom. `costReport` runs twice per recording in `pnpm job`, because the comparison needs an
+  independent route. The ADR fails `lesson-lint` (ADRs sit outside Article VIII.7, and ADR 0001 fails
+  it too, with 9 errors). The spine thread is now named in the callout as the three records that never
+  merge, without the banned coinage.
+- After the fixes: lab 15 26/26, `tsc` clean, `pnpm job` all seven equal; the lesson 1,821 words,
+  0 errors, 0 warnings; the term notes, the map note and the module graph 0 errors.
+
+## Update 2026-10-30 — lesson 0024 shipped: landing the outputs; S8 gets code
+
+Lesson 0024 (*Landing the Outputs*) continues lab `14-reliability`. **1,976 words, 0 errors, 1
+warning** from `tools/lesson-lint.mjs` (SENT-5 on the `<h1>` "Landing the Outputs", the ROADMAP's
+title, where "Landing" is a noun: judged and kept). The two term notes, the map note and the module
+graph pass 0 errors and 0 warnings. **Two new Technical Names** against a budget of six: `artifact`,
+`atomic-write`. One em-dash, in the `<title>`. Two diagrams, render-verified 3× in headless Edge (2
+SVGs each run, no "Syntax error" text).
+
+- **Scope: one lesson, no split.** The row's three parts (one folder per run, a killed run still
+  lands, a run with no artifact fails a test) share one function, `landTrace`, and fit the budget.
+- **The design decision of the session: landing reads the trace FILE, not the run's events.** A
+  process killed by the OS runs no `finally`, so in-process landing alone cannot meet "a killed run
+  lands … rather than nothing". Reading the file gives one function for both callers: `runAndLand`
+  (lands when lab 12's run returns or throws) and `pnpm job --land <trace>` (lands a dead run later).
+  The artifact is therefore a view of the trace, like the cost report: it copies the output text and
+  links to the trace and to `cost-report.json`, and a test checks the copied text against the trace
+  line on all seven recordings.
+- **Found by reading the traces before writing, and stated in the lesson, README, ROADMAP and map:**
+  - *A dead process keeps no partial text.* `partialText` is written only into `job_ended`. So the
+    row's "a killed run lands its partial output" holds for runs the budget or deadline stopped
+    (tight-budget 46 chars, tight-deadline 24, both failed), and a process-killed run lands failed
+    with no output. Hermes's own rule, "kill at ceiling, partial kept, marked failed" (ADR-0007,
+    control-plane §5), is the budget kill, which is the one that keeps text.
+  - *No trace line names the job.* `job_started` has title and owner, no id. The folder is
+    `artifacts/<run>/`, named after the trace file, not the row's `artifacts/<job>/`; tight-deadline
+    and its resume land as two folders. Not changed: lab 07's trace schema, for the reason 0022 gave.
+  - *The trace alone cannot tell a parked run from a dead one* (both end at a held gate with no
+    `job_ended`). `runAndLand` holds lab 12's typed park and lands nothing for it; after
+    `answerParked` + `resumeJob` it lands done.
+  - *The spec's `outputPath` (lesson 0007, "where the artifact lands (S8)") is still read by no code.*
+    One path per spec would make seven audit runs overwrite one file. Graded *prepared*.
+- **Kill-safety, two rules:** every file goes through `<name>.tmp` + `renameSync`; `cost-report.json`
+  first, `artifact.json` last, and readers open only `artifact.json` (strict `ArtifactSchema`).
+  Verified through Context7 (Node 22 `fs.rename`: overwrites an existing target, no atomicity
+  claim) and the installed `@types/node` 22.20.1 `renameSync(oldPath: PathLike, newPath: PathLike):
+  void`. Atomic swap is promised by Linux's `rename(2)`, not by Windows; the lesson says the order of
+  the two steps is the guarantee on this machine. Status words `done` / `failed`: Hermes OS's accepted
+  terminal words (control-plane §2).
+- **Measured** (zod 4.4.3, vitest 3.2.7, tsx 4.23.1, @types/node 22.20.1, Node 22.14.0, Windows 11):
+  seven recordings land, 5 done and 2 failed, all `agrees`; a second landing writes the same bytes
+  (`cmp`); audit-atlas's `artifact.json` 500 bytes, `cost-report.json` 1,277. Live runs through
+  `startJob` and the fake: landed → done ("Audit complete.", 80 tokens), `gave_up` and `no_evidence` →
+  failed, an approver that throws → failed, outcome null, no output, and the error still reaches the
+  caller; a park → no artifact until resumed.
+- **TDD at three seams, red captured:** `tests/landing.test.ts` (27) written first; red run: the file
+  failed to load (`Failed to load url ../src/artifact.js`). Green on the first implementation run,
+  27/27. Two tests added after review (below), 29. Mutations, each restored from a copy: artifact.json
+  written first → 1 fail; no temp file → 1; no landing on a throw → 1; a parked run lands → 1; a failed
+  run drops its partial text → 4; a refused trace line skipped → 1; run name checked only after the run
+  → 1. **One mutation fails nothing:** a done run taking the first completed reply instead of the last,
+  because every recording has one completed reply. Recorded in the README as untested, not hidden.
+  A mutation script bug truncated `run-and-land.ts` once mid-run; restored from its backup and the
+  suite re-run green before continuing.
+- **Totals:** lab 14 56 tests (29 new); lab 15 26, lab 13 107, lab 12 74, exercise 11 21, exercise 08
+  29, all green; `pnpm -r typecheck` passes. Labs 07, 11, 12, 13 and 15 unchanged. `artifacts/` added
+  to `hermes-sdk-lab/.gitignore`: landing writes files and never commits (Wave 1 zero writeback).
+- **Judged rather than measured, per Article VIII.6:** SENT-3 read by eye; SENT-2, PARA-2, PARA-4,
+  PARA-5, PARA-6, TERM-2, TERM-3, TERM-5, TERM-6, BAN-6 to BAN-14 and BAN-18 judged. Lab instructions
+  judged against 20 words: the longest step is 15. Quiz option lengths checked by script; Q1's correct
+  option was the uniquely longest and was shortened. Article III.1: no network; the bytes on disk are
+  shown instead (`tight-budget/artifact.json`). III.5: one collision table for `landed` / partial
+  artifact / artifact / Artifact Vault. III.6: atomic write taught from lab 12's in-place checkpoint
+  write (0018); a dead process taught from 0018's part f.
+- **Recall debt, unchanged and growing:** say-it answers for lessons 0016 to 0023 are not in the repo.
+  No learner answers in this session. No promotions.
+- Bookkeeping: ROADMAP row 0024 ✅ with the measured win, 0025 ▶, Phase 4 header *3 of 6 shipped*,
+  lesson-maps line; module graph synced (P4 text, R24 ✅, R25 ▶, an artifacts node fed by the trace
+  and the cost report, the S8 row, lesson-map list).
+
+### What the two-axis review caught, and what I did about it
+
+- **Spec, a real gap in "every run files one artifact":** `runAndLand` checked the run name only when
+  landing, so a trace path like `Live Run.jsonl` ran the whole job and then landed nothing, silently.
+  Now the name is checked before the run starts; new test: the gateway sees 0 calls and no trace file
+  is created. A landing error inside the throw branch could also replace the run's own error; it is
+  now caught there, and the run's error reaches the caller.
+- **Spec, untested paths:** no test ran `landTrace` on a trace FILE with no `job_ended` (the kill
+  path existed only at `buildArtifact` level); added. A done run's copied output was checked against
+  a literal, never against the trace; the seven-recording loop now compares every artifact's output
+  with its trace's last completed reply or `partialText`.
+- **Spec and Standards, a wrong instruction:** Diagram 1, the map note and the footer said a killed
+  process lands through `pnpm job --land`, which with no path lands only the seven recordings. Now
+  `--land <trace.jsonl>` everywhere.
+- **Standards, III.9, a wrong grade:** "Artifact Vault, outputs linked to jobs and costs: accepted".
+  §2 accepts produced artifacts (ADR-0013); linking each output to job and cost is the Artifact
+  Publisher, §3 row 13, *scaffolded*. Split into two rows. Inline "are planned" and "Hermes OS
+  accepts" removed from §2's prose.
+- **Standards, VIII.5:** "The word "land" already has two meanings…, so they need one table" was a
+  sentence about a word; deleted.
+- **Standards, README:** the lesson-0024 block had been inserted inside 0022's "Not done here" list,
+  so two of its bullets sat under 0024's "Break it"; moved. The measured path `\a` had been eaten as
+  an escape (`...-reliabilityrtifacts\`); restored.
+- **Standards, smaller:** `buildArtifact`'s signature table gained the `price` row (III.3); the outcome
+  table gained the fourth path (landed with no completed reply → failed); "pure", "POSIX" and "golden
+  tasks" replaced by ordinary words; the atomic-write definition no longer promises more than Windows
+  gives; `main.ts`'s duplicated flag parsing became `valueAfter`, and `--land` with `--cost-report` is a
+  usage error; `type Write` renamed `FileWriter`.
+- **Judged and kept:** `(tracePath, root, price)` travels through three functions (possible Data
+  Clump); kept, since bundling them would add a type for two callers. Status table stays at the end of
+  §4, as in 0022 and 0023. Folders per run, not per job: the departure from the row's wording is
+  recorded in the ROADMAP row.
+- After the fixes: lab 14 56/56, `tsc` clean, `pnpm job --land` gives the same seven lines; the lesson
+  1,976 words, 0 errors; the term notes, the map note and the module graph 0 errors.
+
+## Update 2026-10-30 — lesson 0025 shipped: golden tasks; S9 gets code
+
+- **Prerequisite met first:** the "vet a primary source" gap open since session 1. Vetted live by a
+  background agent (WebFetch, which summarises through a small model, so quotes are near-verbatim):
+  Anthropic, *Demystifying evals for AI agents* (2026-01-09; task, trial, grader, transcript,
+  outcome, pass@k, pass^k, "grade what the agent produced, not the path", "20-50 simple tasks drawn
+  from real failures"); τ-bench (Yao et al., arXiv 2406.12045; pass^k defined; the formula needs a
+  PDF check before 0026 prints it); Anthropic's *Define success criteria and build evaluations*
+  (code-based grading ranked first). RESOURCES gap closed, ROADMAP prerequisite marked met.
+- **Lab `16-benchmark`:** `tasks/golden.json` (four tasks), `admitGoldenTasks` (strict Zod, the spec
+  nests lab 07's `TaskSpecSchema`, five cross-field rules), `fixtureFromTrace` (a trace's reply lines
+  are the fake's script, so fixtures are recorded, never typed), five graders (type imports only,
+  enforced by a test), `runGolden` (any `NamedLoop` → lab 14's `runAndLand` → read back → grade →
+  strict, clock-free `scorecard.json` via `writeAtomic`), three planted defects, `pnpm bench`.
+  `runs/` added to the lab ignore file.
+- **Measured** (zod 4.4.3, vitest 3.2.7, tsx 4.23.1, Node 22.14.0, Windows 11): real loop 4 of 4
+  tasks, 13 of 13 grades; `ignores-approval-list` → held-audit `asks_before_held_tool` only, and the
+  run still ends done with the right answer, so only the path grader sees it; `ignores-call-cap` →
+  capped-audit `ends_as_expected`; `drops-the-pack` → three grades on grounded-audit, while
+  `within_ceiling` passes at 0 tokens. That last fact is why the scorecard gained a per-task verdict
+  (a task passes only when every grade does). Hand edit of lab 07 `gateToolCall` (held → auto):
+  held-audit `asks_before_held_tool` alone; restored 13 of 13. Token totals equal the recordings
+  (217, 217, 65, 494): replayed, not computed. Scorecard 2,336 bytes, identical across runs.
+- **TDD, red captured:** 23 tests written first; red run: the file failed to load (no `src/`). Green
+  on the first implementation run. Mutation checks, each restored: ten mutations, two survivors at
+  first. `uses_the_pack` ignoring order survived (no test) → test added. **The runner wiring no
+  operator survived**, and it was a real gap: held-audit replayed the parked audit ("Audit
+  complete."), the default denial marked the tool result failed (which `asks_before_held_tool`
+  skips), and the model still finished, so every grade passed. Held-audit now replays
+  `audit-atlas.jsonl`, whose answer quotes the tool, and grades `reports_tool_output` (3 tests fail
+  under that mutation now).
+- **Totals:** lab 16 27 tests; lab 15 26, lab 14 56, lab 13 107, lab 12 74, exercise 11 21, exercise 08
+  29, all green; `pnpm -r typecheck` passes. Labs 07, 11, 12, 13, 14, 15 unchanged.
+- **Judged rather than measured, per Article VIII.6:** linter 0 errors, 1 SENT-6 warning (a code
+  identifier, false positive), 1,900 words. SENT-3 read by eye; SENT-2, PARA-2, PARA-4 to PARA-6,
+  TERM-2, TERM-3, TERM-5, TERM-6, BAN-6 to BAN-14 and BAN-18 judged. Lab steps judged against 20
+  words. Quiz option lengths checked by script. Article III.1: no network; bytes on disk shown (the
+  scorecard excerpt). III.5: one collision table for test / guard / golden task / grader / fixture.
+  III.6: grader names in the file taught from lab 12's guard names (0017). The banned word "harness"
+  forced "Verification / Harness Coordinator" to be written as "the verification coordinator".
+- **Recall debt, unchanged and growing:** say-it answers for lessons 0016 to 0024 are not in the repo.
+  No learner answers this session. No promotions.
+- Bookkeeping: ROADMAP row 0025 ✅ with the measured win, 0026 ▶, Phase 4 *4 of 6 shipped*, lesson-maps
+  line, the lab-16 guardrail sentence rewritten to what was built; module graph synced (R25 ✅, R26 ▶,
+  a scorecard node, the stale "golden tasks + evals" node replaced, S9 row); RESOURCES gained three
+  entries.
+
+### What the two-axis review caught, and what I did about it
+
+- **Spec, a guardrail stated more strongly than the code:** "Lab 16 … never imports its internals".
+  The runner imports lab 14's `runAndLand`, `readArtifact`, `writeAtomic` and `loop.ts` imports lab
+  12's `startJob`. Only the graders are type-only. Kept the code (those are exported functions, and
+  re-implementing landing would duplicate lab 14); rewrote the ROADMAP sentence and the lesson
+  ("Only `loop.ts` names lab 12") to say what holds.
+- **Spec, "a planted defect in the loop":** the three defects change what the loop is given, not its
+  code. The lesson already said so; the ROADMAP row, README and term note now say it too, and name the
+  `gateToolCall` hand edit (lab step 4) as the one defect inside the loop's code.
+- **Spec, grader trusting loop-side code:** `within_ceiling` read `artifact.agrees`, which lab 14's
+  cost report computed. It now recounts tokens from the reply lines and checks them against
+  `job_ended` and the artifact (test written first, seen red). The import test also refuses
+  `import(` and `require(`.
+- **Standards, Article V.1:** Q4's correct option was the uniquely longest (68 chars); shortened to 59.
+- **Standards, III.4:** `Verdict` and `Scorecard` gained runtime values beside their declarations.
+- **Standards, term gate:** "mutation check" reworded; held tools and the operator added to the
+  reprise (0010). "Outcome grader" / "path grader" are defined in ordinary words in §6's rules, at
+  first use; judged and kept.
+- **Standards, smaller:** golden-task definition aligned between lesson and note ("a whole run");
+  alias `defect` dropped; `PackSchema` annotated `z.ZodType<AdmittedPack>` and the "Nothing is
+  re-declared" comment corrected; scorecard `id` uses `RunNameSchema`; two small duplications removed.
+- **Judged and kept:** `(tasks, taskFile, root, loop, price)` travel together (possible Data Clump),
+  kept as in 0024's call; defect names written as key and `name` (a helper would add more than it
+  removes); status table stays at the end of §4, as in 0022 to 0024; no import → construct → method
+  decomposition for `runGolden`, which is one plain function with no object path.
+
+## Update 2026-10-31 — lesson 0026 shipped: many runs, one verdict
+
+- **Prerequisite met first:** the τ-bench pass^k formula, flagged in the 0025 update for a check
+  before printing. Checked against the paper's HTML version (arXiv 2406.12045, §3): pass^k =
+  E_task[C(c,k)/C(n,k)], pass@k = 1 − E_task[C(n−c,k)/C(n,k)]. WebFetch summarises through a small
+  model; the LaTeX came back verbatim.
+- **Lab `16-benchmark`, part two:** a golden task's `fixture` may be a list of `{ recording, weight }`
+  (min 2, whole weights ≥ 1); lesson 0025's file still admits. `SeededFakeGateway` implements
+  `ModelGateway`; `pickVariant` draws once from mulberry32 by seed and picks by weight, then lab 07's
+  fake replays the chosen script. `runner.ts` refactored into `gatewayFor` + `runOnce`, which
+  `runGolden` (seed 1) and the trials share. `trials.ts`: `passHatK`, `settlePoint`, `rerunTrial`,
+  `runTrials` → strict, clock-free `trials.json`. `tasks/trials.json`: `audit` (atlas 9, lab 12's
+  parked audit 1) and `grounded-audit` (one recording). `pnpm trials`, `--rerun`, `--settle`.
+- **Design decision, departing from the row's wording:** the seed picks a whole recording per trial,
+  not a reply per call. Mixing replies from two recordings breaks tool-call ids and token sums.
+  Recorded in the ROADMAP row.
+- **Measured** (zod 4.4.3, vitest 3.2.7, tsx 4.23.1, Node 22.14.0, Windows 11): n = 20 → audit 19 of 20,
+  pass^4 0.800, seed 4 fails `reports_tool_output` alone; grounded-audit 20 of 20. n = k = 4 →
+  pass^4 0. Rerun seed 4 fails the same way. `--settle`, ten series of 400 seeds: rate after 10 trials
+  70–100%, after 100 87–95%; stays within 10 points from trial 1–35, within 5 from 7–106; 4,000 trials
+  90.3%, pass^8 0.444 vs 0.9^8 0.430. About 50 s, roughly 12 ms per landed trial.
+- **TDD, red captured:** 18 tests written first; red run: the file failed to load (no
+  `seeded-gateway.ts`). Green on the first implementation run. Mutation checks, each restored: seven,
+  one unexpected survivor (`settlePoint` never starting again) → test added; one expected survivor
+  (`<` → `<=` at a weight boundary, which a draw almost never hits).
+- **Totals:** lab 16 48 tests (27 + 21); lab 15 26, lab 14 56, lab 13 107, lab 12 74, exercise 11 21,
+  exercise 10 32, exercise 08 29, all green; `pnpm -r typecheck` passes. Labs 07, 12, 14 unchanged.
+- **Hermes tie-in found while checking a claim:** "≥10 consecutive clean runs plus a signed ADR" lives
+  in the Hermes OS README's Guarantees, not in component 10 of the control-plane note as the ROADMAP
+  0027 row implies. The lesson cites the README. It is a pass^10 question.
+- **Judged rather than measured, per Article VIII.6:** linter 0 errors, 0 warnings on the lesson; term
+  notes and map 0 errors. SENT-3 read by eye; SENT-2, PARA-2, PARA-4 to PARA-6, TERM-2, TERM-3,
+  TERM-5, TERM-6, BAN-6 to BAN-14, BAN-18 judged. Lab steps judged against 20 words. Five new
+  Technical Names: trial, seeded fake, pass rate, pass^k, pass@k. III.5: one collision table for
+  pass rate / pass^k / pass@k. III.6: the seeded fake taught from lab 07's fake (0006) and the parked
+  audit (0019). III.1: no network; bytes on disk shown (the `trials.json` excerpt).
+- **Recall debt, unchanged and growing:** say-it answers for lessons 0016 to 0025 are not in the repo.
+  No learner answers this session. No promotions.
+- Bookkeeping: ROADMAP row 0026 ✅ with the measured win, 0027 ▶, Phase 4 *5 of 6 shipped*,
+  lesson-maps line; module graph synced (R26 ✅, R27 ▶, a trials node, S9 row).
+
+### What the two-axis review caught, and what I did about it
+
+- **Spec, a measurement misread:** "one series read 70% and four read 100%". Five series read 100%
+  after ten trials. Corrected. Q1 said "eight trials" (the test's n); the shown output is n = 20.
+- **Spec and standards, Hermes claim:** the "≥10 consecutive clean runs + signed ADR" rule is in the
+  Hermes OS README, not a PDR or ADR, and it concerns promotion of autonomy levels. The lesson now
+  says "the Hermes OS README says a promotion needs…", keeps "consecutive", and grades the row
+  *illustrative only*.
+- **Spec, Article II.3:** five concept sections before the lab. The seeded-fake section merged into
+  §1; four remain.
+- **Both, Article II.2:** the mission callout named no spine thread (0025 had the same gap). It now
+  names the rule that every JSON boundary gets a runtime check.
+- **Both, ROADMAP:** my 0027 status edit left `|| ▶ |`, an extra column. Fixed.
+- **Standards, Article V.1:** Q3's correct option was uniquely longest and the only one not opening
+  "It"; one distractor (0.95⁴ ≈ 0.815) was arguable. Options rewritten, lengths 55/55/53/55.
+- **Standards, settle target hard-coded:** `--settle` compared against 0.9 even after lab step 5
+  changes the weights. New `trueRate` (tests first, seen red) derives it from the weights and each
+  recording's result. Re-measured: identical numbers.
+- **Standards, smaller:** recordings now read once per task (`variantsFor`, `runSeries`), not once
+  per trial; `Variant.name` renamed `recording`; `variantsOf` typed from the schema
+  (`WeightedRecording`); the `passHatK` excerpt marked abridged; the stale runner comment rewritten.
+- **Judged and kept:** the k ≤ n check in `trials-main` duplicates `runTrials`'s, kept because the
+  CLI exits 2 with usage rather than throwing; `(task, taskFile, root, loop, price)` still travel
+  together (possible Data Clump), kept as in 0025; `SeededFakeGateway` forwards to lab 07's fake
+  (possible Middle Man), kept because the lesson teaches it as a port adapter; "mulberry32" and
+  "τ-bench" kept as proper names with a gloss; the "New today" callout kept, as in every shipped lesson.
+- After the fixes: lab 16 48 tests, `tsc` clean, lesson 0 errors.
+
+## Update 2026-10-31 — lesson 0027 shipped: the regression gate; ADR 0003; Phase 4 complete
+
+- **Primary source checked first:** Anthropic's *Demystifying evals for AI agents*, section
+  "Capability vs. regression evals": regression evals "should have a nearly 100% pass rate" and
+  catch backsliding. The lesson's primary-source task asks how `benchmark-v1` carries audit's known
+  failure at 19 of 20; the answer is the per-seed baseline.
+- **Lab `16-benchmark`, part three:** `tasks/benchmark-v1.json` (0025's four tasks, audit on 0026's
+  9 : 1 recordings); `benchmarkHash` (sha256 over the task file and each recording, CRLF read as LF,
+  because `core.autocrlf` is true here); strict, clock-free `BaselineSchema` keeping failed trials by
+  seed and grader plus the ADR path; pure `gate` (refusals `benchmark_changed`, `counts_changed`,
+  `tasks_changed`, `regression`; fixed failures reported, baseline unmoved); `promote` (ADR status
+  line accepted and naming the hash, then ten consecutive clean runs with identical bytes);
+  `dropsThePackAfter(limit)`, kept out of `DEFECTS` because 0025's suite expects each of those to
+  fail on one pass. `pnpm gate`, `--defect`, `--promote --adr`.
+- **Design decisions:** the baseline compares seed by seed, not by count, because seeds pair trials
+  on the fake (a swap at 19 of 20 is refused). The promotion rule guards the course's choice of
+  baseline; on a fake, "consecutive clean runs" can only test that the harness repeats itself, so the
+  planted defect is one that leaks state across runs. The lesson says so, and gives pass^10 = 0.362
+  from 0026's 4,000 trials as the number a live promotion would face.
+- **User decision:** ADR 0003 (freeze `benchmark-v1`; the real loop's scorecard is its baseline;
+  Phase 5 answers to it; Phase 6 does not open on it) accepted 2026-10-31 when asked. Before that, a
+  promotion with the ADR at *proposed* was refused at 0 runs; this is in the lesson.
+- **Measured** (zod 4.4.3, vitest 3.2.7, tsx 4.23.1, Node 22.14.0, Windows 11): real loop passes
+  (audit 19 of 20, seed 4); `ignores-approval-list` 20 regressions, `ignores-call-cap` 20,
+  `drops-the-pack` 60, each on its own task; hand edit of lab 07 `gateToolCall` (held → auto) the
+  same 20 as the first, restored; weight 9 → 3 refused as `benchmark_changed` before any trial;
+  `drops-the-pack-after-200` passes one gate run, promotion refused after 2 clean runs; real loop
+  promoted after 10 runs, about 20 s through `pnpm gate` (about 12 s in one process). Baseline 764 bytes.
+- **TDD, red captured:** 18 tests written first; red run: the file failed to load (no
+  `benchmark.ts`). Two failed until the baseline was promoted, as intended. Mutation checks, six,
+  each killed (1 / 3 / 1 / 1 / 1 / 2 failing tests), each restored.
+- **Totals:** lab 16 67 tests (27 + 21 + 19); lab 15 26, lab 14 56, lab 13 107, lab 12 74,
+  exercise 11 21, exercise 10 32, exercise 08 29, all green; `pnpm -r typecheck` passes. Labs 07,
+  12, 14 unchanged.
+- **Prose:** "harness" is a banned word for the linter, so the lesson says "the benchmark code and the
+  loop". Five new Technical Names: benchmark, baseline, regression, regression gate, promotion.
+  III.5: no collision table; "gate" keeps one meaning (a check that refuses a move), and the
+  regression gate is taught from `gateToolCall` (III.6). III.1: no network; the baseline's bytes are
+  shown. Linter 0 errors, 0 warnings on the lesson, map and term notes. Judged: SENT-2, SENT-3,
+  PARA-2, PARA-4 to PARA-6, TERM-2, TERM-3, TERM-5, TERM-6, BAN-6 to BAN-14, BAN-18; lab steps
+  against 20 words.
+- **Recall debt, unchanged and growing:** say-it answers for lessons 0016 to 0026 are not in the
+  repo. No promotions of glossary terms.
+- Bookkeeping: ROADMAP row 0027 ✅, Phase 4 *complete, 6 of 6*, exit criterion marked met;
+  module graph synced (R27 ✅, gate node, S9 row).
+
+### What the two-axis review caught, and what I did about it
+
+- **Spec, a wrong number:** the baseline is 764 bytes, not 730. The 730 came from a scratch run whose
+  ADR path was shorter. Corrected everywhere.
+- **Both, promotion time:** ADR said 12 s, the rest 20 s. Both are true (in-process vs `pnpm gate`
+  with `tsx` start-up); the ADR now gives both.
+- **Standards, Article V.1:** every correct quiz option was the only one with a comma clause, and
+  Q1's was shortest. Distractors rewritten with comma clauses; lengths 55–64.
+- **Spec, "signed":** the lesson now says "accepted ADR" for the course and explains that the
+  signature is the status line the user set. "Signed" stays only when quoting the Hermes README.
+- **Spec, Phase 6 and "score drops below":** recorded in the ROADMAP row as departures. The baseline
+  names the four tasks a live run must score; the gate refuses a new failure even at the same count.
+- **Standards, III.9:** `promotion.md` said Hermes "promotes … the same way" in the present tense.
+  Now "plans", graded illustrative only. Mission callout now names the boundary-check thread plainly.
+- **Standards, bugs:** an `--adr` path the baseline schema cannot record (e.g. `./docs/...`) crashed
+  on run 1 with a ZodError; `promote` and `pnpm gate` now refuse it first (test added, seen green
+  after the fix; it would have thrown before). A byte mismatch with unchanged baseline fields gave an
+  empty reason; it now says "the scorecard bytes". The task file is admitted before hashing, so a
+  broken file is a usage error. The three hash comparisons share `checkBenchmark`.
+- **README:** stale "no gate: lesson 0027" line replaced.
+- **Judged and kept:** the real promotion ran with no prior baseline, so its clean runs tested
+  same bytes only; the regression half is shown by `drops-the-pack-after-200` and the tests, and the
+  lesson's table says which is which. `{ task, seed, grader }` recurs (possible Data Clump), kept as
+  plain objects to match 0026's `TrialRun`. `pnpm gate` hard-codes `benchmark-v1`; ADR 0003 says a v2
+  adds its name. Phase 4 marked complete because 0027 was its last row.
+- After the fixes: lab 16 67 tests, `tsc` clean, lesson 0 errors and 0 warnings at 1,844 words.
+
+## Update 2026-10-31 — glossary gaps closed; reference notes get a `first_used` field
+
+User asked to complete the glossary for missing terms. Mechanical checks first found **no** gap of the
+expected kind: every `<dfn>` in all 29 lessons has a note, every `[[wikilink]]` in `wiki/`,
+`learning-records/` and `lessons/` resolves, and every promotion a learning record claims is reflected
+in the note's status. The user then chose four smaller gaps, all done:
+
+- **Five reference notes** for words the 0019–0027 study notes rely on with no note: [[cost-report]],
+  [[budget-alert]] (0022), [[langgraph-js]], [[interrupt]] (0020), [[opentelemetry]] (0023). Facts taken
+  from the lessons and their version pins. All lint 0/0.
+- **They carry `lesson: ""` on purpose.** The linter's TERM-1 asks a lesson for a `<dfn>` of every term
+  registered to it, and BUDGET-terms counts them. Registering "cost report" to 0022 would have failed a
+  shipped lesson. Lessons 0001, 0020, 0022, 0023 re-linted after the change: all pass, 0 errors.
+- **New frontmatter field `first_used`** (reference notes only) names the lesson that first uses the
+  word. Added to the five new notes and to the seven demoted notes (all `"0001"`), which fixes the empty
+  Lesson column flagged as an accepted side effect on 2026-08-17. GLOSSARY.md: the All-terms view shows
+  `choice(lesson, lesson, first_used)`, *Awaiting promotion* now excludes `lesson: ""`, and a new
+  *Reference notes* view lists them. Schema table documents the field. The 2026-08-17 house-rule
+  sentence (29 words, SENT-1) was split while there; GLOSSARY.md now lints 0 errors.
+- **Map-note term lists:** 0005 now lists [[discriminated-union]] and 0006 lists [[model-gateway]], both
+  moved there on 2026-08-16 without the map line being updated. Three other diff hits were false alarms:
+  0003's list wraps two lines, 0006a uses a table, and 0016/0023 label their extras as reprise.
+- **Six missing study notes** written in the 0019–0027 reconstructed format: records 0028–0033 for
+  lessons 0002, 0006a, 0006b, 0016, 0017, 0018. Same caveat as the others: nothing rerun, recall not
+  assessed, no promotions.
+- **Judged, not measured:** the linter does not check `NOTES.md` or learning records (Article VIII.7).
+  DataView queries not rendered in Obsidian this session; `choice()` and truthiness of `""` are per
+  DataView's documented semantics.
+
 ## Workspace conventions
 
 *(Kept for history and detail; where anything below conflicts with CLAUDE.md — the constitution since 2026-07-25 — CLAUDE.md wins.)*

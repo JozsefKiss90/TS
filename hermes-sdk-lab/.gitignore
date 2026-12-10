@@ -1,2 +1,4 @@
 node_modules/
 traces/
+artifacts/
+runs/
