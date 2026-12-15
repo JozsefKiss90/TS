@@ -414,6 +414,7 @@ function readDraft(src) {
     revision: "",
     sources: new Map(), // source id -> { path, url, lines, line }
     cited: [], // { panel, id, line }
+    hubLinks: [], // { panel, path, target, line }: links to a panel's entry in the hub
   };
   const conclusion = [];
   let stage = "before-title"; // -> "conclusion" -> "body"
@@ -451,6 +452,8 @@ function readDraft(src) {
       draft.cited.push({ panel, id: m[1] || m[2], line });
     if (/^\s*@code\b/.test(l) && directiveArg(l, "source"))
       draft.cited.push({ panel, id: directiveArg(l, "source"), line });
+    for (const m of l.matchAll(/\]\(([^)\s#]*index\.html)#panel-([^)\s]+)\)/g))
+      draft.hubLinks.push({ panel, path: m[1], target: m[2], line });
   });
   draft.conclusion = clean(conclusion.join(" "));
   return draft;
@@ -479,6 +482,12 @@ function checkChapter(chapter, draft, scope) {
     for (const p of missing) add("PANEL-missing", p.id, 0, `no heading anchored {#${p.id}} for plan panel "${p.title}"`);
     for (const [id, h] of unknown) add("PANEL-unknown", id, h.line, `heading {#${id}} is not a panel in the plan`);
   }
+
+  // Every panel links to its own entry in the hub, where its nodes, related
+  // panels and previous and next panels are. The hub checks the path resolves.
+  for (const p of chapter.panels)
+    if (headings.has(p.id) && !draft.hubLinks.some((l) => l.panel === p.id && l.target === p.id))
+      add("LINK-hub", p.id, headings.get(p.id).line, `panel has no link to its hub entry; add [...](<hub>/index.html#panel-${p.id})`);
 
   // Every declared source must be one the plan allows somewhere in the chapter,
   // and a source from another phase is named as such.
@@ -638,6 +647,11 @@ function hub(args) {
     const problem = receiptProblem(chapter.id, join(dir, receipt), join(dir, html), join(dir, chapter.draft));
     if (problem) findings.push(problem);
     else chapters.push({ chapter, html, receipt, text: drafts.get(chapter.id) });
+    // A hub link that resolves elsewhere would leave the chapter pointing at no hub.
+    const page = resolve(out, "index.html");
+    for (const l of drafts.get(chapter.id).hubLinks)
+      if (resolve(dir, l.path) !== page)
+        findings.push(finding("LINK-hub", chapter.id, l.panel, l.line, `link to ${l.path} does not reach this hub at ${slashed(relative(dir, page))}`));
   }
   if (findings.length) fail(findings.map(formatFinding).join("\n"), 1);
 

@@ -32,6 +32,9 @@ Fixed:
 - Navigator node entries link straight to the panel text in its chapter page, as glossary entries do; prev/next/related stay on the hub's panel index.
 - `traversal()` returns related panels instead of mutating the plan's panels; one helper each for chapter and hub-entry panel links; one `slashed` path helper; conclusions keyed by chapter id.
 
-Open, for the user:
-- Spec "Chapters link back to the hub and to their previous and next panels": chapter pages are Archify output pinned by their finalize receipts, so the hub cannot add links to them. Traversal lives in the hub only. Options: require each draft panel to link to its hub entry, enforced by `check`; or amend the spec.
-- Spec "The hub's own prose is bound by the style profile and checked like the chapters": the hub's fixed labels and copied definitions are not linted yet.
+User decisions (2026-12-16):
+- Enforce links in the drafts: `check` refuses a panel with no link to its own hub entry (`LINK-hub`); `hub` refuses a link that does not resolve to the page it writes, and writes nothing. Spec amended.
+- "accepted" stays in the status-label list.
+- The 13 long first sentences in term notes are left as they are.
+
+Still open: spec "The hub's own prose is bound by the style profile and checked like the chapters": the hub's fixed labels and copied definitions are not linted yet.

@@ -138,7 +138,7 @@ test("plan refuses a topic with fewer in-scope nodes than the 5-panel minimum", 
 // Write a chapter draft the way the skill will: one panel per plan panel,
 // anchored with the plan's id. `cites(panel, i)` picks the paths a panel cites.
 function writeDraft(planDoc, dir, cites = (panel) => panel.sources,
-  { chapter = planDoc.chapters[0], extra = [], lines: range = "1:2", body = () => "This part shows one step.", tail = [] } = {}) {
+  { chapter = planDoc.chapters[0], extra = [], lines: range = "1:2", body = () => "This part shows one step.", tail = [], hub = "summary" } = {}) {
   const all = [...new Set([...chapter.panels.flatMap((panel) => panel.sources), ...extra])];
   const id = (path) => `s${all.indexOf(path)}`;
   const lines = [
@@ -153,6 +153,8 @@ function writeDraft(planDoc, dir, cites = (panel) => panel.sources,
   chapter.panels.forEach((panel, i) => {
     const refs = cites(panel, i).map((path) => `[](source:${id(path)})`).join("");
     lines.push("", `## ${panel.title} {#${panel.id}}`, "", `${body(panel, i)}${refs}`);
+    // Each panel links to its hub entry; `hub` is the hub's folder relative to the drafts, or null for none.
+    if (hub !== null) lines.push("", `[Explore this panel](${hub}/index.html#panel-${panel.id})`);
   });
   lines.push(...tail);
   writeFileSync(join(dir, chapter.draft), lines.join("\n") + "\n");
@@ -623,7 +625,7 @@ function finishedSummary(request = "request-admission.json", { graph = GRAPH } =
   const p = plan(request, { graph });
   const doc = readJson(p.out);
   for (const chapter of doc.chapters) {
-    writeDraft(doc, p.dir, undefined, { chapter });
+    writeDraft(doc, p.dir, undefined, { chapter, hub: `summaries/${doc.slug}` });
     finalise(chapter, p.dir);
   }
   const root = join(p.dir, "summaries");
@@ -889,4 +891,24 @@ test("the hub opens offline and has light and dark themes", () => {
   assert.doesNotMatch(page, /<script[^>]*\bsrc=|<link[^>]*stylesheet|@import|url\(/i, "no external script or style");
   assert.match(page, /color-scheme: light dark/);
   assert.match(page, /@media \(prefers-color-scheme: dark\)/);
+});
+
+test("check refuses a panel with no link to its hub entry", () => {
+  const p = plan("request-admission.json");
+  const chapter = writeDraft(readJson(p.out), p.dir, undefined, { hub: null });
+  const { status, report } = check(p);
+  assert.equal(status, 1);
+  assert.deepEqual(report.findings.map((f) => [f.rule, f.panel]), chapter.panels.map((panel) => ["LINK-hub", panel.id]));
+});
+
+test("hub refuses panel links that reach another folder, and writes nothing", async () => {
+  const { existsSync } = await import("node:fs");
+  const p = plan("request-admission.json");
+  const chapter = writeDraft(readJson(p.out), p.dir, undefined, { hub: "elsewhere" });
+  finalise(chapter, p.dir);
+  assert.equal(check(p).status, 0, "check cannot know the hub folder, so it passes");
+  const h = hub(p);
+  assert.equal(h.status, 1);
+  assert.equal(h.stderr.match(/LINK-hub/g).length, chapter.panels.length);
+  assert.equal(existsSync(h.out), false);
 });

@@ -150,7 +150,7 @@ type SummaryRequest = {
 - One standalone HTML page per summary, offline, with light and dark themes.
 - It holds the conclusion, the table of contents (chapters, then panels), the glossary, the phase markers, and a navigator over the in-scope subgraph.
 - Clicking a graph node lists and links the panels that cover it. Each glossary entry links to its panels and to the lesson that introduced the term.
-- Chapters link back to the hub and to their previous and next panels. Panel-to-panel traversal links come from the plan.
+- Every chapter panel links to its own entry in the hub, and that entry holds the panel's nodes, its related panels, and its previous and next panels. Panel-to-panel traversal links come from the plan. *(Amended 2026-12-16 by user decision: finalize receipts pin the chapter pages' bytes, so links between panels live in the hub, and drafts carry the link back.)*
 - The hub's own prose is bound by the style profile and checked like the chapters.
 
 ### Glossary and nomenclature
@@ -167,6 +167,7 @@ type SummaryRequest = {
 - No chapter cites sources from more than one phase.
 - No term outside the registry, and no banned word or coinage from the style profile.
 - Panel count is within 5 to 30, and matches the plan.
+- Every panel links to its hub entry (`index.html#panel-<id>`). `hub` also checks that the link reaches the hub it writes.
 - The status of any planned or unbuilt capability appears once, in one table near the end of the last chapter, using the constitution's existing labels.
 
 ### The manifest
