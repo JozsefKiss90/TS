@@ -1,7 +1,7 @@
 // prose-lint — the rule data and checks behind tools/lesson-lint.mjs.
 //
 // One copy of the rules from docs/style/ste-profile.md, shared by every caller:
-// the lesson linter's CLI today, the summary tool's check later. No dependencies.
+// tools/lesson-lint.mjs and its tests. No dependencies.
 
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, basename } from "node:path";
@@ -164,6 +164,11 @@ function htmlBlocks(src) {
   return blocks;
 }
 
+/** A markdown table's `| --- | :-: |` row: structure, never prose. */
+function isTableSeparator(row) {
+  return /^\s*\|?[\s:|-]*\|[\s:|-]*$/.test(row);
+}
+
 function mdBlocks(src) {
   const noCode = src.replace(/```[\s\S]*?```/g, (m) => m.replace(/[^\n]/g, " "));
   const body = noCode.replace(/^---[\s\S]*?^---/m, (m) => m.replace(/[^\n]/g, " "));
@@ -176,7 +181,7 @@ function mdBlocks(src) {
     if (/^\s*\|/m.test(chunk)) {
       let lineOffset = offset;
       for (const row of chunk.split("\n")) {
-        if (/^\s*\|?[\s:|-]*\|[\s:|-]*$/.test(row)) { lineOffset += row.length + 1; continue; }
+        if (isTableSeparator(row)) { lineOffset += row.length + 1; continue; }
         for (const cell of row.split("|")) {
           const text = clean(cell);
           if (text) blocks.push({ text, line: lineOf(src, lineOffset) });
@@ -203,23 +208,38 @@ function mdBlocks(src) {
  * hold rows the reader reads as text, listed in PROSE_CELLS. Markdown tables
  * outside a directive are prose, one block per cell, as in mdBlocks.
  */
-// Directive name -> indexes of the row cells that are prose (null: every cell).
+// Directive name -> indexes of the row cells that are prose ("all": every cell).
 // @steps rows are `id | title | detail | diagram-id | node`, so only 1 and 2.
 const PROSE_CELLS = {
-  callout: null,
-  prose: null,
-  comparison: null,
-  facts: null,
+  callout: "all",
+  prose: "all",
+  list: "all",
+  comparison: "all",
+  facts: "all",
   steps: [1, 2],
 };
+
+// Directive name -> header arguments the page shows as text.
+const PROSE_ARGS = {
+  answer: ["scope"],
+  prose: ["text"],
+  callout: ["title"],
+};
+
+/** A quoted `key="..."` argument on a directive line, JSON-unescaped. */
+function directiveArg(line, key) {
+  const m = new RegExp(`\\b${key}="((?:[^"\\\\]|\\\\.)*)"`).exec(line);
+  if (!m) return "";
+  try { return JSON.parse(`"${m[1]}"`); } catch { return m[1]; }
+}
 
 function draftBlocks(src) {
   const blocks = [];
   const lines = src.split("\n");
   const inline = (s) =>
     s
-      .replace(/\[([^\]]*)\]\((?:source|block):[^)]*\)/g, "$1") // citation markers
-      .replace(/\{(?:good|caution|bad|neutral|info|warning):([^}]*)\}/g, "$1") // cell badges
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1") // links and citation markers keep their text only
+      .replace(/\{(?:good|caution|bad):([^}]*)\}/g, "$1") // cell badges
       .replace(/\{#[^}]*\}/g, " ") // heading anchors
       .replace(/^\s*-\s+\[[ xX]\]\s+/, " ") // checklist boxes
       .replace(/^\s*[-*]\s+/, " ")
@@ -228,52 +248,60 @@ function draftBlocks(src) {
       .trim();
   const cells = (row) => row.trim().replace(/^\||\|$/g, "").split(/(?<!\\)\|/);
   const isRow = (l) => /^\s*\|/.test(l);
-  const isSeparator = (l) => /^\s*\|?[\s:|-]*\|[\s:|-]*$/.test(l);
+  const push = (raw, line) => {
+    const text = inline(raw);
+    if (text) blocks.push({ text, line });
+  };
 
   let para = [];
   let paraLine = 0;
   const flush = () => {
-    const text = para.map(inline).join(" ").replace(/\s+/g, " ").trim();
-    if (text) blocks.push({ text, line: paraLine });
+    push(para.join(" "), paraLine);
     para = [];
   };
 
-  let fence = null; // the fence marker while inside a code fence
+  // An open fence closes only on a line of the same character, at least as
+  // long, and nothing else (CommonMark), so ```` can hold an inner ```.
+  let fence = null;
   let directive = null; // the directive whose rows follow, while inside one
   for (let i = 0; i < lines.length; i++) {
     const l = lines[i];
     const n = i + 1;
-    const fenceOpen = /^\s*(```|~~~)/.exec(l);
     if (fence) {
-      if (fenceOpen && fenceOpen[1] === fence) fence = null;
+      const close = /^\s*(`{3,}|~{3,})\s*$/.exec(l);
+      if (close && close[1][0] === fence[0] && close[1].length >= fence.length) fence = null;
       continue;
     }
-    if (fenceOpen) { flush(); fence = fenceOpen[1]; directive = null; continue; }
+    const open = /^\s*(`{3,}|~{3,})/.exec(l);
+    if (open) { flush(); fence = open[1]; directive = null; continue; }
     if (/^\s*$/.test(l)) { flush(); directive = null; continue; }
     const at = /^\s*@(\w+)/.exec(l);
-    if (at) { flush(); directive = at[1]; continue; }
+    if (at) {
+      flush();
+      directive = at[1];
+      for (const key of PROSE_ARGS[directive] || []) push(directiveArg(l, key), n);
+      continue;
+    }
     if (/^#{1,6}\s/.test(l)) {
       flush();
       directive = null;
-      const text = inline(l);
-      if (text) blocks.push({ text, line: n });
+      push(l, n);
       continue;
     }
     if (isRow(l)) {
       flush();
-      if (isSeparator(l)) continue;
+      if (isTableSeparator(l)) continue;
       let row = cells(l);
       if (directive) {
-        if (!(directive in PROSE_CELLS)) continue;
         const keep = PROSE_CELLS[directive];
-        if (keep) row = row.filter((_, k) => keep.includes(k));
+        if (!keep) continue;
+        if (keep !== "all") row = row.filter((_, k) => keep.includes(k));
       }
-      for (const c of row) {
-        const text = inline(c.replace(/\\\|/g, "|"));
-        if (text) blocks.push({ text, line: n });
-      }
+      for (const c of row) push(c.replace(/\\\|/g, "|"), n);
       continue;
     }
+    // Any other line is prose, so a directive's rows have ended.
+    directive = null;
     // A list item starts its own block, as an HTML <li> does.
     if (/^\s*[-*]\s+/.test(l)) flush();
     if (!para.length) paraLine = n;

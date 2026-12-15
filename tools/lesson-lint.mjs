@@ -51,16 +51,14 @@ let errors = 0;
 let warnings = 0;
 
 if (JSON_OUT) {
-  const results = list.map((path) => lint(path, registry));
-  const count = (sev) => results.reduce((n, r) => n + r.findings.filter((f) => f.sev === sev).length, 0);
-  errors = count("ERROR");
-  warnings = count("WARN");
-  const files = results.map((r) => ({
-    path: r.path,
-    totalWords: r.totalWords,
-    findings: r.findings.filter((f) => SHOW_WARN || f.sev === "ERROR"),
-  }));
-  console.log(JSON.stringify({ errors, warnings, files }, null, 2));
+  const fileReports = list.map((path) => {
+    const r = lint(path, registry);
+    errors += r.findings.filter((f) => f.sev === "ERROR").length;
+    warnings += r.findings.filter((f) => f.sev === "WARN").length;
+    const findings = r.findings.filter((f) => SHOW_WARN || f.sev === "ERROR");
+    return { path: r.path, totalWords: r.totalWords, findings };
+  });
+  console.log(JSON.stringify({ errors, warnings, files: fileReports }, null, 2));
   process.exit(errors ? 1 : 0);
 }
 

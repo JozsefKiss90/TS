@@ -57,8 +57,9 @@ test("em-dashes are counted over the draft's prose only", () => {
   assert.deepEqual(rules(report.files[0]), ["SENT-8@1"]);
 });
 
-// One fixture per mechanical rule. The file name, up to its first dot, is the
-// only rule the file may raise: a fixture that also trips another rule fails.
+// One fixture per mechanical rule. The file name, up to its first dot, lists
+// the only rules the file may raise, joined by "+" where one rule cannot fire
+// alone (BAN-3's pattern contains a banned word). Any other rule fails it.
 test("each rule fixture raises its own rule and nothing else", async (t) => {
   const { readdirSync } = await import("node:fs");
   const dir = join(DRAFTS, "rules");
@@ -66,7 +67,25 @@ test("each rule fixture raises its own rule and nothing else", async (t) => {
     await t.test(name, () => {
       const { report } = lintJson("--warnings", join(dir, name));
       const raised = [...new Set(report.files[0].findings.map((f) => f.rule))];
-      assert.deepEqual(raised, [name.split(".")[0]]);
+      assert.deepEqual(raised.sort(), name.split(".")[0].split("+").sort());
     });
   }
+});
+
+test("nested fences, link URLs and rows after a directive's prose are handled", () => {
+  const { status, report } = lintJson(join(DRAFTS, "structure-edges.archify.md"));
+  assert.deepEqual(rules(report.files[0]), []);
+  assert.equal(status, 0);
+});
+
+test("answer scope, prose text, callout title and list rows are prose", () => {
+  const { status, report } = lintJson(join(DRAFTS, "header-prose.archify.md"));
+  assert.equal(status, 1);
+  const found = report.files[0].findings.map((f) => `${f.line}:${f.msg}`).sort();
+  assert.deepEqual(found, [
+    '11:banned word: "transformative"',
+    '15:banned word: "streamline"',
+    '5:banned word: "leverage"',
+    '9:banned word: "robust"',
+  ]);
 });
