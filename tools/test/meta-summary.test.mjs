@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { createHash } from "node:crypto";
 
@@ -14,8 +14,10 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const TOOL = join(HERE, "..", "meta-summary.mjs");
 const FIX = join(HERE, "fixtures", "summary");
 const GRAPH = join(FIX, "graph.json");
+const ROADMAP = join(FIX, "ROADMAP.md");
 // sha256 of fixtures/summary/graph.json, computed once with sha256sum.
-const GRAPH_SHA = "068f8d9261af05c69d05bc911bd3c9caa3758467760dc598333bd6790b7fd23d";
+const GRAPH_SHA = "083281c295f83045fceebc0ffe9e5d4f2f5d422eaab35f7f4439fba53178d09c";
+const ADR = "docs/adr/0001-skip-langgraph-js-keep-the-port.md";
 
 function run(...args) {
   const r = spawnSync(process.execPath, [TOOL, ...args], { encoding: "utf8" });
@@ -24,13 +26,49 @@ function run(...args) {
 
 const scratch = () => mkdtempSync(join(tmpdir(), "meta-summary-"));
 const readJson = (p) => JSON.parse(readFileSync(p, "utf8"));
+const git = (dir, ...args) =>
+  spawnSync("git", ["-C", dir, "-c", "user.name=t", "-c", "user.email=t@example.invalid",
+    "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null", ...args], { encoding: "utf8" }).stdout;
 
-function plan(request) {
+// A small repository holding every fixture source at 20 lines, plus one ADR,
+// so the tool can find ADR files and read line ranges at a real revision.
+const REPO = (() => {
+  const dir = scratch();
+  const files = [...new Set(readJson(GRAPH).nodes.map((n) => n.source_file)), ADR];
+  for (const f of files) {
+    mkdirSync(dirname(join(dir, f)), { recursive: true });
+    writeFileSync(join(dir, f), Array.from({ length: 20 }, (_, i) => `line ${i + 1}`).join("\n") + "\n");
+  }
+  git(dir, "init", "-q");
+  git(dir, "add", ".");
+  git(dir, "commit", "-qm", "fixture");
+  return dir;
+})();
+const REV = git(REPO, "rev-parse", "HEAD").trim();
+
+/** Plan a fixture request by file name, or a request object; `graph` may be a path or an object. */
+function plan(request, { graph = GRAPH, roadmap = ROADMAP } = {}) {
   const dir = scratch();
   const out = join(dir, "plan.json");
-  const r = run("plan", join(FIX, request), "--graph", GRAPH, "--out", out);
+  const file = (name, content) => (writeFileSync(join(dir, name), content), join(dir, name));
+  const req = typeof request === "object" ? file("request.json", JSON.stringify(request)) : join(FIX, request);
+  if (typeof graph === "object") graph = file("graph.json", JSON.stringify(graph));
+  if (roadmap.startsWith("#")) roadmap = file("ROADMAP.md", roadmap);
+  const r = run("plan", req, "--graph", graph, "--roadmap", roadmap, "--repo", REPO, "--out", out);
   return { ...r, dir, out };
 }
+
+const allNodes = (doc) => doc.chapters.flatMap((c) => c.panels.flatMap((p) => p.nodes)).sort();
+
+/** The fixture graph with extra nodes and links. */
+function graphWith(nodes = [], links = [], extra = {}) {
+  const g = readJson(GRAPH);
+  g.nodes.push(...nodes);
+  g.links.push(...links.map(([source, target]) => ({ source, target, relation: "calls", confidence: "EXTRACTED" })));
+  return { ...g, ...extra };
+}
+const labNode = (id, file, community) =>
+  ({ id, label: id, norm_label: id, file_type: "code", community, source_file: `hermes-sdk-lab/12-workflow-graph/src/${file}` });
 
 test("plan turns exact-id seeds into one chapter whose panels list nodes and sources", () => {
   const p = plan("request-admission.json");
@@ -45,6 +83,7 @@ test("plan turns exact-id seeds into one chapter whose panels list nodes and sou
   // The seed and its neighbours over extracted edges; the inferred edge adds nothing.
   assert.deepEqual(nodes, [
     "lab12_interpreter_rungraph",
+    "lab12_readme_adr_0001",
     "lab12_walker_walktrace",
     "lab12_workflow_graph_admitworkflowgraph",
     "lessons_0017_lesson",
@@ -55,6 +94,8 @@ test("plan turns exact-id seeds into one chapter whose panels list nodes and sou
   }
   const sources = [...new Set(chapter.panels.flatMap((panel) => panel.sources))].sort();
   assert.deepEqual(sources, [
+    ADR,
+    "hermes-sdk-lab/12-workflow-graph/README.md",
     "hermes-sdk-lab/12-workflow-graph/src/interpreter.ts",
     "hermes-sdk-lab/12-workflow-graph/src/walker.ts",
     "hermes-sdk-lab/12-workflow-graph/src/workflow-graph.ts",
@@ -75,16 +116,15 @@ test("plan records the graph's commit, hash and the queries used", () => {
 test("a vocabulary token seed resolves through node labels", () => {
   const p = plan("request-walker-token.json");
   assert.equal(p.status, 0, p.stderr);
-  const nodes = readJson(p.out).chapters[0].panels.flatMap((panel) => panel.nodes).sort();
+  const nodes = allNodes(readJson(p.out));
   // walkTrace() and its one extracted neighbour; its inferred edge to runGraph() adds nothing.
   assert.deepEqual(nodes, ["lab12_walker_walktrace", "lab12_workflow_graph_admitworkflowgraph"]);
 });
 
 // Write a chapter draft the way the skill will: one panel per plan panel,
 // anchored with the plan's id. `cites(panel, i)` picks the paths a panel cites.
-function writeDraft(planDoc, dir, cites = (panel) => panel.sources) {
-  const [chapter] = planDoc.chapters;
-  const all = [...new Set(chapter.panels.flatMap((panel) => panel.sources))];
+function writeDraft(planDoc, dir, cites = (panel) => panel.sources, { chapter = planDoc.chapters[0], extra = [], lines: range = "1:2" } = {}) {
+  const all = [...new Set([...chapter.panels.flatMap((panel) => panel.sources), ...extra])];
   const id = (path) => `s${all.indexOf(path)}`;
   const lines = [
     `# ${chapter.title} {#${chapter.id}}`,
@@ -92,8 +132,8 @@ function writeDraft(planDoc, dir, cites = (panel) => panel.sources) {
     "The graph is admitted before any job runs.",
     "",
     `@answer scope="Lessons 0017-0018"`,
-    "@meta locale=en repo_revision=2222222222222222222222222222222222222222",
-    ...all.map((path) => `@source ${id(path)} title="${path}" path=${path} lines=1:2`),
+    `@meta locale=en repo_revision=${REV}`,
+    ...all.map((path) => `@source ${id(path)} title="${path}" path=${path} lines=${range}`),
   ];
   chapter.panels.forEach((panel, i) => {
     const refs = cites(panel, i).map((path) => `[](source:${id(path)})`).join("");
@@ -104,7 +144,7 @@ function writeDraft(planDoc, dir, cites = (panel) => panel.sources) {
 }
 
 function check(p) {
-  const r = run("check", p.out, p.dir, "--json");
+  const r = run("check", p.out, p.dir, "--repo", REPO, "--json");
   return { ...r, report: JSON.parse(r.stdout) };
 }
 
@@ -145,7 +185,7 @@ function finalise(chapter, dir, { status = "pass", bytes = `<html>${chapter.id}<
 
 function hub(p) {
   const out = join(p.dir, "summary");
-  return { ...run("hub", p.out, p.dir, "--out", out), out };
+  return { ...run("hub", p.out, p.dir, "--repo", REPO, "--out", out), out };
 }
 
 test("hub writes a page with the conclusion and a contents list, and the manifest", () => {
@@ -166,8 +206,9 @@ test("hub writes a page with the conclusion and a contents list, and the manifes
   assert.equal(manifest.slug, "graph-admission");
   assert.deepEqual(manifest.phases, [3]);
   assert.deepEqual(manifest.graph, doc.graph);
-  assert.equal(manifest.revision, "2222222222222222222222222222222222222222");
-  assert.deepEqual(manifest.lessonsCovered, ["0017"]);
+  assert.equal(manifest.revision, REV);
+  // Every shipped lesson in scope, whether or not a panel cites it, so staleness sees new ones.
+  assert.deepEqual(manifest.lessonsCovered, ["0017", "0018"]);
   assert.equal(manifest.chapters.length, 1);
   const [mc] = manifest.chapters;
   assert.equal(mc.file, `../${chapter.id}.html`);
@@ -200,11 +241,7 @@ test("hub refuses a missing, failing or mismatched receipt and writes nothing", 
 });
 
 test("plan refuses seeds that match no node, with a named error", () => {
-  const dir = scratch();
-  const req = join(dir, "req.json");
-  writeFileSync(req, JSON.stringify({ slug: "none", topic: "Nothing", seeds: ["nosuchthing"], phases: [3], panels: 5 }));
-  const out = join(dir, "plan.json");
-  const r = run("plan", req, "--graph", GRAPH, "--out", out);
+  const r = plan({ slug: "none", topic: "Nothing", seeds: ["nosuchthing"], phases: [3], panels: 5 });
   assert.equal(r.status, 1);
   assert.match(r.stderr, /SEED-none/);
 });
@@ -255,4 +292,176 @@ test("hub refuses a draft edited after finalize, or one that fails check", async
     assert.equal(h.status, 1);
     assert.match(h.stderr, /SCOPE-source/);
   });
+});
+
+// ---------------------------------------------------------------- scope and phase rules
+
+const admission = { slug: "graph-admission", topic: "How a workflow graph is admitted", panels: 5 };
+
+test("plan leaves out phases not requested, and gives each requested phase its own chapters", () => {
+  const only3 = plan({ ...admission, seeds: ["lab12_interpreter_rungraph"], phases: [3] });
+  assert.equal(only3.status, 0, only3.stderr);
+  // EvidencePort is a Phase 2 neighbour of runGraph().
+  assert.deepEqual(allNodes(readJson(only3.out)),
+    ["lab12_interpreter_rungraph", "lab12_workflow_graph_admitworkflowgraph", "lessons_0018_lesson"]);
+
+  const both = plan({ ...admission, seeds: ["lab12_interpreter_rungraph"], phases: [3, 2] });
+  assert.equal(both.status, 0, both.stderr);
+  const doc = readJson(both.out);
+  assert.deepEqual(doc.chapters.map((c) => c.phase), [2, 3]);
+  assert.deepEqual(doc.chapters[0].panels.flatMap((p) => p.nodes), ["lab11_evidence_port"]);
+  for (const c of doc.chapters)
+    for (const s of c.panels.flatMap((p) => p.sources))
+      assert.ok(c.phase === 2 ? /11-evidence|0016/.test(s) : !/11-evidence|0016/.test(s), `${s} in phase ${c.phase}`);
+});
+
+test("plan refuses seeds that resolve only to unshipped or out-of-scope nodes", () => {
+  // OpenAICompatGateway is lab 17, whose lesson 0028 is not shipped.
+  const r = plan({ ...admission, seeds: ["OpenAICompatGateway"], phases: [5] });
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /SEED-none/);
+});
+
+test("a lesson range keeps only nodes from lessons inside it and their labs", () => {
+  const p = plan({ ...admission, seeds: ["lab12_interpreter_rungraph"], phases: [2, 3], lessons: ["0017", "0018"] });
+  assert.equal(p.status, 0, p.stderr);
+  const doc = readJson(p.out);
+  assert.deepEqual(allNodes(doc),
+    ["lab12_interpreter_rungraph", "lab12_workflow_graph_admitworkflowgraph", "lessons_0018_lesson"]);
+  assert.deepEqual(Object.keys(doc.scope.lessons), ["0017", "0018"]);
+});
+
+test("plan refuses a panel count outside 5 to 30", () => {
+  for (const panels of [4, 31, 7.5]) {
+    const r = plan({ ...admission, seeds: ["admitWorkflowGraph"], phases: [3], panels });
+    assert.equal(r.status, 1, `panels ${panels}`);
+    assert.match(r.stderr, /PANELS-range/);
+  }
+});
+
+test("plan refuses a panel count too small to give each chapter a panel", () => {
+  // Six phases, one shipped lesson each, all linked to the first.
+  const phases = [1, 2, 3, 4, 5, 6];
+  const roadmap = "# Roadmap\n" + phases.map((n) =>
+    `\n## Phase ${n} — p${n}\n\n| # | Lesson | Lab | Win | Status |\n|---|---|---|---|---|\n| 000${n} | L${n} | — | w | ✅ |\n`).join("");
+  const nodes = phases.map((n) => ({ id: `l${n}`, label: `L${n}`, norm_label: `l${n}`, community: n, source_file: `lessons/000${n}-l.html` }));
+  const graph = { built_at_commit: "", nodes, links: phases.slice(1).map((n) => ({ source: "l1", target: `l${n}`, relation: "references", confidence: "EXTRACTED" })) };
+  const r = plan({ ...admission, seeds: ["l1"], phases, panels: 5 }, { graph, roadmap });
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /PANELS-too-few/);
+});
+
+test("the same request and graph give a byte-identical plan", () => {
+  const req = { ...admission, seeds: ["lab12_interpreter_rungraph", "admitWorkflowGraph"], phases: [2, 3] };
+  const a = plan(req);
+  const b = plan(req);
+  assert.equal(readFileSync(a.out, "utf8"), readFileSync(b.out, "utf8"));
+});
+
+test("panel ids survive a graph change that does not touch the panel's nodes", () => {
+  const req = { ...admission, seeds: ["admitWorkflowGraph", "lab12_interpreter_rungraph"], phases: [3] };
+  const z1 = labNode("lab12_z1", "resume.ts", 6);
+  const before = readJson(plan(req, { graph: graphWith([z1], [["lab12_interpreter_rungraph", "lab12_z1"]]) }).out);
+  // A new node in runGraph's community, from a file that sorts before every other source.
+  const z2 = labNode("lab12_z2", "checkpoint-store.ts", 6);
+  const after = readJson(plan(req, {
+    graph: graphWith([z1, z2], [["lab12_interpreter_rungraph", "lab12_z1"], ["lab12_interpreter_rungraph", "lab12_z2"]]),
+  }).out);
+  const ids = (doc) => new Map(doc.chapters.flatMap((c) => c.panels).map((p) => [p.id, p.nodes]));
+  const community6 = new Set(["lab12_interpreter_rungraph", "lessons_0018_lesson", "lab12_z1", "lab12_z2"]);
+  const untouched = [...ids(before)].filter(([, nodes]) => nodes.every((n) => !community6.has(n)));
+  assert.ok(untouched.length >= 3, "the test needs panels outside the changed community");
+  for (const [id, nodes] of untouched) assert.deepEqual(ids(after).get(id), nodes, `panel ${id} changed`);
+});
+
+test("plan records the current commit and warns when the graph was built at another", () => {
+  const stale = plan("request-admission.json");
+  assert.equal(stale.status, 0);
+  assert.match(stale.stderr, /GRAPH-stale/);
+  assert.equal(readJson(stale.out).graph.currentCommit, REV);
+
+  const fresh = plan("request-admission.json", { graph: graphWith([], [], { built_at_commit: REV }) });
+  assert.equal(fresh.status, 0);
+  assert.doesNotMatch(fresh.stderr, /GRAPH-stale/);
+});
+
+test("a chapter that needs more than four diagrams is split, and stays in its phase", () => {
+  // The seed links to five pairs; each pair is one community with an edge inside it.
+  const pairs = [1, 2, 3, 4, 5].flatMap((c) => [labNode(`a${c}`, `a${c}.ts`, 100 + c), labNode(`b${c}`, `b${c}.ts`, 100 + c)]);
+  const links = [1, 2, 3, 4, 5].flatMap((c) => [[`a${c}`, `b${c}`], ["lab12_walker_walktrace", `a${c}`], ["lab12_walker_walktrace", `b${c}`]]);
+  const req = { ...admission, seeds: ["lab12_walker_walktrace"], phases: [3], panels: 6 };
+  const p = plan(req, { graph: graphWith(pairs, links) });
+  assert.equal(p.status, 0, p.stderr);
+  const doc = readJson(p.out);
+  assert.ok(doc.chapters.length >= 2, `${doc.chapters.length} chapter(s)`);
+  for (const c of doc.chapters) {
+    assert.equal(c.phase, 3);
+    assert.ok(c.panels.filter((x) => x.diagram).length <= 4, `${c.id} needs more than four diagrams`);
+  }
+  assert.deepEqual(doc.chapters.slice(0, 2).map((c) => c.id), ["graph-admission-phase-3", "graph-admission-phase-3-2"]);
+});
+
+function checkFindings(p) {
+  const { status, report } = check(p);
+  return { status, rules: report.findings.map((f) => f.rule) };
+}
+
+test("check refuses a chapter that cites a source from another phase", () => {
+  const p = plan({ ...admission, seeds: ["lab12_interpreter_rungraph"], phases: [2, 3] });
+  const doc = readJson(p.out);
+  const chapter = doc.chapters.find((c) => c.phase === 3);
+  const other = "lessons/0016-evidence-enters-the-loop.html";
+  writeDraft(doc, p.dir, (panel, i) => (i === 0 ? [other] : panel.sources), { chapter, extra: [other] });
+  writeDraft(doc, p.dir, undefined, { chapter: doc.chapters.find((c) => c.phase === 2) });
+  const { status, rules } = checkFindings(p);
+  assert.equal(status, 1);
+  assert.ok(rules.includes("SCOPE-phase"), rules.join(", "));
+  assert.ok(!rules.includes("SCOPE-source"), rules.join(", "));
+});
+
+test("check refuses a source line range that does not exist at the pinned revision", () => {
+  const p = plan("request-admission.json");
+  writeDraft(readJson(p.out), p.dir, undefined, { lines: "15:40" });
+  const { status, rules } = checkFindings(p);
+  assert.equal(status, 1);
+  assert.ok(rules.length > 0 && rules.every((r) => r === "SOURCE-lines"), rules.join(", "));
+});
+
+test("check refuses a draft whose revision does not resolve", () => {
+  const p = plan("request-admission.json");
+  const chapter = writeDraft(readJson(p.out), p.dir);
+  const path = join(p.dir, chapter.draft);
+  writeFileSync(path, readFileSync(path, "utf8").replace(REV, "3".repeat(40)));
+  const { status, rules } = checkFindings(p);
+  assert.equal(status, 1);
+  assert.deepEqual([...new Set(rules)], ["SOURCE-revision"]);
+});
+
+test("check refuses a draft whose panel count differs from the plan", () => {
+  const p = plan("request-admission.json");
+  const chapter = writeDraft(readJson(p.out), p.dir);
+  const path = join(p.dir, chapter.draft);
+  const gone = chapter.panels.at(-1);
+  const src = readFileSync(path, "utf8");
+  writeFileSync(path, src.slice(0, src.indexOf(`## ${gone.title} {#${gone.id}}`)));
+  const { status, rules } = checkFindings(p);
+  assert.equal(status, 1);
+  assert.ok(rules.includes("PANEL-count"), rules.join(", "));
+});
+
+test("hub shows a marker where the summary crosses into the next phase", () => {
+  const p = plan({ ...admission, seeds: ["lab12_interpreter_rungraph"], phases: [2, 3] });
+  const doc = readJson(p.out);
+  for (const chapter of doc.chapters) {
+    writeDraft(doc, p.dir, undefined, { chapter });
+    finalise(chapter, p.dir);
+  }
+  const h = hub(p);
+  assert.equal(h.status, 0, h.stderr);
+  const page = readFileSync(join(h.out, "index.html"), "utf8");
+  const markers = [...page.matchAll(/class="phase-marker"[^>]*>([^<]*)</g)].map((m) => m[1]);
+  assert.deepEqual(markers, ["Phase 2", "Phase 3"]);
+  const manifest = readJson(join(h.out, "manifest.json"));
+  assert.deepEqual(manifest.chapters.map((c) => c.phase), [2, 3]);
+  assert.deepEqual(manifest.lessonsCovered, ["0016", "0017", "0018"]);
 });

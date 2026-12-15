@@ -6,19 +6,19 @@ Parent: `.scratch/meta-lesson-summaries/spec.md`
 
 **Blocked by:** 02
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Nodes from unshipped lessons and from phases not requested are excluded from the plan
-- [ ] A lesson range keeps only nodes inside it
-- [ ] No chapter in any plan draws on more than one phase; the hub shows phase markers
-- [ ] A panel count outside 5–30, or too small to give each chapter a panel, is refused with a named error
-- [ ] Seeds that resolve to no in-scope node are refused with a named error
-- [ ] The same request and graph hash produce a byte-identical plan
-- [ ] Panel ids survive a graph change that does not touch the panel's nodes
-- [ ] The tool warns when the graph's built-at commit differs from the current commit
-- [ ] `check` refuses a chapter citing sources from two phases
-- [ ] `check` refuses a source line range that does not exist at the pinned revision
-- [ ] `check` refuses a draft whose panel count differs from the plan
+- [x] Nodes from unshipped lessons and from phases not requested are excluded from the plan
+- [x] A lesson range keeps only nodes inside it
+- [x] No chapter in any plan draws on more than one phase; the hub shows phase markers
+- [x] A panel count outside 5–30, or too small to give each chapter a panel, is refused with a named error
+- [x] Seeds that resolve to no in-scope node are refused with a named error
+- [x] The same request and graph hash produce a byte-identical plan
+- [x] Panel ids survive a graph change that does not touch the panel's nodes
+- [x] The tool warns when the graph's built-at commit differs from the current commit
+- [x] `check` refuses a chapter citing sources from two phases
+- [x] `check` refuses a source line range that does not exist at the pinned revision
+- [x] `check` refuses a draft whose panel count differs from the plan
 
 ## Comments
 
@@ -27,3 +27,12 @@ Parent: `.scratch/meta-lesson-summaries/spec.md`
 - **Current commit.** The plan does not yet record the current commit. Add it with the stale-graph warning.
 - **Lessons through labs.** `lessonsCovered` counts only `lessons/` sources. A panel built from lab files must count the lessons that the roadmap ties to that lab, or ticket 06's staleness mode cannot see it.
 - **Real-graph observation.** Seeding `admitWorkflowGraph` in Phase 3 pulls in `formatIssues()` from lab 07 (Phase 1) and many test files.
+
+**2026-12-15, implementation.**
+- **Scope** comes from the roadmap. A lesson is in scope when it is ✅, in a requested phase, and inside the optional range. A lab is in scope when such a lesson lists it. The lab belongs to the phase of the earliest shipped lesson that lists it, so no source belongs to two phases. An ADR is in scope when an in-scope node's label names it and `docs/adr/NNNN-*.md` exists. The plan records `scope: { lessons, labs }` with each phase.
+- **Grouping.** Panels are shared across phases, then across graph communities inside a phase, by the D'Hondt method. A community with several panels is cut in source-file order. A change inside one community leaves other communities' panel ids unchanged. A change inside a community can move that community's own panel boundaries.
+- **Diagrams.** A panel needs a diagram when two of its nodes share an extracted edge. A phase's chapter splits after four such panels (`<slug>-phase-N`, then `-2`, `-3`).
+- **Panel count.** The planner makes at most one panel per selected node, so a small topic can get fewer panels than requested. Nothing refuses that yet.
+- **Check rules added:** `SCOPE-phase`, `SOURCE-lines`, `SOURCE-revision` and `PANEL-count`. Line ranges are read with `git show <rev>:<path>` in `--repo`.
+- **Hub:** one contents section per phase with a `phase-marker` heading. `lessonsCovered` is every in-scope shipped lesson, so the staleness mode in ticket 06 sees lessons reached only through labs.
+- **Real graph:** a Phase 3 `admitWorkflowGraph` plan no longer reaches lab 07. Lab test files stay in scope, because they are part of the lab.

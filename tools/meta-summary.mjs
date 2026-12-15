@@ -1,9 +1,12 @@
 #!/usr/bin/env node
 // meta-summary — plans, checks and assembles a meta-lesson summary.
 //
-//   node tools/meta-summary.mjs plan  <request.json> [--graph <graph.json>] --out <plan.json>
-//   node tools/meta-summary.mjs check <plan.json> <chapter-dir> [--json]
-//   node tools/meta-summary.mjs hub   <plan.json> <chapter-dir> --out <dir>
+//   node tools/meta-summary.mjs plan  <request.json> [--graph <g.json>] [--roadmap <r.md>] [--repo <dir>] --out <plan.json>
+//   node tools/meta-summary.mjs check <plan.json> <chapter-dir> [--repo <dir>] [--json]
+//   node tools/meta-summary.mjs hub   <plan.json> <chapter-dir> [--repo <dir>] --out <dir>
+//
+// --graph, --roadmap and --repo default to this repository's graphify-out/graph.json,
+// ROADMAP.md and root. --repo is where ADR files, line ranges and HEAD are read.
 //
 // A summary collects what shipped lessons teach about one topic. The Graphify
 // graph supplies its structure, and Archify renders each chapter. This tool
@@ -13,9 +16,15 @@
 // Every finding names its rule id. Findings exit 1; usage errors exit 2.
 // Tests: node --test tools/test/*.test.mjs
 //
+// Scope: a node is in scope when its source is a shipped (✅) lesson in a
+// requested phase and lesson range, the lab such a lesson lists, or an ADR an
+// in-scope node names. A lab belongs to the phase of the earliest shipped
+// lesson that lists it, so no source belongs to two phases.
+//
 // The tool reads the graph and never writes it. No dependencies. Node 18+.
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { join, relative, resolve } from "node:path";
 import { directiveArg } from "./lib/prose-lint.mjs";
@@ -75,7 +84,86 @@ function loadGraph(path) {
   return { nodes, neighbours, builtAtCommit: raw.built_at_commit || "", sha256: sha256(bytes) };
 }
 
+// ---------------------------------------------------------------- scope
+
+/** Lesson rows of the roadmap: id -> { phase, shipped, labs }. */
+function loadRoadmap(path) {
+  const lessons = new Map();
+  let phase = null;
+  for (const line of readFileSync(path, "utf8").split("\n")) {
+    if (/^##\s/.test(line)) { phase = Number((/^##\s+Phase\s+(\d+)\b/.exec(line) || [])[1] ?? NaN); continue; }
+    const row = /^\|\s*(\d{4}[a-z]?)\s*\|/.exec(line);
+    if (!row || Number.isNaN(phase) || phase === null) continue;
+    const cells = line.split("|").slice(1, -1).map((c) => c.trim());
+    lessons.set(row[1], {
+      phase,
+      shipped: cells.at(-1).includes("✅"),
+      labs: [...(cells[2] || "").matchAll(/`(\d{2}-[a-z0-9-]+)`/g)].map((m) => m[1]),
+    });
+  }
+  return lessons;
+}
+
+/**
+ * What a request may cover: in-scope lessons and labs, each with its phase,
+ * plus the earliest in-scope lesson of each lab (for ordering).
+ */
+function scopeOf(roadmap, request) {
+  const [from, to] = request.lessons || [];
+  const rows = [...roadmap].sort(([a], [b]) => byCode(a, b)).filter(([, l]) => l.shipped);
+  const labPhase = new Map();
+  for (const [, l] of rows)
+    for (const lab of l.labs) if (!labPhase.has(lab)) labPhase.set(lab, l.phase);
+  const lessons = {};
+  const labs = {};
+  const firstLesson = new Map();
+  for (const [id, l] of rows) {
+    if (!request.phases.includes(l.phase)) continue;
+    if (from && (byCode(id, from) < 0 || byCode(id, to) > 0)) continue;
+    lessons[id] = l.phase;
+    for (const lab of l.labs) {
+      if (!request.phases.includes(labPhase.get(lab))) continue;
+      labs[lab] = labPhase.get(lab);
+      if (!firstLesson.has(lab)) firstLesson.set(lab, id);
+    }
+  }
+  const sortedLabs = Object.fromEntries(Object.entries(labs).sort(([a], [b]) => byCode(a, b)));
+  return { scope: { lessons, labs: sortedLabs }, firstLesson };
+}
+
+const lessonOf = (path) => (/^lessons\/(\d{4}[a-z]?)-/.exec(path) || [])[1];
+const labOf = (path) => (/^hermes-sdk-lab\/(\d{2}-[a-z0-9-]+)\//.exec(path) || [])[1];
+
+/** The phase a source path belongs to under a plan's scope, or undefined if out of scope. */
+function phaseOfSource(scope, path) {
+  const lesson = lessonOf(path);
+  if (lesson) return scope.lessons[lesson];
+  const lab = labOf(path);
+  return lab ? scope.labs[lab] : undefined;
+}
+
+/** `docs/adr/NNNN-*.md` for each ADR a label names, when the file exists in the repo. */
+function adrFinder(repo) {
+  const dir = join(repo, "docs", "adr");
+  const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".md")).sort(byCode) : [];
+  return (label) =>
+    [...String(label).matchAll(/\bADR[\s-]?(\d{4})\b/gi)]
+      .map((m) => files.find((f) => f.startsWith(`${m[1]}-`)))
+      .filter(Boolean)
+      .map((f) => `docs/adr/${f}`);
+}
+
+function currentCommit(repo) {
+  const r = spawnSync("git", ["-C", repo, "rev-parse", "HEAD"], { encoding: "utf8" });
+  return r.status === 0 ? r.stdout.trim() : "";
+}
+
 // ---------------------------------------------------------------- plan
+
+// Archify renders at most four native diagrams in one explainer.
+const MAX_DIAGRAMS = 4;
+const PANELS_MIN = 5;
+const PANELS_MAX = 30;
 
 /**
  * A seed is an exact node id, or a vocabulary token matched against node
@@ -94,57 +182,157 @@ function resolveSeeds(graph, seeds) {
   return found;
 }
 
-/** Split nodes, in a stable order, into at most `count` contiguous panels. */
-function panelsFor(chapterId, nodes, count) {
-  const ordered = [...nodes].sort(
-    (a, b) => byCode(a.source_file, b.source_file) || byCode(a.id, b.id)
+/**
+ * Share `total` seats among groups by the D'Hondt method: one seat each first,
+ * then the next seat to the largest size / (seats + 1), never more seats than
+ * a group has nodes. Ties go to the earlier group, so the result is stable.
+ */
+function apportion(sizes, total) {
+  const seats = sizes.map(() => 1);
+  for (let left = total - sizes.length; left > 0; left--) {
+    let best = -1;
+    sizes.forEach((size, i) => {
+      if (seats[i] >= size) return;
+      if (best < 0 || size * (seats[best] + 1) > sizes[best] * (seats[i] + 1)) best = i;
+    });
+    if (best < 0) break;
+    seats[best]++;
+  }
+  return seats;
+}
+
+const bySourceThenId = (a, b) => byCode(a.source_file, b.source_file) || byCode(a.id, b.id);
+
+/**
+ * Cut one phase's nodes into `count` groups. Graph communities come first, so
+ * a change inside one community leaves the other communities' panels as they
+ * were. Surplus communities merge into the one they share most edges with;
+ * a community with several seats is cut into runs of source file order.
+ */
+function groupsFor(graph, nodes, count) {
+  const byCommunity = new Map();
+  for (const n of [...nodes].sort(bySourceThenId)) {
+    const key = Number.isInteger(n.community) ? n.community : -1;
+    if (!byCommunity.has(key)) byCommunity.set(key, []);
+    byCommunity.get(key).push(n);
+  }
+  const groups = [...byCommunity].sort(([a], [b]) => a - b).map(([, g]) => g);
+  while (groups.length > count) {
+    let small = 0;
+    groups.forEach((g, i) => { if (g.length <= groups[small].length) small = i; });
+    const ids = new Set(groups[small].map((n) => n.id));
+    const edges = (g) => g.reduce((k, n) => k + [...graph.neighbours.get(n.id)].filter((x) => ids.has(x)).length, 0);
+    let into = -1;
+    groups.forEach((g, i) => {
+      if (i === small) return;
+      if (into < 0 || edges(g) > edges(groups[into]) || (edges(g) === edges(groups[into]) && g.length < groups[into].length)) into = i;
+    });
+    groups[into] = [...groups[into], ...groups[small]].sort(bySourceThenId);
+    groups.splice(small, 1);
+  }
+  const seats = apportion(groups.map((g) => g.length), count);
+  return groups.flatMap((g, i) =>
+    Array.from({ length: seats[i] }, (_, k) =>
+      g.slice(Math.floor((k * g.length) / seats[i]), Math.floor(((k + 1) * g.length) / seats[i])))
   );
-  const k = Math.max(1, Math.min(count, ordered.length));
-  const panels = [];
-  for (let i = 0; i < k; i++) {
-    const group = ordered.slice(Math.floor((i * ordered.length) / k), Math.floor(((i + 1) * ordered.length) / k));
-    const ids = group.map((n) => n.id).sort(byCode);
-    panels.push({
-      // Derived from the node ids, so a rebuild over unchanged nodes keeps it.
-      id: `${chapterId}-${sha256(ids.join("\n")).slice(0, 8)}`,
-      title: group[0].label,
-      nodes: ids,
-      sources: [...new Set(group.map((n) => n.source_file))].sort(byCode),
+}
+
+/** True when two of the group's nodes share an extracted edge: structure worth a diagram. */
+const hasStructure = (graph, group) => {
+  const ids = new Set(group.map((n) => n.id));
+  return group.some((n) => [...graph.neighbours.get(n.id)].some((x) => ids.has(x)));
+};
+
+/**
+ * One phase's chapters. Panels are ordered by the earliest lesson they draw on;
+ * a new chapter starts when the current one already needs MAX_DIAGRAMS diagrams.
+ */
+function chaptersFor({ graph, slug, topic, phase, nodes, count, lessonKey, adrs }) {
+  const panels = groupsFor(graph, nodes, count)
+    .map((group) => {
+      const ids = group.map((n) => n.id).sort(byCode);
+      const degree = (n) => [...graph.neighbours.get(n.id)].filter((x) => ids.includes(x)).length;
+      const lead = [...group].sort((a, b) => degree(b) - degree(a) || byCode(a.id, b.id))[0];
+      return {
+        key: group.map((n) => lessonKey(n.source_file)).sort(byCode)[0],
+        ids,
+        title: lead.label,
+        sources: [...new Set(group.flatMap((n) => [n.source_file, ...adrs(n.label)]))].sort(byCode),
+        diagram: hasStructure(graph, group),
+      };
+    })
+    .sort((a, b) => byCode(a.key, b.key) || byCode(a.ids[0], b.ids[0]));
+
+  const chapters = [];
+  for (const panel of panels) {
+    let chapter = chapters.at(-1);
+    if (!chapter || (panel.diagram && chapter.panels.filter((p) => p.diagram).length >= MAX_DIAGRAMS)) {
+      const n = chapters.length + 1;
+      const id = n === 1 ? `${slug}-phase-${phase}` : `${slug}-phase-${phase}-${n}`;
+      chapter = { id, phase, title: n === 1 ? `Phase ${phase}: ${topic}` : `Phase ${phase}: ${topic} (part ${n})`, draft: `${id}.archify.md`, panels: [] };
+      chapters.push(chapter);
+    }
+    chapter.panels.push({
+      // Derived from the chapter id and node ids, so a rebuild over unchanged nodes keeps it.
+      id: `${chapter.id}-${sha256(panel.ids.join("\n")).slice(0, 8)}`,
+      title: panel.title,
+      nodes: panel.ids,
+      sources: panel.sources,
+      diagram: panel.diagram,
     });
   }
-  return panels;
+  return chapters;
 }
 
 function plan(args) {
   const [requestPath] = positionals(args);
   const out = option(args, "--out");
-  if (!requestPath || !out) fail("usage: plan <request.json> [--graph <graph.json>] --out <plan.json>");
+  if (!requestPath || !out)
+    fail("usage: plan <request.json> [--graph <g.json>] [--roadmap <r.md>] [--repo <dir>] --out <plan.json>");
   const request = readJson(requestPath);
+  if (!Array.isArray(request.phases) || !request.phases.length) fail("request.phases must list at least one phase");
+  const panels = request.panels ?? 12;
+  if (!Number.isInteger(panels) || panels < PANELS_MIN || panels > PANELS_MAX)
+    fail(`PANELS-range: ${panels} panels requested; a summary has ${PANELS_MIN} to ${PANELS_MAX}`, 1);
+  const repo = option(args, "--repo", ROOT);
   const graph = loadGraph(option(args, "--graph", resolve(ROOT, "graphify-out", "graph.json")));
+  const roadmap = loadRoadmap(option(args, "--roadmap", resolve(ROOT, "ROADMAP.md")));
+  const { scope, firstLesson } = scopeOf(roadmap, request);
+  const phaseOf = (id) => phaseOfSource(scope, graph.nodes.get(id).source_file);
 
-  const seeds = resolveSeeds(graph, request.seeds || []);
-  if (!seeds.size) fail(`SEED-none: no node matches the seeds ${JSON.stringify(request.seeds || [])}`, 1);
+  const seeds = [...resolveSeeds(graph, request.seeds || [])].filter((id) => phaseOf(id) !== undefined);
+  if (!seeds.length)
+    fail(`SEED-none: no in-scope node matches the seeds ${JSON.stringify(request.seeds || [])} in phases ${request.phases.join(", ")}`, 1);
   const selected = new Set(seeds);
-  for (const id of seeds) for (const n of graph.neighbours.get(id)) selected.add(n);
+  for (const id of seeds) for (const n of graph.neighbours.get(id)) if (phaseOf(n) !== undefined) selected.add(n);
 
-  const phase = request.phases[0];
-  const chapterId = `${request.slug}-phase-${phase}`;
-  const nodes = [...selected].map((id) => graph.nodes.get(id));
+  const byPhase = new Map();
+  for (const id of [...selected].sort(byCode)) {
+    const phase = phaseOf(id);
+    if (!byPhase.has(phase)) byPhase.set(phase, []);
+    byPhase.get(phase).push(graph.nodes.get(id));
+  }
+  const phases = [...byPhase.keys()].sort((a, b) => a - b);
+  if (panels < phases.length)
+    fail(`PANELS-too-few: ${panels} panels cannot give each of ${phases.length} phases (${phases.join(", ")}) a chapter`, 1);
+  const seats = apportion(phases.map((p) => byPhase.get(p).length), Math.min(panels, selected.size));
+  const lessonKey = (path) => lessonOf(path) || firstLesson.get(labOf(path)) || "";
+  const adrs = adrFinder(repo);
+  const chapters = phases.flatMap((phase, i) =>
+    chaptersFor({ graph, slug: request.slug, topic: request.topic, phase, nodes: byPhase.get(phase), count: seats[i], lessonKey, adrs })
+  );
+
+  const current = currentCommit(repo);
+  if (graph.builtAtCommit !== current)
+    console.error(`meta-summary: warning GRAPH-stale: graph built at ${graph.builtAtCommit || "(no commit)"}, current commit is ${current || "(unknown)"}`);
   writeJson(out, {
     schema: 1,
     slug: request.slug,
     topic: request.topic,
-    phases: request.phases,
-    graph: { builtAtCommit: graph.builtAtCommit, sha256: graph.sha256, queries: request.queries || [] },
-    chapters: [
-      {
-        id: chapterId,
-        phase,
-        title: request.topic,
-        draft: `${chapterId}.archify.md`,
-        panels: panelsFor(chapterId, nodes, request.panels ?? 12),
-      },
-    ],
+    phases: [...request.phases].sort((a, b) => a - b),
+    graph: { builtAtCommit: graph.builtAtCommit, currentCommit: current, sha256: graph.sha256, queries: request.queries || [] },
+    scope,
+    chapters,
   });
 }
 
@@ -164,7 +352,7 @@ function readDraft(src) {
     conclusion: "",
     headings: new Map(), // panel id -> heading text
     revision: "",
-    sources: new Map(), // source id -> { path, url, line }
+    sources: new Map(), // source id -> { path, url, lines, line }
     cited: [], // { panel, id, line }
   };
   const conclusion = [];
@@ -191,7 +379,7 @@ function readDraft(src) {
 
     const decl = /^\s*@source\s+(\S+)/.exec(l);
     if (decl) {
-      draft.sources.set(decl[1], { path: directiveArg(l, "path"), url: directiveArg(l, "url"), line });
+      draft.sources.set(decl[1], { path: directiveArg(l, "path"), url: directiveArg(l, "url"), lines: directiveArg(l, "lines"), line });
       return;
     }
     if (/^\s*@meta\b/.test(l)) draft.revision = directiveArg(l, "repo_revision") || draft.revision;
@@ -212,7 +400,7 @@ function readDraft(src) {
 
 const finding = (rule, chapter, panel, line, msg) => ({ sev: "ERROR", rule, chapter, panel, line, msg });
 
-function checkChapter(chapter, draft) {
+function checkChapter(chapter, draft, scope) {
   const findings = [];
   const add = (rule, panel, line, msg) => findings.push(finding(rule, chapter.id, panel, line, msg));
   const allowed = new Map(chapter.panels.map((p) => [p.id, new Set(p.sources)]));
@@ -225,11 +413,17 @@ function checkChapter(chapter, draft) {
     if (!headings.has(p.id)) add("PANEL-missing", p.id, 0, `no heading anchored {#${p.id}} for plan panel "${p.title}"`);
   for (const [id, h] of headings)
     if (!allowed.has(id)) add("PANEL-unknown", id, h.line, `heading {#${id}} is not a panel in the plan`);
+  if (headings.size !== chapter.panels.length)
+    add("PANEL-count", null, 0, `draft has ${headings.size} panel heading(s); the plan has ${chapter.panels.length}`);
 
-  // Every declared source must be one the plan allows somewhere in the chapter.
+  // Every declared source must be one the plan allows somewhere in the chapter,
+  // and a source from another phase is named as such.
   for (const [id, s] of sources) {
-    if (!s.path || !chapterSources.has(s.path))
-      add("SCOPE-source", null, s.line, `source "${id}" (${s.path || s.url}) is not in the plan for this chapter`);
+    if (s.path && chapterSources.has(s.path)) continue;
+    const phase = s.path ? phaseOfSource(scope, s.path) : undefined;
+    if (phase !== undefined && phase !== chapter.phase)
+      add("SCOPE-phase", null, s.line, `source "${id}" (${s.path}) belongs to phase ${phase}; this chapter is phase ${chapter.phase}`);
+    else add("SCOPE-source", null, s.line, `source "${id}" (${s.path || s.url}) is not in the plan for this chapter`);
   }
   // Every citation must name a source its own panel may cite.
   for (const c of cited) {
@@ -242,8 +436,33 @@ function checkChapter(chapter, draft) {
   return findings;
 }
 
+/**
+ * Every `lines=start:end` must exist in its file at the draft's pinned
+ * revision, read from git in `repo`, so a citation never points past the code.
+ */
+function checkLines(chapter, draft, repo) {
+  const ranged = [...draft.sources].filter(([, s]) => s.path && s.lines);
+  if (!ranged.length) return [];
+  const rev = draft.revision;
+  const resolves = rev && spawnSync("git", ["-C", repo, "cat-file", "-e", `${rev}^{commit}`]).status === 0;
+  if (!resolves)
+    return [finding("SOURCE-revision", chapter.id, null, 0, `repo_revision "${rev}" is not a commit in ${repo}`)];
+  const findings = [];
+  for (const [id, s] of ranged) {
+    const m = /^(\d+)(?::(\d+))?$/.exec(s.lines);
+    const shown = spawnSync("git", ["-C", repo, "show", `${rev}:${s.path}`], { encoding: "utf8", maxBuffer: 1 << 26 });
+    const count = shown.status === 0 ? shown.stdout.replace(/\n$/, "").split("\n").length : 0;
+    const [start, end] = m ? [Number(m[1]), Number(m[2] ?? m[1])] : [0, 0];
+    if (shown.status !== 0)
+      findings.push(finding("SOURCE-lines", chapter.id, null, s.line, `source "${id}": ${s.path} does not exist at ${rev.slice(0, 12)}`));
+    else if (!m || start < 1 || end < start || end > count)
+      findings.push(finding("SOURCE-lines", chapter.id, null, s.line, `source "${id}": lines=${s.lines} is outside ${s.path} (${count} lines at ${rev.slice(0, 12)})`));
+  }
+  return findings;
+}
+
 /** Check every chapter of a plan against its draft in `dir`. Shared by check and hub. */
-function checkPlan(planDoc, dir) {
+function checkPlan(planDoc, dir, repo) {
   const findings = [];
   const drafts = new Map(); // chapter id -> parsed draft
   for (const chapter of planDoc.chapters) {
@@ -254,7 +473,7 @@ function checkPlan(planDoc, dir) {
     }
     const draft = readDraft(readFileSync(draftPath, "utf8"));
     drafts.set(chapter.id, draft);
-    findings.push(...checkChapter(chapter, draft));
+    findings.push(...checkChapter(chapter, draft, planDoc.scope), ...checkLines(chapter, draft, repo));
   }
   return { findings, drafts };
 }
@@ -263,8 +482,8 @@ const formatFinding = (f) => `${f.rule}  ${f.chapter}${f.panel ? "#" + f.panel :
 
 function check(args) {
   const [planPath, dir] = positionals(args);
-  if (!planPath || !dir) fail("usage: check <plan.json> <chapter-dir> [--json]");
-  const { findings } = checkPlan(readJson(planPath), dir);
+  if (!planPath || !dir) fail("usage: check <plan.json> <chapter-dir> [--repo <dir>] [--json]");
+  const { findings } = checkPlan(readJson(planPath), dir, option(args, "--repo", ROOT));
   if (args.includes("--json")) {
     console.log(JSON.stringify({ errors: findings.length, findings }, null, 2));
   } else {
@@ -298,17 +517,15 @@ function receiptProblem(chapterId, receiptPath, htmlPath, draftPath) {
   return null;
 }
 
-const lessonOf = (path) => (/^lessons\/(\d{4}[a-z]?)-/.exec(path) || [])[1];
-
 function hub(args) {
   const [planPath, dir] = positionals(args);
   const out = option(args, "--out");
-  if (!planPath || !dir || !out) fail("usage: hub <plan.json> <chapter-dir> --out <dir>");
+  if (!planPath || !dir || !out) fail("usage: hub <plan.json> <chapter-dir> [--repo <dir>] --out <dir>");
   const planDoc = readJson(planPath);
   const rel = (file) => relative(out, join(dir, file)).split("\\").join("/");
 
   // Check every chapter before writing anything: a broken summary must not look finished.
-  const { findings, drafts } = checkPlan(planDoc, dir);
+  const { findings, drafts } = checkPlan(planDoc, dir, option(args, "--repo", ROOT));
   const chapters = [];
   for (const chapter of planDoc.chapters) {
     if (!drafts.has(chapter.id)) continue; // DRAFT-missing is already a finding
@@ -342,13 +559,11 @@ function hub(args) {
       })),
     })),
     glossary: [],
-    lessonsCovered: [
-      ...new Set(planDoc.chapters.flatMap((c) => c.panels.flatMap((p) => p.sources.map(lessonOf))).filter(Boolean)),
-    ].sort(),
+    // Every shipped lesson in scope, cited or not: the staleness mode compares this list with the roadmap.
+    lessonsCovered: Object.keys(planDoc.scope.lessons).sort(byCode),
   };
 
-  const contents = manifest.chapters
-    .map((c, i) => {
+  const entry = (c, i) => {
       const panels = c.panels
         .map((p) => `<li><a href="${escapeHtml(c.file)}#${escapeHtml(p.id)}">${escapeHtml(p.title)}</a></li>`)
         .join("\n        ");
@@ -357,8 +572,16 @@ function hub(args) {
       <ol>
         ${panels}
       </ol></li>`;
-    })
-    .join("\n    ");
+  };
+  // One section per phase; its heading marks where the summary crosses into that phase.
+  const contents = [...new Set(manifest.chapters.map((c) => c.phase))]
+    .map((phase) => `<section class="phase" id="phase-${phase}">
+    <h3 class="phase-marker">Phase ${phase}</h3>
+    <ol>
+    ${manifest.chapters.map((c, i) => (c.phase === phase ? entry(c, i) : "")).filter(Boolean).join("\n    ")}
+    </ol>
+  </section>`)
+    .join("\n  ");
   const page = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -378,9 +601,7 @@ function hub(args) {
 </header>
 <nav aria-label="Contents">
   <h2>Contents</h2>
-  <ol>
-    ${contents}
-  </ol>
+  ${contents}
 </nav>
 </body>
 </html>

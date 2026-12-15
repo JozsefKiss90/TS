@@ -4,6 +4,7 @@
   "graph": { "schema_version": 1, "graphify_version": "0.9.129" },
   "built_at_commit": "1111111111111111111111111111111111111111",
   "nodes": [
+    { "id": "lab12_readme_adr_0001", "label": "ADR 0001 — Skip LangGraph.js, keep the port", "norm_label": "adr 0001 skip langgraph.js keep the port", "file_type": "document", "community": 5, "community_name": "Workflow Graph Admission", "source_file": "hermes-sdk-lab/12-workflow-graph/README.md", "source_location": "L40" },
     { "id": "lessons_0017_lesson", "label": "Thinking in State Graphs", "norm_label": "thinking in state graphs", "file_type": "document", "community": 5, "community_name": "Workflow Graph Admission", "source_file": "lessons/0017-thinking-in-state-graphs.html", "source_location": "§1–7" },
     { "id": "lab12_workflow_graph_admitworkflowgraph", "label": "admitWorkflowGraph()", "norm_label": "admitworkflowgraph()", "file_type": "code", "community": 5, "community_name": "Workflow Graph Admission", "source_file": "hermes-sdk-lab/12-workflow-graph/src/workflow-graph.ts", "source_location": "L60" },
     { "id": "lab12_walker_walktrace", "label": "walkTrace()", "norm_label": "walktrace()", "file_type": "code", "community": 5, "community_name": "Workflow Graph Admission", "source_file": "hermes-sdk-lab/12-workflow-graph/src/walker.ts", "source_location": "L80" },
@@ -14,6 +15,7 @@
     { "id": "lab17_openai_compat_gateway", "label": "OpenAICompatGateway", "norm_label": "openaicompatgateway", "file_type": "code", "community": 9, "community_name": "Local Gateway", "source_file": "hermes-sdk-lab/17-local-gateway/src/openai-compat-gateway.ts", "source_location": "L20" }
   ],
   "links": [
+    { "source": "lab12_readme_adr_0001", "target": "lab12_workflow_graph_admitworkflowgraph", "relation": "references", "confidence": "EXTRACTED" },
     { "source": "lessons_0017_lesson", "target": "lab12_workflow_graph_admitworkflowgraph", "relation": "references", "confidence": "EXTRACTED" },
     { "source": "lab12_walker_walktrace", "target": "lab12_workflow_graph_admitworkflowgraph", "relation": "calls", "confidence": "EXTRACTED" },
     { "source": "lessons_0018_lesson", "target": "lab12_interpreter_rungraph", "relation": "references", "confidence": "EXTRACTED" },
