@@ -5,7 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
+import { dirname, join, relative } from "node:path";
 import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { createHash } from "node:crypto";
@@ -744,4 +744,139 @@ test("a graph with no commit is named, not silently skipped", () => {
 test("with no summaries, a missing roadmap is never read", () => {
   const r = stale(join(scratch(), "summaries"), { roadmap: join(scratch(), "missing.md") });
   assert.equal(r.status, 0, r.stderr);
+});
+
+// ---------------------------------------------------------------- glossary, navigator, traversal
+
+/** The one line of the hub page that holds the element with this id. */
+function lineWithId(page, id) {
+  const lines = page.split("\n").filter((l) => l.includes(`id="${id}"`));
+  assert.equal(lines.length, 1, `expected one line with id="${id}", found ${lines.length}`);
+  return lines[0];
+}
+/** The href of every link of one class on a line, in order. */
+const linksOf = (line, cls) => [...line.matchAll(new RegExp(`<a class="${cls}" href="([^"]*)"`, "g"))].map((m) => m[1]);
+
+/** A finished summary whose panels say what `body` gives them. */
+function explorableHub(body = () => "This part shows one step.", request = "request-admission.json") {
+  const p = plan(request);
+  const doc = readJson(p.out);
+  for (const chapter of doc.chapters) {
+    writeDraft(doc, p.dir, undefined, { chapter, body });
+    finalise(chapter, p.dir);
+  }
+  const h = hub(p);
+  assert.equal(h.status, 0, h.stderr);
+  return {
+    doc,
+    out: h.out,
+    page: readFileSync(join(h.out, "index.html"), "utf8"),
+    manifest: readJson(join(h.out, "manifest.json")),
+    panels: doc.chapters.flatMap((c) => c.panels.map((panel) => ({ ...panel, href: `../${c.id}.html#${panel.id}` }))),
+  };
+}
+
+const termBodies = (panel, i) => [
+  "The workflow graph has a guard on each edge.",
+  "A guard reads the WorkflowGraph.",
+  "This part shows one step.",
+  "Every port has workflow graphs behind it.",
+  "This part shows one step.",
+][i];
+
+test("the hub glossary lists each term the drafts use once, with its definition, lesson and panels", () => {
+  const { page, panels, out } = explorableHub(termBodies);
+  const glossary = page.slice(page.indexOf('id="glossary"'));
+  for (const slug of ["workflow-graph", "guard", "port", "langgraph-js"])
+    assert.equal(glossary.split(`id="term-${slug}"`).length, 2, `${slug} appears once`);
+  assert.doesNotMatch(page, /id="term-fake"/, "a registered term no draft uses is not listed");
+
+  const guard = lineWithId(page, "term-guard");
+  assert.match(guard, /A named check that decides whether an edge of the workflow graph may be taken\./);
+  assert.match(guard, /0017/);
+  assert.deepEqual(linksOf(guard, "lesson"), [relative(out, join(REPO, "lessons/0017-thinking-in-state-graphs.html"))]);
+  assert.deepEqual(linksOf(guard, "panel"), [panels[0].href, panels[1].href]);
+  // A plural and a code-shaped alias count as uses of the term.
+  assert.deepEqual(linksOf(lineWithId(page, "term-workflow-graph"), "panel"), [panels[0].href, panels[1].href, panels[3].href]);
+  // A heading counts too: the second panel is titled "ADR 0001 — Skip LangGraph.js, keep the port".
+  assert.deepEqual(linksOf(lineWithId(page, "term-port"), "panel"), [panels[1].href, panels[3].href]);
+  assert.deepEqual(linksOf(lineWithId(page, "term-langgraph-js"), "panel"), [panels[1].href]);
+});
+
+test("the navigator shows every planned node and links it to each panel that covers it", () => {
+  const { page, panels, doc } = explorableHub();
+  const svg = page.slice(page.indexOf("<svg"), page.indexOf("</svg>"));
+  for (const node of allNodes(doc)) {
+    assert.ok(svg.includes(`href="#node-${node}"`), `the drawing links ${node}`);
+    const covering = panels.filter((panel) => panel.nodes.includes(node)).map((panel) => `#panel-${panel.id}`);
+    assert.deepEqual(linksOf(lineWithId(page, `node-${node}`), "panel"), covering);
+  }
+  for (const panel of panels) {
+    const line = lineWithId(page, `panel-${panel.id}`);
+    assert.deepEqual(linksOf(line, "node"), panel.nodes.map((n) => `#node-${n}`));
+    assert.deepEqual(linksOf(line, "chapter"), [panel.href]);
+  }
+});
+
+test("panels link to their neighbours in reading order; the first and last have one each", () => {
+  const request = { ...admission, seeds: ["lab12_interpreter_rungraph", "admitWorkflowGraph"], phases: [2, 3] };
+  const { page, panels, doc } = explorableHub(undefined, request);
+  assert.ok(doc.chapters.length > 1, "the order crosses a chapter");
+  panels.forEach((panel, i) => {
+    const line = lineWithId(page, `panel-${panel.id}`);
+    assert.deepEqual(linksOf(line, "prev"), i ? [`#panel-${panels[i - 1].id}`] : []);
+    assert.deepEqual(linksOf(line, "next"), i < panels.length - 1 ? [`#panel-${panels[i + 1].id}`] : []);
+  });
+});
+
+test("related-panel links follow extracted edges only", () => {
+  const { page, panels } = explorableHub();
+  const of = (node) => panels.find((panel) => panel.nodes.includes(node));
+  const related = (node) => linksOf(lineWithId(page, `panel-${of(node).id}`), "related").sort();
+  // walkTrace() calls admitWorkflowGraph(); its edge to runGraph() is inferred, so it links nowhere.
+  assert.deepEqual(related("lab12_walker_walktrace"), [`#panel-${of("lab12_workflow_graph_admitworkflowgraph").id}`]);
+  assert.deepEqual(
+    related("lab12_workflow_graph_admitworkflowgraph"),
+    ["lab12_interpreter_rungraph", "lab12_readme_adr_0001", "lab12_walker_walktrace", "lessons_0017_lesson"]
+      .map((n) => `#panel-${of(n).id}`).sort()
+  );
+});
+
+test("the plan records related panels from extracted edges", () => {
+  const doc = readJson(plan("request-admission.json").out);
+  const panels = doc.chapters.flatMap((c) => c.panels);
+  const of = (node) => panels.find((panel) => panel.nodes.includes(node)).id;
+  const walker = panels.find((panel) => panel.id === of("lab12_walker_walktrace"));
+  assert.deepEqual(walker.related, [of("lab12_workflow_graph_admitworkflowgraph")]);
+});
+
+test("the manifest records the glossary, node and traversal links the hub shows", () => {
+  const { page, manifest } = explorableHub(termBodies);
+  const hrefOf = new Map(manifest.chapters.flatMap((c) => c.panels.map((p) => [p.id, `${c.file}#${p.id}`])));
+  assert.deepEqual(manifest.glossary.map((g) => g.slug), ["guard", "langgraph-js", "port", "workflow-graph"]);
+  for (const entry of manifest.glossary) {
+    assert.deepEqual(linksOf(lineWithId(page, `term-${entry.slug}`), "panel"), entry.panels.map((id) => hrefOf.get(id)));
+    assert.ok(lineWithId(page, `term-${entry.slug}`).includes(entry.definition), `${entry.slug} definition`);
+  }
+  for (const node of manifest.navigator.nodes)
+    assert.deepEqual(linksOf(lineWithId(page, `node-${node.id}`), "panel"), node.panels.map((id) => `#panel-${id}`));
+  for (const panel of manifest.chapters.flatMap((c) => c.panels)) {
+    const line = lineWithId(page, `panel-${panel.id}`);
+    assert.deepEqual(linksOf(line, "prev"), panel.prev ? [`#panel-${panel.prev}`] : []);
+    assert.deepEqual(linksOf(line, "next"), panel.next ? [`#panel-${panel.next}`] : []);
+    assert.deepEqual(linksOf(line, "related"), panel.related.map((id) => `#panel-${id}`));
+    for (const slug of panel.terms) assert.ok(manifest.glossary.find((g) => g.slug === slug).panels.includes(panel.id));
+  }
+  // The navigator draws extracted edges only: the inferred walkTrace()-runGraph() edge is absent.
+  const pair = ["lab12_interpreter_rungraph", "lab12_walker_walktrace"].join();
+  assert.ok(!manifest.navigator.edges.some((e) => [...e].sort().join() === pair));
+  assert.equal(manifest.navigator.edges.length, 4);
+});
+
+test("the hub opens offline and has light and dark themes", () => {
+  const { page } = explorableHub(termBodies);
+  assert.doesNotMatch(page, /(?:src|href)="(?:[a-z]+:)?\/\//i, "no remote link or resource");
+  assert.doesNotMatch(page, /<script[^>]*\bsrc=|<link[^>]*stylesheet|@import|url\(/i, "no external script or style");
+  assert.match(page, /color-scheme: light dark/);
+  assert.match(page, /@media \(prefers-color-scheme: dark\)/);
 });

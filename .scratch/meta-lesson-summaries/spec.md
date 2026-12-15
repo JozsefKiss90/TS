@@ -180,13 +180,19 @@ type SummaryManifest = {
   revision: string; // commit all sources are pinned to
   chapters: {
     id: string; phase: number; title: string; file: string; receipt: string;
-    panels: { id: string; title: string; nodes: string[]; sources: string[]; terms: string[] }[];
+    panels: {
+      id: string; title: string; nodes: string[]; sources: string[]; terms: string[];
+      prev: string | null; next: string | null; related: string[]; // panel ids, reading order
+    }[];
   }[];
-  glossary: { slug: string; term: string; lesson: string; panels: string[] }[];
+  glossary: { slug: string; term: string; lesson: string; definition: string; panels: string[] }[];
+  navigator: { nodes: { id: string; label: string; source: string; panels: string[] }[]; edges: [string, string][] };
   lessonsCovered: string[]; // read by the staleness mode
   range: [string, string] | null; // the request's lesson range; staleness ignores lessons outside it
 };
 ```
+
+*(Amended 2026-12-16, ticket 05: `prev`, `next`, `related`, the glossary `definition` and `navigator` record the hub's traversal data for a later compiler. The plan carries `related` on each panel and the `navigator` subgraph, both from extracted edges only.)*
 
 ### Staleness
 

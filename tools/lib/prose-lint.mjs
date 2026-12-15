@@ -349,19 +349,10 @@ export function termGate(registry) {
   const names = registry.flatMap((t) => [t.term, ...t.aliases]).filter(Boolean);
   const known = new Set(names.map((n) => n.toLowerCase()));
   const isKnown = (phrase) => [phrase, phrase.replace(/e?s$/, "")].some((p) => known.has(p.toLowerCase()));
-  // Longest first, so "workflow graph" goes before "graph".
-  const all = [...names, ...ORDINARY_NAMES].sort((a, b) => b.length - a.length);
-  const passRe = (list, flags) =>
-    list.length ? new RegExp(`(?<![\\w.])(?:${list.map(escapeRe).join("|")})(?:e?s)?(?![\\w])`, flags) : null;
-  const plainRe = passRe(all.filter((n) => !codeShaped(n)), "gi");
-  const exactRe = passRe(all.filter(codeShaped), "g");
+  const { plainRe, exactRe } = nameMatchers([...names, ...ORDINARY_NAMES], "g");
   return (raw) => {
     const out = [];
-    const text = raw
-      .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1") // links and citations keep their text
-      .replace(/\{#[^}]*\}/g, " ")
-      .replace(/^#+\s*/, "")
-      .replace(/`[^`]*`/g, " "); // code spans are literal identifiers, bold inside them too
+    const text = gateText(raw);
     for (const m of text.matchAll(/\*\*([^*]+)\*\*/g)) {
       const phrase = m[1].replace(/\s+/g, " ").trim().replace(/[.,:;]$/, "");
       if (phrase && !isKnown(phrase))
@@ -377,12 +368,57 @@ export function termGate(registry) {
   };
 }
 
+/** Prose as the term gate reads it: link and citation text kept, anchors, heading marks and code spans gone. */
+const gateText = (raw) =>
+  raw
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1") // links and citations keep their text
+    .replace(/\{#[^}]*\}/g, " ")
+    .replace(/^#+\s*/, "")
+    .replace(/`[^`]*`/g, " "); // code spans are literal identifiers, bold inside them too
+
+/**
+ * Regexes for a list of names: plain names in any case, code-shaped names in
+ * their exact spelling, each with an optional plural. Longest first, so
+ * "workflow graph" goes before "graph".
+ */
+function nameMatchers(names, flags = "") {
+  const sorted = [...names].sort((a, b) => b.length - a.length);
+  const re = (list, f) =>
+    list.length ? new RegExp(`(?<![\\w.])(?:${list.map(escapeRe).join("|")})(?:e?s)?(?![\\w])`, f) : null;
+  return { plainRe: re(sorted.filter((n) => !codeShaped(n)), flags + "i"), exactRe: re(sorted.filter(codeShaped), flags) };
+}
+
+/**
+ * The registry slugs a block of prose uses, matched as the term gate matches
+ * them. A code span is an identifier, not a use of a term. Returns (raw) => slugs.
+ */
+export function termsUsed(registry) {
+  const terms = registry.map((t) => ({ slug: t.slug, ...nameMatchers([t.term, ...t.aliases].filter(Boolean)) }));
+  return (raw) => {
+    const text = gateText(raw);
+    return terms.filter((t) => t.plainRe?.test(text) || t.exactRe?.test(text)).map((t) => t.slug);
+  };
+}
+
 // PARA-6 and CLAUDE.md Article III.9: the status labels for lab code and for
 // Hermes OS claims. TERM-3 gives each one meaning, so any use is a label.
 export const STATUS_LABEL =
   /\b(implemented|prepared|planned|accepted|scaffolded|proposed clarification|open decision|illustrative only)\b/i;
 
 // ---------------------------------------------------------------- registry
+
+/**
+ * A term note's definition: the first paragraph after its heading, with wiki
+ * links reduced to their shown text and bold marks dropped.
+ */
+function firstParagraph(body) {
+  const para = body.split(/\r?\n\s*\r?\n/).map((p) => p.trim()).find((p) => p && !p.startsWith("#")) || "";
+  return para
+    .replace(/\[\[[^\]|]*\|([^\]]*)\]\]/g, "$1")
+    .replace(/\[\[([^\]]*)\]\]/g, "$1")
+    .replace(/\*\*/g, "")
+    .replace(/\s+/g, " ");
+}
 
 export function loadTermRegistry(root) {
   const dir = join(root, "wiki", "terms");
@@ -405,6 +441,7 @@ export function loadTermRegistry(root) {
       term: term.trim(),
       aliases,
       lesson: (get("lesson") || "").trim(),
+      definition: firstParagraph(src.slice(fm[0].length)),
     });
   }
   return terms;

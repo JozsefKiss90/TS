@@ -6,12 +6,21 @@ Parent: `.scratch/meta-lesson-summaries/spec.md`
 
 **Blocked by:** 03, 04
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Every term in the drafts appears once in the hub glossary with the registry's definition and lesson
-- [ ] Every glossary entry links to each panel that uses the term
-- [ ] Every navigator node links to each panel that covers it, and every panel links back to its nodes
-- [ ] Every panel has next and previous links; the first and last have one each
-- [ ] Related-panel links exist only where an extracted edge joins the panels' nodes; a fixture inferred edge produces none
-- [ ] The manifest's glossary and panel entries match the hub's links
-- [ ] The hub opens offline with no network requests and supports light and dark themes
+- [x] Every term in the drafts appears once in the hub glossary with the registry's definition and lesson
+- [x] Every glossary entry links to each panel that uses the term
+- [x] Every navigator node links to each panel that covers it, and every panel links back to its nodes
+- [x] Every panel has next and previous links; the first and last have one each
+- [x] Related-panel links exist only where an extracted edge joins the panels' nodes; a fixture inferred edge produces none
+- [x] The manifest's glossary and panel entries match the hub's links
+- [x] The hub opens offline with no network requests and supports light and dark themes
+
+## Implementation (2026-12-16)
+
+- `plan` gives each panel `related` (panels holding a node one extracted edge away, in reading order) and writes a `navigator` subgraph of the planned nodes and their extracted edges.
+- `check` records which registry terms each panel uses, matched as the term gate matches them (plain names any case and plural, code-shaped names exact; headings count, code spans do not). The matching lives in `tools/lib/prose-lint.mjs` as `termsUsed`, sharing one name matcher with `termGate`. Registry entries gain `definition`, the note's first paragraph.
+- `hub` adds a panel index (chapter link, covered nodes, related, previous and next), an inline-SVG navigator with one entry per node listing its panels, and a glossary with each term's definition, introducing lesson (linked when the lesson page exists) and panels. No script, no external resource; light and dark through `prefers-color-scheme`.
+- The manifest records `terms`, `prev`, `next`, `related` per panel, `definition` per glossary entry, and `navigator`. Spec manifest shape amended.
+- Fixture registry gains `fake.md`, a term no draft uses.
+- Tests: 7 new hub/plan tests; full suite 95/95. Mutation checks: related from all panels, and terms ignoring headings, each fail their tests. Lesson and wiki lint output byte-identical before and after the library change.
