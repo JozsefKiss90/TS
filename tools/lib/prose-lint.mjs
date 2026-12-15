@@ -1,7 +1,7 @@
 // prose-lint — the rule data and checks behind tools/lesson-lint.mjs.
 //
 // One copy of the rules from docs/style/ste-profile.md, shared by every caller:
-// tools/lesson-lint.mjs and its tests. No dependencies.
+// tools/lesson-lint.mjs, tools/meta-summary.mjs, and their tests. No dependencies.
 
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, basename } from "node:path";
@@ -321,6 +321,66 @@ export function draftBlocks(src) {
   flush();
   return blocks;
 }
+
+// ---------------------------------------------------------------- the term gate (TERM-1)
+
+/** A string as a literal inside a RegExp. */
+export const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+// Product names every course reader knows. They are not registered terms, and
+// their inner capital would otherwise read as a code identifier.
+const ORDINARY_NAMES = ["TypeScript", "JavaScript", "GitHub"];
+
+/** camelCase, PascalCase with an inner capital, snake_case, or a call: the shape of code. */
+const codeShaped = (word) => {
+  const core = word.replace(/\(\)$/, "");
+  return word.endsWith("()") || core.includes("_") || /^[a-z]+[A-Z]/.test(core) || /^[A-Z][a-z0-9]+[A-Z]/.test(core);
+};
+
+/**
+ * TERM-1, checked mechanically. A phrase in bold claims to be a Technical
+ * Name (bold marks a defined term and nothing else), so it must be registered.
+ * A code-shaped word outside backticks is neither ordinary English nor a
+ * marked-up identifier, so it must be registered or put in backticks.
+ * Plain names match in any case and in the plural; code-shaped names match
+ * their exact spelling only. Returns (raw) => [{ kind, term, msg }].
+ */
+export function termGate(registry) {
+  const names = registry.flatMap((t) => [t.term, ...t.aliases]).filter(Boolean);
+  const known = new Set(names.map((n) => n.toLowerCase()));
+  const isKnown = (phrase) => [phrase, phrase.replace(/e?s$/, "")].some((p) => known.has(p.toLowerCase()));
+  // Longest first, so "workflow graph" goes before "graph".
+  const all = [...names, ...ORDINARY_NAMES].sort((a, b) => b.length - a.length);
+  const passRe = (list, flags) =>
+    list.length ? new RegExp(`(?<![\\w.])(?:${list.map(escapeRe).join("|")})(?:e?s)?(?![\\w])`, flags) : null;
+  const plainRe = passRe(all.filter((n) => !codeShaped(n)), "gi");
+  const exactRe = passRe(all.filter(codeShaped), "g");
+  return (raw) => {
+    const out = [];
+    const text = raw
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1") // links and citations keep their text
+      .replace(/\{#[^}]*\}/g, " ")
+      .replace(/^#+\s*/, "")
+      .replace(/`[^`]*`/g, " "); // code spans are literal identifiers, bold inside them too
+    for (const m of text.matchAll(/\*\*([^*]+)\*\*/g)) {
+      const phrase = m[1].replace(/\s+/g, " ").trim().replace(/[.,:;]$/, "");
+      if (phrase && !isKnown(phrase))
+        out.push({ kind: "bold", term: phrase, msg: `"${phrase}" is marked as a term but is not in wiki/terms/; register it through lesson bookkeeping or remove it` });
+    }
+    let plain = text.replace(/\*\*/g, " ");
+    if (exactRe) plain = plain.replace(exactRe, " ");
+    if (plainRe) plain = plain.replace(plainRe, " ");
+    for (const m of plain.matchAll(/[A-Za-z_][A-Za-z0-9_]*(?:\(\))?/g))
+      if (codeShaped(m[0]))
+        out.push({ kind: "code", term: m[0], msg: `"${m[0]}" looks like code; put it in backticks or register it in wiki/terms/` });
+    return out;
+  };
+}
+
+// PARA-6 and CLAUDE.md Article III.9: the status labels for lab code and for
+// Hermes OS claims. TERM-3 gives each one meaning, so any use is a label.
+export const STATUS_LABEL =
+  /\b(implemented|prepared|planned|accepted|scaffolded|proposed clarification|open decision|illustrative only)\b/i;
 
 // ---------------------------------------------------------------- registry
 

@@ -62,6 +62,10 @@ function plan(request, { graph = GRAPH, roadmap = ROADMAP } = {}) {
   return { ...r, dir, out };
 }
 
+/** The draft up to, not including, the heading of panel `id`. */
+const cutAtPanel = (src, id) => src.slice(0, src.lastIndexOf("\n## ", src.indexOf(`{#${id}}`)) + 1);
+const firstPanelId = (p) => readJson(p.out).chapters[0].panels[0].id;
+
 const allNodes = (doc) => doc.chapters.flatMap((c) => c.panels.flatMap((p) => p.nodes)).sort();
 
 /** The fixture graph with extra nodes and links. */
@@ -148,7 +152,7 @@ function writeDraft(planDoc, dir, cites = (panel) => panel.sources,
   ];
   chapter.panels.forEach((panel, i) => {
     const refs = cites(panel, i).map((path) => `[](source:${id(path)})`).join("");
-    lines.push("", `## Part ${i + 1} {#${panel.id}}`, "", `${body(panel, i)}${refs}`);
+    lines.push("", `## ${panel.title} {#${panel.id}}`, "", `${body(panel, i)}${refs}`);
   });
   lines.push(...tail);
   writeFileSync(join(dir, chapter.draft), lines.join("\n") + "\n");
@@ -465,7 +469,7 @@ test("check refuses a draft whose panel count differs from the plan", () => {
   const path = join(p.dir, chapter.draft);
   const gone = chapter.panels.at(-1);
   const src = readFileSync(path, "utf8");
-  writeFileSync(path, src.slice(0, src.lastIndexOf("\n## ", src.indexOf(`{#${gone.id}}`)) + 1));
+  writeFileSync(path, cutAtPanel(src, gone.id));
   const { status, rules } = checkFindings(p);
   assert.equal(status, 1);
   assert.ok(rules.includes("PANEL-count"), rules.join(", "));
@@ -501,7 +505,7 @@ test("a draft missing one panel gets one named failure, not two", () => {
   const path = join(p.dir, chapter.draft);
   const gone = chapter.panels.at(-1);
   const src = readFileSync(path, "utf8");
-  writeFileSync(path, src.slice(0, src.lastIndexOf("\n## ", src.indexOf(`{#${gone.id}}`)) + 1));
+  writeFileSync(path, cutAtPanel(src, gone.id));
   assert.deepEqual(checkFindings(p).rules, ["PANEL-count"]);
 });
 
@@ -525,37 +529,38 @@ function checkDraft(options) {
   writeDraft(readJson(p.out), p.dir, undefined, options);
   return { ...check(p), p };
 }
-const said = (text) => ({ body: (_, i) => (i === 0 ? text : "This part shows one step.") });
+const firstPanelSays = (text) => ({ body: (_, i) => (i === 0 ? text : "This part shows one step.") });
 
 test("check refuses an unregistered Technical Name, naming the term and the panel", () => {
-  const { status, report, p } = checkDraft(said("The **gate token** refuses a move."));
+  const { status, report, p } = checkDraft(firstPanelSays("The **gate token** refuses a move."));
   assert.equal(status, 1);
-  const first = readJson(p.out).chapters[0].panels[0].id;
-  assert.deepEqual(report.findings.map((f) => [f.rule, f.panel]), [["TERM-unregistered", first]]);
+  assert.deepEqual(report.findings.map((f) => [f.rule, f.panel]), [["TERM-1", firstPanelId(p)]]);
   assert.match(report.findings[0].msg, /gate token/);
 });
 
 test("check refuses a code identifier written as plain prose", () => {
-  const { status, report } = checkDraft(said("The admitWorkflowGraph() call refuses a bad file."));
+  const { status, report } = checkDraft(firstPanelSays("The admitWorkflowGraph() call refuses a bad file."));
   assert.equal(status, 1);
-  assert.deepEqual(report.findings.map((f) => f.rule), ["TERM-identifier"]);
+  assert.deepEqual(report.findings.map((f) => f.rule), ["TERM-1"]);
   assert.match(report.findings[0].msg, /admitWorkflowGraph\(\)/);
 });
 
 test("check passes registered names, aliases, ordinary words and code identifiers", () => {
-  const { status, report } = checkDraft(said(
+  const { status, report } = checkDraft(firstPanelSays(
     "The **workflow graph** is data. A WorkflowGraph file passes `admitWorkflowGraph()` before any job runs. " +
     "Each guard names one check in TypeScript."));
   assert.deepEqual(report.findings, []);
   assert.equal(status, 0);
 });
 
-test("check reports banned words and coinages with the linter's rule ids", () => {
-  const { status, report } = checkDraft(said("We delve into the honest ledger of each move."));
-  assert.equal(status, 1);
-  const rules = report.findings.map((f) => f.rule);
-  assert.ok(rules.includes("BAN-words"), rules.join(", "));
-  assert.ok(rules.includes("TERM-2"), rules.join(", "));
+test("check reports banned words and coinages with the linter's rule ids", async (t) => {
+  for (const [text, rule] of [["We delve into each move.", "BAN-words"], ["The loop keeps an honest ledger.", "TERM-2"]]) {
+    await t.test(rule, () => {
+      const { status, report } = checkDraft(firstPanelSays(text));
+      assert.equal(status, 1);
+      assert.deepEqual(report.findings.map((f) => f.rule), [rule]);
+    });
+  }
 });
 
 const statusTable = ["", "| Capability | Status |", "|---|---|", "| Checkpoint resume | implemented in lab 12 |", "| Live runs | planned |"];
@@ -567,15 +572,14 @@ test("status labels pass in one closing table and fail anywhere else", async (t)
     assert.equal(status, 0);
   });
   await t.test("a label in prose fails", () => {
-    const { status, report, p } = checkDraft({ ...said("Checkpoint resume is implemented in lab 12."), tail: statusTable });
+    const { status, report, p } = checkDraft({ ...firstPanelSays("Checkpoint resume is implemented in lab 12."), tail: statusTable });
     assert.equal(status, 1);
-    const first = readJson(p.out).chapters[0].panels[0].id;
-    assert.deepEqual(report.findings.map((f) => [f.rule, f.panel]), [["STATUS-label", first]]);
+    assert.deepEqual(report.findings.map((f) => [f.rule, f.panel]), [["PARA-6", firstPanelId(p)]]);
   });
   await t.test("a second table fails", () => {
-    const { report } = checkDraft({ ...said(statusTable.slice(1).join("\n")), tail: statusTable });
+    const { report } = checkDraft({ ...firstPanelSays(statusTable.slice(1).join("\n")), tail: statusTable });
     assert.ok(report.findings.length > 0);
-    assert.ok(report.findings.every((f) => f.rule === "STATUS-label"), report.findings.map((f) => f.rule).join(", "));
+    assert.ok(report.findings.every((f) => f.rule === "PARA-6"), report.findings.map((f) => f.rule).join(", "));
   });
 });
 
@@ -583,6 +587,31 @@ test("check never writes to the term registry", () => {
   const terms = join(REPO, "wiki", "terms");
   const snapshot = () => readdirSync(terms).map((f) => [f, readFileSync(join(terms, f), "utf8")]);
   const before = snapshot();
-  checkDraft(said("The **gate token** refuses a move."));
+  checkDraft(firstPanelSays("The **gate token** refuses a move."));
   assert.deepEqual(snapshot(), before);
+});
+
+test("the plan proposes panel titles that pass the term gate", () => {
+  // Node labels such as admitWorkflowGraph() would fail as bare headings.
+  const { status, report } = checkDraft({});
+  assert.deepEqual(report.findings, []);
+  assert.equal(status, 0);
+});
+
+test("the term gate reads code spans, plurals and code-shaped aliases correctly", async (t) => {
+  const cases = [
+    ["bold inside a code span is code", "Run `a **b** c` before a move.", []],
+    ["a registered term in the plural passes", "Two **guards** check each move.", []],
+    ["a code-shaped alias matches its exact spelling only", "The workflowGraph value is data.", ["TERM-1"]],
+  ];
+  for (const [name, text, rules] of cases) {
+    await t.test(name, () => {
+      assert.deepEqual(checkDraft(firstPanelSays(text)).report.findings.map((f) => f.rule), rules);
+    });
+  }
+});
+
+test("Hermes OS status labels are status labels too", () => {
+  const { report } = checkDraft(firstPanelSays("The design is scaffolded and the rest is an open decision."));
+  assert.deepEqual(report.findings.map((f) => f.rule), ["PARA-6"]);
 });

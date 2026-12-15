@@ -32,3 +32,18 @@ Parent: `.scratch/meta-lesson-summaries/spec.md`
   - 9 `STATUS-label`: labels in prose and in a per-lesson table;
   - no false positives.
 - **Not detected:** an ordinary-looking word used as jargon, with no bold and no code shape. That stays a judgement check, as TERM-2 is in the profile.
+
+**2026-12-15, review fixes.**
+- **Shared library.** The term gate (`termGate`), the label pattern (`STATUS_LABEL`) and `escapeRe` now live in `tools/lib/prose-lint.mjs`, as the library header requires. `lesson-lint` can adopt them later. The lint output for lessons and wiki is byte-identical.
+- **Rule ids follow the profile.** `TERM-1` covers a bold phrase that is not a term and a code-shaped word. `PARA-6` covers a status label outside the closing table.
+- **Plan titles pass the gate.** The plan puts code-shaped words in suggested panel titles in backticks, for example `` `admitWorkflowGraph()` ``. Drafts can use the titles as headings. The test helper does so again.
+- **Fixed gate errors:**
+  - bold inside a code span is treated as code;
+  - a registered term in the plural passes;
+  - a code-shaped alias matches only its exact spelling, so `workflowGraph` no longer passes because `WorkflowGraph` is an alias.
+- **Hermes OS labels.** accepted, scaffolded, proposed clarification, open decision and illustrative only now count as status labels, as Article III.9 lists them. TERM-3 gives each word one meaning, so any use counts as a label. That includes "the team prepared the data".
+- **Tests.** The banned-word and coinage tests now assert exactly one finding each. The fixture term notes carry the full `wiki/GLOSSARY.md` schema, and LangGraph.js is registered, as it is in the real wiki.
+- **Calibration after the fixes, on the LangGraph explainer:**
+  - 5 `TERM-1`;
+  - 12 `PARA-6`. Three of these are "the accepted move" (lines 71, 136 and 180), which uses "accepted" for a graph move rather than an ADR status. That is a TERM-3 collision in the course's own vocabulary.
+- **Not done:** the values in the closing table are not checked, so a value such as "done" passes.
