@@ -42,6 +42,8 @@ const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const readJson = (path) => JSON.parse(readFileSync(path, "utf8"));
 // Byte order, not localeCompare: a plan must sort the same on every machine.
 const byCode = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+/** A path with forward slashes, as links and manifests spell it on every platform. */
+const slashed = (path) => path.split("\\").join("/");
 const writeJson = (path, value) => writeFileSync(path, JSON.stringify(value, null, 2) + "\n");
 
 function fail(message, code = 2) {
@@ -347,7 +349,8 @@ function plan(args) {
     chaptersFor({ graph, slug: request.slug, topic: request.topic, phase, nodes: byPhase.get(phase), grouping, lessonKey, adrs, gate })
   );
 
-  const navigator = traversal(graph, chapters);
+  const { related, navigator } = traversal(graph, chapters);
+  for (const panel of chapters.flatMap((c) => c.panels)) panel.related = related.get(panel.id);
 
   const current = currentCommit(repo);
   if (graph.builtAtCommit !== current)
@@ -366,26 +369,30 @@ function plan(args) {
 }
 
 /**
- * Traversal over the planned nodes, from extracted edges only. Gives each
- * panel its related panels (those holding a node one extracted edge away), in
- * reading order, and returns the subgraph the hub's navigator draws.
+ * Traversal over the planned nodes, from extracted edges only. Returns each
+ * panel's related panels (those holding a node one extracted edge away), in
+ * reading order, and the subgraph the hub's navigator draws.
  */
 function traversal(graph, chapters) {
   const panels = chapters.flatMap((c) => c.panels);
   const panelOf = new Map(panels.flatMap((panel) => panel.nodes.map((id) => [id, panel.id])));
   const order = new Map(panels.map((panel, i) => [panel.id, i]));
+  const related = new Map();
   for (const panel of panels) {
-    const near = new Set(panel.nodes.flatMap((id) => [...graph.neighbours.get(id)].map((n) => panelOf.get(n))));
-    near.delete(panel.id);
-    near.delete(undefined);
-    panel.related = [...near].sort((a, b) => order.get(a) - order.get(b));
+    const linked = new Set(panel.nodes.flatMap((id) => [...graph.neighbours.get(id)].map((n) => panelOf.get(n))));
+    linked.delete(panel.id);
+    linked.delete(undefined);
+    related.set(panel.id, [...linked].sort((a, b) => order.get(a) - order.get(b)));
   }
   const edges = new Set();
   for (const id of panelOf.keys())
     for (const n of graph.neighbours.get(id)) if (panelOf.has(n)) edges.add(JSON.stringify([id, n].sort(byCode)));
   return {
+    related,
+    navigator: {
     nodes: [...panelOf.keys()].map((id) => ({ id, label: graph.nodes.get(id).label || id, source: graph.nodes.get(id).source_file })),
     edges: [...edges].sort(byCode).map((e) => JSON.parse(e)),
+    },
   };
 }
 
@@ -618,7 +625,7 @@ function hub(args) {
   const out = option(args, "--out");
   if (!planPath || !dir || !out) fail("usage: hub <plan.json> <chapter-dir> [--repo <dir>] --out <dir>");
   const planDoc = readJson(planPath);
-  const rel = (file) => relative(out, join(dir, file)).split("\\").join("/");
+  const rel = (file) => slashed(relative(out, join(dir, file)));
 
   // Check every chapter before writing anything: a broken summary must not look finished.
   const repo = option(args, "--repo", ROOT);
@@ -636,7 +643,7 @@ function hub(args) {
 
   // Reading order runs through every panel of every chapter; prev and next follow it.
   const reading = planDoc.chapters.flatMap((c) => c.panels.map((p) => p.id));
-  const near = (id, step) => reading[reading.indexOf(id) + step] ?? null;
+  const step = (id, by) => reading[reading.indexOf(id) + by] ?? null;
   const panelTerms = (text, id) => [...(text.terms.get(id) || [])].sort(byCode);
   const manifestChapters = chapters.map(({ chapter, html, receipt, text }) => ({
     id: chapter.id,
@@ -650,8 +657,8 @@ function hub(args) {
       nodes: p.nodes,
       sources: p.sources,
       terms: panelTerms(text, p.id),
-      prev: near(p.id, -1),
-      next: near(p.id, 1),
+      prev: step(p.id, -1),
+      next: step(p.id, 1),
       related: p.related || [],
     })),
   }));
@@ -695,8 +702,9 @@ function hub(args) {
     range: planDoc.scope.range,
   };
 
+  const conclusions = new Map(chapters.map(({ chapter, text }) => [chapter.id, text.conclusion]));
   mkdirSync(out, { recursive: true });
-  writeFileSync(join(out, "index.html"), hubPage(manifest, chapters, panelById, lessonLink(repo, out)));
+  writeFileSync(join(out, "index.html"), hubPage(manifest, conclusions, panelById, lessonLink(repo, out)));
   writeJson(join(out, "manifest.json"), manifest);
 }
 
@@ -706,7 +714,7 @@ function lessonLink(repo, out) {
   const files = existsSync(dir) ? readdirSync(dir) : [];
   return (lesson) => {
     const file = lesson && files.find((f) => f.startsWith(`${lesson}-`) && f.endsWith(".html"));
-    return file ? relative(out, join(dir, file)).split("\\").join("/") : null;
+    return file ? slashed(relative(out, join(dir, file))) : null;
   };
 }
 
@@ -748,17 +756,16 @@ function navigatorSvg({ nodes, edges }) {
  * Every list entry sits on one line with an id, so each panel, node and term
  * can be linked and traversed. Offline: no script, no external resource.
  */
-function hubPage(manifest, chapters, panelById, lessonHref) {
-  const panelLink = (id, cls) => {
-    const p = panelById.get(id);
-    return `<a class="${cls}" href="#panel-${escapeHtml(id)}">${inlineHtml(p.title)}</a>`;
-  };
-  const entry = (c, i) => {
+function hubPage(manifest, conclusions, panelById, lessonHref) {
+  // Two kinds of panel link: to the panel's text in its chapter page, and to its entry in this page's panel index.
+  const toChapter = (id, cls) => `<a class="${cls}" href="${escapeHtml(panelById.get(id).href)}">${inlineHtml(panelById.get(id).title)}</a>`;
+  const toEntry = (id, cls, text = inlineHtml(panelById.get(id).title)) => `<a class="${cls}" href="#panel-${escapeHtml(id)}">${text}</a>`;
+  const entry = (c) => {
     const items = c.panels
       .map((p) => `<li><a href="${escapeHtml(c.file)}#${escapeHtml(p.id)}">${inlineHtml(p.title)}</a></li>`)
       .join("\n        ");
     return `<li><a href="${escapeHtml(c.file)}">${inlineHtml(c.title)}</a>
-      <p>${escapeHtml(chapters[i].text.conclusion)}</p>
+      <p>${escapeHtml(conclusions.get(c.id))}</p>
       <ol>
         ${items}
       </ol></li>`;
@@ -768,29 +775,29 @@ function hubPage(manifest, chapters, panelById, lessonHref) {
     .map((phase) => `<section class="phase" id="phase-${phase}">
     <h3 class="phase-marker">Phase ${phase}</h3>
     <ol>
-    ${manifest.chapters.map((c, i) => (c.phase === phase ? entry(c, i) : "")).filter(Boolean).join("\n    ")}
+    ${manifest.chapters.filter((c) => c.phase === phase).map(entry).join("\n    ")}
     </ol>
   </section>`)
     .join("\n  ");
 
   const labelOf = new Map(manifest.navigator.nodes.map((n) => [n.id, n.label]));
   const panelItems = [...panelById.values()].map((p) => {
-    const parts = [`<a class="chapter" href="${escapeHtml(p.href)}">${inlineHtml(p.title)}</a>`];
+    const parts = [toChapter(p.id, "chapter")];
     parts.push(`Covers: ${p.nodes.map((n) => `<a class="node" href="#node-${escapeHtml(n)}">${escapeHtml(labelOf.get(n) || n)}</a>`).join(", ")}`);
-    if (p.related.length) parts.push(`Related: ${p.related.map((id) => panelLink(id, "related")).join(", ")}`);
-    const steps = [p.prev && `<a class="prev" href="#panel-${escapeHtml(p.prev)}">Previous</a>`, p.next && `<a class="next" href="#panel-${escapeHtml(p.next)}">Next</a>`];
+    if (p.related.length) parts.push(`Related: ${p.related.map((id) => toEntry(id, "related")).join(", ")}`);
+    const steps = [p.prev && toEntry(p.prev, "prev", "Previous"), p.next && toEntry(p.next, "next", "Next")];
     parts.push(steps.filter(Boolean).join(" "));
     return `<li id="panel-${escapeHtml(p.id)}">${parts.join(" · ")}</li>`;
   });
 
   const nodeItems = manifest.navigator.nodes.map((n) =>
-    `<li id="node-${escapeHtml(n.id)}"><strong>${escapeHtml(n.label)}</strong> <code>${escapeHtml(n.source)}</code>: ${n.panels.map((id) => panelLink(id, "panel")).join(", ")}</li>`);
+    `<li id="node-${escapeHtml(n.id)}"><strong>${escapeHtml(n.label)}</strong> <code>${escapeHtml(n.source)}</code>: ${n.panels.map((id) => toChapter(id, "panel")).join(", ")}</li>`);
 
   const termItems = manifest.glossary.map((g) => {
     const href = lessonHref(g.lesson);
     const lesson = href ? `<a class="lesson" href="${escapeHtml(href)}">lesson ${escapeHtml(g.lesson)}</a>` : `lesson ${escapeHtml(g.lesson)}`;
-    const uses = g.panels.map((id) => `<a class="panel" href="${escapeHtml(panelById.get(id).href)}">${inlineHtml(panelById.get(id).title)}</a>`);
-    return `<li id="term-${escapeHtml(g.slug)}"><dfn>${escapeHtml(g.term)}</dfn>: ${escapeHtml(g.definition)} Introduced in ${lesson}.${uses.length ? ` Used in: ${uses.join(", ")}.` : ""}</li>`;
+    const uses = g.panels.map((id) => toChapter(id, "panel"));
+    return `<li id="term-${escapeHtml(g.slug)}"><dfn>${escapeHtml(g.term)}</dfn>: ${inlineHtml(g.definition)} Introduced in ${lesson}.${uses.length ? ` Used in: ${uses.join(", ")}.` : ""}</li>`;
   });
 
   return `<!DOCTYPE html>
@@ -819,7 +826,7 @@ function hubPage(manifest, chapters, panelById, lessonHref) {
 <body>
 <header>
   <h1>${escapeHtml(manifest.topic)}</h1>
-  ${chapters.map((c) => `<p class="conclusion">${escapeHtml(c.text.conclusion)}</p>`).join("\n  ")}
+  ${[...conclusions.values()].map((text) => `<p class="conclusion">${escapeHtml(text)}</p>`).join("\n  ")}
 </header>
 <nav aria-label="Contents">
   <h2>Contents</h2>
@@ -874,7 +881,7 @@ function stale(args) {
   const manifests = existsSync(summariesDir)
     ? readdirSync(summariesDir).sort(byCode).map((d) => join(summariesDir, d, "manifest.json")).filter((m) => existsSync(m))
     : [];
-  const shown = (path) => relative(ROOT, path).split("\\").join("/");
+  const shown = (path) => slashed(relative(ROOT, path));
   const found = [];
   const findings = [];
   if (manifests.length) {

@@ -24,3 +24,14 @@ Parent: `.scratch/meta-lesson-summaries/spec.md`
 - The manifest records `terms`, `prev`, `next`, `related` per panel, `definition` per glossary entry, and `navigator`. Spec manifest shape amended.
 - Fixture registry gains `fake.md`, a term no draft uses.
 - Tests: 7 new hub/plan tests; full suite 95/95. Mutation checks: related from all panels, and terms ignoring headings, each fail their tests. Lesson and wiki lint output byte-identical before and after the library change.
+
+## Review (2026-12-16)
+
+Fixed:
+- Glossary definition is the term note's first sentence (first-use definition), not its first paragraph; Markdown links reduced; code spans render as `<code>`. 13 of 112 real term notes have a first sentence over 20 words: registry debt, not fixed here.
+- Navigator node entries link straight to the panel text in its chapter page, as glossary entries do; prev/next/related stay on the hub's panel index.
+- `traversal()` returns related panels instead of mutating the plan's panels; one helper each for chapter and hub-entry panel links; one `slashed` path helper; conclusions keyed by chapter id.
+
+Open, for the user:
+- Spec "Chapters link back to the hub and to their previous and next panels": chapter pages are Archify output pinned by their finalize receipts, so the hub cannot add links to them. Traversal lives in the hub only. Options: require each draft panel to link to its hub entry, enforced by `check`; or amend the spec.
+- Spec "The hub's own prose is bound by the style profile and checked like the chapters": the hub's fixed labels and copied definitions are not linted yet.

@@ -15,4 +15,4 @@ tags:
 
 # Workflow graph
 
-The loop's states and allowed moves, written as data and admitted by a parse.
+The loop's states and allowed moves, written as data and admitted by `admitWorkflowGraph()`.

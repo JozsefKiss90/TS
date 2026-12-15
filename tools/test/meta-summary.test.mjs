@@ -808,7 +808,8 @@ test("the navigator shows every planned node and links it to each panel that cov
   const svg = page.slice(page.indexOf("<svg"), page.indexOf("</svg>"));
   for (const node of allNodes(doc)) {
     assert.ok(svg.includes(`href="#node-${node}"`), `the drawing links ${node}`);
-    const covering = panels.filter((panel) => panel.nodes.includes(node)).map((panel) => `#panel-${panel.id}`);
+    // A node's entry links straight to the text of each panel covering it.
+    const covering = panels.filter((panel) => panel.nodes.includes(node)).map((panel) => panel.href);
     assert.deepEqual(linksOf(lineWithId(page, `node-${node}`), "panel"), covering);
   }
   for (const panel of panels) {
@@ -856,10 +857,11 @@ test("the manifest records the glossary, node and traversal links the hub shows"
   assert.deepEqual(manifest.glossary.map((g) => g.slug), ["guard", "langgraph-js", "port", "workflow-graph"]);
   for (const entry of manifest.glossary) {
     assert.deepEqual(linksOf(lineWithId(page, `term-${entry.slug}`), "panel"), entry.panels.map((id) => hrefOf.get(id)));
-    assert.ok(lineWithId(page, `term-${entry.slug}`).includes(entry.definition), `${entry.slug} definition`);
+    const shown = entry.definition.replace(/`([^`]+)`/g, "<code>$1</code>");
+    assert.ok(lineWithId(page, `term-${entry.slug}`).includes(shown), `${entry.slug} definition`);
   }
   for (const node of manifest.navigator.nodes)
-    assert.deepEqual(linksOf(lineWithId(page, `node-${node.id}`), "panel"), node.panels.map((id) => `#panel-${id}`));
+    assert.deepEqual(linksOf(lineWithId(page, `node-${node.id}`), "panel"), node.panels.map((id) => hrefOf.get(id)));
   for (const panel of manifest.chapters.flatMap((c) => c.panels)) {
     const line = lineWithId(page, `panel-${panel.id}`);
     assert.deepEqual(linksOf(line, "prev"), panel.prev ? [`#panel-${panel.prev}`] : []);
@@ -870,7 +872,15 @@ test("the manifest records the glossary, node and traversal links the hub shows"
   // The navigator draws extracted edges only: the inferred walkTrace()-runGraph() edge is absent.
   const pair = ["lab12_interpreter_rungraph", "lab12_walker_walktrace"].join();
   assert.ok(!manifest.navigator.edges.some((e) => [...e].sort().join() === pair));
+  // The fixture's four extracted edges among the five planned nodes: three into admitWorkflowGraph(), plus runGraph()'s.
   assert.equal(manifest.navigator.edges.length, 4);
+});
+
+test("a glossary definition is the note's first sentence, with code spans shown as code", () => {
+  const { page, manifest } = explorableHub(termBodies);
+  // The fixture note has two sentences; only the first is the definition.
+  assert.equal(manifest.glossary.find((g) => g.slug === "langgraph-js").definition, "A library that runs a graph of steps.");
+  assert.match(lineWithId(page, "term-workflow-graph"), /admitted by <code>admitWorkflowGraph\(\)<\/code>\./);
 });
 
 test("the hub opens offline and has light and dark themes", () => {

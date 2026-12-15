@@ -408,16 +408,19 @@ export const STATUS_LABEL =
 // ---------------------------------------------------------------- registry
 
 /**
- * A term note's definition: the first paragraph after its heading, with wiki
- * links reduced to their shown text and bold marks dropped.
+ * A term note's first-use definition: the first sentence after its heading,
+ * with wiki and Markdown links reduced to their shown text and bold marks
+ * dropped. Code spans stay, so a renderer can show them as code.
  */
-function firstParagraph(body) {
+function definitionOf(body) {
   const para = body.split(/\r?\n\s*\r?\n/).map((p) => p.trim()).find((p) => p && !p.startsWith("#")) || "";
-  return para
+  const text = para
     .replace(/\[\[[^\]|]*\|([^\]]*)\]\]/g, "$1")
     .replace(/\[\[([^\]]*)\]\]/g, "$1")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/\*\*/g, "")
     .replace(/\s+/g, " ");
+  return (/^.*?[.!?](?=\s|$)/.exec(text) || [text])[0];
 }
 
 export function loadTermRegistry(root) {
@@ -441,7 +444,7 @@ export function loadTermRegistry(root) {
       term: term.trim(),
       aliases,
       lesson: (get("lesson") || "").trim(),
-      definition: firstParagraph(src.slice(fm[0].length)),
+      definition: definitionOf(src.slice(fm[0].length)),
     });
   }
   return terms;
