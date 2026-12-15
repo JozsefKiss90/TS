@@ -30,14 +30,17 @@ const git = (dir, ...args) =>
   spawnSync("git", ["-C", dir, "-c", "user.name=t", "-c", "user.email=t@example.invalid",
     "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null", ...args], { encoding: "utf8" }).stdout;
 
-// A small repository holding every fixture source at 20 lines, plus one ADR,
+// A small repository holding every fixture source at 20 lines, plus one ADR
+// that lesson 0018 cites in its text,
 // so the tool can find ADR files and read line ranges at a real revision.
 const REPO = (() => {
   const dir = scratch();
   const files = [...new Set(readJson(GRAPH).nodes.map((n) => n.source_file)), ADR];
   for (const f of files) {
     mkdirSync(dirname(join(dir, f)), { recursive: true });
-    writeFileSync(join(dir, f), Array.from({ length: 20 }, (_, i) => `line ${i + 1}`).join("\n") + "\n");
+    const body = Array.from({ length: 20 }, (_, i) => `line ${i + 1}`);
+    if (f.startsWith("lessons/0018-")) body[4] = `See <a href="../${ADR}">ADR 0001</a>.`;
+    writeFileSync(join(dir, f), body.join("\n") + "\n");
   }
   git(dir, "init", "-q");
   git(dir, "add", ".");
@@ -114,11 +117,17 @@ test("plan records the graph's commit, hash and the queries used", () => {
 });
 
 test("a vocabulary token seed resolves through node labels", () => {
-  const p = plan("request-walker-token.json");
-  assert.equal(p.status, 0, p.stderr);
-  const nodes = allNodes(readJson(p.out));
+  // "admitWorkflowGraph" matches the label "admitWorkflowGraph()", so it plans the same nodes as the exact id.
+  const token = plan({ ...readJson(join(FIX, "request-admission.json")), seeds: ["admitWorkflowGraph"] });
+  assert.equal(token.status, 0, token.stderr);
+  assert.deepEqual(allNodes(readJson(token.out)), allNodes(readJson(plan("request-admission.json").out)));
+});
+
+test("plan refuses a topic with fewer in-scope nodes than the 5-panel minimum", () => {
   // walkTrace() and its one extracted neighbour; its inferred edge to runGraph() adds nothing.
-  assert.deepEqual(nodes, ["lab12_walker_walktrace", "lab12_workflow_graph_admitworkflowgraph"]);
+  const r = plan("request-walker-token.json");
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /PANELS-range: .*2 in-scope node/);
 });
 
 // Write a chapter draft the way the skill will: one panel per plan panel,
@@ -299,13 +308,14 @@ test("hub refuses a draft edited after finalize, or one that fails check", async
 const admission = { slug: "graph-admission", topic: "How a workflow graph is admitted", panels: 5 };
 
 test("plan leaves out phases not requested, and gives each requested phase its own chapters", () => {
-  const only3 = plan({ ...admission, seeds: ["lab12_interpreter_rungraph"], phases: [3] });
+  const only3 = plan({ ...admission, seeds: ["lab12_interpreter_rungraph", "admitWorkflowGraph"], phases: [3] });
   assert.equal(only3.status, 0, only3.stderr);
   // EvidencePort is a Phase 2 neighbour of runGraph().
-  assert.deepEqual(allNodes(readJson(only3.out)),
-    ["lab12_interpreter_rungraph", "lab12_workflow_graph_admitworkflowgraph", "lessons_0018_lesson"]);
+  assert.deepEqual(allNodes(readJson(only3.out)), [
+    "lab12_interpreter_rungraph", "lab12_readme_adr_0001", "lab12_walker_walktrace",
+    "lab12_workflow_graph_admitworkflowgraph", "lessons_0017_lesson", "lessons_0018_lesson"]);
 
-  const both = plan({ ...admission, seeds: ["lab12_interpreter_rungraph"], phases: [3, 2] });
+  const both = plan({ ...admission, seeds: ["lab12_interpreter_rungraph", "admitWorkflowGraph"], phases: [3, 2] });
   assert.equal(both.status, 0, both.stderr);
   const doc = readJson(both.out);
   assert.deepEqual(doc.chapters.map((c) => c.phase), [2, 3]);
@@ -323,11 +333,11 @@ test("plan refuses seeds that resolve only to unshipped or out-of-scope nodes", 
 });
 
 test("a lesson range keeps only nodes from lessons inside it and their labs", () => {
-  const p = plan({ ...admission, seeds: ["lab12_interpreter_rungraph"], phases: [2, 3], lessons: ["0017", "0018"] });
+  const p = plan({ ...admission, seeds: ["lab12_interpreter_rungraph", "admitWorkflowGraph"], phases: [2, 3], lessons: ["0017", "0018"] });
   assert.equal(p.status, 0, p.stderr);
   const doc = readJson(p.out);
-  assert.deepEqual(allNodes(doc),
-    ["lab12_interpreter_rungraph", "lab12_workflow_graph_admitworkflowgraph", "lessons_0018_lesson"]);
+  assert.ok(!allNodes(doc).includes("lab11_evidence_port"));
+  assert.equal(allNodes(doc).length, 6);
   assert.deepEqual(Object.keys(doc.scope.lessons), ["0017", "0018"]);
 });
 
@@ -407,7 +417,7 @@ function checkFindings(p) {
 }
 
 test("check refuses a chapter that cites a source from another phase", () => {
-  const p = plan({ ...admission, seeds: ["lab12_interpreter_rungraph"], phases: [2, 3] });
+  const p = plan({ ...admission, seeds: ["lab12_interpreter_rungraph", "admitWorkflowGraph"], phases: [2, 3] });
   const doc = readJson(p.out);
   const chapter = doc.chapters.find((c) => c.phase === 3);
   const other = "lessons/0016-evidence-enters-the-loop.html";
@@ -450,7 +460,7 @@ test("check refuses a draft whose panel count differs from the plan", () => {
 });
 
 test("hub shows a marker where the summary crosses into the next phase", () => {
-  const p = plan({ ...admission, seeds: ["lab12_interpreter_rungraph"], phases: [2, 3] });
+  const p = plan({ ...admission, seeds: ["lab12_interpreter_rungraph", "admitWorkflowGraph"], phases: [2, 3] });
   const doc = readJson(p.out);
   for (const chapter of doc.chapters) {
     writeDraft(doc, p.dir, undefined, { chapter });
@@ -464,4 +474,21 @@ test("hub shows a marker where the summary crosses into the next phase", () => {
   const manifest = readJson(join(h.out, "manifest.json"));
   assert.deepEqual(manifest.chapters.map((c) => c.phase), [2, 3]);
   assert.deepEqual(manifest.lessonsCovered, ["0016", "0017", "0018"]);
+});
+
+test("an ADR that an in-scope lesson cites in its text is an allowed source of that lesson's panel", () => {
+  const p = plan({ ...admission, seeds: ["lab12_interpreter_rungraph", "admitWorkflowGraph"], phases: [3] });
+  assert.equal(p.status, 0, p.stderr);
+  const panel = readJson(p.out).chapters.flatMap((c) => c.panels).find((x) => x.nodes.includes("lessons_0018_lesson"));
+  assert.ok(panel.sources.includes(ADR), panel.sources.join(", "));
+});
+
+test("a draft missing one panel gets one named failure, not two", () => {
+  const p = plan("request-admission.json");
+  const chapter = writeDraft(readJson(p.out), p.dir);
+  const path = join(p.dir, chapter.draft);
+  const gone = chapter.panels.at(-1);
+  const src = readFileSync(path, "utf8");
+  writeFileSync(path, src.slice(0, src.indexOf(`## ${gone.title} {#${gone.id}}`)));
+  assert.deepEqual(checkFindings(p).rules, ["PANEL-count"]);
 });

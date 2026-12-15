@@ -14,7 +14,7 @@ Parent: `.scratch/meta-lesson-summaries/spec.md`
 - [x] A panel count outside 5–30, or too small to give each chapter a panel, is refused with a named error
 - [x] Seeds that resolve to no in-scope node are refused with a named error
 - [x] The same request and graph hash produce a byte-identical plan
-- [x] Panel ids survive a graph change that does not touch the panel's nodes
+- [ ] Panel ids survive a graph change that does not touch the panel's nodes (partial: see the review comment)
 - [x] The tool warns when the graph's built-at commit differs from the current commit
 - [x] `check` refuses a chapter citing sources from two phases
 - [x] `check` refuses a source line range that does not exist at the pinned revision
@@ -30,9 +30,16 @@ Parent: `.scratch/meta-lesson-summaries/spec.md`
 
 **2026-12-15, implementation.**
 - **Scope** comes from the roadmap. A lesson is in scope when it is ✅, in a requested phase, and inside the optional range. A lab is in scope when such a lesson lists it. The lab belongs to the phase of the earliest shipped lesson that lists it, so no source belongs to two phases. An ADR is in scope when an in-scope node's label names it and `docs/adr/NNNN-*.md` exists. The plan records `scope: { lessons, labs }` with each phase.
-- **Grouping.** Panels are shared across phases, then across graph communities inside a phase, by the D'Hondt method. A community with several panels is cut in source-file order. A change inside one community leaves other communities' panel ids unchanged. A change inside a community can move that community's own panel boundaries.
+- **Grouping.** Panels are shared across phases, then across graph communities inside a phase, by the D'Hondt method. A community with several panels is cut in source-file order. A community keeps its panel ids while its own nodes and its share of the panels are unchanged.
 - **Diagrams.** A panel needs a diagram when two of its nodes share an extracted edge. A phase's chapter splits after four such panels (`<slug>-phase-N`, then `-2`, `-3`).
-- **Panel count.** The planner makes at most one panel per selected node, so a small topic can get fewer panels than requested. Nothing refuses that yet.
+- **Panel count.** The planner makes at most one panel per selected node, so a small topic can get fewer panels than requested.
 - **Check rules added:** `SCOPE-phase`, `SOURCE-lines`, `SOURCE-revision` and `PANEL-count`. Line ranges are read with `git show <rev>:<path>` in `--repo`.
 - **Hub:** one contents section per phase with a `phase-marker` heading. `lessonsCovered` is every in-scope shipped lesson, so the staleness mode in ticket 06 sees lessons reached only through labs.
 - **Real graph:** a Phase 3 `admitWorkflowGraph` plan no longer reaches lab 07. Lab test files stay in scope, because they are part of the lab.
+
+**2026-12-15, review fixes.**
+- **Below five panels.** A plan whose seeds reach fewer than 5 in-scope nodes is refused with `PANELS-range`. The old token-seed fixture (2 nodes) now tests that refusal.
+- **ADRs cited in text.** A panel may cite an ADR that one of its source files names in its text, as well as one a node's label names.
+- **One fault, one finding.** A wrong heading count gives `PANEL-count` alone, naming the missing and unknown ids. `PANEL-missing` and `PANEL-unknown` remain for a right count with a wrong id.
+- **Standards:** one `git` helper, one `linksInto` helper, and the header names the `git` requirement. The roadmap parser stays local. `tools/build-wiki-index.mjs` parses the same headings with another regex. Sharing it is a separate refactor.
+- **Open: panel-id stability.** The review showed the criterion is only partly met. With a fixed panel count, adding nodes to community B can take a panel from community A, and A's panels then get new ids. More communities than panels, and a split at four diagrams, can also renumber untouched panels. The test passes because its case moves no panel between communities. Meeting the criterion in full needs a decision. Either panels get a size, not a count, or the guarantee is restated as "ids survive while the panel's community and its share of panels are unchanged".

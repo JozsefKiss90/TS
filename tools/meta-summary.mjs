@@ -21,7 +21,8 @@
 // in-scope node names. A lab belongs to the phase of the earliest shipped
 // lesson that lists it, so no source belongs to two phases.
 //
-// The tool reads the graph and never writes it. No dependencies. Node 18+.
+// The tool reads the graph and never writes it. No dependencies beyond Node 18+
+// and a `git` binary, which reads HEAD and pinned line ranges in --repo.
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
@@ -142,19 +143,35 @@ function phaseOfSource(scope, path) {
   return lab ? scope.labs[lab] : undefined;
 }
 
-/** `docs/adr/NNNN-*.md` for each ADR a label names, when the file exists in the repo. */
+/**
+ * The ADRs a node cites, as `docs/adr/NNNN-*.md` paths that exist in the repo:
+ * those its label names (Graphify's docref nodes) and those its source file
+ * names in its text (a lesson linking an ADR).
+ */
 function adrFinder(repo) {
   const dir = join(repo, "docs", "adr");
   const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".md")).sort(byCode) : [];
-  return (label) =>
-    [...String(label).matchAll(/\bADR[\s-]?(\d{4})\b/gi)]
+  const named = (text) =>
+    [...String(text).matchAll(/\bADR[\s-]?(\d{4})\b/gi)]
       .map((m) => files.find((f) => f.startsWith(`${m[1]}-`)))
       .filter(Boolean)
       .map((f) => `docs/adr/${f}`);
+  const inFile = new Map();
+  const fromFile = (path) => {
+    if (!inFile.has(path)) {
+      const full = join(repo, path);
+      inFile.set(path, files.length && existsSync(full) ? named(readFileSync(full, "utf8")) : []);
+    }
+    return inFile.get(path);
+  };
+  return (node) => [...named(node.label), ...fromFile(node.source_file)];
 }
 
+/** Run git in `repo`; returns { status, stdout }. */
+const git = (repo, ...args) => spawnSync("git", ["-C", repo, ...args], { encoding: "utf8", maxBuffer: 1 << 26 });
+
 function currentCommit(repo) {
-  const r = spawnSync("git", ["-C", repo, "rev-parse", "HEAD"], { encoding: "utf8" });
+  const r = git(repo, "rev-parse", "HEAD");
   return r.status === 0 ? r.stdout.trim() : "";
 }
 
@@ -203,11 +220,16 @@ function apportion(sizes, total) {
 
 const bySourceThenId = (a, b) => byCode(a.source_file, b.source_file) || byCode(a.id, b.id);
 
+/** How many of `ids` the node shares an extracted edge with. */
+const linksInto = (graph, node, ids) => [...graph.neighbours.get(node.id)].filter((x) => ids.has(x)).length;
+
 /**
- * Cut one phase's nodes into `count` groups. Graph communities come first, so
- * a change inside one community leaves the other communities' panels as they
- * were. Surplus communities merge into the one they share most edges with;
- * a community with several seats is cut into runs of source file order.
+ * Cut one phase's nodes into `count` groups. Graph communities come first:
+ * a community keeps its panels, and their ids, while its own nodes and its
+ * share of the seats are unchanged. A change elsewhere can still move a seat
+ * between communities, because the panel count is fixed. Surplus communities
+ * merge into the one they share most edges with; a community with several
+ * seats is cut into runs of source file order.
  */
 function groupsFor(graph, nodes, count) {
   const byCommunity = new Map();
@@ -221,7 +243,7 @@ function groupsFor(graph, nodes, count) {
     let small = 0;
     groups.forEach((g, i) => { if (g.length <= groups[small].length) small = i; });
     const ids = new Set(groups[small].map((n) => n.id));
-    const edges = (g) => g.reduce((k, n) => k + [...graph.neighbours.get(n.id)].filter((x) => ids.has(x)).length, 0);
+    const edges = (g) => g.reduce((k, n) => k + linksInto(graph, n, ids), 0);
     let into = -1;
     groups.forEach((g, i) => {
       if (i === small) return;
@@ -240,7 +262,7 @@ function groupsFor(graph, nodes, count) {
 /** True when two of the group's nodes share an extracted edge: structure worth a diagram. */
 const hasStructure = (graph, group) => {
   const ids = new Set(group.map((n) => n.id));
-  return group.some((n) => [...graph.neighbours.get(n.id)].some((x) => ids.has(x)));
+  return group.some((n) => linksInto(graph, n, ids) > 0);
 };
 
 /**
@@ -251,13 +273,13 @@ function chaptersFor({ graph, slug, topic, phase, nodes, count, lessonKey, adrs 
   const panels = groupsFor(graph, nodes, count)
     .map((group) => {
       const ids = group.map((n) => n.id).sort(byCode);
-      const degree = (n) => [...graph.neighbours.get(n.id)].filter((x) => ids.includes(x)).length;
-      const lead = [...group].sort((a, b) => degree(b) - degree(a) || byCode(a.id, b.id))[0];
+      const inside = new Set(ids);
+      const lead = [...group].sort((a, b) => linksInto(graph, b, inside) - linksInto(graph, a, inside) || byCode(a.id, b.id))[0];
       return {
         key: group.map((n) => lessonKey(n.source_file)).sort(byCode)[0],
         ids,
         title: lead.label,
-        sources: [...new Set(group.flatMap((n) => [n.source_file, ...adrs(n.label)]))].sort(byCode),
+        sources: [...new Set(group.flatMap((n) => [n.source_file, ...adrs(n)]))].sort(byCode),
         diagram: hasStructure(graph, group),
       };
     })
@@ -306,6 +328,8 @@ function plan(args) {
   const selected = new Set(seeds);
   for (const id of seeds) for (const n of graph.neighbours.get(id)) if (phaseOf(n) !== undefined) selected.add(n);
 
+  if (selected.size < PANELS_MIN)
+    fail(`PANELS-range: the seeds reach only ${selected.size} in-scope node(s); a summary needs at least ${PANELS_MIN} panels`, 1);
   const byPhase = new Map();
   for (const id of [...selected].sort(byCode)) {
     const phase = phaseOf(id);
@@ -408,13 +432,17 @@ function checkChapter(chapter, draft, scope) {
   const { sources, cited, headings } = draft;
 
   // Every plan panel has its heading, and no heading is outside the plan,
-  // because the hub links each panel by its id.
-  for (const p of chapter.panels)
-    if (!headings.has(p.id)) add("PANEL-missing", p.id, 0, `no heading anchored {#${p.id}} for plan panel "${p.title}"`);
-  for (const [id, h] of headings)
-    if (!allowed.has(id)) add("PANEL-unknown", id, h.line, `heading {#${id}} is not a panel in the plan`);
-  if (headings.size !== chapter.panels.length)
-    add("PANEL-count", null, 0, `draft has ${headings.size} panel heading(s); the plan has ${chapter.panels.length}`);
+  // because the hub links each panel by its id. A wrong count is one fault,
+  // reported once; a right count with a wrong id names the id.
+  const missing = chapter.panels.filter((p) => !headings.has(p.id));
+  const unknown = [...headings].filter(([id]) => !allowed.has(id));
+  if (headings.size !== chapter.panels.length) {
+    const ids = [...missing.map((p) => `missing {#${p.id}}`), ...unknown.map(([id]) => `unknown {#${id}}`)];
+    add("PANEL-count", null, 0, `draft has ${headings.size} panel heading(s); the plan has ${chapter.panels.length} (${ids.join(", ")})`);
+  } else {
+    for (const p of missing) add("PANEL-missing", p.id, 0, `no heading anchored {#${p.id}} for plan panel "${p.title}"`);
+    for (const [id, h] of unknown) add("PANEL-unknown", id, h.line, `heading {#${id}} is not a panel in the plan`);
+  }
 
   // Every declared source must be one the plan allows somewhere in the chapter,
   // and a source from another phase is named as such.
@@ -444,13 +472,13 @@ function checkLines(chapter, draft, repo) {
   const ranged = [...draft.sources].filter(([, s]) => s.path && s.lines);
   if (!ranged.length) return [];
   const rev = draft.revision;
-  const resolves = rev && spawnSync("git", ["-C", repo, "cat-file", "-e", `${rev}^{commit}`]).status === 0;
+  const resolves = rev && git(repo, "cat-file", "-e", `${rev}^{commit}`).status === 0;
   if (!resolves)
     return [finding("SOURCE-revision", chapter.id, null, 0, `repo_revision "${rev}" is not a commit in ${repo}`)];
   const findings = [];
   for (const [id, s] of ranged) {
     const m = /^(\d+)(?::(\d+))?$/.exec(s.lines);
-    const shown = spawnSync("git", ["-C", repo, "show", `${rev}:${s.path}`], { encoding: "utf8", maxBuffer: 1 << 26 });
+    const shown = git(repo, "show", `${rev}:${s.path}`);
     const count = shown.status === 0 ? shown.stdout.replace(/\n$/, "").split("\n").length : 0;
     const [start, end] = m ? [Number(m[1]), Number(m[2] ?? m[1])] : [0, 0];
     if (shown.status !== 0)
