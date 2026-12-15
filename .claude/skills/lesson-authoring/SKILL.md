@@ -50,6 +50,8 @@ profile. The active output style summarises them; the profile is authoritative w
 - At least one Mermaid diagram, using the vendored `assets/vendor/mermaid.min.js`.
 - A lab exercise in `hermes-sdk-lab/` where the lesson is hands-on.
 - Bookkeeping: `ROADMAP.md` status, `wiki/course/course-module-graph.md`, and a dated `NOTES.md` update.
+  After the status flips, run `node tools/meta-summary.mjs stale` and list any stale summaries in that
+  update. It only lists; rebuild a summary only when the user asks.
 
 ## Step 5 — Check it
 

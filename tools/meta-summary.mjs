@@ -4,9 +4,11 @@
 //   node tools/meta-summary.mjs plan  <request.json> [--graph <g.json>] [--roadmap <r.md>] [--repo <dir>] --out <plan.json>
 //   node tools/meta-summary.mjs check <plan.json> <chapter-dir> [--repo <dir>] [--json]
 //   node tools/meta-summary.mjs hub   <plan.json> <chapter-dir> [--repo <dir>] --out <dir>
+//   node tools/meta-summary.mjs stale [--summaries <dir>] [--roadmap <r.md>] [--graph <g.json>] [--json]
 //
 // --graph, --roadmap and --repo default to this repository's graphify-out/graph.json,
 // ROADMAP.md and root. --repo is where ADR files, line ranges and HEAD are read.
+// --summaries defaults to summaries/ at the repository root, one folder per slug.
 //
 // A summary collects what shipped lessons teach about one topic. The Graphify
 // graph supplies its structure, and Archify renders each chapter. This tool
@@ -129,7 +131,8 @@ function scopeOf(roadmap, request) {
     }
   }
   const sortedLabs = Object.fromEntries(Object.entries(labs).sort(([a], [b]) => byCode(a, b)));
-  return { scope: { lessons, labs: sortedLabs }, firstLesson };
+  // The range is kept so the staleness mode ignores lessons the request left out.
+  return { scope: { lessons, labs: sortedLabs, range: from ? [from, to] : null }, firstLesson };
 }
 
 const lessonOf = (path) => (/^lessons\/(\d{4}[a-z]?)-/.exec(path) || [])[1];
@@ -616,6 +619,7 @@ function hub(args) {
     glossary: [],
     // Every shipped lesson in scope, cited or not: the staleness mode compares this list with the roadmap.
     lessonsCovered: Object.keys(planDoc.scope.lessons).sort(byCode),
+    range: planDoc.scope.range,
   };
 
   const entry = (c, i) => {
@@ -666,9 +670,60 @@ function hub(args) {
   writeJson(join(out, "manifest.json"), manifest);
 }
 
+// ---------------------------------------------------------------- stale
+
+/**
+ * List summaries the course has moved past, and never rebuild or write
+ * anything. A summary is stale when one of its phases has a shipped lesson
+ * inside its range that `lessonsCovered` lacks, or when the graph was rebuilt
+ * at another commit than the one the summary was planned from.
+ */
+function stale(args) {
+  const root = option(args, "--summaries", resolve(ROOT, "summaries"));
+  const roadmap = loadRoadmap(option(args, "--roadmap", resolve(ROOT, "ROADMAP.md")));
+  const graphPath = option(args, "--graph", resolve(ROOT, "graphify-out", "graph.json"));
+  const latest = existsSync(graphPath) ? readJson(graphPath).built_at_commit || "" : "";
+
+  const manifests = existsSync(root)
+    ? readdirSync(root).sort(byCode).map((d) => join(root, d, "manifest.json")).filter((m) => existsSync(m))
+    : [];
+  const found = [];
+  for (const path of manifests) {
+    const m = readJson(path);
+    const [from, to] = m.range || [];
+    const covered = new Set(m.lessonsCovered);
+    const lessons = [...roadmap]
+      .filter(([id, l]) => l.shipped && m.phases.includes(l.phase) && !covered.has(id))
+      .filter(([id]) => !from || (byCode(id, from) >= 0 && byCode(id, to) <= 0))
+      .map(([id]) => id)
+      .sort(byCode);
+    const moved = latest && m.graph.builtAtCommit !== latest;
+    if (!lessons.length && !moved) continue;
+    found.push({
+      slug: m.slug,
+      manifest: relative(ROOT, path).split("\\").join("/"),
+      lessons,
+      graph: moved ? { summary: m.graph.builtAtCommit, latest } : null,
+    });
+  }
+
+  if (args.includes("--json")) {
+    console.log(JSON.stringify({ stale: found, checked: manifests.length }, null, 2));
+  } else {
+    for (const s of found) {
+      const why = [
+        s.lessons.length ? `shipped since: ${s.lessons.join(", ")}` : "",
+        s.graph ? `graph rebuilt at ${s.graph.latest.slice(0, 12)} (summary from ${s.graph.summary.slice(0, 12)})` : "",
+      ].filter(Boolean).join("; ");
+      console.log(`STALE ${s.slug}: ${why}`);
+    }
+    console.log(`${found.length} stale of ${manifests.length} summar${manifests.length === 1 ? "y" : "ies"}.`);
+  }
+}
+
 // ---------------------------------------------------------------- main
 
 const [command, ...rest] = process.argv.slice(2);
-const commands = { plan, check, hub };
-if (!commands[command]) fail(`unknown command "${command ?? ""}"; expected plan, check or hub`);
+const commands = { plan, check, hub, stale };
+if (!commands[command]) fail(`unknown command "${command ?? ""}"; expected plan, check, hub or stale`);
 commands[command](rest);

@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { createHash } from "node:crypto";
 
@@ -614,4 +614,92 @@ test("the term gate reads code spans, plurals and code-shaped aliases correctly"
 test("Hermes OS status labels are status labels too", () => {
   const { report } = checkDraft(firstPanelSays("The design is scaffolded and the rest is an open decision."));
   assert.deepEqual(report.findings.map((f) => f.rule), ["PARA-6"]);
+});
+
+// ---------------------------------------------------------------- staleness
+
+/** Build one finished summary under `<root>/<slug>/` and return the root. */
+function finishedSummary(request = "request-admission.json") {
+  const p = plan(request);
+  const doc = readJson(p.out);
+  for (const chapter of doc.chapters) {
+    writeDraft(doc, p.dir, undefined, { chapter });
+    finalise(chapter, p.dir);
+  }
+  const root = join(p.dir, "summaries");
+  const r = run("hub", p.out, p.dir, "--repo", REPO, "--out", join(root, doc.slug));
+  assert.equal(r.status, 0, r.stderr);
+  return root;
+}
+
+function stale(root, { roadmap = ROADMAP, graph = GRAPH } = {}) {
+  const dir = scratch();
+  if (roadmap.startsWith("#")) {
+    const path = join(dir, "ROADMAP.md");
+    writeFileSync(path, roadmap);
+    roadmap = path;
+  }
+  if (typeof graph === "object") {
+    const path = join(dir, "graph.json");
+    writeFileSync(path, JSON.stringify(graph));
+    graph = path;
+  }
+  const r = run("stale", "--summaries", root, "--roadmap", roadmap, "--graph", graph, "--json");
+  return { status: r.status, stderr: r.stderr, report: r.stdout ? JSON.parse(r.stdout) : null };
+}
+
+const SHIPPED_0019 = "| 0019 | Interruption | `12-workflow-graph` continues | parks | ✅ |";
+const roadmapWith = (row) => readFileSync(ROADMAP, "utf8").replace(/(\| 0018 \|.*\n)/, `$1${row}\n`);
+
+test("stale lists a summary whose phase gained a shipped lesson", () => {
+  const root = finishedSummary();
+  assert.deepEqual(stale(root).report.stale, []);
+  const r = stale(root, { roadmap: roadmapWith(SHIPPED_0019) });
+  assert.equal(r.status, 0);
+  assert.deepEqual(r.report.stale.map((s) => [s.slug, s.lessons]), [["graph-admission", ["0019"]]]);
+});
+
+test("a lesson shipped in another phase, or not yet shipped, leaves the summary fresh", () => {
+  const root = finishedSummary();
+  const phase5 = readFileSync(ROADMAP, "utf8").replace("| a local gateway | ▶ |", "| a local gateway | ✅ |");
+  assert.deepEqual(stale(root, { roadmap: phase5 }).report.stale, []);
+  assert.deepEqual(stale(root, { roadmap: roadmapWith(SHIPPED_0019.replace("✅", "○")) }).report.stale, []);
+});
+
+test("a lesson outside the summary's lesson range leaves it fresh", () => {
+  const root = finishedSummary({ ...admission, seeds: ["admitWorkflowGraph", "lab12_interpreter_rungraph"], phases: [3], lessons: ["0017", "0018"] });
+  assert.deepEqual(stale(root, { roadmap: roadmapWith(SHIPPED_0019) }).report.stale, []);
+});
+
+test("a graph rebuilt at another commit marks the summary stale", () => {
+  const root = finishedSummary();
+  const r = stale(root, { graph: graphWith([], [], { built_at_commit: "4".repeat(40) }) });
+  assert.deepEqual(r.report.stale.map((s) => [s.slug, s.graph]),
+    [["graph-admission", { summary: "1".repeat(40), latest: "4".repeat(40) }]]);
+});
+
+test("with no summaries, stale reports nothing and exits zero", () => {
+  const r = stale(join(scratch(), "summaries"));
+  assert.equal(r.status, 0, r.stderr);
+  assert.deepEqual(r.report, { stale: [], checked: 0 });
+});
+
+test("stale writes no files", () => {
+  const root = finishedSummary();
+  const snapshot = (dir) => readdirSync(dir, { recursive: true }).sort().map((f) => {
+    const path = join(dir, f);
+    return [f, statSync(path).isFile() ? readFileSync(path, "utf8") : "dir"];
+  });
+  const before = snapshot(dirname(root));
+  stale(root, { roadmap: roadmapWith(SHIPPED_0019) });
+  assert.deepEqual(snapshot(dirname(root)), before);
+});
+
+test("stale prints one line per stale summary without --json", () => {
+  const root = finishedSummary();
+  const roadmap = join(scratch(), "ROADMAP.md");
+  writeFileSync(roadmap, roadmapWith(SHIPPED_0019));
+  const r = run("stale", "--summaries", root, "--roadmap", roadmap, "--graph", GRAPH);
+  assert.equal(r.status, 0);
+  assert.match(r.stdout, /^STALE graph-admission: .*0019/m);
 });
