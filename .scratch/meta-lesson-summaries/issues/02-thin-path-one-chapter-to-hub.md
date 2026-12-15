@@ -24,3 +24,15 @@ Parent: `.scratch/meta-lesson-summaries/spec.md`
 **2026-12-15, implementation.** The plan lists each chapter's draft file as `<chapter-id>.archify.md`. Each panel's `## … {#id}` anchor must equal its plan panel id, and Archify keeps that id as the HTML anchor. Seeds are exact node ids or whole-word label tokens. The planner adds neighbours over EXTRACTED edges only. The request may carry `queries` (the Graphify commands the agent ran), and the plan records them. `check` maps each `[](source:id)`, `source:id` row cell and `source=id` argument to its panel. Rules so far: `SCOPE-source`, `SOURCE-undeclared`, `DRAFT-missing`. `hub` reads each chapter's draft, page and `.finalize-summary.json`. It refuses unless the receipt passes and its sha256 matches the page bytes, and it validates all chapters before writing. 10 tests here, 34 across `tools/test/`. A mutation that removes the byte check fails 2 tests.
 
 Seen on the real graph, for ticket 03: seeding `admitWorkflowGraph` in Phase 3 pulls in `formatIssues()` from lab 07 (Phase 1) and many test files. The scope rules must filter both by phase.
+
+**2026-12-15, review fixes.** A two-axis review found these problems:
+- A seed that matched nothing crashed the planner.
+- `@diagram … source=` and `source=` inside code fences were read as citations.
+- Nothing enforced the panel headings.
+- `hub` neither re-checked the draft nor tied the receipt to the draft's bytes.
+- `localeCompare` made the plan's sort order depend on the locale.
+- The draft was parsed twice, and the second parser copied the library's argument reader.
+
+Fixed test-first. The new rules are `SEED-none`, `PANEL-missing`, `PANEL-unknown`, `RECEIPT-missing`, `RECEIPT-failing`, `RECEIPT-page`, `RECEIPT-draft` and `PAGE-missing`. `hub` now runs the same checks as `check`, and refuses unless the receipt's `specification.sha256` matches the draft. Every finding carries `sev`. `directiveArg` in the shared library now also reads bare `key=value`. Lesson and wiki lint output is still byte-identical. 40 tests pass across `tools/test/`.
+
+Deferred to ticket 03, which owns them: stable panel grouping, recording the current commit, and lesson coverage through labs.

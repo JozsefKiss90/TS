@@ -134,8 +134,10 @@ test("check refuses a panel that cites a source the plan gave another panel", ()
 function finalise(chapter, dir, { status = "pass", bytes = `<html>${chapter.id}</html>` } = {}) {
   const html = join(dir, `${chapter.id}.html`);
   writeFileSync(html, bytes);
+  const draft = join(dir, chapter.draft);
   const receipt = {
     schemaVersion: 1, ok: status === "pass", command: "finalize", status, type: "explainer",
+    specification: { path: draft, sha256: createHash("sha256").update(readFileSync(draft)).digest("hex") },
     artifact: { path: html, sha256: createHash("sha256").update(bytes).digest("hex"), bytes: bytes.length },
   };
   writeFileSync(join(dir, `${chapter.id}.finalize-summary.json`), JSON.stringify(receipt));
@@ -195,4 +197,62 @@ test("hub refuses a missing, failing or mismatched receipt and writes nothing", 
       assert.equal(existsSync(h.out), false);
     });
   }
+});
+
+test("plan refuses seeds that match no node, with a named error", () => {
+  const dir = scratch();
+  const req = join(dir, "req.json");
+  writeFileSync(req, JSON.stringify({ slug: "none", topic: "Nothing", seeds: ["nosuchthing"], phases: [3], panels: 5 }));
+  const out = join(dir, "plan.json");
+  const r = run("plan", req, "--graph", GRAPH, "--out", out);
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /SEED-none/);
+});
+
+test("a diagram spec file and a source= inside a code fence are not citations", () => {
+  const p = plan("request-admission.json");
+  const chapter = writeDraft(readJson(p.out), p.dir);
+  const path = join(p.dir, chapter.draft);
+  writeFileSync(path, readFileSync(path, "utf8") + [
+    "", "@diagram dataflow source=events.dataflow.json", "",
+    "```md", "| node | Label | backend | source:nowhere |", "@code id=x source=nowhere", "```", "",
+  ].join("\n"));
+  const { status, report } = check(p);
+  assert.deepEqual(report.findings, []);
+  assert.equal(status, 0);
+});
+
+test("check refuses a draft that has no heading for a plan panel", () => {
+  const p = plan("request-admission.json");
+  const chapter = writeDraft(readJson(p.out), p.dir);
+  const path = join(p.dir, chapter.draft);
+  const missing = chapter.panels[1];
+  writeFileSync(path, readFileSync(path, "utf8").replace(`{#${missing.id}}`, "{#renamed}"));
+  const { status, report } = check(p);
+  assert.equal(status, 1);
+  const rules = report.findings.map((f) => [f.rule, f.panel]);
+  assert.deepEqual(rules.filter(([r]) => r === "PANEL-missing"), [["PANEL-missing", missing.id]]);
+});
+
+test("hub refuses a draft edited after finalize, or one that fails check", async (t) => {
+  await t.test("draft edited after finalize", () => {
+    const p = plan("request-admission.json");
+    const chapter = writeDraft(readJson(p.out), p.dir);
+    finalise(chapter, p.dir);
+    const path = join(p.dir, chapter.draft);
+    writeFileSync(path, readFileSync(path, "utf8").replace("is admitted", "was admitted"));
+    const h = hub(p);
+    assert.equal(h.status, 1);
+    assert.match(h.stderr, /RECEIPT-draft/);
+  });
+  await t.test("draft fails check", () => {
+    const p = plan("request-admission.json");
+    const doc = readJson(p.out);
+    const last = doc.chapters[0].panels.at(-1);
+    const chapter = writeDraft(doc, p.dir, (panel, i) => (i === 0 ? last.sources : panel.sources));
+    finalise(chapter, p.dir);
+    const h = hub(p);
+    assert.equal(h.status, 1);
+    assert.match(h.stderr, /SCOPE-source/);
+  });
 });

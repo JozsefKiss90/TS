@@ -226,10 +226,14 @@ const PROSE_ARGS = {
   callout: ["title"],
 };
 
-/** A quoted `key="..."` argument on a directive line, JSON-unescaped. */
-function directiveArg(line, key) {
-  const m = new RegExp(`\\b${key}="((?:[^"\\\\]|\\\\.)*)"`).exec(line);
+/**
+ * A directive argument, `key="quoted value"` (JSON-unescaped) or `key=bare`.
+ * Archify quotes a value only when it holds spaces.
+ */
+export function directiveArg(line, key) {
+  const m = new RegExp(`(?:^|\\s)${key}=(?:"((?:[^"\\\\]|\\\\.)*)"|(\\S+))`).exec(line);
   if (!m) return "";
+  if (m[2] !== undefined) return m[2];
   try { return JSON.parse(`"${m[1]}"`); } catch { return m[1]; }
 }
 

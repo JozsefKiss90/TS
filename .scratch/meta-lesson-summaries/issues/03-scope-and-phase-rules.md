@@ -19,3 +19,11 @@ Parent: `.scratch/meta-lesson-summaries/spec.md`
 - [ ] `check` refuses a chapter citing sources from two phases
 - [ ] `check` refuses a source line range that does not exist at the pinned revision
 - [ ] `check` refuses a draft whose panel count differs from the plan
+
+## Comments
+
+**2026-12-15, carried over from the review of ticket 02.**
+- **Panel grouping.** `plan` cuts a sorted node list into contiguous slices. Adding one node moves the slice boundaries and changes the ids of other panels. The criterion "panel ids survive a graph change that does not touch the panel's nodes" needs grouping by something stable, such as community, then source file.
+- **Current commit.** The plan does not yet record the current commit. Add it with the stale-graph warning.
+- **Lessons through labs.** `lessonsCovered` counts only `lessons/` sources. A panel built from lab files must count the lessons that the roadmap ties to that lab, or ticket 06's staleness mode cannot see it.
+- **Real-graph observation.** Seeding `admitWorkflowGraph` in Phase 3 pulls in `formatIssues()` from lab 07 (Phase 1) and many test files.
