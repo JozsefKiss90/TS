@@ -25,3 +25,13 @@ Parent: `.scratch/meta-lesson-summaries/spec.md`
 - **Lesson ranges.** A summary planned over a lesson range would always look stale, since lessons outside the range are never covered. The plan's `scope.range` and the manifest's `range` now record the range, and only lessons inside it count. A mutation test confirms this.
 - **Bookkeeping.** The lesson-authoring skill's bookkeeping line gains the staleness step. Nothing else in the skill changed (a two-line insertion).
 - **Real repo:** `stale` reports "0 stale of 0 summaries." and exits 0.
+
+**2026-12-16, review fixes.**
+- **"Older than", as the spec says.** A summary is stale by graph only when its graph commit is an ancestor of the latest build, checked with `git merge-base --is-ancestor` in `--repo`. A summary built from a newer graph is fresh. Where git cannot order the two commits, a difference counts as older.
+- **Bad input is named, not a crash.**
+  - An unreadable or partial manifest is a `MANIFEST-unreadable` finding. The other summaries are still listed, and the command exits 1.
+  - A graph with no commit gives a `GRAPH-unknown` warning.
+  - The roadmap is read only when summaries exist, and a missing one is a usage error.
+- **Header.** It states that `stale` exits 0 for stale summaries and 1 for findings.
+- **One range helper.** `inRange` now serves both the plan and `stale`.
+- **Spec.** The manifest type gains `range`.

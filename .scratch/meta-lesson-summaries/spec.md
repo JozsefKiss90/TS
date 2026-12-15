@@ -184,6 +184,7 @@ type SummaryManifest = {
   }[];
   glossary: { slug: string; term: string; lesson: string; panels: string[] }[];
   lessonsCovered: string[]; // read by the staleness mode
+  range: [string, string] | null; // the request's lesson range; staleness ignores lessons outside it
 };
 ```
 

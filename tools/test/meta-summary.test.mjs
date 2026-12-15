@@ -619,8 +619,8 @@ test("Hermes OS status labels are status labels too", () => {
 // ---------------------------------------------------------------- staleness
 
 /** Build one finished summary under `<root>/<slug>/` and return the root. */
-function finishedSummary(request = "request-admission.json") {
-  const p = plan(request);
+function finishedSummary(request = "request-admission.json", { graph = GRAPH } = {}) {
+  const p = plan(request, { graph });
   const doc = readJson(p.out);
   for (const chapter of doc.chapters) {
     writeDraft(doc, p.dir, undefined, { chapter });
@@ -632,7 +632,7 @@ function finishedSummary(request = "request-admission.json") {
   return root;
 }
 
-function stale(root, { roadmap = ROADMAP, graph = GRAPH } = {}) {
+function stale(root, { roadmap = ROADMAP, graph = GRAPH, repo = REPO } = {}) {
   const dir = scratch();
   if (roadmap.startsWith("#")) {
     const path = join(dir, "ROADMAP.md");
@@ -644,7 +644,7 @@ function stale(root, { roadmap = ROADMAP, graph = GRAPH } = {}) {
     writeFileSync(path, JSON.stringify(graph));
     graph = path;
   }
-  const r = run("stale", "--summaries", root, "--roadmap", roadmap, "--graph", graph, "--json");
+  const r = run("stale", "--summaries", root, "--roadmap", roadmap, "--graph", graph, "--repo", repo, "--json");
   return { status: r.status, stderr: r.stderr, report: r.stdout ? JSON.parse(r.stdout) : null };
 }
 
@@ -681,7 +681,7 @@ test("a graph rebuilt at another commit marks the summary stale", () => {
 test("with no summaries, stale reports nothing and exits zero", () => {
   const r = stale(join(scratch(), "summaries"));
   assert.equal(r.status, 0, r.stderr);
-  assert.deepEqual(r.report, { stale: [], checked: 0 });
+  assert.deepEqual(r.report, { stale: [], findings: [], checked: 0 });
 });
 
 test("stale writes no files", () => {
@@ -702,4 +702,46 @@ test("stale prints one line per stale summary without --json", () => {
   const r = run("stale", "--summaries", root, "--roadmap", roadmap, "--graph", GRAPH);
   assert.equal(r.status, 0);
   assert.match(r.stdout, /^STALE graph-admission: .*0019/m);
+});
+
+test("only a summary whose graph commit is older than the latest build is stale", () => {
+  // A repository with two commits, older then newer.
+  const repo = scratch();
+  git(repo, "init", "-q");
+  git(repo, "commit", "-q", "--allow-empty", "-m", "older");
+  const older = git(repo, "rev-parse", "HEAD").trim();
+  git(repo, "commit", "-q", "--allow-empty", "-m", "newer");
+  const newer = git(repo, "rev-parse", "HEAD").trim();
+  const at = (commit) => graphWith([], [], { built_at_commit: commit });
+
+  const fromOlder = finishedSummary(undefined, { graph: at(older) });
+  assert.deepEqual(stale(fromOlder, { graph: at(newer), repo }).report.stale.map((x) => x.graph),
+    [{ summary: older, latest: newer }]);
+  const fromNewer = finishedSummary(undefined, { graph: at(newer) });
+  assert.deepEqual(stale(fromNewer, { graph: at(older), repo }).report.stale, []);
+});
+
+test("a broken manifest is a named finding and the other summaries are still listed", () => {
+  const root = finishedSummary();
+  for (const [name, bytes] of [["corrupt", "{not json"], ["partial", '{"slug":"partial"}']]) {
+    mkdirSync(join(root, name));
+    writeFileSync(join(root, name, "manifest.json"), bytes);
+  }
+  const r = stale(root, { roadmap: roadmapWith(SHIPPED_0019) });
+  assert.equal(r.status, 1);
+  assert.deepEqual(r.report.stale.map((x) => x.slug), ["graph-admission"]);
+  assert.deepEqual(r.report.findings.map((f) => [f.rule, f.manifest.split("/").at(-2)]),
+    [["MANIFEST-unreadable", "corrupt"], ["MANIFEST-unreadable", "partial"]]);
+});
+
+test("a graph with no commit is named, not silently skipped", () => {
+  const root = finishedSummary();
+  const r = stale(root, { graph: join(scratch(), "missing.json") });
+  assert.equal(r.status, 0);
+  assert.match(r.stderr, /GRAPH-unknown/);
+});
+
+test("with no summaries, a missing roadmap is never read", () => {
+  const r = stale(join(scratch(), "summaries"), { roadmap: join(scratch(), "missing.md") });
+  assert.equal(r.status, 0, r.stderr);
 });

@@ -4,7 +4,7 @@
 //   node tools/meta-summary.mjs plan  <request.json> [--graph <g.json>] [--roadmap <r.md>] [--repo <dir>] --out <plan.json>
 //   node tools/meta-summary.mjs check <plan.json> <chapter-dir> [--repo <dir>] [--json]
 //   node tools/meta-summary.mjs hub   <plan.json> <chapter-dir> [--repo <dir>] --out <dir>
-//   node tools/meta-summary.mjs stale [--summaries <dir>] [--roadmap <r.md>] [--graph <g.json>] [--json]
+//   node tools/meta-summary.mjs stale [--summaries <dir>] [--roadmap <r.md>] [--graph <g.json>] [--repo <dir>] [--json]
 //
 // --graph, --roadmap and --repo default to this repository's graphify-out/graph.json,
 // ROADMAP.md and root. --repo is where ADR files, line ranges and HEAD are read.
@@ -16,6 +16,8 @@
 // procedure. Spec: .scratch/meta-lesson-summaries/spec.md
 //
 // Every finding names its rule id. Findings exit 1; usage errors exit 2.
+// `stale` only lists: a stale summary is information and exits 0, while an
+// unreadable manifest is a finding and exits 1.
 // Tests: node --test tools/test/*.test.mjs
 //
 // Scope: a node is in scope when its source is a shipped (✅) lesson in a
@@ -112,7 +114,7 @@ function loadRoadmap(path) {
  * plus the earliest in-scope lesson of each lab (for ordering).
  */
 function scopeOf(roadmap, request) {
-  const [from, to] = request.lessons || [];
+  const range = request.lessons || null;
   const rows = [...roadmap].sort(([a], [b]) => byCode(a, b)).filter(([, l]) => l.shipped);
   const labPhase = new Map();
   for (const [, l] of rows)
@@ -122,7 +124,7 @@ function scopeOf(roadmap, request) {
   const firstLesson = new Map();
   for (const [id, l] of rows) {
     if (!request.phases.includes(l.phase)) continue;
-    if (from && (byCode(id, from) < 0 || byCode(id, to) > 0)) continue;
+    if (!inRange(id, range)) continue;
     lessons[id] = l.phase;
     for (const lab of l.labs) {
       if (!request.phases.includes(labPhase.get(lab))) continue;
@@ -132,8 +134,11 @@ function scopeOf(roadmap, request) {
   }
   const sortedLabs = Object.fromEntries(Object.entries(labs).sort(([a], [b]) => byCode(a, b)));
   // The range is kept so the staleness mode ignores lessons the request left out.
-  return { scope: { lessons, labs: sortedLabs, range: from ? [from, to] : null }, firstLesson };
+  return { scope: { lessons, labs: sortedLabs, range }, firstLesson };
 }
+
+/** True when lesson `id` lies inside an inclusive `[from, to]` range; a null range holds every lesson. */
+const inRange = (id, range) => !range || (byCode(id, range[0]) >= 0 && byCode(id, range[1]) <= 0);
 
 const lessonOf = (path) => (/^lessons\/(\d{4}[a-z]?)-/.exec(path) || [])[1];
 const labOf = (path) => (/^hermes-sdk-lab\/(\d{2}-[a-z0-9-]+)\//.exec(path) || [])[1];
@@ -672,44 +677,71 @@ function hub(args) {
 
 // ---------------------------------------------------------------- stale
 
+/** True when `older` is a strict ancestor of `newer` in `repo`; null when git cannot tell. */
+function isOlder(repo, older, newer) {
+  if (older === newer) return false;
+  const r = git(repo, "merge-base", "--is-ancestor", older, newer);
+  return r.status === 0 ? true : r.status === 1 ? false : null;
+}
+
 /**
  * List summaries the course has moved past, and never rebuild or write
  * anything. A summary is stale when one of its phases has a shipped lesson
- * inside its range that `lessonsCovered` lacks, or when the graph was rebuilt
- * at another commit than the one the summary was planned from.
+ * inside its range that `lessonsCovered` lacks, or when its graph commit is
+ * older than the latest graph build. Where git cannot order the two commits,
+ * a difference counts as older.
  */
 function stale(args) {
-  const root = option(args, "--summaries", resolve(ROOT, "summaries"));
-  const roadmap = loadRoadmap(option(args, "--roadmap", resolve(ROOT, "ROADMAP.md")));
+  const summariesDir = option(args, "--summaries", resolve(ROOT, "summaries"));
+  const roadmapPath = option(args, "--roadmap", resolve(ROOT, "ROADMAP.md"));
   const graphPath = option(args, "--graph", resolve(ROOT, "graphify-out", "graph.json"));
-  const latest = existsSync(graphPath) ? readJson(graphPath).built_at_commit || "" : "";
+  const repo = option(args, "--repo", ROOT);
 
-  const manifests = existsSync(root)
-    ? readdirSync(root).sort(byCode).map((d) => join(root, d, "manifest.json")).filter((m) => existsSync(m))
+  const manifests = existsSync(summariesDir)
+    ? readdirSync(summariesDir).sort(byCode).map((d) => join(summariesDir, d, "manifest.json")).filter((m) => existsSync(m))
     : [];
+  const shown = (path) => relative(ROOT, path).split("\\").join("/");
   const found = [];
-  for (const path of manifests) {
-    const m = readJson(path);
-    const [from, to] = m.range || [];
-    const covered = new Set(m.lessonsCovered);
-    const lessons = [...roadmap]
-      .filter(([id, l]) => l.shipped && m.phases.includes(l.phase) && !covered.has(id))
-      .filter(([id]) => !from || (byCode(id, from) >= 0 && byCode(id, to) <= 0))
-      .map(([id]) => id)
-      .sort(byCode);
-    const moved = latest && m.graph.builtAtCommit !== latest;
-    if (!lessons.length && !moved) continue;
-    found.push({
-      slug: m.slug,
-      manifest: relative(ROOT, path).split("\\").join("/"),
-      lessons,
-      graph: moved ? { summary: m.graph.builtAtCommit, latest } : null,
-    });
+  const findings = [];
+  if (manifests.length) {
+    if (!existsSync(roadmapPath)) fail(`no roadmap at ${roadmapPath}`);
+    const roadmap = loadRoadmap(roadmapPath);
+    let latest = "";
+    try { latest = readJson(graphPath).built_at_commit || ""; } catch { /* reported below */ }
+    if (!latest)
+      console.error(`meta-summary: warning GRAPH-unknown: no built-at commit in ${graphPath}; the graph check is skipped`);
+
+    for (const path of manifests) {
+      let m;
+      try {
+        m = readJson(path);
+        if (!m.slug || !Array.isArray(m.phases) || !Array.isArray(m.lessonsCovered) || !m.graph)
+          throw new Error("missing slug, phases, lessonsCovered or graph");
+      } catch (e) {
+        findings.push({ sev: "ERROR", rule: "MANIFEST-unreadable", manifest: shown(path), msg: e.message });
+        continue;
+      }
+      const covered = new Set(m.lessonsCovered);
+      const lessons = [...roadmap]
+        .filter(([id, l]) => l.shipped && m.phases.includes(l.phase) && !covered.has(id) && inRange(id, m.range))
+        .map(([id]) => id)
+        .sort(byCode);
+      const summaryCommit = m.graph.builtAtCommit || "";
+      const graphRebuilt = Boolean(latest) && summaryCommit !== latest && isOlder(repo, summaryCommit, latest) !== false;
+      if (!lessons.length && !graphRebuilt) continue;
+      found.push({
+        slug: m.slug,
+        manifest: shown(path),
+        lessons,
+        graph: graphRebuilt ? { summary: summaryCommit, latest } : null,
+      });
+    }
   }
 
   if (args.includes("--json")) {
-    console.log(JSON.stringify({ stale: found, checked: manifests.length }, null, 2));
+    console.log(JSON.stringify({ stale: found, findings, checked: manifests.length }, null, 2));
   } else {
+    for (const f of findings) console.log(`${f.rule}  ${f.manifest}  ${f.msg}`);
     for (const s of found) {
       const why = [
         s.lessons.length ? `shipped since: ${s.lessons.join(", ")}` : "",
@@ -719,6 +751,7 @@ function stale(args) {
     }
     console.log(`${found.length} stale of ${manifests.length} summar${manifests.length === 1 ? "y" : "ies"}.`);
   }
+  process.exit(findings.length ? 1 : 0);
 }
 
 // ---------------------------------------------------------------- main
