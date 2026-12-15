@@ -11,10 +11,10 @@ Parent: `.scratch/meta-lesson-summaries/spec.md`
 - [x] Nodes from unshipped lessons and from phases not requested are excluded from the plan
 - [x] A lesson range keeps only nodes inside it
 - [x] No chapter in any plan draws on more than one phase; the hub shows phase markers
-- [x] A panel count outside 5–30, or too small to give each chapter a panel, is refused with a named error
+- [x] A panel count outside 5–30, or too small to give each chapter a panel, is refused with a named error (the count is now a target; see the decision below)
 - [x] Seeds that resolve to no in-scope node are refused with a named error
 - [x] The same request and graph hash produce a byte-identical plan
-- [ ] Panel ids survive a graph change that does not touch the panel's nodes (partial: see the review comment)
+- [x] Panel ids survive a graph change that does not touch the panel's nodes
 - [x] The tool warns when the graph's built-at commit differs from the current commit
 - [x] `check` refuses a chapter citing sources from two phases
 - [x] `check` refuses a source line range that does not exist at the pinned revision
@@ -43,3 +43,16 @@ Parent: `.scratch/meta-lesson-summaries/spec.md`
 - **One fault, one finding.** A wrong heading count gives `PANEL-count` alone, naming the missing and unknown ids. `PANEL-missing` and `PANEL-unknown` remain for a right count with a wrong id.
 - **Standards:** one `git` helper, one `linksInto` helper, and the header names the `git` requirement. The roadmap parser stays local. `tools/build-wiki-index.mjs` parses the same headings with another regex. Sharing it is a separate refactor.
 - **Open: panel-id stability.** The review showed the criterion is only partly met. With a fixed panel count, adding nodes to community B can take a panel from community A, and A's panels then get new ids. More communities than panels, and a split at four diagrams, can also renumber untouched panels. The test passes because its case moves no panel between communities. Meeting the criterion in full needs a decision. Either panels get a size, not a count, or the guarantee is restated as "ids survive while the panel's community and its share of panels are unchanged".
+
+**2026-12-15, decision: panels are graph units (user chose option 2).**
+- A panel is a whole unit of the graph: one node, one community's nodes from one source file, or one community. Panels are never cut by count or merged. The plan records the chosen level as `grouping`.
+- The requested count is a target. The planner picks the grouping whose total is closest to it within 5 to 30, and a tie goes to the finer grouping. If no grouping fits, `PANELS-range` is refused.
+- Panel ids come from the phase's base chapter id, so a split at four diagrams never renumbers a panel.
+- Tests:
+  - the review's case, where one community grows, now keeps every other panel id;
+  - a split chapter's panels keep the phase id;
+  - the grouping closest to the target is chosen.
+- Real graph:
+  - the admission topic, target 6, gets 5 panels at `community` grouping;
+  - the trace topic, target 12, gets 10 panels at `node` grouping.
+- The spec's plan rules are amended to match.

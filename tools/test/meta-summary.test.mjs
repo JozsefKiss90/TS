@@ -368,20 +368,26 @@ test("the same request and graph give a byte-identical plan", () => {
   assert.equal(readFileSync(a.out, "utf8"), readFileSync(b.out, "utf8"));
 });
 
-test("panel ids survive a graph change that does not touch the panel's nodes", () => {
+test("panel ids survive a graph change that does not touch the panel's nodes", async (t) => {
   const req = { ...admission, seeds: ["admitWorkflowGraph", "lab12_interpreter_rungraph"], phases: [3] };
+  const link = (id) => ["lab12_interpreter_rungraph", id];
   const z1 = labNode("lab12_z1", "resume.ts", 6);
-  const before = readJson(plan(req, { graph: graphWith([z1], [["lab12_interpreter_rungraph", "lab12_z1"]]) }).out);
-  // A new node in runGraph's community, from a file that sorts before every other source.
-  const z2 = labNode("lab12_z2", "checkpoint-store.ts", 6);
-  const after = readJson(plan(req, {
-    graph: graphWith([z1, z2], [["lab12_interpreter_rungraph", "lab12_z1"], ["lab12_interpreter_rungraph", "lab12_z2"]]),
-  }).out);
-  const ids = (doc) => new Map(doc.chapters.flatMap((c) => c.panels).map((p) => [p.id, p.nodes]));
-  const community6 = new Set(["lab12_interpreter_rungraph", "lessons_0018_lesson", "lab12_z1", "lab12_z2"]);
-  const untouched = [...ids(before)].filter(([, nodes]) => nodes.every((n) => !community6.has(n)));
-  assert.ok(untouched.length >= 3, "the test needs panels outside the changed community");
-  for (const [id, nodes] of untouched) assert.deepEqual(ids(after).get(id), nodes, `panel ${id} changed`);
+  const ids = (graph) =>
+    new Map(readJson(plan(req, { graph }).out).chapters.flatMap((c) => c.panels).map((p) => [p.id, p.nodes]));
+  const before = ids(graphWith([z1], [link("lab12_z1")]));
+  assert.ok(before.size >= 5);
+  const changes = {
+    // A new file in runGraph's community that sorts before every other source.
+    "one node in a new file": [labNode("lab12_z2", "checkpoint-store.ts", 6)],
+    // The review's case: one community grows until it would take a panel from the other.
+    "two nodes in one community": [labNode("lab12_z2", "aaa.ts", 6), labNode("lab12_z3", "aab.ts", 6)],
+  };
+  for (const [name, added] of Object.entries(changes)) {
+    await t.test(name, () => {
+      const after = ids(graphWith([z1, ...added], [link("lab12_z1"), ...added.map((n) => link(n.id))]));
+      for (const [id, nodes] of before) assert.deepEqual(after.get(id), nodes, `panel ${id} changed`);
+    });
+  }
 });
 
 test("plan records the current commit and warns when the graph was built at another", () => {
@@ -403,12 +409,15 @@ test("a chapter that needs more than four diagrams is split, and stays in its ph
   const p = plan(req, { graph: graphWith(pairs, links) });
   assert.equal(p.status, 0, p.stderr);
   const doc = readJson(p.out);
+  assert.equal(doc.grouping, "community");
   assert.ok(doc.chapters.length >= 2, `${doc.chapters.length} chapter(s)`);
   for (const c of doc.chapters) {
     assert.equal(c.phase, 3);
     assert.ok(c.panels.filter((x) => x.diagram).length <= 4, `${c.id} needs more than four diagrams`);
   }
   assert.deepEqual(doc.chapters.slice(0, 2).map((c) => c.id), ["graph-admission-phase-3", "graph-admission-phase-3-2"]);
+  // Panel ids come from the phase, not the part, so a split never renumbers a panel.
+  for (const panel of doc.chapters[1].panels) assert.match(panel.id, /^graph-admission-phase-3-[0-9a-f]{8}$/);
 });
 
 function checkFindings(p) {
@@ -491,4 +500,16 @@ test("a draft missing one panel gets one named failure, not two", () => {
   const src = readFileSync(path, "utf8");
   writeFileSync(path, src.slice(0, src.indexOf(`## ${gone.title} {#${gone.id}}`)));
   assert.deepEqual(checkFindings(p).rules, ["PANEL-count"]);
+});
+
+test("the panel count is a target: plan picks the grouping closest to it", () => {
+  const req = { ...admission, seeds: ["admitWorkflowGraph", "lab12_interpreter_rungraph"], phases: [3] };
+  const total = (doc) => doc.chapters.reduce((k, c) => k + c.panels.length, 0);
+  // Six nodes in six source files of two communities: 6 by node, 6 by file, 2 by community.
+  // The tie at 6 goes to the finer grouping.
+  const six = readJson(plan({ ...req, panels: 6 }).out);
+  assert.equal(six.grouping, "node");
+  assert.equal(total(six), 6);
+  const r = plan({ ...req, panels: 5, seeds: ["walkTrace"] });
+  assert.match(r.stderr, /PANELS-range/);
 });

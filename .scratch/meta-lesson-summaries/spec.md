@@ -120,7 +120,7 @@ type SummaryRequest = {
   seeds: string[];            // exact graph node ids or vocabulary tokens chosen by the agent
   phases: number[];           // phases in scope; non-empty
   lessons?: [string, string]; // optional inclusive lesson range inside those phases
-  panels: number;             // 5..30; default 12
+  panels: number;             // target, 5..30; default 12
   audience?: "review" | "overview"; // review: dense; overview: big picture, fewer panels per chapter
 };
 ```
@@ -132,10 +132,10 @@ type SummaryRequest = {
 - The roadmap's status column decides what counts as shipped. Provisional rows are out of scope.
 - It groups in-scope nodes into chapters. A chapter belongs to exactly one phase. Inside a phase, graph communities and relationships decide the grouping, not lesson boundaries.
 - It orders chapters by phase, then by the earliest lesson each chapter draws on.
-- It distributes the requested panel count across chapters, at least one panel per chapter. Each panel lists the graph nodes it covers and the sources it may cite.
+- Each panel is a whole unit of the graph: one node, one community's nodes from one source file, or one community. The planner picks the grouping whose panel total is closest to the requested count and within 5 to 30, so the count is a target, not an exact number. Each chapter has at least one panel. Each panel lists the graph nodes it covers and the sources it may cite. *(Amended 2026-12-15 by user decision: stable panel ids take priority over an exact count.)*
 - It derives traversal links between panels from graph edges between their nodes. Only edges marked as extracted count. Inferred edges never become links or evidence.
-- It refuses when the seeds resolve to no in-scope nodes, or when the panel count cannot cover the chapters.
-- The plan is deterministic for a given request and graph hash. Panel ids derive from the chapter id and the panel's sorted node ids, so they survive a rebuild when the underlying nodes are unchanged.
+- It refuses when the seeds resolve to no in-scope nodes, when the panel count cannot cover the chapters, or when no grouping gives 5 to 30 panels.
+- The plan is deterministic for a given request and graph hash. Panel ids derive from the phase's chapter id and the panel's sorted node ids. Because a panel is a whole graph unit, its id survives any graph change that does not touch its own nodes, under the same grouping. A diagram split does not change it.
 - It records the graph's built-at commit, the graph hash, and the current commit. It warns when the commits differ.
 
 ### Chapter rendering

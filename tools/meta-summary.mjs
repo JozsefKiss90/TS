@@ -199,64 +199,46 @@ function resolveSeeds(graph, seeds) {
   return found;
 }
 
-/**
- * Share `total` seats among groups by the D'Hondt method: one seat each first,
- * then the next seat to the largest size / (seats + 1), never more seats than
- * a group has nodes. Ties go to the earlier group, so the result is stable.
- */
-function apportion(sizes, total) {
-  const seats = sizes.map(() => 1);
-  for (let left = total - sizes.length; left > 0; left--) {
-    let best = -1;
-    sizes.forEach((size, i) => {
-      if (seats[i] >= size) return;
-      if (best < 0 || size * (seats[best] + 1) > sizes[best] * (seats[i] + 1)) best = i;
-    });
-    if (best < 0) break;
-    seats[best]++;
-  }
-  return seats;
-}
-
 const bySourceThenId = (a, b) => byCode(a.source_file, b.source_file) || byCode(a.id, b.id);
 
 /** How many of `ids` the node shares an extracted edge with. */
 const linksInto = (graph, node, ids) => [...graph.neighbours.get(node.id)].filter((x) => ids.has(x)).length;
 
 /**
- * Cut one phase's nodes into `count` groups. Graph communities come first:
- * a community keeps its panels, and their ids, while its own nodes and its
- * share of the seats are unchanged. A change elsewhere can still move a seat
- * between communities, because the panel count is fixed. Surplus communities
- * merge into the one they share most edges with; a community with several
- * seats is cut into runs of source file order.
+ * The ways a phase's nodes can be cut into panels, finest first. A panel is
+ * always a whole unit of the graph (a community, one community's nodes from
+ * one source file, or one node), never a count-sized slice. So a panel's id depends
+ * on its own nodes only: a change elsewhere in the graph cannot renumber it.
  */
-function groupsFor(graph, nodes, count) {
-  const byCommunity = new Map();
+const community = (n) => (Number.isInteger(n.community) ? n.community : -1);
+const GROUPINGS = [
+  { name: "node", key: (n) => [community(n), `${n.source_file}\u0000${n.id}`] },
+  { name: "community-file", key: (n) => [community(n), n.source_file] },
+  { name: "community", key: (n) => [community(n), ""] },
+];
+
+function unitsOf(nodes, grouping) {
+  const units = new Map();
   for (const n of [...nodes].sort(bySourceThenId)) {
-    const key = Number.isInteger(n.community) ? n.community : -1;
-    if (!byCommunity.has(key)) byCommunity.set(key, []);
-    byCommunity.get(key).push(n);
+    const [c, file] = grouping.key(n);
+    const k = `${String(c).padStart(12, "0")}\u0000${file}`;
+    if (!units.has(k)) units.set(k, []);
+    units.get(k).push(n);
   }
-  const groups = [...byCommunity].sort(([a], [b]) => a - b).map(([, g]) => g);
-  while (groups.length > count) {
-    let small = 0;
-    groups.forEach((g, i) => { if (g.length <= groups[small].length) small = i; });
-    const ids = new Set(groups[small].map((n) => n.id));
-    const edges = (g) => g.reduce((k, n) => k + linksInto(graph, n, ids), 0);
-    let into = -1;
-    groups.forEach((g, i) => {
-      if (i === small) return;
-      if (into < 0 || edges(g) > edges(groups[into]) || (edges(g) === edges(groups[into]) && g.length < groups[into].length)) into = i;
-    });
-    groups[into] = [...groups[into], ...groups[small]].sort(bySourceThenId);
-    groups.splice(small, 1);
-  }
-  const seats = apportion(groups.map((g) => g.length), count);
-  return groups.flatMap((g, i) =>
-    Array.from({ length: seats[i] }, (_, k) =>
-      g.slice(Math.floor((k * g.length) / seats[i]), Math.floor(((k + 1) * g.length) / seats[i])))
-  );
+  return [...units].sort(([a], [b]) => byCode(a, b)).map(([, unit]) => unit);
+}
+
+/**
+ * The grouping whose panel total is closest to the requested count, within
+ * PANELS_MIN..PANELS_MAX; a tie goes to the finer one. The count is a target:
+ * stable ids matter more than hitting it exactly.
+ */
+function chooseGrouping(phaseNodes, target) {
+  const options = GROUPINGS.map((g) => ({ g, total: phaseNodes.reduce((k, nodes) => k + unitsOf(nodes, g).length, 0) }));
+  const fits = options.filter((o) => o.total >= PANELS_MIN && o.total <= PANELS_MAX);
+  if (!fits.length)
+    fail(`PANELS-range: no grouping gives ${PANELS_MIN} to ${PANELS_MAX} panels (${options.map((o) => `${o.g.name} ${o.total}`).join(", ")}); narrow or widen the seeds or phases`, 1);
+  return fits.reduce((best, o) => (Math.abs(o.total - target) < Math.abs(best.total - target) ? o : best)).g;
 }
 
 /** True when two of the group's nodes share an extracted edge: structure worth a diagram. */
@@ -269,8 +251,9 @@ const hasStructure = (graph, group) => {
  * One phase's chapters. Panels are ordered by the earliest lesson they draw on;
  * a new chapter starts when the current one already needs MAX_DIAGRAMS diagrams.
  */
-function chaptersFor({ graph, slug, topic, phase, nodes, count, lessonKey, adrs }) {
-  const panels = groupsFor(graph, nodes, count)
+function chaptersFor({ graph, slug, topic, phase, nodes, grouping, lessonKey, adrs }) {
+  const base = `${slug}-phase-${phase}`;
+  const panels = unitsOf(nodes, grouping)
     .map((group) => {
       const ids = group.map((n) => n.id).sort(byCode);
       const inside = new Set(ids);
@@ -290,13 +273,14 @@ function chaptersFor({ graph, slug, topic, phase, nodes, count, lessonKey, adrs 
     let chapter = chapters.at(-1);
     if (!chapter || (panel.diagram && chapter.panels.filter((p) => p.diagram).length >= MAX_DIAGRAMS)) {
       const n = chapters.length + 1;
-      const id = n === 1 ? `${slug}-phase-${phase}` : `${slug}-phase-${phase}-${n}`;
+      const id = n === 1 ? base : `${base}-${n}`;
       chapter = { id, phase, title: n === 1 ? `Phase ${phase}: ${topic}` : `Phase ${phase}: ${topic} (part ${n})`, draft: `${id}.archify.md`, panels: [] };
       chapters.push(chapter);
     }
     chapter.panels.push({
-      // Derived from the chapter id and node ids, so a rebuild over unchanged nodes keeps it.
-      id: `${chapter.id}-${sha256(panel.ids.join("\n")).slice(0, 8)}`,
+      // Derived from the phase and the node ids, so neither a rebuild over
+      // unchanged nodes nor a diagram split renumbers it.
+      id: `${base}-${sha256(panel.ids.join("\n")).slice(0, 8)}`,
       title: panel.title,
       nodes: panel.ids,
       sources: panel.sources,
@@ -339,11 +323,11 @@ function plan(args) {
   const phases = [...byPhase.keys()].sort((a, b) => a - b);
   if (panels < phases.length)
     fail(`PANELS-too-few: ${panels} panels cannot give each of ${phases.length} phases (${phases.join(", ")}) a chapter`, 1);
-  const seats = apportion(phases.map((p) => byPhase.get(p).length), Math.min(panels, selected.size));
+  const grouping = chooseGrouping(phases.map((p) => byPhase.get(p)), panels);
   const lessonKey = (path) => lessonOf(path) || firstLesson.get(labOf(path)) || "";
   const adrs = adrFinder(repo);
-  const chapters = phases.flatMap((phase, i) =>
-    chaptersFor({ graph, slug: request.slug, topic: request.topic, phase, nodes: byPhase.get(phase), count: seats[i], lessonKey, adrs })
+  const chapters = phases.flatMap((phase) =>
+    chaptersFor({ graph, slug: request.slug, topic: request.topic, phase, nodes: byPhase.get(phase), grouping, lessonKey, adrs })
   );
 
   const current = currentCommit(repo);
@@ -356,6 +340,7 @@ function plan(args) {
     phases: [...request.phases].sort((a, b) => a - b),
     graph: { builtAtCommit: graph.builtAtCommit, currentCommit: current, sha256: graph.sha256, queries: request.queries || [] },
     scope,
+    grouping: grouping.name,
     chapters,
   });
 }
