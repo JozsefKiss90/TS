@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { createHash } from "node:crypto";
 
@@ -30,8 +30,8 @@ const git = (dir, ...args) =>
   spawnSync("git", ["-C", dir, "-c", "user.name=t", "-c", "user.email=t@example.invalid",
     "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null", ...args], { encoding: "utf8" }).stdout;
 
-// A small repository holding every fixture source at 20 lines, plus one ADR
-// that lesson 0018 cites in its text,
+// A small repository holding every fixture source at 20 lines, the fixture
+// term registry, and one ADR that lesson 0018 cites in its text,
 // so the tool can find ADR files and read line ranges at a real revision.
 const REPO = (() => {
   const dir = scratch();
@@ -42,6 +42,7 @@ const REPO = (() => {
     if (f.startsWith("lessons/0018-")) body[4] = `See <a href="../${ADR}">ADR 0001</a>.`;
     writeFileSync(join(dir, f), body.join("\n") + "\n");
   }
+  cpSync(join(FIX, "wiki"), join(dir, "wiki"), { recursive: true });
   git(dir, "init", "-q");
   git(dir, "add", ".");
   git(dir, "commit", "-qm", "fixture");
@@ -132,7 +133,8 @@ test("plan refuses a topic with fewer in-scope nodes than the 5-panel minimum", 
 
 // Write a chapter draft the way the skill will: one panel per plan panel,
 // anchored with the plan's id. `cites(panel, i)` picks the paths a panel cites.
-function writeDraft(planDoc, dir, cites = (panel) => panel.sources, { chapter = planDoc.chapters[0], extra = [], lines: range = "1:2" } = {}) {
+function writeDraft(planDoc, dir, cites = (panel) => panel.sources,
+  { chapter = planDoc.chapters[0], extra = [], lines: range = "1:2", body = () => "This part shows one step.", tail = [] } = {}) {
   const all = [...new Set([...chapter.panels.flatMap((panel) => panel.sources), ...extra])];
   const id = (path) => `s${all.indexOf(path)}`;
   const lines = [
@@ -146,8 +148,9 @@ function writeDraft(planDoc, dir, cites = (panel) => panel.sources, { chapter = 
   ];
   chapter.panels.forEach((panel, i) => {
     const refs = cites(panel, i).map((path) => `[](source:${id(path)})`).join("");
-    lines.push("", `## ${panel.title} {#${panel.id}}`, "", `This panel explains one part.${refs}`);
+    lines.push("", `## Part ${i + 1} {#${panel.id}}`, "", `${body(panel, i)}${refs}`);
   });
+  lines.push(...tail);
   writeFileSync(join(dir, chapter.draft), lines.join("\n") + "\n");
   return chapter;
 }
@@ -462,7 +465,7 @@ test("check refuses a draft whose panel count differs from the plan", () => {
   const path = join(p.dir, chapter.draft);
   const gone = chapter.panels.at(-1);
   const src = readFileSync(path, "utf8");
-  writeFileSync(path, src.slice(0, src.indexOf(`## ${gone.title} {#${gone.id}}`)));
+  writeFileSync(path, src.slice(0, src.lastIndexOf("\n## ", src.indexOf(`{#${gone.id}}`)) + 1));
   const { status, rules } = checkFindings(p);
   assert.equal(status, 1);
   assert.ok(rules.includes("PANEL-count"), rules.join(", "));
@@ -498,7 +501,7 @@ test("a draft missing one panel gets one named failure, not two", () => {
   const path = join(p.dir, chapter.draft);
   const gone = chapter.panels.at(-1);
   const src = readFileSync(path, "utf8");
-  writeFileSync(path, src.slice(0, src.indexOf(`## ${gone.title} {#${gone.id}}`)));
+  writeFileSync(path, src.slice(0, src.lastIndexOf("\n## ", src.indexOf(`{#${gone.id}}`)) + 1));
   assert.deepEqual(checkFindings(p).rules, ["PANEL-count"]);
 });
 
@@ -512,4 +515,74 @@ test("the panel count is a target: plan picks the grouping closest to it", () =>
   assert.equal(total(six), 6);
   const r = plan({ ...req, panels: 5, seeds: ["walkTrace"] });
   assert.match(r.stderr, /PANELS-range/);
+});
+
+// ---------------------------------------------------------------- the term gate
+
+/** Plan the admission request, write its draft with `options`, and check it. */
+function checkDraft(options) {
+  const p = plan("request-admission.json");
+  writeDraft(readJson(p.out), p.dir, undefined, options);
+  return { ...check(p), p };
+}
+const said = (text) => ({ body: (_, i) => (i === 0 ? text : "This part shows one step.") });
+
+test("check refuses an unregistered Technical Name, naming the term and the panel", () => {
+  const { status, report, p } = checkDraft(said("The **gate token** refuses a move."));
+  assert.equal(status, 1);
+  const first = readJson(p.out).chapters[0].panels[0].id;
+  assert.deepEqual(report.findings.map((f) => [f.rule, f.panel]), [["TERM-unregistered", first]]);
+  assert.match(report.findings[0].msg, /gate token/);
+});
+
+test("check refuses a code identifier written as plain prose", () => {
+  const { status, report } = checkDraft(said("The admitWorkflowGraph() call refuses a bad file."));
+  assert.equal(status, 1);
+  assert.deepEqual(report.findings.map((f) => f.rule), ["TERM-identifier"]);
+  assert.match(report.findings[0].msg, /admitWorkflowGraph\(\)/);
+});
+
+test("check passes registered names, aliases, ordinary words and code identifiers", () => {
+  const { status, report } = checkDraft(said(
+    "The **workflow graph** is data. A WorkflowGraph file passes `admitWorkflowGraph()` before any job runs. " +
+    "Each guard names one check in TypeScript."));
+  assert.deepEqual(report.findings, []);
+  assert.equal(status, 0);
+});
+
+test("check reports banned words and coinages with the linter's rule ids", () => {
+  const { status, report } = checkDraft(said("We delve into the honest ledger of each move."));
+  assert.equal(status, 1);
+  const rules = report.findings.map((f) => f.rule);
+  assert.ok(rules.includes("BAN-words"), rules.join(", "));
+  assert.ok(rules.includes("TERM-2"), rules.join(", "));
+});
+
+const statusTable = ["", "| Capability | Status |", "|---|---|", "| Checkpoint resume | implemented in lab 12 |", "| Live runs | planned |"];
+
+test("status labels pass in one closing table and fail anywhere else", async (t) => {
+  await t.test("one table in the last panel passes", () => {
+    const { status, report } = checkDraft({ tail: statusTable });
+    assert.deepEqual(report.findings, []);
+    assert.equal(status, 0);
+  });
+  await t.test("a label in prose fails", () => {
+    const { status, report, p } = checkDraft({ ...said("Checkpoint resume is implemented in lab 12."), tail: statusTable });
+    assert.equal(status, 1);
+    const first = readJson(p.out).chapters[0].panels[0].id;
+    assert.deepEqual(report.findings.map((f) => [f.rule, f.panel]), [["STATUS-label", first]]);
+  });
+  await t.test("a second table fails", () => {
+    const { report } = checkDraft({ ...said(statusTable.slice(1).join("\n")), tail: statusTable });
+    assert.ok(report.findings.length > 0);
+    assert.ok(report.findings.every((f) => f.rule === "STATUS-label"), report.findings.map((f) => f.rule).join(", "));
+  });
+});
+
+test("check never writes to the term registry", () => {
+  const terms = join(REPO, "wiki", "terms");
+  const snapshot = () => readdirSync(terms).map((f) => [f, readFileSync(join(terms, f), "utf8")]);
+  const before = snapshot();
+  checkDraft(said("The **gate token** refuses a move."));
+  assert.deepEqual(snapshot(), before);
 });

@@ -237,7 +237,12 @@ export function directiveArg(line, key) {
   try { return JSON.parse(`"${m[1]}"`); } catch { return m[1]; }
 }
 
-function draftBlocks(src) {
+/**
+ * Each block carries `text` (what the linter grades), `line`, `raw` (the
+ * source before markup is stripped, for code spans and bold), and `table`
+ * (the line of the first row of its table, or 0 outside a table).
+ */
+export function draftBlocks(src) {
   const blocks = [];
   const lines = src.split("\n");
   const inline = (s) =>
@@ -252,10 +257,11 @@ function draftBlocks(src) {
       .trim();
   const cells = (row) => row.trim().replace(/^\||\|$/g, "").split(/(?<!\\)\|/);
   const isRow = (l) => /^\s*\|/.test(l);
-  const push = (raw, line) => {
+  const push = (raw, line, table = 0) => {
     const text = inline(raw);
-    if (text) blocks.push({ text, line });
+    if (text) blocks.push({ text, line, raw, table });
   };
+  let tableStart = 0;
 
   let para = [];
   let paraLine = 0;
@@ -294,6 +300,7 @@ function draftBlocks(src) {
     }
     if (isRow(l)) {
       flush();
+      if (!isRow(lines[i - 1] || "")) tableStart = n;
       if (isTableSeparator(l)) continue;
       let row = cells(l);
       if (directive) {
@@ -301,7 +308,7 @@ function draftBlocks(src) {
         if (!keep) continue;
         if (keep !== "all") row = row.filter((_, k) => keep.includes(k));
       }
-      for (const c of row) push(c.replace(/\\\|/g, "|"), n);
+      for (const c of row) push(c.replace(/\\\|/g, "|"), n, tableStart);
       continue;
     }
     // Any other line is prose, so a directive's rows have ended.

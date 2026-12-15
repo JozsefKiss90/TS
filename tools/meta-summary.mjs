@@ -28,7 +28,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { join, relative, resolve } from "node:path";
-import { directiveArg } from "./lib/prose-lint.mjs";
+import { directiveArg, draftBlocks, lint, loadTermRegistry } from "./lib/prose-lint.mjs";
 
 const ROOT = resolve(process.argv[1], "..", "..");
 
@@ -474,10 +474,61 @@ function checkLines(chapter, draft, repo) {
   return findings;
 }
 
+// ---------------------------------------------------------------- the term gate
+
+// Product names every course reader knows. They are not registered terms, and
+// their inner capital would otherwise read as a code identifier.
+const ORDINARY_NAMES = ["TypeScript", "JavaScript", "GitHub"];
+
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/**
+ * The term gate, checked mechanically. A phrase in bold claims to be a
+ * Technical Name (bold marks a defined term and nothing else), so it must be
+ * registered. A code-shaped word outside backticks (camelCase, PascalCase with
+ * an inner capital, snake_case, or a call) is neither ordinary English nor a
+ * marked-up identifier, so it must be registered or put in backticks.
+ */
+function termGate(registry) {
+  const names = registry.flatMap((t) => [t.term, ...t.aliases]).filter(Boolean);
+  const known = new Set(names.map((n) => n.toLowerCase()));
+  // Longest first, so "workflow graph" goes before "graph".
+  const passing = [...names, ...ORDINARY_NAMES].sort((a, b) => b.length - a.length);
+  const passRe = passing.length
+    ? new RegExp(`(?<![\\w.])(?:${passing.map(escapeRe).join("|")})(?![\\w])`, "gi")
+    : null;
+  return (raw) => {
+    const out = [];
+    const text = raw
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1") // links and citations keep their text
+      .replace(/\{#[^}]*\}/g, " ")
+      .replace(/^#+\s*/, "");
+    for (const m of text.matchAll(/\*\*([^*]+)\*\*/g)) {
+      const phrase = m[1].replace(/`[^`]*`/g, " ").replace(/\s+/g, " ").trim().replace(/[.,:;]$/, "");
+      if (phrase && !known.has(phrase.toLowerCase()))
+        out.push({ rule: "TERM-unregistered", term: phrase, msg: `"${phrase}" is marked as a term but is not in wiki/terms/; register it through lesson bookkeeping or remove it` });
+    }
+    let plain = text.replace(/`[^`]*`/g, " ").replace(/\*\*/g, " ");
+    if (passRe) plain = plain.replace(passRe, " ");
+    for (const m of plain.matchAll(/[A-Za-z_][A-Za-z0-9_]*(?:\(\))?/g)) {
+      const word = m[0];
+      const core = word.replace(/\(\)$/, "");
+      if (word.endsWith("()") || core.includes("_") || /^[a-z]+[A-Z]/.test(core) || /^[A-Z][a-z0-9]+[A-Z]/.test(core))
+        out.push({ rule: "TERM-identifier", term: word, msg: `"${word}" looks like code; put it in backticks or register it in wiki/terms/` });
+    }
+    return out;
+  };
+}
+
+// Article III.9's labels for lab code; they belong in one closing table.
+const STATUS_LABEL = /\b(implemented|prepared|planned)\b/i;
+
 /** Check every chapter of a plan against its draft in `dir`. Shared by check and hub. */
 function checkPlan(planDoc, dir, repo) {
   const findings = [];
   const drafts = new Map(); // chapter id -> parsed draft
+  const gate = termGate(loadTermRegistry(repo));
+  const labels = []; // { chapter, panel, line, table }
   for (const chapter of planDoc.chapters) {
     const draftPath = join(dir, chapter.draft);
     if (!existsSync(draftPath)) {
@@ -487,8 +538,38 @@ function checkPlan(planDoc, dir, repo) {
     const draft = readDraft(readFileSync(draftPath, "utf8"));
     drafts.set(chapter.id, draft);
     findings.push(...checkChapter(chapter, draft, planDoc.scope), ...checkLines(chapter, draft, repo));
+
+    // Prose rules: the term gate here, then the linter's own errors (banned
+    // words, coinages, sentence rules) under the linter's rule ids.
+    const starts = [...draft.headings].map(([id, h]) => [h.line, id]).sort((a, b) => a[0] - b[0]);
+    const panelAt = (line) => starts.filter(([l]) => l <= line).at(-1)?.[1] ?? null;
+    for (const b of draftBlocks(readFileSync(draftPath, "utf8"))) {
+      for (const t of gate(b.raw)) findings.push(finding(t.rule, chapter.id, panelAt(b.line), b.line, t.msg));
+      if (STATUS_LABEL.test(b.text)) labels.push({ chapter, panel: panelAt(b.line), line: b.line, table: b.table });
+    }
+    for (const f of lint(draftPath, []).findings)
+      if (f.sev === "ERROR") findings.push(finding(f.rule, chapter.id, panelAt(f.line), f.line, f.msg));
   }
+  findings.push(...statusLabels(planDoc, labels));
   return { findings, drafts };
+}
+
+/**
+ * Status labels may appear in one table only, the last one in the last panel
+ * of the last chapter. Every other label is a finding.
+ */
+function statusLabels(planDoc, labels) {
+  const lastChapter = planDoc.chapters.at(-1);
+  const lastPanel = lastChapter?.panels.at(-1)?.id;
+  const closing = labels
+    .filter((l) => l.chapter === lastChapter && l.panel === lastPanel && l.table)
+    .map((l) => l.table)
+    .sort((a, b) => a - b)
+    .at(-1);
+  return labels
+    .filter((l) => !(l.chapter === lastChapter && l.table && l.table === closing))
+    .map((l) => finding("STATUS-label", l.chapter.id, l.panel, l.line,
+      "a status label (implemented, prepared, planned) outside the one closing table in the last panel"));
 }
 
 const formatFinding = (f) => `${f.rule}  ${f.chapter}${f.panel ? "#" + f.panel : ""}:${f.line}  ${f.msg}`;
