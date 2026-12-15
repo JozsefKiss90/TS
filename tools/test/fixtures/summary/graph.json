@@ -1,0 +1,27 @@
+{
+  "directed": true,
+  "multigraph": false,
+  "graph": { "schema_version": 1, "graphify_version": "0.9.129" },
+  "built_at_commit": "1111111111111111111111111111111111111111",
+  "nodes": [
+    { "id": "lessons_0017_lesson", "label": "Thinking in State Graphs", "norm_label": "thinking in state graphs", "file_type": "document", "community": 5, "community_name": "Workflow Graph Admission", "source_file": "lessons/0017-thinking-in-state-graphs.html", "source_location": "§1–7" },
+    { "id": "lab12_workflow_graph_admitworkflowgraph", "label": "admitWorkflowGraph()", "norm_label": "admitworkflowgraph()", "file_type": "code", "community": 5, "community_name": "Workflow Graph Admission", "source_file": "hermes-sdk-lab/12-workflow-graph/src/workflow-graph.ts", "source_location": "L60" },
+    { "id": "lab12_walker_walktrace", "label": "walkTrace()", "norm_label": "walktrace()", "file_type": "code", "community": 5, "community_name": "Workflow Graph Admission", "source_file": "hermes-sdk-lab/12-workflow-graph/src/walker.ts", "source_location": "L80" },
+    { "id": "lab12_interpreter_rungraph", "label": "runGraph()", "norm_label": "rungraph()", "file_type": "code", "community": 6, "community_name": "Graph Interpreter", "source_file": "hermes-sdk-lab/12-workflow-graph/src/interpreter.ts", "source_location": "L85" },
+    { "id": "lessons_0018_lesson", "label": "The Loop Walks the Graph", "norm_label": "the loop walks the graph", "file_type": "document", "community": 6, "community_name": "Graph Interpreter", "source_file": "lessons/0018-the-loop-walks-the-graph.html", "source_location": "§1–7" },
+    { "id": "lab11_evidence_port", "label": "EvidencePort", "norm_label": "evidenceport", "file_type": "code", "community": 3, "community_name": "Evidence In The Loop", "source_file": "hermes-sdk-lab/11-evidence-in-the-loop/src/evidence-port.ts", "source_location": "L12" },
+    { "id": "lessons_0016_lesson", "label": "Evidence Enters the Loop", "norm_label": "evidence enters the loop", "file_type": "document", "community": 3, "community_name": "Evidence In The Loop", "source_file": "lessons/0016-evidence-enters-the-loop.html", "source_location": "§1–7" },
+    { "id": "lab17_openai_compat_gateway", "label": "OpenAICompatGateway", "norm_label": "openaicompatgateway", "file_type": "code", "community": 9, "community_name": "Local Gateway", "source_file": "hermes-sdk-lab/17-local-gateway/src/openai-compat-gateway.ts", "source_location": "L20" }
+  ],
+  "links": [
+    { "source": "lessons_0017_lesson", "target": "lab12_workflow_graph_admitworkflowgraph", "relation": "references", "confidence": "EXTRACTED" },
+    { "source": "lab12_walker_walktrace", "target": "lab12_workflow_graph_admitworkflowgraph", "relation": "calls", "confidence": "EXTRACTED" },
+    { "source": "lessons_0018_lesson", "target": "lab12_interpreter_rungraph", "relation": "references", "confidence": "EXTRACTED" },
+    { "source": "lab12_interpreter_rungraph", "target": "lab12_workflow_graph_admitworkflowgraph", "relation": "calls", "confidence": "EXTRACTED" },
+    { "source": "lab12_walker_walktrace", "target": "lab12_interpreter_rungraph", "relation": "conceptually_related_to", "confidence": "INFERRED" },
+    { "source": "lessons_0016_lesson", "target": "lab11_evidence_port", "relation": "references", "confidence": "EXTRACTED" },
+    { "source": "lab12_interpreter_rungraph", "target": "lab11_evidence_port", "relation": "imports_from", "confidence": "EXTRACTED" },
+    { "source": "lab17_openai_compat_gateway", "target": "lab11_evidence_port", "relation": "conceptually_related_to", "confidence": "INFERRED" }
+  ],
+  "hyperedges": []
+}

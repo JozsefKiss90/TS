@@ -1,0 +1,8 @@
+{
+  "slug": "graph-admission",
+  "topic": "How a workflow graph is admitted",
+  "seeds": ["lab12_workflow_graph_admitworkflowgraph"],
+  "phases": [3],
+  "panels": 5,
+  "queries": ["graphify query \"workflow admission\" --seed admitWorkflowGraph --depth 1"]
+}

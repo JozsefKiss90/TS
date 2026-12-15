@@ -1,0 +1,7 @@
+{
+  "slug": "trace-walker",
+  "topic": "How the walker replays a trace",
+  "seeds": ["walkTrace"],
+  "phases": [3],
+  "panels": 5
+}

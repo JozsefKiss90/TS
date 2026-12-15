@@ -8,13 +8,19 @@ Parent: `.scratch/meta-lesson-summaries/spec.md`
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] A small fixture graph in Graphify's node-link format, with a fixture roadmap beside it, is checked in for tests
-- [ ] `plan` resolves seeds (exact node ids or vocabulary tokens) and writes a plan with one chapter
-- [ ] The plan records the graph's built-at commit, the graph hash and the queries used
-- [ ] `check` passes a draft whose sources are all allowed, and fails with a named rule id on one that is not
-- [ ] `hub` writes an offline hub page with the conclusion and a table of contents linking to the chapter's panels
-- [ ] `hub` writes a manifest matching the spec's shape, including `lessonsCovered`
-- [ ] `hub` refuses to build when the finalize receipt is missing or not passing, and writes nothing
-- [ ] Tests drive only the three commands, and assert on their outputs and exit codes
+- [x] A small fixture graph in Graphify's node-link format, with a fixture roadmap beside it, is checked in for tests
+- [x] `plan` resolves seeds (exact node ids or vocabulary tokens) and writes a plan with one chapter
+- [x] The plan records the graph's built-at commit, the graph hash and the queries used
+- [x] `check` passes a draft whose sources are all allowed, and fails with a named rule id on one that is not
+- [x] `hub` writes an offline hub page with the conclusion and a table of contents linking to the chapter's panels
+- [x] `hub` writes a manifest matching the spec's shape, including `lessonsCovered`
+- [x] `hub` refuses to build when the finalize receipt is missing or not passing, and writes nothing
+- [x] Tests drive only the three commands, and assert on their outputs and exit codes
+
+## Comments
+
+**2026-12-15, implementation.** The plan lists each chapter's draft file as `<chapter-id>.archify.md`. Each panel's `## … {#id}` anchor must equal its plan panel id, and Archify keeps that id as the HTML anchor. Seeds are exact node ids or whole-word label tokens. The planner adds neighbours over EXTRACTED edges only. The request may carry `queries` (the Graphify commands the agent ran), and the plan records them. `check` maps each `[](source:id)`, `source:id` row cell and `source=id` argument to its panel. Rules so far: `SCOPE-source`, `SOURCE-undeclared`, `DRAFT-missing`. `hub` reads each chapter's draft, page and `.finalize-summary.json`. It refuses unless the receipt passes and its sha256 matches the page bytes, and it validates all chapters before writing. 10 tests here, 34 across `tools/test/`. A mutation that removes the byte check fails 2 tests.
+
+Seen on the real graph, for ticket 03: seeding `admitWorkflowGraph` in Phase 3 pulls in `formatIssues()` from lab 07 (Phase 1) and many test files. The scope rules must filter both by phase.
