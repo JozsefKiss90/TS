@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "One tool call, answered",
+    "output": "one-tool-call.html",
+    "quality_profile": "showcase"
+  },
+  "participants": [
+    {
+      "id": "sup",
+      "label": "runTask",
+      "type": "backend"
+    },
+    {
+      "id": "tools",
+      "label": "tools.ts",
+      "type": "backend"
+    },
+    {
+      "id": "api",
+      "label": "The API",
+      "type": "external"
+    }
+  ],
+  "messages": [
+    {
+      "id": "sup-to-api-1",
+      "from": "sup",
+      "to": "api",
+      "label": "transcript and declared tools",
+      "y": 160
+    },
+    {
+      "id": "api-to-sup-1",
+      "from": "api",
+      "to": "sup",
+      "label": "stop_reason tool_use, one tool_use block",
+      "y": 208,
+      "variant": "return"
+    },
+    {
+      "id": "sup-to-tools-1",
+      "from": "sup",
+      "to": "tools",
+      "label": "runTool with allowedTools",
+      "y": 256
+    },
+    {
+      "id": "tools-to-sup-1",
+      "from": "tools",
+      "to": "sup",
+      "label": "ToolOutcome",
+      "y": 304,
+      "variant": "return"
+    },
+    {
+      "id": "sup-to-api-2",
+      "from": "sup",
+      "to": "api",
+      "label": "the transcript, two turns longer",
+      "y": 352
+    },
+    {
+      "id": "api-to-sup-2",
+      "from": "api",
+      "to": "sup",
+      "label": "stop_reason end_turn and text",
+      "y": 400,
+      "variant": "return"
+    }
+  ]
+}

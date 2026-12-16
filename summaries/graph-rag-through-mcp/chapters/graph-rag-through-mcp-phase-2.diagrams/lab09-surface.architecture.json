@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "What the lab 09 server serves",
+    "output": "lab09-surface.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 4,
+    "cellW": 176,
+    "cellH": 76,
+    "gapX": 100,
+    "gapY": 110
+  },
+  "components": [
+    {
+      "id": "client",
+      "label": "Client process",
+      "type": "external",
+      "row": 1,
+      "col": 0
+    },
+    {
+      "id": "server",
+      "label": "dev-graph-mini",
+      "type": "backend",
+      "row": 1,
+      "col": 1
+    },
+    {
+      "id": "tool",
+      "label": "search_nodes tool",
+      "type": "backend",
+      "row": 0,
+      "col": 2,
+      "size": [
+        129,
+        60
+      ]
+    },
+    {
+      "id": "index",
+      "label": "Index resource",
+      "type": "database",
+      "row": 1,
+      "col": 2
+    },
+    {
+      "id": "template",
+      "label": "Node template",
+      "type": "database",
+      "row": 2,
+      "col": 2
+    },
+    {
+      "id": "graph",
+      "label": "Eight-node graph",
+      "type": "database",
+      "row": 1,
+      "col": 3,
+      "size": [
+        122,
+        60
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "client-to-server-1",
+      "from": "client",
+      "to": "server",
+      "label": "stdio"
+    },
+    {
+      "id": "server-to-tool-1",
+      "from": "server",
+      "to": "tool"
+    },
+    {
+      "id": "server-to-index-1",
+      "from": "server",
+      "to": "index"
+    },
+    {
+      "id": "server-to-template-1",
+      "from": "server",
+      "to": "template"
+    },
+    {
+      "id": "tool-to-graph-1",
+      "from": "tool",
+      "to": "graph"
+    },
+    {
+      "id": "index-to-graph-1",
+      "from": "index",
+      "to": "graph"
+    },
+    {
+      "id": "template-to-graph-1",
+      "from": "template",
+      "to": "graph"
+    }
+  ]
+}

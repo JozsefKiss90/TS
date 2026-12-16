@@ -1,0 +1,123 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "One decision per tool call",
+    "output": "gate-decision.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "lane-0",
+      "label": "One decision per tool call"
+    },
+    {
+      "id": "lane-1",
+      "label": "Branch 1"
+    },
+    {
+      "id": "lane-2",
+      "label": "Branch 2"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "call",
+      "label": "Tool call from the reply",
+      "type": "external",
+      "width": 197,
+      "col": 0,
+      "lane": "lane-0"
+    },
+    {
+      "id": "gate",
+      "label": "gateToolCall",
+      "type": "backend",
+      "width": 118,
+      "col": 1,
+      "lane": "lane-0"
+    },
+    {
+      "id": "refused",
+      "label": "Refused result",
+      "type": "database",
+      "width": 131,
+      "col": 2,
+      "lane": "lane-0"
+    },
+    {
+      "id": "race",
+      "label": "Decision or bound first?",
+      "type": "backend",
+      "width": 197,
+      "icon": "decision",
+      "col": 2,
+      "lane": "lane-1"
+    },
+    {
+      "id": "run",
+      "label": "runTool",
+      "type": "backend",
+      "col": 3,
+      "lane": "lane-0"
+    },
+    {
+      "id": "denied",
+      "label": "Denied result",
+      "type": "database",
+      "width": 124,
+      "col": 3,
+      "lane": "lane-1"
+    },
+    {
+      "id": "ended",
+      "label": "Job ends",
+      "type": "database",
+      "col": 3,
+      "lane": "lane-2"
+    }
+  ],
+  "edges": [
+    {
+      "id": "call-to-gate-1",
+      "from": "call",
+      "to": "gate"
+    },
+    {
+      "id": "gate-to-refused-1",
+      "from": "gate",
+      "to": "refused",
+      "label": "not_permitted"
+    },
+    {
+      "id": "gate-to-race-1",
+      "from": "gate",
+      "to": "race",
+      "label": "hold"
+    },
+    {
+      "id": "gate-to-run-1",
+      "from": "gate",
+      "to": "run",
+      "label": "auto"
+    },
+    {
+      "id": "race-to-run-1",
+      "from": "race",
+      "to": "run",
+      "label": "approved"
+    },
+    {
+      "id": "race-to-denied-1",
+      "from": "race",
+      "to": "denied",
+      "label": "denied"
+    },
+    {
+      "id": "race-to-ended-1",
+      "from": "race",
+      "to": "ended",
+      "label": "bound fired"
+    }
+  ]
+}

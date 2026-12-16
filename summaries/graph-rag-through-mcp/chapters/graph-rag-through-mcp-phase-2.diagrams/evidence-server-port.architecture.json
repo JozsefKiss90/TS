@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "One server, two graphs behind the port",
+    "output": "evidence-server-port.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 5,
+    "cellW": 176,
+    "cellH": 76,
+    "gapX": 100,
+    "gapY": 110
+  },
+  "components": [
+    {
+      "id": "wiring",
+      "label": "server.ts wiring",
+      "type": "external",
+      "row": 0,
+      "col": 0,
+      "size": [
+        122,
+        60
+      ]
+    },
+    {
+      "id": "test",
+      "label": "In-memory test",
+      "type": "external",
+      "row": 1,
+      "col": 0
+    },
+    {
+      "id": "build",
+      "label": "buildServer",
+      "type": "backend",
+      "row": 0,
+      "col": 1
+    },
+    {
+      "id": "port",
+      "label": "KnowledgeGraph port",
+      "type": "security",
+      "row": 0,
+      "col": 2,
+      "size": [
+        142,
+        60
+      ]
+    },
+    {
+      "id": "json",
+      "label": "JsonExportAdapter",
+      "type": "backend",
+      "row": 0,
+      "col": 3,
+      "size": [
+        129,
+        60
+      ]
+    },
+    {
+      "id": "fake",
+      "label": "FakeKnowledgeGraph",
+      "type": "backend",
+      "row": 1,
+      "col": 3,
+      "size": [
+        135,
+        60
+      ]
+    },
+    {
+      "id": "file",
+      "label": "Export file",
+      "type": "database",
+      "row": 0,
+      "col": 4
+    }
+  ],
+  "connections": [
+    {
+      "id": "wiring-to-build-1",
+      "from": "wiring",
+      "to": "build",
+      "label": "stdio"
+    },
+    {
+      "id": "test-to-build-1",
+      "from": "test",
+      "to": "build",
+      "label": "in memory"
+    },
+    {
+      "id": "build-to-port-1",
+      "from": "build",
+      "to": "port",
+      "label": "search"
+    },
+    {
+      "id": "port-to-json-1",
+      "from": "port",
+      "to": "json"
+    },
+    {
+      "id": "port-to-fake-1",
+      "from": "port",
+      "to": "fake"
+    },
+    {
+      "id": "json-to-file-1",
+      "from": "json",
+      "to": "file"
+    }
+  ]
+}

@@ -7,7 +7,7 @@
   ],
   "graph": {
     "builtAtCommit": "47a044493becde71515dc0c3546c085a0bdedd80",
-    "currentCommit": "2c7dc1db1819b53017ebab38d10d9257ae20b74b",
+    "currentCommit": "4be40abfcb68b4d7ea249fa2e60fa7fef263868e",
     "sha256": "acbaf9dac4870a7e7d13a7a8aa52e599189897075e62cf5eea96b858f1fe1309",
     "queries": [
       "graphify query \"langgraph workflow graph interpreter checkpoint resume\" --budget 900",
@@ -113,7 +113,15 @@
             "langgraph-orchestration-phase-3-ca69bcc4",
             "langgraph-orchestration-phase-3-abac8198"
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "langgraph-orchestration-phase-3-2",
+      "phase": 3,
+      "title": "Phase 3: LangGraph and graph orchestration (part 2)",
+      "draft": "langgraph-orchestration-phase-3-2.archify.md",
+      "panels": [
         {
           "id": "langgraph-orchestration-phase-3-09a0fd16",
           "title": "queue.ts",
@@ -132,15 +140,7 @@
             "langgraph-orchestration-phase-3-0a3dd1c4",
             "langgraph-orchestration-phase-3-abac8198"
           ]
-        }
-      ]
-    },
-    {
-      "id": "langgraph-orchestration-phase-3-2",
-      "phase": 3,
-      "title": "Phase 3: LangGraph and graph orchestration (part 2)",
-      "draft": "langgraph-orchestration-phase-3-2.archify.md",
-      "panels": [
+        },
         {
           "id": "langgraph-orchestration-phase-3-b5b0a61f",
           "title": "`admitWorkflowGraph()`",
@@ -193,7 +193,15 @@
           ],
           "diagram": true,
           "related": []
-        },
+        }
+      ]
+    },
+    {
+      "id": "langgraph-orchestration-phase-3-3",
+      "phase": 3,
+      "title": "Phase 3: LangGraph and graph orchestration (part 3)",
+      "draft": "langgraph-orchestration-phase-3-3.archify.md",
+      "panels": [
         {
           "id": "langgraph-orchestration-phase-3-ca69bcc4",
           "title": "graph-for-spec.ts",
@@ -270,15 +278,7 @@
           "related": [
             "langgraph-orchestration-phase-3-f1662c93"
           ]
-        }
-      ]
-    },
-    {
-      "id": "langgraph-orchestration-phase-3-3",
-      "phase": 3,
-      "title": "Phase 3: LangGraph and graph orchestration (part 3)",
-      "draft": "langgraph-orchestration-phase-3-3.archify.md",
-      "panels": [
+        },
         {
           "id": "langgraph-orchestration-phase-3-f1662c93",
           "title": "TaskSpec-derived job graph",

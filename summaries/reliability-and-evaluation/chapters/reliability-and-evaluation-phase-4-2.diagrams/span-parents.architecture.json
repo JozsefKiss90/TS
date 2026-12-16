@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "One root span, every step its child",
+    "output": "span-parents.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 2,
+    "cellW": 176,
+    "cellH": 76,
+    "gapX": 100,
+    "gapY": 110
+  },
+  "components": [
+    {
+      "id": "job",
+      "label": "Job span",
+      "type": "backend",
+      "row": 0,
+      "col": 0
+    },
+    {
+      "id": "model",
+      "label": "Model call span",
+      "type": "backend",
+      "row": 0,
+      "col": 1
+    },
+    {
+      "id": "tool",
+      "label": "Tool span",
+      "type": "backend",
+      "row": 1,
+      "col": 1
+    }
+  ],
+  "connections": [
+    {
+      "id": "job-to-model-1",
+      "from": "job",
+      "to": "model",
+      "label": "parent"
+    },
+    {
+      "id": "job-to-tool-1",
+      "from": "job",
+      "to": "tool",
+      "label": "parent"
+    }
+  ]
+}

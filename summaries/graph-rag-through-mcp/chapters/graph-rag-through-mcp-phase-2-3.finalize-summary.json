@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "explainer",
+  "quality": "showcase",
+  "specification": {
+    "path": "/home/jozsef/Code/TS/summaries/graph-rag-through-mcp/chapters/graph-rag-through-mcp-phase-2-3.archify.md",
+    "sha256": "7ffb12ce55554fb2719c894334e600856260758c6706dbd7c10204af2b3a5930",
+    "bytes": 9494
+  },
+  "artifact": {
+    "path": "/home/jozsef/Code/TS/summaries/graph-rag-through-mcp/chapters/graph-rag-through-mcp-phase-2-3.html",
+    "sha256": "903dfd6016b0052e3b0ac39101ff98911a0c771165434a1fcd919d69ac56e768",
+    "bytes": 1596552
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "not-run"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/home/jozsef/Code/TS/summaries/graph-rag-through-mcp/chapters/graph-rag-through-mcp-phase-2-3.finalize.json",
+    "summaryReceipt": "/home/jozsef/Code/TS/summaries/graph-rag-through-mcp/chapters/graph-rag-through-mcp-phase-2-3.finalize-summary.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-15T23:58:23.826Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 1179,
+  "browserCheck": {
+    "requested": false,
+    "ran": false
+  }
+}

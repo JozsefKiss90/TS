@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "990910f4-6282-44b2-b7f6-2cccc2b3d470",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "/home/jozsef/Code/TS/summaries/manual-bounded-loop/chapters/manual-bounded-loop-phase-1.archify.md",
+  "output": "/home/jozsef/Code/TS/summaries/manual-bounded-loop/chapters/manual-bounded-loop-phase-1.html",
+  "specification": {
+    "sha256": "6df9dba95bf63321d74f9307ec709d26d7bc821614d61018e21a433be316f48e",
+    "bytes": 10705
+  },
+  "artifact": {
+    "sha256": "70fed07cb9ccdda98f3e722bf93d1b98a68740d47b28da88c832ce7b47148cf2",
+    "bytes": 1787149
+  },
+  "explainer": {
+    "preparedSha256": "79cb2d30123c3c4cdf4aa70739dc2f52cb257da0e4fffb3d34aef957096e71e7",
+    "dependencies": [
+      {
+        "kind": "repository",
+        "id": "port05",
+        "path": "hermes-sdk-lab/05-model-gateway/src/gateway.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "1799a39e6ed3a9844bfa71cdf0f1e04ade9a6cbb8e6e4582068cd9321e0b0d03",
+        "bytes": 2555
+      },
+      {
+        "kind": "repository",
+        "id": "fake05",
+        "path": "hermes-sdk-lab/05-model-gateway/src/fake-gateway.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "5cb77a516bd1c015ae7d4e395e5f062b01905018154ed048c806eb598d3ed9ef",
+        "bytes": 1281
+      },
+      {
+        "kind": "repository",
+        "id": "adapter05",
+        "path": "hermes-sdk-lab/05-model-gateway/src/anthropic-gateway.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "9dd85129856506933935bb908ed4cbf8686f6f37906e3d024b198be774b1dedc",
+        "bytes": 6984
+      },
+      {
+        "kind": "repository",
+        "id": "classify05",
+        "path": "hermes-sdk-lab/05-model-gateway/src/anthropic-gateway.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "9dd85129856506933935bb908ed4cbf8686f6f37906e3d024b198be774b1dedc",
+        "bytes": 6984
+      },
+      {
+        "kind": "repository",
+        "id": "sup05",
+        "path": "hermes-sdk-lab/05-model-gateway/src/supervisor.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "462c653285020847617dd830b6fbbfd4e70445f909e156996940d34bcc3d8908",
+        "bytes": 2828
+      },
+      {
+        "kind": "repository",
+        "id": "partc05",
+        "path": "hermes-sdk-lab/05-model-gateway/src/main.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "db7a0dbce49616c33cbc8c576e7f3959c44f30c92051375cbd76aa00ab68f22a",
+        "bytes": 5027
+      },
+      {
+        "kind": "repository",
+        "id": "l06-port",
+        "path": "lessons/0006-the-model-gateway.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "9b6d97d549524af97b0792022021fc63294de39431e97f3cb2e16eb29bbe3d99",
+        "bytes": 21813
+      },
+      {
+        "kind": "repository",
+        "id": "l06-arrow",
+        "path": "lessons/0006-the-model-gateway.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "9b6d97d549524af97b0792022021fc63294de39431e97f3cb2e16eb29bbe3d99",
+        "bytes": 21813
+      },
+      {
+        "kind": "repository",
+        "id": "l06-adapter",
+        "path": "lessons/0006-the-model-gateway.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "9b6d97d549524af97b0792022021fc63294de39431e97f3cb2e16eb29bbe3d99",
+        "bytes": 21813
+      },
+      {
+        "kind": "repository",
+        "id": "l06-fake",
+        "path": "lessons/0006-the-model-gateway.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "9b6d97d549524af97b0792022021fc63294de39431e97f3cb2e16eb29bbe3d99",
+        "bytes": 21813
+      },
+      {
+        "kind": "repository",
+        "id": "l12-standins",
+        "path": "lessons/0012-offline-by-construction.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "b85a6baea91d31e092d753f4f31ec46b8bf61c9e0b1fd6a146819adcd34fa9e3",
+        "bytes": 18251
+      },
+      {
+        "kind": "repository",
+        "id": "spec06",
+        "path": "hermes-sdk-lab/06-taskspec/src/task-spec.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "946e0abb17daa726af47a594e23b8e2c31514c96318d69842d06f93cba413e34",
+        "bytes": 5838
+      },
+      {
+        "kind": "repository",
+        "id": "parts06",
+        "path": "hermes-sdk-lab/06-taskspec/src/main.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "d550627abdcd344c4af4724cad46d929c475d5dcf3fee50b00bb5ad1041fa179",
+        "bytes": 5568
+      },
+      {
+        "kind": "repository",
+        "id": "l07-schema",
+        "path": "lessons/0007-the-taskspec-is-a-contract.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "5249e1ec9ef1c2c5cffb3c0c2e7f8aa6a0a7cc562e09d9c200afc9f94fad00ce",
+        "bytes": 20163
+      },
+      {
+        "kind": "repository",
+        "id": "l07-refusal",
+        "path": "lessons/0007-the-taskspec-is-a-contract.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "5249e1ec9ef1c2c5cffb3c0c2e7f8aa6a0a7cc562e09d9c200afc9f94fad00ce",
+        "bytes": 20163
+      },
+      {
+        "kind": "repository",
+        "id": "l07-rounds",
+        "path": "lessons/0007-the-taskspec-is-a-contract.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "5249e1ec9ef1c2c5cffb3c0c2e7f8aa6a0a7cc562e09d9c200afc9f94fad00ce",
+        "bytes": 20163
+      },
+      {
+        "kind": "repository",
+        "id": "gate-fn",
+        "path": "hermes-sdk-lab/07-tool-loop/src/approval.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "eabe720c5453378b7490c2e000a3a0a8ef52f9f8cda6e09c200d298105632852",
+        "bytes": 2104
+      },
+      {
+        "kind": "repository",
+        "id": "race",
+        "path": "hermes-sdk-lab/07-tool-loop/src/supervisor.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "ce52a9cbf3c5b167f18cec1cf19d9e5c05e9c6f459649c9619927c6f9f21692f",
+        "bytes": 18484
+      },
+      {
+        "kind": "repository",
+        "id": "gate-loop",
+        "path": "hermes-sdk-lab/07-tool-loop/src/supervisor.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "ce52a9cbf3c5b167f18cec1cf19d9e5c05e9c6f459649c9619927c6f9f21692f",
+        "bytes": 18484
+      },
+      {
+        "kind": "repository",
+        "id": "loop-bounds",
+        "path": "hermes-sdk-lab/07-tool-loop/src/supervisor.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "ce52a9cbf3c5b167f18cec1cf19d9e5c05e9c6f459649c9619927c6f9f21692f",
+        "bytes": 18484
+      },
+      {
+        "kind": "repository",
+        "id": "loop-exit",
+        "path": "hermes-sdk-lab/07-tool-loop/src/supervisor.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "ce52a9cbf3c5b167f18cec1cf19d9e5c05e9c6f459649c9619927c6f9f21692f",
+        "bytes": 18484
+      },
+      {
+        "kind": "repository",
+        "id": "estimate",
+        "path": "hermes-sdk-lab/07-tool-loop/src/supervisor.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "ce52a9cbf3c5b167f18cec1cf19d9e5c05e9c6f459649c9619927c6f9f21692f",
+        "bytes": 18484
+      },
+      {
+        "kind": "repository",
+        "id": "partl",
+        "path": "hermes-sdk-lab/07-tool-loop/src/main.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "e6270cdb115814403a40b85ffe3b54a20e22b1ecbde732bba7f52cac5764c946",
+        "bytes": 18367
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "gateway-imports",
+        "inline": true,
+        "sha256": "d8b4e9885bd8f33c0c932c890b19baebf48e55f89d008b56c5df4881d03243e6",
+        "bytes": 971
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "spec-admission",
+        "inline": true,
+        "sha256": "6e3343369ec21f250ad291993d82882215ae19d49f826d40bd98968a6aded4fe",
+        "bytes": 1273
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "gate-decision",
+        "inline": true,
+        "sha256": "6cff8e93df9c22ee3839b811a6d5ce016c57d836b1a9492a0a8297641ced3830",
+        "bytes": 1425
+      }
+    ]
+  }
+}

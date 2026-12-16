@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "One job assembles its pack over stdio",
+    "output": "pack-over-stdio.html",
+    "quality_profile": "showcase"
+  },
+  "participants": [
+    {
+      "id": "job",
+      "label": "Lab 11 job",
+      "type": "external"
+    },
+    {
+      "id": "adapter",
+      "label": "McpEvidenceAdapter",
+      "type": "backend"
+    },
+    {
+      "id": "server",
+      "label": "Lab 10 server process",
+      "type": "backend"
+    }
+  ],
+  "messages": [
+    {
+      "id": "job-to-adapter-1",
+      "from": "job",
+      "to": "adapter",
+      "label": "overStdio",
+      "y": 160
+    },
+    {
+      "id": "adapter-to-server-1",
+      "from": "adapter",
+      "to": "server",
+      "label": "spawn, then initialize",
+      "y": 208
+    },
+    {
+      "id": "job-to-adapter-2",
+      "from": "job",
+      "to": "adapter",
+      "label": "search, once per query",
+      "y": 256
+    },
+    {
+      "id": "adapter-to-server-2",
+      "from": "adapter",
+      "to": "server",
+      "label": "tools/call search_evidence",
+      "y": 304
+    },
+    {
+      "id": "server-to-adapter-1",
+      "from": "server",
+      "to": "adapter",
+      "label": "structuredContent",
+      "y": 352,
+      "variant": "return"
+    },
+    {
+      "id": "adapter-to-job-1",
+      "from": "adapter",
+      "to": "job",
+      "label": "parsed bundle",
+      "y": 400,
+      "variant": "return"
+    },
+    {
+      "id": "job-to-adapter-3",
+      "from": "job",
+      "to": "adapter",
+      "label": "close",
+      "y": 448
+    },
+    {
+      "id": "adapter-to-server-3",
+      "from": "adapter",
+      "to": "server",
+      "label": "pipe closed, process ends",
+      "y": 496,
+      "variant": "dashed"
+    }
+  ]
+}

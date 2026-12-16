@@ -1,0 +1,144 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "What pnpm gate does, in order",
+    "output": "gate-command.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "lane-0",
+      "label": "What pnpm gate does, in order · 1"
+    },
+    {
+      "id": "lane-1",
+      "label": "What pnpm gate does, in order · 2"
+    },
+    {
+      "id": "lane-2",
+      "label": "What pnpm gate does, in order · 3"
+    },
+    {
+      "id": "lane-3",
+      "label": "What pnpm gate does, in order · 4"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "admit",
+      "label": "Task file admitted?",
+      "type": "security",
+      "width": 164,
+      "icon": "decision",
+      "col": 0,
+      "lane": "lane-0"
+    },
+    {
+      "id": "usage",
+      "label": "Usage error, exit 2",
+      "type": "external",
+      "width": 164,
+      "col": 1,
+      "lane": "lane-0"
+    },
+    {
+      "id": "hash",
+      "label": "Hash the benchmark",
+      "type": "backend",
+      "width": 157,
+      "col": 1,
+      "lane": "lane-1"
+    },
+    {
+      "id": "same",
+      "label": "Same hash as baseline?",
+      "type": "security",
+      "width": 184,
+      "icon": "decision",
+      "col": 2,
+      "lane": "lane-0"
+    },
+    {
+      "id": "refuse",
+      "label": "Refused, exit 1",
+      "type": "external",
+      "width": 137,
+      "col": 4,
+      "lane": "lane-2"
+    },
+    {
+      "id": "trials",
+      "label": "Run n trials per task",
+      "type": "backend",
+      "width": 177,
+      "col": 3,
+      "lane": "lane-0"
+    },
+    {
+      "id": "verdict",
+      "label": "Any new failure?",
+      "type": "security",
+      "width": 144,
+      "icon": "decision",
+      "col": 4,
+      "lane": "lane-0"
+    },
+    {
+      "id": "pass",
+      "label": "Passed, exit 0",
+      "type": "backend",
+      "width": 131,
+      "col": 4,
+      "lane": "lane-3"
+    }
+  ],
+  "edges": [
+    {
+      "id": "admit-to-usage-1",
+      "from": "admit",
+      "to": "usage",
+      "label": "no"
+    },
+    {
+      "id": "admit-to-hash-1",
+      "from": "admit",
+      "to": "hash",
+      "label": "yes"
+    },
+    {
+      "id": "hash-to-same-1",
+      "from": "hash",
+      "to": "same"
+    },
+    {
+      "id": "same-to-refuse-1",
+      "from": "same",
+      "to": "refuse",
+      "label": "no"
+    },
+    {
+      "id": "same-to-trials-1",
+      "from": "same",
+      "to": "trials",
+      "label": "yes"
+    },
+    {
+      "id": "trials-to-verdict-1",
+      "from": "trials",
+      "to": "verdict"
+    },
+    {
+      "id": "verdict-to-refuse-1",
+      "from": "verdict",
+      "to": "refuse",
+      "label": "yes"
+    },
+    {
+      "id": "verdict-to-pass-1",
+      "from": "verdict",
+      "to": "pass",
+      "label": "no"
+    }
+  ]
+}

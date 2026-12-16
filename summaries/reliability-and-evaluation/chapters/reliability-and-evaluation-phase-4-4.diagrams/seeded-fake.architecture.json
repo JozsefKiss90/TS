@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "The seed decides, then lab 07's fake replays",
+    "output": "seeded-fake.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 5,
+    "cellW": 176,
+    "cellH": 76,
+    "gapX": 100,
+    "gapY": 110
+  },
+  "components": [
+    {
+      "id": "loop",
+      "label": "The loop",
+      "type": "backend",
+      "row": 0,
+      "col": 0
+    },
+    {
+      "id": "port",
+      "label": "ModelGateway port",
+      "type": "security",
+      "row": 0,
+      "col": 1,
+      "size": [
+        129,
+        60
+      ]
+    },
+    {
+      "id": "seeded",
+      "label": "SeededFakeGateway",
+      "type": "backend",
+      "row": 0,
+      "col": 2,
+      "size": [
+        129,
+        60
+      ]
+    },
+    {
+      "id": "pick",
+      "label": "pickVariant",
+      "type": "backend",
+      "row": 0,
+      "col": 3
+    },
+    {
+      "id": "fake",
+      "label": "Lab 07 fake",
+      "type": "backend",
+      "row": 1,
+      "col": 3
+    },
+    {
+      "id": "script",
+      "label": "Chosen script",
+      "type": "database",
+      "row": 0,
+      "col": 4
+    }
+  ],
+  "connections": [
+    {
+      "id": "loop-to-port-1",
+      "from": "loop",
+      "to": "port",
+      "label": "complete"
+    },
+    {
+      "id": "port-to-seeded-1",
+      "from": "port",
+      "to": "seeded"
+    },
+    {
+      "id": "seeded-to-pick-1",
+      "from": "seeded",
+      "to": "pick",
+      "label": "seed, weights"
+    },
+    {
+      "id": "seeded-to-fake-1",
+      "from": "seeded",
+      "to": "fake"
+    },
+    {
+      "id": "fake-to-script-1",
+      "from": "fake",
+      "to": "script",
+      "label": "next reply"
+    }
+  ]
+}

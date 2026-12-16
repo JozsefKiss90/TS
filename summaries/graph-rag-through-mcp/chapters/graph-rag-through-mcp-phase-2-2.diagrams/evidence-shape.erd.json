@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "The evidence schema in lab 10",
+    "output": "evidence-shape.html",
+    "quality_profile": "showcase"
+  },
+  "relationships": [
+    {
+      "id": "bundle-to-item-1",
+      "from": "bundle",
+      "to": "item",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "label": "items"
+    },
+    {
+      "id": "item-to-prov-1",
+      "from": "item",
+      "to": "prov",
+      "fromCardinality": "one",
+      "toCardinality": "one",
+      "label": "provenance"
+    },
+    {
+      "id": "prov-to-source-1",
+      "from": "prov",
+      "to": "source",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "label": "sources"
+    }
+  ],
+  "layout": {
+    "mode": "grid",
+    "gapX": 96,
+    "gapY": 64
+  },
+  "entities": [
+    {
+      "id": "bundle",
+      "label": "EvidenceBundle",
+      "row": 0,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "query",
+          "type": "string"
+        },
+        {
+          "name": "assembledAt",
+          "type": "datetime"
+        },
+        {
+          "name": "assembledBy",
+          "type": "adapter and snapshot"
+        }
+      ]
+    },
+    {
+      "id": "item",
+      "label": "EvidenceItem",
+      "row": 0,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "string",
+          "key": "pk"
+        },
+        {
+          "name": "claim",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "prov",
+      "label": "Provenance",
+      "row": 0,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "generatedBy",
+          "type": "activity and time"
+        },
+        {
+          "name": "derivedFrom",
+          "type": "list of strings"
+        },
+        {
+          "name": "confidence",
+          "type": "one of five labels"
+        }
+      ]
+    },
+    {
+      "id": "source",
+      "label": "Source",
+      "row": 0,
+      "col": 3,
+      "attributes": [
+        {
+          "name": "kind",
+          "type": "one of seven kinds"
+        },
+        {
+          "name": "ref",
+          "type": "string"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,791 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "explainer",
+  "quality": "showcase",
+  "startedAt": "2026-12-16T01:04:32.524Z",
+  "specification": {
+    "path": "/home/jozsef/Code/TS/summaries/manual-bounded-loop/chapters/manual-bounded-loop-phase-1-2.archify.md",
+    "sha256": "d9b84fdf7c41467cb901b4ac4394a58f9801ca2a2f94b21bd857f911397bd8b8",
+    "bytes": 10701
+  },
+  "artifact": {
+    "path": "/home/jozsef/Code/TS/summaries/manual-bounded-loop/chapters/manual-bounded-loop-phase-1-2.html",
+    "sha256": "26fc5b2d4b44583a54d3ef0db30ac1c7dbedae47c304002c9f6a759109c395be",
+    "bytes": 1686132
+  },
+  "stages": {
+    "browser-check": {
+      "status": "not-run",
+      "execution": "not-requested"
+    },
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "/home/jozsef/.local/share/fnm/node-versions/v22.23.5/installation/bin/node",
+        "/home/jozsef/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "explainer",
+        "/home/jozsef/Code/TS/summaries/manual-bounded-loop/chapters/manual-bounded-loop-phase-1-2.archify.md",
+        "/home/jozsef/Code/TS/summaries/manual-bounded-loop/chapters/manual-bounded-loop-phase-1-2.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "/home/jozsef/Code/TS",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "d9b84fdf7c41467cb901b4ac4394a58f9801ca2a2f94b21bd857f911397bd8b8",
+          "bytes": 10701
+        },
+        "validation": {
+          "checksPassed": 5,
+          "checkCount": 5,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 466,
+      "command": [
+        "/home/jozsef/.local/share/fnm/node-versions/v22.23.5/installation/bin/node",
+        "/home/jozsef/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "explainer",
+        "/home/jozsef/Code/TS/summaries/manual-bounded-loop/chapters/manual-bounded-loop-phase-1-2.archify.md",
+        "/home/jozsef/Code/TS/summaries/manual-bounded-loop/chapters/manual-bounded-loop-phase-1-2.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "/home/jozsef/Code/TS",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "fdb7e8c2-cb2a-4f35-bda7-09676ad077f2",
+        "ok": true,
+        "command": "deliver",
+        "type": "explainer",
+        "input": "/home/jozsef/Code/TS/summaries/manual-bounded-loop/chapters/manual-bounded-loop-phase-1-2.archify.md",
+        "output": "/home/jozsef/Code/TS/summaries/manual-bounded-loop/chapters/manual-bounded-loop-phase-1-2.html",
+        "explainer": {
+          "preparedSha256": "2b088f1c94151750adc144389cf8baf9c0ace5aa0a09fa7400a0e7e27a973b5e",
+          "dependencies": [
+            {
+              "kind": "repository",
+              "id": "kinds",
+              "path": "hermes-sdk-lab/07-tool-loop/src/trace.ts",
+              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+              "sha256": "e18bde981ef1be77e8ac542ec6f44577a3573f62ac3e6ae50a6a80737f928ca9",
+              "bytes": 9740
+            },
+            {
+              "kind": "repository",
+              "id": "ended",
+              "path": "hermes-sdk-lab/07-tool-loop/src/trace.ts",
+              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+              "sha256": "e18bde981ef1be77e8ac542ec6f44577a3573f62ac3e6ae50a6a80737f928ca9",
+              "bytes": 9740
+            },
+            {
+              "kind": "repository",
+              "id": "parse",
+              "path": "hermes-sdk-lab/07-tool-loop/src/trace.ts",
+              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+              "sha256": "e18bde981ef1be77e8ac542ec6f44577a3573f62ac3e6ae50a6a80737f928ca9",
+              "bytes": 9740
+            },
+            {
+              "kind": "repository",
+              "id": "trace-tests",
+              "path": "hermes-sdk-lab/08-tested-adapters/tests/trace.test.ts",
+              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+              "sha256": "e31b85b0551d05f469e9953c9a00ace0fcbd73e7ab06bca4310f0d60eeebd5d3",
+              "bytes": 3449
+            },
+            {
+              "kind": "repository",
+              "id": "rebuild",
+              "path": "hermes-sdk-lab/07-tool-loop/src/trace.ts",
+              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+              "sha256": "e18bde981ef1be77e8ac542ec6f44577a3573f62ac3e6ae50a6a80737f928ca9",
+              "bytes": 9740
+            },
+            {
+              "kind": "repository",
+              "id": "resume-test",
+              "path": "hermes-sdk-lab/08-tested-adapters/tests/supervisor.test.ts",
+              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+              "sha256": "9683044ee948b8b5f964adbe13cb2cde438fe49709570566307210daf8ee5845",
+              "bytes": 7498
+            },
+            {
+              "kind": "repository",
+              "id": "trace-head",
+              "path": "hermes-sdk-lab/07-tool-loop/src/trace.ts",
+              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+              "sha256": "e18bde981ef1be77e8ac542ec6f44577a3573f62ac3e6ae50a6a80737f928ca9",
+              "bytes": 9740
+            },
+            {
+              "kind": "repository",
+              "id": "port",
+              "path": "hermes-sdk-lab/07-tool-loop/src/trace.ts",
+              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+              "sha256": "e18bde981ef1be77e8ac542ec6f44577a3573f62ac3e6ae50a6a80737f928ca9",
+              "bytes": 9740
+            },
+            {
+              "kind": "repository",
+              "id": "l08-wire",
+              "path": "lessons/0008-tool-use-the-loops-heartbeat.html",
+              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+              "sha256": "23263f911d865245aff5e159f2f560d9b72a72abd061c62c979b7bb902c6f641",
+              "bytes": 19600
+            },
+            {
+              "kind": "repository",
+              "id": "l08-loop",
+              "path": "lessons/0008-tool-use-the-loops-heartbeat.html",
+              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+              "sha256": "23263f911d865245aff5e159f2f560d9b72a72abd061c62c979b7bb902c6f641",
+              "bytes": 19600
+            },
+            {
+              "kind": "repository",
+              "id": "l09-spec",
+              "path": "lessons/0009-bounds-and-termination.html",
+              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+              "sha256": "d5bb2cef0749982fc4381785d52080bf6ee0167b12f788b089163e1e832c30db",
+              "bytes": 19701
+            },
+            {
+              "kind": "repository",
+              "id": "l09-moments",
+              "path": "lessons/0009-bounds-and-termination.html",
+              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+              "sha256": "d5bb2cef0749982fc4381785d52080bf6ee0167b12f788b089163e1e832c30db",
+              "bytes": 19701
+            },
+            {
+              "kind": "repository",
+              "id": "l09-partial",
+              "path": "lessons/0009-bounds-and-termination.html",
+              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+              "sha256": "d5bb2cef0749982fc4381785d52080bf6ee0167b12f788b089163e1e832c30db",
+              "bytes": 19701
+            },
+            {
+              "kind": "repository",
+              "id": "l10-levels",
+              "path": "lessons/0010-approval-gates-and-permissions.html",
+              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+              "sha256": "ae529d863f5f0f61679cb476fe841174470edf2e5bb9e12d6bbd02e560c9f0f4",
+              "bytes": 19102
+            },
+            {
+              "kind": "repository",
+              "id": "l10-port",
+              "path": "lessons/0010-approval-gates-and-permissions.html",
+              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+              "sha256": "ae529d863f5f0f61679cb476fe841174470edf2e5bb9e12d6bbd02e560c9f0f4",
+              "bytes": 19102
+            },
+            {
+              "kind": "repository",
+              "id": "l10-race",
+              "path": "lessons/0010-approval-gates-and-permissions.html",
+              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+              "sha256": "ae529d863f5f0f61679cb476fe841174470edf2e5bb9e12d6bbd02e560c9f0f4",
+              "bytes": 19102
+            },
+            {
+              "kind": "repository",
+              "id": "l11-trace",
+              "path": "lessons/0011-the-trace-is-what-happened.html",
+              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+              "sha256": "e189658e524636a1a5606b6dadcbc7805dcd2ae4901f17456ae6ddb8ccf66b5c",
+              "bytes": 18905
+            },
+            {
+              "kind": "repository",
+              "id": "l11-boundary",
+              "path": "lessons/0011-the-trace-is-what-happened.html",
+              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+              "sha256": "e189658e524636a1a5606b6dadcbc7805dcd2ae4901f17456ae6ddb8ccf66b5c",
+              "bytes": 18905
+            },
+            {
+              "kind": "repository",
+              "id": "l11-resume",
+              "path": "lessons/0011-the-trace-is-what-happened.html",
+              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+              "sha256": "e189658e524636a1a5606b6dadcbc7805dcd2ae4901f17456ae6ddb8ccf66b5c",
+              "bytes": 18905
+            },
+            {
+              "kind": "diagram-spec",
+              "id": "resume-fold",
+              "inline": true,
+              "sha256": "99bf4ae23bbd4568914a91da0175bfbae81a24f4436f6228005c6bd7409c0696",
+              "bytes": 1341
+            },
+            {
+              "kind": "diagram-spec",
+              "id": "one-tool-call",
+              "inline": true,
+              "sha256": "b04c0b5146480ac5460dc35af838df3904a7cfee7a92e1c00d17fc083ef2202c",
+              "bytes": 947
+            },
+            {
+              "kind": "diagram-spec",
+              "id": "budget-abort",
+              "inline": true,
+              "sha256": "4c2e2e50a130393e8b50483a0196e84154739ca57ca41d70ca91e5bf1babbd04",
+              "bytes": 1106
+            }
+          ]
+        },
+        "specification": {
+          "sha256": "d9b84fdf7c41467cb901b4ac4394a58f9801ca2a2f94b21bd857f911397bd8b8",
+          "bytes": 10701
+        },
+        "artifact": {
+          "sha256": "26fc5b2d4b44583a54d3ef0db30ac1c7dbedae47c304002c9f6a759109c395be",
+          "bytes": 1686132
+        },
+        "validation": {
+          "checksPassed": 5,
+          "checkCount": 5,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 188,
+      "command": [
+        "/home/jozsef/.local/share/fnm/node-versions/v22.23.5/installation/bin/node",
+        "/home/jozsef/.agents/skills/archify/bin/archify.mjs",
+        "check",
+        "/home/jozsef/Code/TS/summaries/manual-bounded-loop/chapters/manual-bounded-loop-phase-1-2.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "/home/jozsef/Code/TS/summaries/manual-bounded-loop/chapters/manual-bounded-loop-phase-1-2.html",
+        "family": "explainer",
+        "artifact": {
+          "sha256": "26fc5b2d4b44583a54d3ef0db30ac1c7dbedae47c304002c9f6a759109c395be",
+          "bytes": 1686132
+        },
+        "checks": [
+          {
+            "name": "explainer_structure",
+            "ok": true,
+            "details": [
+              "108 unique DOM IDs"
+            ]
+          },
+          {
+            "name": "explainer_payload_identity",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "explainer_dependencies",
+            "ok": true,
+            "details": [
+              "22 frozen dependencies"
+            ]
+          },
+          {
+            "name": "explainer_native_diagrams",
+            "ok": true,
+            "details": [
+              "resume-fold: pass",
+              "one-tool-call: pass",
+              "budget-abort: pass"
+            ]
+          },
+          {
+            "name": "explainer_caption_targets",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "diagnostics": [],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "issues": [],
+          "nativeDiagrams": [
+            {
+              "id": "resume-fold",
+              "receipt": {
+                "ok": true,
+                "file": "<explainer:resume-fold>",
+                "artifact": {
+                  "sha256": "a5fd4062f7420d0febe29770f25c76bbe26d162138ffafb7fa4799867697e039",
+                  "bytes": 932997
+                },
+                "checks": [
+                  {
+                    "name": "single_svg",
+                    "ok": true,
+                    "details": [
+                      "found 1 <svg> block(s)"
+                    ]
+                  },
+                  {
+                    "name": "finite_svg",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "orthogonal_arrows",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "label_route_clearance",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_crossings",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_corridors",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "container_border_runs",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "route_rhythm",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "legend_clearance",
+                    "ok": true,
+                    "details": []
+                  }
+                ],
+                "composition": {
+                  "schemaVersion": 1,
+                  "profile": "showcase",
+                  "status": "pass",
+                  "summary": {
+                    "errors": 0,
+                    "warnings": 0
+                  },
+                  "metrics": {
+                    "properCrossings": 0,
+                    "resolvedCrossovers": 0,
+                    "ambiguousCorridors": 0,
+                    "arrowheadCollisions": 0,
+                    "containerBorderRuns": 0,
+                    "labelRouteClearanceIssues": 0,
+                    "labelCanvasOverflowIssues": 0,
+                    "minLabelRouteClearance": 19,
+                    "desktopReadabilityIssues": 0,
+                    "viewportHeightIssues": 0,
+                    "minProjectedNodeTextPx": 8,
+                    "maxBends": 0,
+                    "routesOverSuggestedBends": 0,
+                    "maxStretch": 1,
+                    "routesOverSuggestedStretch": 0,
+                    "minSegmentPx": 8,
+                    "minInteriorSegmentPx": null,
+                    "shortSegmentCount": 1,
+                    "shortEndpointSegmentCount": 1,
+                    "shortInteriorSegmentCount": 0,
+                    "microSegmentCount": 0
+                  },
+                  "suggestedLimits": {
+                    "bendsPerRelationship": 2,
+                    "stretch": 1.35,
+                    "segmentPx": 16,
+                    "microSegmentPx": 8
+                  },
+                  "routeReview": {
+                    "crossings": [],
+                    "detours": []
+                  },
+                  "leadingSpace": {
+                    "measured": false,
+                    "reviewSuggested": false
+                  },
+                  "desktopReadability": {
+                    "budgetBasis": "legacy-930",
+                    "readerContract": "declared-wide-v1",
+                    "availableDiagramWidth": 930,
+                    "actualBudgetPx": 930,
+                    "limit": "legacy",
+                    "requestedTargetPx": null,
+                    "requestedTargetMet": null,
+                    "hardFloorPx": 6,
+                    "hardFloorMet": true,
+                    "minimumOwner": {
+                      "kind": "edge",
+                      "id": "calls-to-count-1",
+                      "from": "calls",
+                      "to": "count"
+                    },
+                    "minimumSourceTextPx": 8,
+                    "minimumProjectedTextPx": 8,
+                    "semanticTextCount": 11
+                  },
+                  "issues": []
+                }
+              }
+            },
+            {
+              "id": "one-tool-call",
+              "receipt": {
+                "ok": true,
+                "file": "<explainer:one-tool-call>",
+                "artifact": {
+                  "sha256": "91e56a526a59cfadeeda2f28ad4008e39cc02c046e98f44a73efe1dbd222ab1f",
+                  "bytes": 925093
+                },
+                "checks": [
+                  {
+                    "name": "single_svg",
+                    "ok": true,
+                    "details": [
+                      "found 1 <svg> block(s)"
+                    ]
+                  },
+                  {
+                    "name": "finite_svg",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "orthogonal_arrows",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "label_route_clearance",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_crossings",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_corridors",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "container_border_runs",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "route_rhythm",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "legend_clearance",
+                    "ok": true,
+                    "details": []
+                  }
+                ],
+                "composition": {
+                  "schemaVersion": 1,
+                  "profile": "showcase",
+                  "status": "pass",
+                  "summary": {
+                    "errors": 0,
+                    "warnings": 0
+                  },
+                  "metrics": {
+                    "properCrossings": 0,
+                    "resolvedCrossovers": 0,
+                    "ambiguousCorridors": 0,
+                    "arrowheadCollisions": 0,
+                    "containerBorderRuns": 0,
+                    "labelRouteClearanceIssues": 0,
+                    "labelCanvasOverflowIssues": 0,
+                    "minLabelRouteClearance": 28,
+                    "desktopReadabilityIssues": 0,
+                    "viewportHeightIssues": 0,
+                    "minProjectedNodeTextPx": 11,
+                    "maxBends": 0,
+                    "routesOverSuggestedBends": 0,
+                    "maxStretch": 1,
+                    "routesOverSuggestedStretch": 0,
+                    "minSegmentPx": 154.5,
+                    "minInteriorSegmentPx": null,
+                    "shortSegmentCount": 0,
+                    "shortEndpointSegmentCount": 0,
+                    "shortInteriorSegmentCount": 0,
+                    "microSegmentCount": 0
+                  },
+                  "suggestedLimits": {
+                    "bendsPerRelationship": 2,
+                    "stretch": 1.35,
+                    "segmentPx": 16,
+                    "microSegmentPx": 8
+                  },
+                  "routeReview": {
+                    "crossings": [],
+                    "detours": []
+                  },
+                  "leadingSpace": {
+                    "measured": false,
+                    "reviewSuggested": false
+                  },
+                  "sequenceColumnSpace": {
+                    "measured": true,
+                    "columnFit": "spread",
+                    "participantCount": 3,
+                    "occupiedRight": 520,
+                    "viewBoxLeft": 0,
+                    "canvasWidth": 560,
+                    "emptyRightPx": 40,
+                    "emptyRightRatio": 0.071,
+                    "typicalParticipantWidth": 121,
+                    "reviewSuggested": false
+                  },
+                  "desktopReadability": {
+                    "budgetBasis": "legacy-930",
+                    "readerContract": "declared-wide-v1",
+                    "availableDiagramWidth": 930,
+                    "actualBudgetPx": 930,
+                    "limit": "legacy",
+                    "requestedTargetPx": null,
+                    "requestedTargetMet": null,
+                    "hardFloorPx": 6,
+                    "hardFloorMet": true,
+                    "minimumOwner": {
+                      "kind": "edge",
+                      "id": "sup-to-api-1",
+                      "from": "sup",
+                      "to": "api"
+                    },
+                    "minimumSourceTextPx": 11,
+                    "minimumProjectedTextPx": 11,
+                    "semanticTextCount": 9
+                  },
+                  "issues": []
+                }
+              }
+            },
+            {
+              "id": "budget-abort",
+              "receipt": {
+                "ok": true,
+                "file": "<explainer:budget-abort>",
+                "artifact": {
+                  "sha256": "85bba0959fd78a3278f91dd155fc8c04fd6fafe5044cf2233b6709954a15bee4",
+                  "bytes": 926282
+                },
+                "checks": [
+                  {
+                    "name": "single_svg",
+                    "ok": true,
+                    "details": [
+                      "found 1 <svg> block(s)"
+                    ]
+                  },
+                  {
+                    "name": "finite_svg",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "orthogonal_arrows",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "label_route_clearance",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_crossings",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_corridors",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "container_border_runs",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "route_rhythm",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "legend_clearance",
+                    "ok": true,
+                    "details": []
+                  }
+                ],
+                "composition": {
+                  "schemaVersion": 1,
+                  "profile": "showcase",
+                  "status": "pass",
+                  "summary": {
+                    "errors": 0,
+                    "warnings": 0
+                  },
+                  "metrics": {
+                    "properCrossings": 0,
+                    "resolvedCrossovers": 0,
+                    "ambiguousCorridors": 0,
+                    "arrowheadCollisions": 0,
+                    "containerBorderRuns": 0,
+                    "labelRouteClearanceIssues": 0,
+                    "labelCanvasOverflowIssues": 0,
+                    "minLabelRouteClearance": 28,
+                    "desktopReadabilityIssues": 0,
+                    "viewportHeightIssues": 0,
+                    "minProjectedNodeTextPx": 11,
+                    "maxBends": 0,
+                    "routesOverSuggestedBends": 0,
+                    "maxStretch": 1,
+                    "routesOverSuggestedStretch": 0,
+                    "minSegmentPx": 154.5,
+                    "minInteriorSegmentPx": null,
+                    "shortSegmentCount": 0,
+                    "shortEndpointSegmentCount": 0,
+                    "shortInteriorSegmentCount": 0,
+                    "microSegmentCount": 0
+                  },
+                  "suggestedLimits": {
+                    "bendsPerRelationship": 2,
+                    "stretch": 1.35,
+                    "segmentPx": 16,
+                    "microSegmentPx": 8
+                  },
+                  "routeReview": {
+                    "crossings": [],
+                    "detours": []
+                  },
+                  "leadingSpace": {
+                    "measured": false,
+                    "reviewSuggested": false
+                  },
+                  "sequenceColumnSpace": {
+                    "measured": true,
+                    "columnFit": "spread",
+                    "participantCount": 3,
+                    "occupiedRight": 520,
+                    "viewBoxLeft": 0,
+                    "canvasWidth": 560,
+                    "emptyRightPx": 40,
+                    "emptyRightRatio": 0.071,
+                    "typicalParticipantWidth": 121,
+                    "reviewSuggested": false
+                  },
+                  "desktopReadability": {
+                    "budgetBasis": "legacy-930",
+                    "readerContract": "declared-wide-v1",
+                    "availableDiagramWidth": 930,
+                    "actualBudgetPx": 930,
+                    "limit": "legacy",
+                    "requestedTargetPx": null,
+                    "requestedTargetMet": null,
+                    "hardFloorPx": 6,
+                    "hardFloorMet": true,
+                    "minimumOwner": {
+                      "kind": "edge",
+                      "id": "sup-to-port-1",
+                      "from": "sup",
+                      "to": "port"
+                    },
+                    "minimumSourceTextPx": 11,
+                    "minimumProjectedTextPx": 11,
+                    "semanticTextCount": 10
+                  },
+                  "issues": []
+                }
+              }
+            }
+          ]
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "fdb7e8c2-cb2a-4f35-bda7-09676ad077f2"
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": false,
+    "ran": false
+  },
+  "diagnostics": [],
+  "evidence": {
+    "receipt": "/home/jozsef/Code/TS/summaries/manual-bounded-loop/chapters/manual-bounded-loop-phase-1-2.finalize.json",
+    "summaryReceipt": "/home/jozsef/Code/TS/summaries/manual-bounded-loop/chapters/manual-bounded-loop-phase-1-2.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "finishedAt": "2026-12-16T01:04:33.727Z",
+  "durationMs": 1203,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-15T23:58:23.826Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

@@ -1,0 +1,838 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "explainer",
+  "quality": "showcase",
+  "startedAt": "2026-12-16T17:44:56.331Z",
+  "specification": {
+    "path": "/home/jozsef/Code/TS/summaries/reliability-and-evaluation/chapters/reliability-and-evaluation-phase-4-3.archify.md",
+    "sha256": "d5dfa10a671761a24976f52b9ec1a1149a83bae74cfeee5dc806ab126923761a",
+    "bytes": 12750
+  },
+  "artifact": {
+    "path": "/home/jozsef/Code/TS/summaries/reliability-and-evaluation/chapters/reliability-and-evaluation-phase-4-3.html",
+    "sha256": "012daae8af637417c684fff73c1a2c38a1a51e4c507ae31886f286e34fe1a4a5",
+    "bytes": 2149830
+  },
+  "stages": {
+    "browser-check": {
+      "status": "not-run",
+      "execution": "not-requested"
+    },
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "/home/jozsef/.local/share/fnm/node-versions/v22.23.5/installation/bin/node",
+        "/home/jozsef/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "explainer",
+        "/home/jozsef/Code/TS/summaries/reliability-and-evaluation/chapters/reliability-and-evaluation-phase-4-3.archify.md",
+        "/home/jozsef/Code/TS/summaries/reliability-and-evaluation/chapters/reliability-and-evaluation-phase-4-3.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "/home/jozsef/Code/TS",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "d5dfa10a671761a24976f52b9ec1a1149a83bae74cfeee5dc806ab126923761a",
+          "bytes": 12750
+        },
+        "validation": {
+          "checksPassed": 5,
+          "checkCount": 5,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 564,
+      "command": [
+        "/home/jozsef/.local/share/fnm/node-versions/v22.23.5/installation/bin/node",
+        "/home/jozsef/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "explainer",
+        "/home/jozsef/Code/TS/summaries/reliability-and-evaluation/chapters/reliability-and-evaluation-phase-4-3.archify.md",
+        "/home/jozsef/Code/TS/summaries/reliability-and-evaluation/chapters/reliability-and-evaluation-phase-4-3.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "/home/jozsef/Code/TS",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "23c33396-946a-4389-9fdc-987648d4dbe9",
+        "ok": true,
+        "command": "deliver",
+        "type": "explainer",
+        "input": "/home/jozsef/Code/TS/summaries/reliability-and-evaluation/chapters/reliability-and-evaluation-phase-4-3.archify.md",
+        "output": "/home/jozsef/Code/TS/summaries/reliability-and-evaluation/chapters/reliability-and-evaluation-phase-4-3.html",
+        "explainer": {
+          "preparedSha256": "a08467f16d621905f2b0c876cd9166448437177dac5193cc821243940771b79e",
+          "dependencies": [
+            {
+              "kind": "repository",
+              "id": "l24-folder",
+              "path": "lessons/0024-landing-the-outputs.html",
+              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+              "sha256": "db3bca98971c10c5096d7a2e419ed8e5e284f095aecd94933f108916e92c2c7d",
+              "bytes": 20861
+            },
+            {
+              "kind": "repository",
+              "id": "l24-ends",
+              "path": "lessons/0024-landing-the-outputs.html",
+              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+              "sha256": "db3bca98971c10c5096d7a2e419ed8e5e284f095aecd94933f108916e92c2c7d",
+              "bytes": 20861
+            },
+            {
+              "kind": "repository",
+              "id": "l24-tear",
+              "path": "lessons/0024-landing-the-outputs.html",
+              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+              "sha256": "db3bca98971c10c5096d7a2e419ed8e5e284f095aecd94933f108916e92c2c7d",
+              "bytes": 20861
+            },
+            {
+              "kind": "repository",
+              "id": "l25-graders",
+              "path": "lessons/0025-golden-tasks.html",
+              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+              "sha256": "66997562fca7f5d73ec7100e6f2127eb8074475dce280a4b2ba5ed119129be61",
+              "bytes": 19982
+            },
+            {
+              "kind": "repository",
+              "id": "b16-golden",
+              "path": "hermes-sdk-lab/16-benchmark/src/golden-task.ts",
+              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+              "sha256": "119270e3d94246ec288240dd6d97b93c157985f5d365f923b1bd2855901d944f",
+              "bytes": 5392
+            },
+            {
+              "kind": "repository",
+              "id": "b16-golden-test",
+              "path": "hermes-sdk-lab/16-benchmark/tests/golden.test.ts",
+              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+              "sha256": "c55b5b365e5b7aa88e9f5d813bb64b32b6875a35d2ed7d0699390d5a5a6cef7b",
+              "bytes": 14248
+            },
+            {
+              "kind": "repository",
+              "id": "b16-passhatk",
+              "path": "hermes-sdk-lab/16-benchmark/src/trials.ts",
+              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+              "sha256": "886671639729ad9aa97a296a21116b7549a93b0f31fa8293c8a0c3d01d46e58d",
+              "bytes": 7645
+            },
+            {
+              "kind": "repository",
+              "id": "b16-trials",
+              "path": "hermes-sdk-lab/16-benchmark/src/trials.ts",
+              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+              "sha256": "886671639729ad9aa97a296a21116b7549a93b0f31fa8293c8a0c3d01d46e58d",
+              "bytes": 7645
+            },
+            {
+              "kind": "repository",
+              "id": "b16-variants",
+              "path": "hermes-sdk-lab/16-benchmark/src/runner.ts",
+              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+              "sha256": "c17f704ac192081d79588c1a52a173731e72c640e17d559f344dd2afc2ffc05b",
+              "bytes": 6581
+            },
+            {
+              "kind": "repository",
+              "id": "b16-trials-main",
+              "path": "hermes-sdk-lab/16-benchmark/src/trials-main.ts",
+              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+              "sha256": "e68e654502df4986381f37c7916d8c48ac5d124b4beb9e0c68b49836b5335aa9",
+              "bytes": 5481
+            },
+            {
+              "kind": "repository",
+              "id": "b16-trials-test",
+              "path": "hermes-sdk-lab/16-benchmark/tests/trials.test.ts",
+              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+              "sha256": "05e015184af6d31657e085d74e6ba23686caf56545f1fd07489b53bd9342eb74",
+              "bytes": 10545
+            },
+            {
+              "kind": "diagram-spec",
+              "id": "folder-states",
+              "inline": true,
+              "sha256": "fd21248d118e26e2e054db7773b582a30343cf69b617a87d76f18a5208027863",
+              "bytes": 1082
+            },
+            {
+              "kind": "diagram-spec",
+              "id": "golden-admission",
+              "inline": true,
+              "sha256": "5889404a12e6a2b49cc8e5bf135270597b88692099726acca46620f7414be6dd",
+              "bytes": 1145
+            },
+            {
+              "kind": "diagram-spec",
+              "id": "pass-hat-k",
+              "inline": true,
+              "sha256": "1d7d0a6507296d9e0a2f69937716ac4ed05005b031598bf0a669dd19bb272886",
+              "bytes": 1167
+            },
+            {
+              "kind": "diagram-spec",
+              "id": "trial-run",
+              "inline": true,
+              "sha256": "019a2e73b3688b135c150d1e3b9d1a3f22218409a56ede8925226ff2ebad4088",
+              "bytes": 1120
+            }
+          ]
+        },
+        "specification": {
+          "sha256": "d5dfa10a671761a24976f52b9ec1a1149a83bae74cfeee5dc806ab126923761a",
+          "bytes": 12750
+        },
+        "artifact": {
+          "sha256": "012daae8af637417c684fff73c1a2c38a1a51e4c507ae31886f286e34fe1a4a5",
+          "bytes": 2149830
+        },
+        "validation": {
+          "checksPassed": 5,
+          "checkCount": 5,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 228,
+      "command": [
+        "/home/jozsef/.local/share/fnm/node-versions/v22.23.5/installation/bin/node",
+        "/home/jozsef/.agents/skills/archify/bin/archify.mjs",
+        "check",
+        "/home/jozsef/Code/TS/summaries/reliability-and-evaluation/chapters/reliability-and-evaluation-phase-4-3.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "/home/jozsef/Code/TS/summaries/reliability-and-evaluation/chapters/reliability-and-evaluation-phase-4-3.html",
+        "family": "explainer",
+        "artifact": {
+          "sha256": "012daae8af637417c684fff73c1a2c38a1a51e4c507ae31886f286e34fe1a4a5",
+          "bytes": 2149830
+        },
+        "checks": [
+          {
+            "name": "explainer_structure",
+            "ok": true,
+            "details": [
+              "150 unique DOM IDs"
+            ]
+          },
+          {
+            "name": "explainer_payload_identity",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "explainer_dependencies",
+            "ok": true,
+            "details": [
+              "15 frozen dependencies"
+            ]
+          },
+          {
+            "name": "explainer_native_diagrams",
+            "ok": true,
+            "details": [
+              "folder-states: pass",
+              "golden-admission: pass",
+              "pass-hat-k: pass",
+              "trial-run: pass"
+            ]
+          },
+          {
+            "name": "explainer_caption_targets",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "diagnostics": [],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "issues": [],
+          "nativeDiagrams": [
+            {
+              "id": "folder-states",
+              "receipt": {
+                "ok": true,
+                "file": "<explainer:folder-states>",
+                "artifact": {
+                  "sha256": "5ccfbf338ea80464aca6d592a83d1f0a3efa7268344f371ee9f44381657bde05",
+                  "bytes": 931214
+                },
+                "checks": [
+                  {
+                    "name": "single_svg",
+                    "ok": true,
+                    "details": [
+                      "found 1 <svg> block(s)"
+                    ]
+                  },
+                  {
+                    "name": "finite_svg",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "orthogonal_arrows",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "label_route_clearance",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_crossings",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_corridors",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "container_border_runs",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "route_rhythm",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "legend_clearance",
+                    "ok": true,
+                    "details": []
+                  }
+                ],
+                "composition": {
+                  "schemaVersion": 1,
+                  "profile": "showcase",
+                  "status": "pass",
+                  "summary": {
+                    "errors": 0,
+                    "warnings": 0
+                  },
+                  "metrics": {
+                    "properCrossings": 0,
+                    "resolvedCrossovers": 0,
+                    "ambiguousCorridors": 0,
+                    "arrowheadCollisions": 0,
+                    "containerBorderRuns": 0,
+                    "labelRouteClearanceIssues": 0,
+                    "labelCanvasOverflowIssues": 0,
+                    "minLabelRouteClearance": 22,
+                    "desktopReadabilityIssues": 0,
+                    "viewportHeightIssues": 0,
+                    "minProjectedNodeTextPx": 6.813186813186813,
+                    "maxBends": 0,
+                    "routesOverSuggestedBends": 0,
+                    "maxStretch": 1,
+                    "routesOverSuggestedStretch": 0,
+                    "minSegmentPx": 8,
+                    "minInteriorSegmentPx": null,
+                    "shortSegmentCount": 2,
+                    "shortEndpointSegmentCount": 2,
+                    "shortInteriorSegmentCount": 0,
+                    "microSegmentCount": 0
+                  },
+                  "suggestedLimits": {
+                    "bendsPerRelationship": 2,
+                    "stretch": 1.35,
+                    "segmentPx": 16,
+                    "microSegmentPx": 8
+                  },
+                  "routeReview": {
+                    "crossings": [],
+                    "detours": []
+                  },
+                  "leadingSpace": {
+                    "measured": false,
+                    "reviewSuggested": false
+                  },
+                  "desktopReadability": {
+                    "budgetBasis": "legacy-930",
+                    "readerContract": "declared-wide-v1",
+                    "availableDiagramWidth": 930,
+                    "actualBudgetPx": 930,
+                    "limit": "legacy",
+                    "requestedTargetPx": null,
+                    "requestedTargetMet": null,
+                    "hardFloorPx": 6,
+                    "hardFloorMet": true,
+                    "minimumOwner": {
+                      "kind": "edge",
+                      "id": "empty-to-cost-1",
+                      "from": "empty",
+                      "to": "cost"
+                    },
+                    "minimumSourceTextPx": 8,
+                    "minimumProjectedTextPx": 6.813186813186813,
+                    "semanticTextCount": 9
+                  },
+                  "issues": []
+                }
+              }
+            },
+            {
+              "id": "golden-admission",
+              "receipt": {
+                "ok": true,
+                "file": "<explainer:golden-admission>",
+                "artifact": {
+                  "sha256": "6caa36dad6bd73507444f8c07a41eefefb297cc070c55db8bc11e81c3903984f",
+                  "bytes": 930858
+                },
+                "checks": [
+                  {
+                    "name": "single_svg",
+                    "ok": true,
+                    "details": [
+                      "found 1 <svg> block(s)"
+                    ]
+                  },
+                  {
+                    "name": "finite_svg",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "orthogonal_arrows",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "label_route_clearance",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_crossings",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_corridors",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "container_border_runs",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "route_rhythm",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "legend_clearance",
+                    "ok": true,
+                    "details": []
+                  }
+                ],
+                "composition": {
+                  "schemaVersion": 1,
+                  "profile": "showcase",
+                  "status": "pass",
+                  "summary": {
+                    "errors": 0,
+                    "warnings": 0
+                  },
+                  "metrics": {
+                    "properCrossings": 0,
+                    "resolvedCrossovers": 0,
+                    "ambiguousCorridors": 0,
+                    "arrowheadCollisions": 0,
+                    "containerBorderRuns": 0,
+                    "labelRouteClearanceIssues": 0,
+                    "labelCanvasOverflowIssues": 0,
+                    "minLabelRouteClearance": 22,
+                    "desktopReadabilityIssues": 0,
+                    "viewportHeightIssues": 0,
+                    "minProjectedNodeTextPx": 8,
+                    "maxBends": 0,
+                    "routesOverSuggestedBends": 0,
+                    "maxStretch": 1,
+                    "routesOverSuggestedStretch": 0,
+                    "minSegmentPx": 8,
+                    "minInteriorSegmentPx": null,
+                    "shortSegmentCount": 2,
+                    "shortEndpointSegmentCount": 2,
+                    "shortInteriorSegmentCount": 0,
+                    "microSegmentCount": 0
+                  },
+                  "suggestedLimits": {
+                    "bendsPerRelationship": 2,
+                    "stretch": 1.35,
+                    "segmentPx": 16,
+                    "microSegmentPx": 8
+                  },
+                  "routeReview": {
+                    "crossings": [],
+                    "detours": []
+                  },
+                  "leadingSpace": {
+                    "measured": false,
+                    "reviewSuggested": false
+                  },
+                  "desktopReadability": {
+                    "budgetBasis": "legacy-930",
+                    "readerContract": "declared-wide-v1",
+                    "availableDiagramWidth": 930,
+                    "actualBudgetPx": 930,
+                    "limit": "legacy",
+                    "requestedTargetPx": null,
+                    "requestedTargetMet": null,
+                    "hardFloorPx": 6,
+                    "hardFloorMet": true,
+                    "minimumOwner": {
+                      "kind": "edge",
+                      "id": "fields-to-refused-1",
+                      "from": "fields",
+                      "to": "refused"
+                    },
+                    "minimumSourceTextPx": 8,
+                    "minimumProjectedTextPx": 8,
+                    "semanticTextCount": 9
+                  },
+                  "issues": []
+                }
+              }
+            },
+            {
+              "id": "pass-hat-k",
+              "receipt": {
+                "ok": true,
+                "file": "<explainer:pass-hat-k>",
+                "artifact": {
+                  "sha256": "cc970e79d6b56dcd7548972064a3da50723f2b4c0c99c64d823774a4e85dc727",
+                  "bytes": 931515
+                },
+                "checks": [
+                  {
+                    "name": "single_svg",
+                    "ok": true,
+                    "details": [
+                      "found 1 <svg> block(s)"
+                    ]
+                  },
+                  {
+                    "name": "finite_svg",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "orthogonal_arrows",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "label_route_clearance",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_crossings",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_corridors",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "container_border_runs",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "route_rhythm",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "legend_clearance",
+                    "ok": true,
+                    "details": []
+                  }
+                ],
+                "composition": {
+                  "schemaVersion": 1,
+                  "profile": "showcase",
+                  "status": "pass",
+                  "summary": {
+                    "errors": 0,
+                    "warnings": 0
+                  },
+                  "metrics": {
+                    "properCrossings": 0,
+                    "resolvedCrossovers": 0,
+                    "ambiguousCorridors": 0,
+                    "arrowheadCollisions": 0,
+                    "containerBorderRuns": 0,
+                    "labelRouteClearanceIssues": 0,
+                    "labelCanvasOverflowIssues": 0,
+                    "minLabelRouteClearance": 57,
+                    "desktopReadabilityIssues": 0,
+                    "viewportHeightIssues": 0,
+                    "minProjectedNodeTextPx": 8,
+                    "maxBends": 0,
+                    "routesOverSuggestedBends": 0,
+                    "maxStretch": 1,
+                    "routesOverSuggestedStretch": 0,
+                    "minSegmentPx": 13,
+                    "minInteriorSegmentPx": null,
+                    "shortSegmentCount": 1,
+                    "shortEndpointSegmentCount": 1,
+                    "shortInteriorSegmentCount": 0,
+                    "microSegmentCount": 0
+                  },
+                  "suggestedLimits": {
+                    "bendsPerRelationship": 2,
+                    "stretch": 1.35,
+                    "segmentPx": 16,
+                    "microSegmentPx": 8
+                  },
+                  "routeReview": {
+                    "crossings": [],
+                    "detours": []
+                  },
+                  "leadingSpace": {
+                    "measured": false,
+                    "reviewSuggested": false
+                  },
+                  "desktopReadability": {
+                    "budgetBasis": "legacy-930",
+                    "readerContract": "declared-wide-v1",
+                    "availableDiagramWidth": 930,
+                    "actualBudgetPx": 930,
+                    "limit": "legacy",
+                    "requestedTargetPx": null,
+                    "requestedTargetMet": null,
+                    "hardFloorPx": 6,
+                    "hardFloorMet": true,
+                    "minimumOwner": {
+                      "kind": "edge",
+                      "id": "few-to-ratio-1",
+                      "from": "few",
+                      "to": "ratio"
+                    },
+                    "minimumSourceTextPx": 8,
+                    "minimumProjectedTextPx": 8,
+                    "semanticTextCount": 10
+                  },
+                  "issues": []
+                }
+              }
+            },
+            {
+              "id": "trial-run",
+              "receipt": {
+                "ok": true,
+                "file": "<explainer:trial-run>",
+                "artifact": {
+                  "sha256": "d9499dfa6edd107e0c1d094616145f3e909c06f117c04567e15e0f4a97789b5c",
+                  "bytes": 930242
+                },
+                "checks": [
+                  {
+                    "name": "single_svg",
+                    "ok": true,
+                    "details": [
+                      "found 1 <svg> block(s)"
+                    ]
+                  },
+                  {
+                    "name": "finite_svg",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "orthogonal_arrows",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "label_route_clearance",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_crossings",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_corridors",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "container_border_runs",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "route_rhythm",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "legend_clearance",
+                    "ok": true,
+                    "details": []
+                  }
+                ],
+                "composition": {
+                  "schemaVersion": 1,
+                  "profile": "showcase",
+                  "status": "pass",
+                  "summary": {
+                    "errors": 0,
+                    "warnings": 0
+                  },
+                  "metrics": {
+                    "properCrossings": 0,
+                    "resolvedCrossovers": 0,
+                    "ambiguousCorridors": 0,
+                    "arrowheadCollisions": 0,
+                    "containerBorderRuns": 0,
+                    "labelRouteClearanceIssues": 0,
+                    "labelCanvasOverflowIssues": 0,
+                    "minLabelRouteClearance": 67.7,
+                    "desktopReadabilityIssues": 0,
+                    "viewportHeightIssues": 0,
+                    "minProjectedNodeTextPx": 7.112810707456979,
+                    "maxBends": 0,
+                    "routesOverSuggestedBends": 0,
+                    "maxStretch": 1,
+                    "routesOverSuggestedStretch": 0,
+                    "minSegmentPx": 32,
+                    "minInteriorSegmentPx": null,
+                    "shortSegmentCount": 0,
+                    "shortEndpointSegmentCount": 0,
+                    "shortInteriorSegmentCount": 0,
+                    "microSegmentCount": 0
+                  },
+                  "suggestedLimits": {
+                    "bendsPerRelationship": 2,
+                    "stretch": 1.35,
+                    "segmentPx": 16,
+                    "microSegmentPx": 8
+                  },
+                  "routeReview": {
+                    "crossings": [],
+                    "detours": []
+                  },
+                  "leadingSpace": {
+                    "measured": false,
+                    "reviewSuggested": false
+                  },
+                  "desktopReadability": {
+                    "budgetBasis": "legacy-930",
+                    "readerContract": "declared-wide-v1",
+                    "availableDiagramWidth": 930,
+                    "actualBudgetPx": 930,
+                    "limit": "legacy",
+                    "requestedTargetPx": null,
+                    "requestedTargetMet": null,
+                    "hardFloorPx": 6,
+                    "hardFloorMet": true,
+                    "minimumOwner": {
+                      "kind": "edge",
+                      "id": "row-to-card-1",
+                      "from": "row",
+                      "to": "card"
+                    },
+                    "minimumSourceTextPx": 8,
+                    "minimumProjectedTextPx": 7.112810707456979,
+                    "semanticTextCount": 7
+                  },
+                  "issues": []
+                }
+              }
+            }
+          ]
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "23c33396-946a-4389-9fdc-987648d4dbe9"
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": false,
+    "ran": false
+  },
+  "diagnostics": [],
+  "evidence": {
+    "receipt": "/home/jozsef/Code/TS/summaries/reliability-and-evaluation/chapters/reliability-and-evaluation-phase-4-3.finalize.json",
+    "summaryReceipt": "/home/jozsef/Code/TS/summaries/reliability-and-evaluation/chapters/reliability-and-evaluation-phase-4-3.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "finishedAt": "2026-12-16T17:44:57.666Z",
+  "durationMs": 1334,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-15T23:58:23.826Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

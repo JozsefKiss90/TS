@@ -1,0 +1,111 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Which events rebuild which part of the resume point",
+    "output": "resume-fold.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "lane-0",
+      "label": "Which events rebuild which part of the resume point"
+    },
+    {
+      "id": "lane-1",
+      "label": "Branch 1"
+    },
+    {
+      "id": "lane-2",
+      "label": "Branch 2"
+    },
+    {
+      "id": "lane-3",
+      "label": "Branch 3"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "started",
+      "label": "job_started",
+      "type": "external",
+      "width": 111,
+      "col": 0,
+      "lane": "lane-0"
+    },
+    {
+      "id": "calls",
+      "label": "call_started",
+      "type": "external",
+      "width": 118,
+      "col": 0,
+      "lane": "lane-1"
+    },
+    {
+      "id": "replies",
+      "label": "reply and tool_result",
+      "type": "external",
+      "width": 177,
+      "col": 0,
+      "lane": "lane-2"
+    },
+    {
+      "id": "ended",
+      "label": "job_ended",
+      "type": "external",
+      "width": 98,
+      "col": 0,
+      "lane": "lane-3"
+    },
+    {
+      "id": "turns",
+      "label": "Transcript",
+      "type": "database",
+      "width": 104,
+      "col": 1,
+      "lane": "lane-0"
+    },
+    {
+      "id": "count",
+      "label": "Call count",
+      "type": "database",
+      "width": 104,
+      "col": 1,
+      "lane": "lane-1"
+    },
+    {
+      "id": "ledger",
+      "label": "Tokens spent",
+      "type": "database",
+      "width": 118,
+      "col": 1,
+      "lane": "lane-2"
+    }
+  ],
+  "edges": [
+    {
+      "id": "started-to-turns-1",
+      "from": "started",
+      "to": "turns",
+      "label": "instruction"
+    },
+    {
+      "id": "replies-to-turns-1",
+      "from": "replies",
+      "to": "turns",
+      "label": "turns"
+    },
+    {
+      "id": "calls-to-count-1",
+      "from": "calls",
+      "to": "count",
+      "label": "one each"
+    },
+    {
+      "id": "ended-to-ledger-1",
+      "from": "ended",
+      "to": "ledger",
+      "label": "tokensSpent"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Where the tight budget's alert lands",
+    "output": "alert-placement.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "lane-0",
+      "label": "Where the tight budget's alert lands"
+    },
+    {
+      "id": "lane-1",
+      "label": "Branch 1"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "label": "Job starts, ceiling 190",
+      "type": "backend",
+      "width": 190,
+      "col": 0,
+      "lane": "lane-0"
+    },
+    {
+      "id": "c1",
+      "label": "Call 1, total 65",
+      "type": "backend",
+      "width": 144,
+      "col": 1,
+      "lane": "lane-0"
+    },
+    {
+      "id": "c2",
+      "label": "Call 2, total 191",
+      "type": "backend",
+      "width": 151,
+      "col": 2,
+      "lane": "lane-0"
+    },
+    {
+      "id": "ended",
+      "label": "Job ends over budget",
+      "type": "external",
+      "width": 170,
+      "col": 3,
+      "lane": "lane-0"
+    },
+    {
+      "id": "alert",
+      "label": "Alert at call 2",
+      "type": "security",
+      "width": 137,
+      "col": 3,
+      "lane": "lane-1"
+    }
+  ],
+  "edges": [
+    {
+      "id": "start-to-c1-1",
+      "from": "start",
+      "to": "c1"
+    },
+    {
+      "id": "c1-to-c2-1",
+      "from": "c1",
+      "to": "c2"
+    },
+    {
+      "id": "c2-to-ended-1",
+      "from": "c2",
+      "to": "ended"
+    },
+    {
+      "id": "c2-to-alert-1",
+      "from": "c2",
+      "to": "alert",
+      "label": "first total over 152"
+    }
+  ]
+}

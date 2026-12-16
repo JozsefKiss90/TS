@@ -4,7 +4,7 @@
   "phases": [
     3
   ],
-  "panels": 12,
+  "panels": 11,
   "seeds": [
     "hermes_sdk_lab_12_workflow_graph_src_interpreter_rungraph",
     "hermes_sdk_lab_13_graph_orchestration_src_langgraph_runner_rungraph",

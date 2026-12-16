@@ -7,13 +7,13 @@
   "quality": "showcase",
   "specification": {
     "path": "/home/jozsef/Code/TS/summaries/langgraph-orchestration/chapters/langgraph-orchestration-phase-3-3.archify.md",
-    "sha256": "9ac5234f0d95a0c4618a97c22baf5c381e85756cb624ecb893e4dea39fe97779",
-    "bytes": 5385
+    "sha256": "436e3bf1ca66023a7640a59acfc5a2aaada196e2735e1f81e2a7e57e8f8d1682",
+    "bytes": 13864
   },
   "artifact": {
     "path": "/home/jozsef/Code/TS/summaries/langgraph-orchestration/chapters/langgraph-orchestration-phase-3-3.html",
-    "sha256": "bac8bb78898012fa0f5a09b24c57205c77584d4381e18a7f6b7deb7bbd6b41de",
-    "bytes": 700228
+    "sha256": "984e3ecde214927db8377e0d4895361e079f4035d432341afc951d20ec76bf34",
+    "bytes": 1320572
   },
   "gates": {
     "validate": "pass",
@@ -42,7 +42,7 @@
     "noticeText": null
   },
   "visualReview": "not-requested",
-  "durationMs": 852,
+  "durationMs": 1073,
   "browserCheck": {
     "requested": false,
     "ran": false

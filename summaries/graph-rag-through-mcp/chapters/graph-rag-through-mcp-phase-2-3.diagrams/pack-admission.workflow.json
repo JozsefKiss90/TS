@@ -1,0 +1,99 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "From candidate to what the supervisor gets",
+    "output": "pack-admission.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "lane-0",
+      "label": "From candidate to what the supervisor gets"
+    },
+    {
+      "id": "lane-1",
+      "label": "Branch 1"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "candidate",
+      "label": "Merged candidate",
+      "type": "backend",
+      "width": 144,
+      "col": 0,
+      "lane": "lane-0"
+    },
+    {
+      "id": "admit",
+      "label": "Pack admitted?",
+      "type": "security",
+      "width": 131,
+      "icon": "decision",
+      "col": 1,
+      "lane": "lane-0"
+    },
+    {
+      "id": "stop",
+      "label": "Reasons, no dispatch",
+      "type": "external",
+      "width": 170,
+      "col": 2,
+      "lane": "lane-0"
+    },
+    {
+      "id": "split",
+      "label": "Split for dispatch",
+      "type": "backend",
+      "width": 157,
+      "col": 2,
+      "lane": "lane-1"
+    },
+    {
+      "id": "text",
+      "label": "Rendered text",
+      "type": "backend",
+      "width": 124,
+      "col": 3,
+      "lane": "lane-0"
+    },
+    {
+      "id": "ref",
+      "label": "Trace reference",
+      "type": "database",
+      "width": 137,
+      "col": 3,
+      "lane": "lane-1"
+    }
+  ],
+  "edges": [
+    {
+      "id": "candidate-to-admit-1",
+      "from": "candidate",
+      "to": "admit"
+    },
+    {
+      "id": "admit-to-stop-1",
+      "from": "admit",
+      "to": "stop",
+      "label": "no"
+    },
+    {
+      "id": "admit-to-split-1",
+      "from": "admit",
+      "to": "split",
+      "label": "yes"
+    },
+    {
+      "id": "split-to-text-1",
+      "from": "split",
+      "to": "text"
+    },
+    {
+      "id": "split-to-ref-1",
+      "from": "split",
+      "to": "ref"
+    }
+  ]
+}

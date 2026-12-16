@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "e9b9f753-55c2-46b3-ac76-551e200f1dde",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "/home/jozsef/Code/TS/summaries/reliability-and-evaluation/chapters/reliability-and-evaluation-phase-4.archify.md",
+  "output": "/home/jozsef/Code/TS/summaries/reliability-and-evaluation/chapters/reliability-and-evaluation-phase-4.html",
+  "specification": {
+    "sha256": "fc79f3c1bdc5cb4bbf8bd676c7f2f34f48a3cf7fd8b461cd9d44a4c00e36943f",
+    "bytes": 18030
+  },
+  "artifact": {
+    "sha256": "5da493d5dbcaa55e4043c8f5260bbd1ed99e32f957cedea8c52fdec98d036196",
+    "bytes": 2266348
+  },
+  "explainer": {
+    "preparedSha256": "6d4813320b104b18c0bf52cefa525d0fc5fcf3999b83a18252d889aa91596d4f",
+    "dependencies": [
+      {
+        "kind": "repository",
+        "id": "a14-artifact",
+        "path": "hermes-sdk-lab/14-reliability/src/artifact.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "c79fbac7737cb1eabc50a810fa2d9bd9df3b6ddd15bd7adf47b7f6a07483982f",
+        "bytes": 5903
+      },
+      {
+        "kind": "repository",
+        "id": "a14-landing",
+        "path": "hermes-sdk-lab/14-reliability/src/landing.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "06ae93f003f65704b67a8ed12a4dd8f92ef1667ec86616eff98f2f2b88e557f7",
+        "bytes": 4327
+      },
+      {
+        "kind": "repository",
+        "id": "a14-runland",
+        "path": "hermes-sdk-lab/14-reliability/src/run-and-land.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "8d37dd115d3655c6f4bfecd2af5f74a64dcb23843f5007a2b28d6eeff5b443c2",
+        "bytes": 2357
+      },
+      {
+        "kind": "repository",
+        "id": "a14-landing-test",
+        "path": "hermes-sdk-lab/14-reliability/tests/landing.test.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "05eca799965126a1e5ef54428f84328bc4a111c42ed7b55f6f3feb515ad825f0",
+        "bytes": 16965
+      },
+      {
+        "kind": "repository",
+        "id": "a14-live-test",
+        "path": "hermes-sdk-lab/14-reliability/tests/landing.test.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "05eca799965126a1e5ef54428f84328bc4a111c42ed7b55f6f3feb515ad825f0",
+        "bytes": 16965
+      },
+      {
+        "kind": "repository",
+        "id": "a16-runner",
+        "path": "hermes-sdk-lab/16-benchmark/src/runner.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "c17f704ac192081d79588c1a52a173731e72c640e17d559f344dd2afc2ffc05b",
+        "bytes": 6581
+      },
+      {
+        "kind": "repository",
+        "id": "a14-types",
+        "path": "hermes-sdk-lab/14-reliability/src/cost-report.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "f32ac43eed5a956d665893c3a498fbb928468a9c057b008bcbec130915c41a2a",
+        "bytes": 10968
+      },
+      {
+        "kind": "repository",
+        "id": "a14-cost",
+        "path": "hermes-sdk-lab/14-reliability/src/cost-report.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "f32ac43eed5a956d665893c3a498fbb928468a9c057b008bcbec130915c41a2a",
+        "bytes": 10968
+      },
+      {
+        "kind": "repository",
+        "id": "a14-cost-test",
+        "path": "hermes-sdk-lab/14-reliability/tests/cost-report.test.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "ed85ba0185e42e4e46b06d121719a5375e65a83a7e9e57c6145f389d5798627c",
+        "bytes": 7682
+      },
+      {
+        "kind": "repository",
+        "id": "a15-export",
+        "path": "hermes-sdk-lab/15-opentelemetry/src/export-run.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "090cfe5ee8a3e14e0ac5f7e4c8c08e94535316df4e28cbaa1d24845880484365",
+        "bytes": 5059
+      },
+      {
+        "kind": "repository",
+        "id": "a14-main",
+        "path": "hermes-sdk-lab/14-reliability/src/main.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "59836f9164aa1b812f3a81368d7bf0219287c41040616e518be39fb358ae4dbc",
+        "bytes": 4294
+      },
+      {
+        "kind": "repository",
+        "id": "a14-prices",
+        "path": "hermes-sdk-lab/14-reliability/src/prices.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "f0d8eb013dc2fa2158e253bded1b0318ed9d932b7423f6b55bfa09da563dd307",
+        "bytes": 1506
+      },
+      {
+        "kind": "repository",
+        "id": "a16-bench-main",
+        "path": "hermes-sdk-lab/16-benchmark/src/main.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "e43f2180b26c2e250996187cb7ae324da74e1f53e91dd0cc03932b5fa479bf71",
+        "bytes": 2511
+      },
+      {
+        "kind": "repository",
+        "id": "a16-gate-main",
+        "path": "hermes-sdk-lab/16-benchmark/src/gate-main.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "5fb3a187171ea85688fcc99dfa82aa09b4c302a6c1b1b78c75b023a33e5974d9",
+        "bytes": 5197
+      },
+      {
+        "kind": "repository",
+        "id": "a16-benchmark",
+        "path": "hermes-sdk-lab/16-benchmark/src/benchmark.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "fdffd424ecac40fafddeaf116c59249454b6342d69c8e75142c4feac796befc4",
+        "bytes": 4372
+      },
+      {
+        "kind": "repository",
+        "id": "a16-gate",
+        "path": "hermes-sdk-lab/16-benchmark/src/gate.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "a663bfab87e2743454bf9a6eb2c24bc2c4cf8afdec230c7a0746d89c886dfef6",
+        "bytes": 3812
+      },
+      {
+        "kind": "repository",
+        "id": "a16-promote",
+        "path": "hermes-sdk-lab/16-benchmark/src/promote.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "5b1c94d2b8a64e3f6eb9d4c0ec230b46c5381e115dbd86466a6da53f9620b9cd",
+        "bytes": 4562
+      },
+      {
+        "kind": "repository",
+        "id": "a16-gate-test",
+        "path": "hermes-sdk-lab/16-benchmark/tests/gate.test.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "7c3ad54028b057b36eb35ab7fd8fb554d98a7ffda68a00494029d2f82c6449ff",
+        "bytes": 12259
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "landing-order",
+        "inline": true,
+        "sha256": "baf3de34d00d0110ad3ab5a93ce1a22822438f57c05e39ded843b9b025b8d970",
+        "bytes": 1195
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "span-pairing",
+        "inline": true,
+        "sha256": "b1e6d0132f52267c1f7964018ecf7b0821052c6b4df30060d541f294f716737a",
+        "bytes": 1308
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "gate-command",
+        "inline": true,
+        "sha256": "76c9a2cef507eeea60ca30ec000a84601825a488cfeae7ad2f5d71b3b089b87b",
+        "bytes": 1784
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "promotion",
+        "inline": true,
+        "sha256": "d4a507a72640f12bcad23238766fce395c0984af05d6523b197b7f892a7ba42c",
+        "bytes": 1228
+      }
+    ]
+  }
+}

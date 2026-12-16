@@ -1,0 +1,13 @@
+{
+  "runs": [
+    {
+      "date": "2026-12-10T23:06:30.598315+00:00",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_available": false,
+      "files": 258
+    }
+  ],
+  "total_input_tokens": 0,
+  "total_output_tokens": 0
+}

@@ -1,0 +1,102 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "How promote decides",
+    "output": "promotion.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "lane-0",
+      "label": "How promote decides"
+    },
+    {
+      "id": "lane-1",
+      "label": "Branch 1"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "signed",
+      "label": "ADR signed for this hash?",
+      "type": "security",
+      "width": 203,
+      "icon": "decision",
+      "col": 0,
+      "lane": "lane-0"
+    },
+    {
+      "id": "stop",
+      "label": "Refused at 0 runs",
+      "type": "external",
+      "width": 151,
+      "col": 1,
+      "lane": "lane-0"
+    },
+    {
+      "id": "run",
+      "label": "Run the whole benchmark",
+      "type": "backend",
+      "width": 190,
+      "col": 1,
+      "lane": "lane-1"
+    },
+    {
+      "id": "clean",
+      "label": "No regression, same bytes?",
+      "type": "security",
+      "width": 210,
+      "icon": "decision",
+      "col": 2,
+      "lane": "lane-0"
+    },
+    {
+      "id": "fail",
+      "label": "Refused, clean runs counted",
+      "type": "external",
+      "width": 217,
+      "col": 3,
+      "lane": "lane-0"
+    },
+    {
+      "id": "write",
+      "label": "Return the new baseline",
+      "type": "backend",
+      "width": 190,
+      "col": 3,
+      "lane": "lane-1"
+    }
+  ],
+  "edges": [
+    {
+      "id": "signed-to-stop-1",
+      "from": "signed",
+      "to": "stop",
+      "label": "no"
+    },
+    {
+      "id": "signed-to-run-1",
+      "from": "signed",
+      "to": "run",
+      "label": "yes"
+    },
+    {
+      "id": "run-to-clean-1",
+      "from": "run",
+      "to": "clean"
+    },
+    {
+      "id": "clean-to-fail-1",
+      "from": "clean",
+      "to": "fail",
+      "label": "no"
+    },
+    {
+      "id": "clean-to-write-1",
+      "from": "clean",
+      "to": "write",
+      "label": "ten in a row"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "How a spec file reaches the loop",
+    "output": "spec-admission.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "lane-0",
+      "label": "How a spec file reaches the loop"
+    },
+    {
+      "id": "lane-1",
+      "label": "Branch 1"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "file",
+      "label": "Spec file bytes",
+      "type": "external",
+      "width": 137,
+      "col": 0,
+      "lane": "lane-0"
+    },
+    {
+      "id": "json",
+      "label": "JSON.parse",
+      "type": "backend",
+      "width": 104,
+      "col": 1,
+      "lane": "lane-0"
+    },
+    {
+      "id": "fields",
+      "label": "Every field valid?",
+      "type": "backend",
+      "width": 157,
+      "icon": "decision",
+      "col": 2,
+      "lane": "lane-0"
+    },
+    {
+      "id": "rule",
+      "label": "Ceiling rule holds?",
+      "type": "backend",
+      "width": 164,
+      "icon": "decision",
+      "col": 3,
+      "lane": "lane-0"
+    },
+    {
+      "id": "spec",
+      "label": "Admitted TaskSpec",
+      "type": "database",
+      "width": 151,
+      "col": 4,
+      "lane": "lane-0"
+    },
+    {
+      "id": "refused",
+      "label": "Rejections, zero calls",
+      "type": "external",
+      "width": 184,
+      "col": 4,
+      "lane": "lane-1"
+    }
+  ],
+  "edges": [
+    {
+      "id": "file-to-json-1",
+      "from": "file",
+      "to": "json"
+    },
+    {
+      "id": "json-to-fields-1",
+      "from": "json",
+      "to": "fields"
+    },
+    {
+      "id": "fields-to-rule-1",
+      "from": "fields",
+      "to": "rule",
+      "label": "yes"
+    },
+    {
+      "id": "fields-to-refused-1",
+      "from": "fields",
+      "to": "refused",
+      "label": "no"
+    },
+    {
+      "id": "rule-to-spec-1",
+      "from": "rule",
+      "to": "spec",
+      "label": "yes"
+    },
+    {
+      "id": "rule-to-refused-1",
+      "from": "rule",
+      "to": "refused",
+      "label": "no"
+    }
+  ]
+}

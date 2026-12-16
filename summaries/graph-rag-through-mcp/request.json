@@ -1,0 +1,43 @@
+{
+  "slug": "graph-rag-through-mcp",
+  "topic": "Graph RAG through MCP",
+  "phases": [2],
+  "panels": 14,
+  "seeds": [
+    "lessons_0013_mcp_anatomy_mcp",
+    "lessons_0013_mcp_anatomy_resources",
+    "lessons_0013_mcp_anatomy_stdio_json_rpc",
+    "lessons_0014_evidence_with_provenance_provenance",
+    "lessons_0014_evidence_with_provenance_confidence_lifecycle",
+    "lessons_0014_evidence_with_provenance_knowledge_graph_boundary",
+    "lessons_0015_test_it_without_an_llm_in_memory_transport",
+    "lessons_0015_test_it_without_an_llm_recorded_bundle",
+    "lessons_0015_test_it_without_an_llm_three_guards",
+    "lessons_0016_evidence_enters_the_loop_context_pack",
+    "lessons_0016_evidence_enters_the_loop_evidence_port",
+    "lessons_0016_evidence_enters_the_loop_evidence_used",
+    "hermes_sdk_lab_09_mcp_server_src_server",
+    "hermes_sdk_lab_09_mcp_server_src_graph",
+    "hermes_sdk_lab_10_graph_evidence_src_evidence_evidenceitem",
+    "hermes_sdk_lab_10_graph_evidence_src_evidence_evidencebundleschema",
+    "hermes_sdk_lab_10_graph_evidence_src_graph_port_knowledgegraph",
+    "hermes_sdk_lab_10_graph_evidence_src_export_adapter_jsonexportadapter",
+    "hermes_sdk_lab_10_graph_evidence_src_build_server_buildserver",
+    "hermes_sdk_lab_10_graph_evidence_src_fake_graph_fakeknowledgegraph",
+    "hermes_sdk_lab_10_graph_evidence_src_fixtures",
+    "hermes_sdk_lab_11_evidence_in_the_loop_src_mcp_evidence_mcpevidenceadapter",
+    "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_evidenceport",
+    "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_assemblecontextpack",
+    "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_admitcontextpack",
+    "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_packfordispatch"
+  ],
+  "queries": [
+    "graphify query \"mcp server stdio evidence provenance knowledge graph context pack\" --budget 900",
+    "graphify query \"phase 2\" --seed lessons_0013_mcp_anatomy_mcp --depth 1 --budget 600",
+    "graphify query \"phase 2\" --seed lessons_0014_evidence_with_provenance_provenance --depth 1 --budget 600",
+    "graphify query \"phase 2\" --seed lessons_0015_test_it_without_an_llm_in_memory_transport --depth 1 --budget 600",
+    "graphify query \"phase 2\" --seed lessons_0016_evidence_enters_the_loop_context_pack --depth 1 --budget 600",
+    "lesson concept node ids for 0013-0016 and lab 09-11 symbols read from graphify-out/graph.json; lab symbols ranked by extracted-edge degree"
+  ],
+  "range": ["0013", "0016"]
+}

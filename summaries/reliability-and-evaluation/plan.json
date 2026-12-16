@@ -1,0 +1,2396 @@
+{
+  "schema": 1,
+  "slug": "reliability-and-evaluation",
+  "topic": "Reliability and evaluation",
+  "phases": [
+    4
+  ],
+  "graph": {
+    "builtAtCommit": "47a044493becde71515dc0c3546c085a0bdedd80",
+    "currentCommit": "4be40abfcb68b4d7ea249fa2e60fa7fef263868e",
+    "sha256": "acbaf9dac4870a7e7d13a7a8aa52e599189897075e62cf5eea96b858f1fe1309",
+    "queries": [
+      "graphify query \"cost report span trace artifact golden task trial pass^k regression gate baseline\" --budget 900",
+      "graphify query \"phase 4\" --seed lessons_0022_what_the_run_cost_cost_report --depth 1 --budget 600",
+      "graphify query \"phase 4\" --seed lessons_0024_landing_the_outputs_artifact --depth 1 --budget 600",
+      "graphify query \"phase 4\" --seed lessons_0025_golden_tasks_grader --depth 1 --budget 600",
+      "graphify query \"phase 4\" --seed lessons_0026_many_runs_one_verdict_trial --depth 1 --budget 600",
+      "graphify query \"phase 4\" --seed lessons_0027_the_regression_gate_baseline --depth 1 --budget 600",
+      "graphify query \"phase 4\" --seed lessons_0023_opentelemetry_evaluated_round_trip --depth 1 --budget 600",
+      "lesson concept node ids for 0022-0027 and lab 14-16 symbols read from graphify-out/graph.json; lab symbols ranked by extracted-edge degree"
+    ]
+  },
+  "scope": {
+    "lessons": {
+      "0022": 4,
+      "0023": 4,
+      "0024": 4,
+      "0025": 4,
+      "0026": 4,
+      "0027": 4
+    },
+    "labs": {
+      "14-reliability": 4,
+      "15-opentelemetry": 4,
+      "16-benchmark": 4
+    },
+    "range": null
+  },
+  "grouping": "community",
+  "chapters": [
+    {
+      "id": "reliability-and-evaluation-phase-4",
+      "phase": 4,
+      "title": "Phase 4: Reliability and evaluation",
+      "draft": "reliability-and-evaluation-phase-4.archify.md",
+      "panels": [
+        {
+          "id": "reliability-and-evaluation-phase-4-7b987d1b",
+          "title": "landing.ts",
+          "nodes": [
+            "hermes_sdk_lab_14_reliability_src_artifact",
+            "hermes_sdk_lab_14_reliability_src_artifact_buildartifact",
+            "hermes_sdk_lab_14_reliability_src_artifact_ending",
+            "hermes_sdk_lab_14_reliability_src_landing",
+            "hermes_sdk_lab_14_reliability_src_landing_landtrace",
+            "hermes_sdk_lab_14_reliability_src_landing_runname",
+            "hermes_sdk_lab_14_reliability_src_landing_writeatomic",
+            "hermes_sdk_lab_14_reliability_src_run_and_land",
+            "hermes_sdk_lab_14_reliability_src_run_and_land_runandland",
+            "hermes_sdk_lab_14_reliability_src_run_and_land_runandland_cca6c11375f2",
+            "hermes_sdk_lab_14_reliability_tests_landing_test",
+            "hermes_sdk_lab_16_benchmark_src_runner",
+            "hermes_sdk_lab_16_benchmark_src_runner_rungolden",
+            "hermes_sdk_lab_16_benchmark_src_runner_runonce",
+            "hermes_sdk_lab_16_benchmark_tests_golden_test_artifactof"
+          ],
+          "sources": [
+            "hermes-sdk-lab/14-reliability/src/artifact.ts",
+            "hermes-sdk-lab/14-reliability/src/landing.ts",
+            "hermes-sdk-lab/14-reliability/src/run-and-land.ts",
+            "hermes-sdk-lab/14-reliability/tests/landing.test.ts",
+            "hermes-sdk-lab/16-benchmark/src/runner.ts",
+            "hermes-sdk-lab/16-benchmark/tests/golden.test.ts"
+          ],
+          "diagram": true,
+          "related": [
+            "reliability-and-evaluation-phase-4-007b04e7",
+            "reliability-and-evaluation-phase-4-de9a0e54",
+            "reliability-and-evaluation-phase-4-895f78e4",
+            "reliability-and-evaluation-phase-4-272fe55f",
+            "reliability-and-evaluation-phase-4-8ecfa7ba",
+            "reliability-and-evaluation-phase-4-64d15487",
+            "reliability-and-evaluation-phase-4-1525d19e",
+            "reliability-and-evaluation-phase-4-38abe809"
+          ]
+        },
+        {
+          "id": "reliability-and-evaluation-phase-4-007b04e7",
+          "title": "cost-report.ts",
+          "nodes": [
+            "hermes_sdk_lab_14_reliability_src_cost_report"
+          ],
+          "sources": [
+            "hermes-sdk-lab/14-reliability/src/cost-report.ts"
+          ],
+          "diagram": false,
+          "related": [
+            "reliability-and-evaluation-phase-4-7b987d1b",
+            "reliability-and-evaluation-phase-4-de9a0e54",
+            "reliability-and-evaluation-phase-4-895f78e4",
+            "reliability-and-evaluation-phase-4-272fe55f",
+            "reliability-and-evaluation-phase-4-8ecfa7ba",
+            "reliability-and-evaluation-phase-4-0e8a35a1",
+            "reliability-and-evaluation-phase-4-445a2aad",
+            "reliability-and-evaluation-phase-4-c9395189"
+          ]
+        },
+        {
+          "id": "reliability-and-evaluation-phase-4-de9a0e54",
+          "title": "export-run.ts",
+          "nodes": [
+            "hermes_sdk_lab_14_reliability_src_cost_report_costreport_1aec0173b923",
+            "hermes_sdk_lab_14_reliability_src_cost_report_costreport_1aec0173b923_modelspan_054a63614e88",
+            "hermes_sdk_lab_14_reliability_tests_cost_report_test_report",
+            "hermes_sdk_lab_15_opentelemetry_src_export_run",
+            "hermes_sdk_lab_15_opentelemetry_src_export_run_emitmodel",
+            "hermes_sdk_lab_15_opentelemetry_src_export_run_emittool",
+            "hermes_sdk_lab_15_opentelemetry_src_export_run_exportrun",
+            "hermes_sdk_lab_15_opentelemetry_src_export_run_jobattributes"
+          ],
+          "sources": [
+            "hermes-sdk-lab/14-reliability/src/cost-report.ts",
+            "hermes-sdk-lab/14-reliability/tests/cost-report.test.ts",
+            "hermes-sdk-lab/15-opentelemetry/src/export-run.ts"
+          ],
+          "diagram": true,
+          "related": [
+            "reliability-and-evaluation-phase-4-7b987d1b",
+            "reliability-and-evaluation-phase-4-007b04e7",
+            "reliability-and-evaluation-phase-4-895f78e4",
+            "reliability-and-evaluation-phase-4-272fe55f",
+            "reliability-and-evaluation-phase-4-8ecfa7ba",
+            "reliability-and-evaluation-phase-4-0e8a35a1",
+            "reliability-and-evaluation-phase-4-445a2aad",
+            "reliability-and-evaluation-phase-4-c9395189"
+          ]
+        },
+        {
+          "id": "reliability-and-evaluation-phase-4-895f78e4",
+          "title": "14-reliability/src/main.ts",
+          "nodes": [
+            "hermes_sdk_lab_14_reliability_src_main"
+          ],
+          "sources": [
+            "hermes-sdk-lab/14-reliability/src/main.ts"
+          ],
+          "diagram": false,
+          "related": [
+            "reliability-and-evaluation-phase-4-7b987d1b",
+            "reliability-and-evaluation-phase-4-007b04e7",
+            "reliability-and-evaluation-phase-4-de9a0e54",
+            "reliability-and-evaluation-phase-4-272fe55f"
+          ]
+        },
+        {
+          "id": "reliability-and-evaluation-phase-4-272fe55f",
+          "title": "prices.ts",
+          "nodes": [
+            "hermes_sdk_lab_14_reliability_src_prices",
+            "hermes_sdk_lab_16_benchmark_src_gate_main",
+            "hermes_sdk_lab_16_benchmark_src_main"
+          ],
+          "sources": [
+            "hermes-sdk-lab/14-reliability/src/prices.ts",
+            "hermes-sdk-lab/16-benchmark/src/gate-main.ts",
+            "hermes-sdk-lab/16-benchmark/src/main.ts"
+          ],
+          "diagram": true,
+          "related": [
+            "reliability-and-evaluation-phase-4-7b987d1b",
+            "reliability-and-evaluation-phase-4-007b04e7",
+            "reliability-and-evaluation-phase-4-de9a0e54",
+            "reliability-and-evaluation-phase-4-895f78e4",
+            "reliability-and-evaluation-phase-4-8ecfa7ba",
+            "reliability-and-evaluation-phase-4-0e8a35a1",
+            "reliability-and-evaluation-phase-4-445a2aad",
+            "reliability-and-evaluation-phase-4-64d15487",
+            "reliability-and-evaluation-phase-4-1525d19e"
+          ]
+        },
+        {
+          "id": "reliability-and-evaluation-phase-4-8ecfa7ba",
+          "title": "promote.ts",
+          "nodes": [
+            "hermes_sdk_lab_14_reliability_src_prices_modelprice",
+            "hermes_sdk_lab_16_benchmark_src_benchmark",
+            "hermes_sdk_lab_16_benchmark_src_benchmark_baselinefrom",
+            "hermes_sdk_lab_16_benchmark_src_benchmark_benchmarkhash",
+            "hermes_sdk_lab_16_benchmark_src_benchmark_normalized",
+            "hermes_sdk_lab_16_benchmark_src_benchmark_recordingsin",
+            "hermes_sdk_lab_16_benchmark_src_gate",
+            "hermes_sdk_lab_16_benchmark_src_gate_checkbenchmark",
+            "hermes_sdk_lab_16_benchmark_src_gate_describerefusal",
+            "hermes_sdk_lab_16_benchmark_src_gate_gate",
+            "hermes_sdk_lab_16_benchmark_src_gate_key",
+            "hermes_sdk_lab_16_benchmark_src_promote",
+            "hermes_sdk_lab_16_benchmark_src_promote_adrisaccepted",
+            "hermes_sdk_lab_16_benchmark_src_promote_promote",
+            "hermes_sdk_lab_16_benchmark_src_promote_promoteoptions",
+            "hermes_sdk_lab_16_benchmark_tests_gate_test"
+          ],
+          "sources": [
+            "hermes-sdk-lab/14-reliability/src/prices.ts",
+            "hermes-sdk-lab/16-benchmark/src/benchmark.ts",
+            "hermes-sdk-lab/16-benchmark/src/gate.ts",
+            "hermes-sdk-lab/16-benchmark/src/promote.ts",
+            "hermes-sdk-lab/16-benchmark/tests/gate.test.ts"
+          ],
+          "diagram": true,
+          "related": [
+            "reliability-and-evaluation-phase-4-7b987d1b",
+            "reliability-and-evaluation-phase-4-007b04e7",
+            "reliability-and-evaluation-phase-4-de9a0e54",
+            "reliability-and-evaluation-phase-4-272fe55f",
+            "reliability-and-evaluation-phase-4-64d15487",
+            "reliability-and-evaluation-phase-4-845b9de9",
+            "reliability-and-evaluation-phase-4-1525d19e"
+          ]
+        },
+        {
+          "id": "reliability-and-evaluation-phase-4-0e8a35a1",
+          "title": "cost-report.test.ts",
+          "nodes": [
+            "hermes_sdk_lab_14_reliability_tests_cost_report_test"
+          ],
+          "sources": [
+            "hermes-sdk-lab/14-reliability/tests/cost-report.test.ts"
+          ],
+          "diagram": false,
+          "related": [
+            "reliability-and-evaluation-phase-4-007b04e7",
+            "reliability-and-evaluation-phase-4-de9a0e54",
+            "reliability-and-evaluation-phase-4-272fe55f"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliability-and-evaluation-phase-4-2",
+      "phase": 4,
+      "title": "Phase 4: Reliability and evaluation (part 2)",
+      "draft": "reliability-and-evaluation-phase-4-2.archify.md",
+      "panels": [
+        {
+          "id": "reliability-and-evaluation-phase-4-169396b9",
+          "title": "Trace-derived `CostReport`",
+          "nodes": [
+            "lessons_0022_what_the_run_cost_budget_alert",
+            "lessons_0022_what_the_run_cost_cost_report",
+            "lessons_0022_what_the_run_cost_model_price",
+            "lessons_0022_what_the_run_cost_model_span",
+            "lessons_0022_what_the_run_cost_pack_share",
+            "lessons_0022_what_the_run_cost_remainder",
+            "lessons_0022_what_the_run_cost_tool_span"
+          ],
+          "sources": [
+            "lessons/0022-what-the-run-cost.html"
+          ],
+          "diagram": true,
+          "related": [
+            "reliability-and-evaluation-phase-4-4c58172d",
+            "reliability-and-evaluation-phase-4-3aacb4de"
+          ]
+        },
+        {
+          "id": "reliability-and-evaluation-phase-4-4c58172d",
+          "title": "ADR 0002 — Adopt OTLP as the export format",
+          "nodes": [
+            "lessons_0022_what_the_run_cost_lesson",
+            "lessons_0023_opentelemetry_evaluated_adr_0002",
+            "lessons_0023_opentelemetry_evaluated_exporter",
+            "lessons_0023_opentelemetry_evaluated_lesson",
+            "lessons_0023_opentelemetry_evaluated_otlp",
+            "lessons_0023_opentelemetry_evaluated_round_trip",
+            "lessons_0023_opentelemetry_evaluated_semantic_conventions"
+          ],
+          "sources": [
+            "docs/adr/0001-skip-langgraph-js-keep-the-port.md",
+            "docs/adr/0002-adopt-otlp-as-the-export-format.md",
+            "lessons/0022-what-the-run-cost.html",
+            "lessons/0023-opentelemetry-evaluated.html"
+          ],
+          "diagram": true,
+          "related": [
+            "reliability-and-evaluation-phase-4-169396b9",
+            "reliability-and-evaluation-phase-4-3aacb4de"
+          ]
+        },
+        {
+          "id": "reliability-and-evaluation-phase-4-445a2aad",
+          "title": "export-run.test.ts",
+          "nodes": [
+            "hermes_sdk_lab_15_opentelemetry_src_main",
+            "hermes_sdk_lab_15_opentelemetry_tests_export_run_test",
+            "hermes_sdk_lab_15_opentelemetry_tests_export_run_test_both"
+          ],
+          "sources": [
+            "hermes-sdk-lab/15-opentelemetry/src/main.ts",
+            "hermes-sdk-lab/15-opentelemetry/tests/export-run.test.ts"
+          ],
+          "diagram": true,
+          "related": [
+            "reliability-and-evaluation-phase-4-007b04e7",
+            "reliability-and-evaluation-phase-4-de9a0e54",
+            "reliability-and-evaluation-phase-4-272fe55f",
+            "reliability-and-evaluation-phase-4-c9395189"
+          ]
+        },
+        {
+          "id": "reliability-and-evaluation-phase-4-c9395189",
+          "title": "read-back.ts",
+          "nodes": [
+            "hermes_sdk_lab_15_opentelemetry_src_read_back",
+            "hermes_sdk_lab_15_opentelemetry_src_read_back_alertfrom",
+            "hermes_sdk_lab_15_opentelemetry_src_read_back_modelspan",
+            "hermes_sdk_lab_15_opentelemetry_src_read_back_num",
+            "hermes_sdk_lab_15_opentelemetry_src_read_back_readback",
+            "hermes_sdk_lab_15_opentelemetry_src_read_back_toms",
+            "hermes_sdk_lab_15_opentelemetry_src_read_back_toolspan"
+          ],
+          "sources": [
+            "hermes-sdk-lab/15-opentelemetry/src/read-back.ts"
+          ],
+          "diagram": true,
+          "related": [
+            "reliability-and-evaluation-phase-4-007b04e7",
+            "reliability-and-evaluation-phase-4-de9a0e54",
+            "reliability-and-evaluation-phase-4-445a2aad"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliability-and-evaluation-phase-4-3",
+      "phase": 4,
+      "title": "Phase 4: Reliability and evaluation (part 3)",
+      "draft": "reliability-and-evaluation-phase-4-3.archify.md",
+      "panels": [
+        {
+          "id": "reliability-and-evaluation-phase-4-3aacb4de",
+          "title": "Run artifact folder",
+          "nodes": [
+            "lessons_0024_landing_the_outputs_artifact",
+            "lessons_0024_landing_the_outputs_atomic_write",
+            "lessons_0024_landing_the_outputs_lesson",
+            "lessons_0024_landing_the_outputs_manifest_last",
+            "lessons_0024_landing_the_outputs_partial_artifact",
+            "lessons_0024_landing_the_outputs_trace_derived_landing",
+            "lessons_0024_landing_the_outputs_typed_park",
+            "lessons_0025_golden_tasks_lesson"
+          ],
+          "sources": [
+            "docs/adr/0001-skip-langgraph-js-keep-the-port.md",
+            "lessons/0024-landing-the-outputs.html",
+            "lessons/0025-golden-tasks.html"
+          ],
+          "diagram": true,
+          "related": [
+            "reliability-and-evaluation-phase-4-169396b9",
+            "reliability-and-evaluation-phase-4-4c58172d",
+            "reliability-and-evaluation-phase-4-1483338f",
+            "reliability-and-evaluation-phase-4-5c3e40c9"
+          ]
+        },
+        {
+          "id": "reliability-and-evaluation-phase-4-64d15487",
+          "title": "`admitGoldenTasks()`",
+          "nodes": [
+            "hermes_sdk_lab_16_benchmark_src_golden_task",
+            "hermes_sdk_lab_16_benchmark_src_golden_task_admitgoldentasks",
+            "hermes_sdk_lab_16_benchmark_src_golden_task_loadgoldentasks",
+            "hermes_sdk_lab_16_benchmark_tests_golden_test",
+            "hermes_sdk_lab_16_benchmark_tests_golden_test_refused"
+          ],
+          "sources": [
+            "hermes-sdk-lab/16-benchmark/src/golden-task.ts",
+            "hermes-sdk-lab/16-benchmark/tests/golden.test.ts"
+          ],
+          "diagram": true,
+          "related": [
+            "reliability-and-evaluation-phase-4-7b987d1b",
+            "reliability-and-evaluation-phase-4-272fe55f",
+            "reliability-and-evaluation-phase-4-8ecfa7ba",
+            "reliability-and-evaluation-phase-4-845b9de9",
+            "reliability-and-evaluation-phase-4-1525d19e"
+          ]
+        },
+        {
+          "id": "reliability-and-evaluation-phase-4-845b9de9",
+          "title": "passHatK()",
+          "nodes": [
+            "hermes_sdk_lab_16_benchmark_src_live_baseline",
+            "hermes_sdk_lab_16_benchmark_src_live_baseline_liveseriesschema",
+            "hermes_sdk_lab_16_benchmark_src_trials_choose",
+            "hermes_sdk_lab_16_benchmark_src_trials_passhatk",
+            "hermes_sdk_lab_16_benchmark_tests_live_baseline_test",
+            "hermes_sdk_lab_16_benchmark_tests_live_baseline_test_series"
+          ],
+          "sources": [
+            "docs/adr/0005-promotion-rule-for-a-live-baseline.md",
+            "hermes-sdk-lab/16-benchmark/src/live-baseline.ts",
+            "hermes-sdk-lab/16-benchmark/src/trials.ts",
+            "hermes-sdk-lab/16-benchmark/tests/live-baseline.test.ts"
+          ],
+          "diagram": true,
+          "related": [
+            "reliability-and-evaluation-phase-4-8ecfa7ba",
+            "reliability-and-evaluation-phase-4-64d15487",
+            "reliability-and-evaluation-phase-4-1525d19e"
+          ]
+        },
+        {
+          "id": "reliability-and-evaluation-phase-4-1525d19e",
+          "title": "trials.ts",
+          "nodes": [
+            "hermes_sdk_lab_16_benchmark_src_runner_variantsfor",
+            "hermes_sdk_lab_16_benchmark_src_trials",
+            "hermes_sdk_lab_16_benchmark_src_trials_main",
+            "hermes_sdk_lab_16_benchmark_src_trials_main_settle",
+            "hermes_sdk_lab_16_benchmark_src_trials_runtrials",
+            "hermes_sdk_lab_16_benchmark_src_trials_trial",
+            "hermes_sdk_lab_16_benchmark_tests_trials_test"
+          ],
+          "sources": [
+            "hermes-sdk-lab/16-benchmark/src/runner.ts",
+            "hermes-sdk-lab/16-benchmark/src/trials-main.ts",
+            "hermes-sdk-lab/16-benchmark/src/trials.ts",
+            "hermes-sdk-lab/16-benchmark/tests/trials.test.ts"
+          ],
+          "diagram": true,
+          "related": [
+            "reliability-and-evaluation-phase-4-7b987d1b",
+            "reliability-and-evaluation-phase-4-272fe55f",
+            "reliability-and-evaluation-phase-4-8ecfa7ba",
+            "reliability-and-evaluation-phase-4-64d15487",
+            "reliability-and-evaluation-phase-4-845b9de9",
+            "reliability-and-evaluation-phase-4-38abe809"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliability-and-evaluation-phase-4-4",
+      "phase": 4,
+      "title": "Phase 4: Reliability and evaluation (part 4)",
+      "draft": "reliability-and-evaluation-phase-4-4.archify.md",
+      "panels": [
+        {
+          "id": "reliability-and-evaluation-phase-4-38abe809",
+          "title": "SeededFakeGateway",
+          "nodes": [
+            "hermes_sdk_lab_16_benchmark_src_seeded_gateway",
+            "hermes_sdk_lab_16_benchmark_src_seeded_gateway_seededfakegateway",
+            "hermes_sdk_lab_16_benchmark_src_seeded_gateway_seededfakegateway_complete",
+            "hermes_sdk_lab_16_benchmark_src_seeded_gateway_seededfakegateway_constructor"
+          ],
+          "sources": [
+            "hermes-sdk-lab/16-benchmark/src/seeded-gateway.ts"
+          ],
+          "diagram": true,
+          "related": [
+            "reliability-and-evaluation-phase-4-7b987d1b",
+            "reliability-and-evaluation-phase-4-1525d19e"
+          ]
+        },
+        {
+          "id": "reliability-and-evaluation-phase-4-1483338f",
+          "title": "Artifact-and-trace grader",
+          "nodes": [
+            "lessons_0025_golden_tasks_fixture_replay",
+            "lessons_0025_golden_tasks_golden_task",
+            "lessons_0025_golden_tasks_grader",
+            "lessons_0025_golden_tasks_grader_not_graded",
+            "lessons_0025_golden_tasks_path_grader",
+            "lessons_0025_golden_tasks_planted_defect",
+            "lessons_0025_golden_tasks_scorecard",
+            "lessons_0026_many_runs_one_verdict_seed_rerun",
+            "lessons_0026_many_runs_one_verdict_seeded_fake"
+          ],
+          "sources": [
+            "lessons/0025-golden-tasks.html",
+            "lessons/0026-many-runs-one-verdict.html"
+          ],
+          "diagram": true,
+          "related": [
+            "reliability-and-evaluation-phase-4-3aacb4de",
+            "reliability-and-evaluation-phase-4-5c3e40c9"
+          ]
+        },
+        {
+          "id": "reliability-and-evaluation-phase-4-5c3e40c9",
+          "title": "Trial: one graded run of one task",
+          "nodes": [
+            "lessons_0026_many_runs_one_verdict_lesson",
+            "lessons_0026_many_runs_one_verdict_pass_at_k",
+            "lessons_0026_many_runs_one_verdict_pass_hat_k",
+            "lessons_0026_many_runs_one_verdict_pass_rate",
+            "lessons_0026_many_runs_one_verdict_tau_bench",
+            "lessons_0026_many_runs_one_verdict_trial",
+            "lessons_0027_the_regression_gate_promotion",
+            "lessons_0027_the_regression_gate_state_leak_defect"
+          ],
+          "sources": [
+            "docs/adr/0003-freeze-benchmark-v1-as-the-baseline.md",
+            "lessons/0026-many-runs-one-verdict.html",
+            "lessons/0027-the-regression-gate.html"
+          ],
+          "diagram": true,
+          "related": [
+            "reliability-and-evaluation-phase-4-3aacb4de",
+            "reliability-and-evaluation-phase-4-1483338f",
+            "reliability-and-evaluation-phase-4-a9702840"
+          ]
+        },
+        {
+          "id": "reliability-and-evaluation-phase-4-a9702840",
+          "title": "Committed baseline scorecard",
+          "nodes": [
+            "lessons_0027_the_regression_gate_baseline",
+            "lessons_0027_the_regression_gate_benchmark_hash",
+            "lessons_0027_the_regression_gate_benchmark_v1",
+            "lessons_0027_the_regression_gate_gate",
+            "lessons_0027_the_regression_gate_regression"
+          ],
+          "sources": [
+            "docs/adr/0003-freeze-benchmark-v1-as-the-baseline.md",
+            "lessons/0027-the-regression-gate.html"
+          ],
+          "diagram": true,
+          "related": [
+            "reliability-and-evaluation-phase-4-5c3e40c9"
+          ]
+        }
+      ]
+    }
+  ],
+  "navigator": {
+    "nodes": [
+      {
+        "id": "hermes_sdk_lab_14_reliability_src_artifact",
+        "label": "artifact.ts",
+        "source": "hermes-sdk-lab/14-reliability/src/artifact.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_14_reliability_src_artifact_buildartifact",
+        "label": "buildArtifact()",
+        "source": "hermes-sdk-lab/14-reliability/src/artifact.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_14_reliability_src_artifact_ending",
+        "label": "ending()",
+        "source": "hermes-sdk-lab/14-reliability/src/artifact.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_14_reliability_src_landing",
+        "label": "landing.ts",
+        "source": "hermes-sdk-lab/14-reliability/src/landing.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_14_reliability_src_landing_landtrace",
+        "label": "landTrace()",
+        "source": "hermes-sdk-lab/14-reliability/src/landing.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_14_reliability_src_landing_runname",
+        "label": "runName()",
+        "source": "hermes-sdk-lab/14-reliability/src/landing.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_14_reliability_src_landing_writeatomic",
+        "label": "writeAtomic()",
+        "source": "hermes-sdk-lab/14-reliability/src/landing.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_14_reliability_src_run_and_land",
+        "label": "run-and-land.ts",
+        "source": "hermes-sdk-lab/14-reliability/src/run-and-land.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_14_reliability_src_run_and_land_runandland",
+        "label": "RunAndLand",
+        "source": "hermes-sdk-lab/14-reliability/src/run-and-land.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_14_reliability_src_run_and_land_runandland_cca6c11375f2",
+        "label": "runAndLand()",
+        "source": "hermes-sdk-lab/14-reliability/src/run-and-land.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_14_reliability_tests_landing_test",
+        "label": "landing.test.ts",
+        "source": "hermes-sdk-lab/14-reliability/tests/landing.test.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_src_runner",
+        "label": "runner.ts",
+        "source": "hermes-sdk-lab/16-benchmark/src/runner.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_src_runner_rungolden",
+        "label": "runGolden()",
+        "source": "hermes-sdk-lab/16-benchmark/src/runner.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_src_runner_runonce",
+        "label": "runOnce()",
+        "source": "hermes-sdk-lab/16-benchmark/src/runner.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_tests_golden_test_artifactof",
+        "label": "artifactOf()",
+        "source": "hermes-sdk-lab/16-benchmark/tests/golden.test.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_14_reliability_src_cost_report",
+        "label": "cost-report.ts",
+        "source": "hermes-sdk-lab/14-reliability/src/cost-report.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_14_reliability_src_cost_report_costreport_1aec0173b923",
+        "label": "costReport()",
+        "source": "hermes-sdk-lab/14-reliability/src/cost-report.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_14_reliability_src_cost_report_costreport_1aec0173b923_modelspan_054a63614e88",
+        "label": "modelSpan()",
+        "source": "hermes-sdk-lab/14-reliability/src/cost-report.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_14_reliability_tests_cost_report_test_report",
+        "label": "report()",
+        "source": "hermes-sdk-lab/14-reliability/tests/cost-report.test.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_15_opentelemetry_src_export_run",
+        "label": "export-run.ts",
+        "source": "hermes-sdk-lab/15-opentelemetry/src/export-run.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_15_opentelemetry_src_export_run_emitmodel",
+        "label": "emitModel()",
+        "source": "hermes-sdk-lab/15-opentelemetry/src/export-run.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_15_opentelemetry_src_export_run_emittool",
+        "label": "emitTool()",
+        "source": "hermes-sdk-lab/15-opentelemetry/src/export-run.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_15_opentelemetry_src_export_run_exportrun",
+        "label": "exportRun()",
+        "source": "hermes-sdk-lab/15-opentelemetry/src/export-run.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_15_opentelemetry_src_export_run_jobattributes",
+        "label": "jobAttributes()",
+        "source": "hermes-sdk-lab/15-opentelemetry/src/export-run.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_14_reliability_src_main",
+        "label": "14-reliability/src/main.ts",
+        "source": "hermes-sdk-lab/14-reliability/src/main.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_14_reliability_src_prices",
+        "label": "prices.ts",
+        "source": "hermes-sdk-lab/14-reliability/src/prices.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_src_gate_main",
+        "label": "gate-main.ts",
+        "source": "hermes-sdk-lab/16-benchmark/src/gate-main.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_src_main",
+        "label": "16-benchmark/src/main.ts",
+        "source": "hermes-sdk-lab/16-benchmark/src/main.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_14_reliability_src_prices_modelprice",
+        "label": "ModelPrice",
+        "source": "hermes-sdk-lab/14-reliability/src/prices.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_src_benchmark",
+        "label": "benchmark.ts",
+        "source": "hermes-sdk-lab/16-benchmark/src/benchmark.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_src_benchmark_baselinefrom",
+        "label": "baselineFrom()",
+        "source": "hermes-sdk-lab/16-benchmark/src/benchmark.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_src_benchmark_benchmarkhash",
+        "label": "benchmarkHash()",
+        "source": "hermes-sdk-lab/16-benchmark/src/benchmark.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_src_benchmark_normalized",
+        "label": "normalized()",
+        "source": "hermes-sdk-lab/16-benchmark/src/benchmark.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_src_benchmark_recordingsin",
+        "label": "recordingsIn()",
+        "source": "hermes-sdk-lab/16-benchmark/src/benchmark.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_src_gate",
+        "label": "gate.ts",
+        "source": "hermes-sdk-lab/16-benchmark/src/gate.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_src_gate_checkbenchmark",
+        "label": "checkBenchmark()",
+        "source": "hermes-sdk-lab/16-benchmark/src/gate.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_src_gate_describerefusal",
+        "label": "describeRefusal()",
+        "source": "hermes-sdk-lab/16-benchmark/src/gate.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_src_gate_gate",
+        "label": "gate()",
+        "source": "hermes-sdk-lab/16-benchmark/src/gate.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_src_gate_key",
+        "label": "key()",
+        "source": "hermes-sdk-lab/16-benchmark/src/gate.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_src_promote",
+        "label": "promote.ts",
+        "source": "hermes-sdk-lab/16-benchmark/src/promote.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_src_promote_adrisaccepted",
+        "label": "adrIsAccepted()",
+        "source": "hermes-sdk-lab/16-benchmark/src/promote.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_src_promote_promote",
+        "label": "promote()",
+        "source": "hermes-sdk-lab/16-benchmark/src/promote.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_src_promote_promoteoptions",
+        "label": "PromoteOptions",
+        "source": "hermes-sdk-lab/16-benchmark/src/promote.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_tests_gate_test",
+        "label": "gate.test.ts",
+        "source": "hermes-sdk-lab/16-benchmark/tests/gate.test.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_14_reliability_tests_cost_report_test",
+        "label": "cost-report.test.ts",
+        "source": "hermes-sdk-lab/14-reliability/tests/cost-report.test.ts"
+      },
+      {
+        "id": "lessons_0022_what_the_run_cost_budget_alert",
+        "label": "80% ceiling alert attribution",
+        "source": "lessons/0022-what-the-run-cost.html"
+      },
+      {
+        "id": "lessons_0022_what_the_run_cost_cost_report",
+        "label": "Trace-derived CostReport",
+        "source": "lessons/0022-what-the-run-cost.html"
+      },
+      {
+        "id": "lessons_0022_what_the_run_cost_model_price",
+        "label": "Integer micro-dollar model pricing",
+        "source": "lessons/0022-what-the-run-cost.html"
+      },
+      {
+        "id": "lessons_0022_what_the_run_cost_model_span",
+        "label": "Model span",
+        "source": "lessons/0022-what-the-run-cost.html"
+      },
+      {
+        "id": "lessons_0022_what_the_run_cost_pack_share",
+        "label": "Context Pack token share",
+        "source": "lessons/0022-what-the-run-cost.html"
+      },
+      {
+        "id": "lessons_0022_what_the_run_cost_remainder",
+        "label": "Estimated cut-off call remainder",
+        "source": "lessons/0022-what-the-run-cost.html"
+      },
+      {
+        "id": "lessons_0022_what_the_run_cost_tool_span",
+        "label": "Tool span and heldMs",
+        "source": "lessons/0022-what-the-run-cost.html"
+      },
+      {
+        "id": "lessons_0022_what_the_run_cost_lesson",
+        "label": "Lesson 0022 — What the Run Cost",
+        "source": "lessons/0022-what-the-run-cost.html"
+      },
+      {
+        "id": "lessons_0023_opentelemetry_evaluated_adr_0002",
+        "label": "ADR 0002 — Adopt OTLP as the export format",
+        "source": "lessons/0023-opentelemetry-evaluated.html"
+      },
+      {
+        "id": "lessons_0023_opentelemetry_evaluated_exporter",
+        "label": "SimpleSpanProcessor and InMemorySpanExporter",
+        "source": "lessons/0023-opentelemetry-evaluated.html"
+      },
+      {
+        "id": "lessons_0023_opentelemetry_evaluated_lesson",
+        "label": "Lesson 0023 — OpenTelemetry, Evaluated",
+        "source": "lessons/0023-opentelemetry-evaluated.html"
+      },
+      {
+        "id": "lessons_0023_opentelemetry_evaluated_otlp",
+        "label": "OTLP export format",
+        "source": "lessons/0023-opentelemetry-evaluated.html"
+      },
+      {
+        "id": "lessons_0023_opentelemetry_evaluated_round_trip",
+        "label": "Lossless span round trip",
+        "source": "lessons/0023-opentelemetry-evaluated.html"
+      },
+      {
+        "id": "lessons_0023_opentelemetry_evaluated_semantic_conventions",
+        "label": "Development-status GenAI semantic conventions",
+        "source": "lessons/0023-opentelemetry-evaluated.html"
+      },
+      {
+        "id": "hermes_sdk_lab_15_opentelemetry_src_main",
+        "label": "15-opentelemetry/src/main.ts",
+        "source": "hermes-sdk-lab/15-opentelemetry/src/main.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_15_opentelemetry_tests_export_run_test",
+        "label": "export-run.test.ts",
+        "source": "hermes-sdk-lab/15-opentelemetry/tests/export-run.test.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_15_opentelemetry_tests_export_run_test_both",
+        "label": "both()",
+        "source": "hermes-sdk-lab/15-opentelemetry/tests/export-run.test.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_15_opentelemetry_src_read_back",
+        "label": "read-back.ts",
+        "source": "hermes-sdk-lab/15-opentelemetry/src/read-back.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_15_opentelemetry_src_read_back_alertfrom",
+        "label": "alertFrom()",
+        "source": "hermes-sdk-lab/15-opentelemetry/src/read-back.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_15_opentelemetry_src_read_back_modelspan",
+        "label": "modelSpan()",
+        "source": "hermes-sdk-lab/15-opentelemetry/src/read-back.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_15_opentelemetry_src_read_back_num",
+        "label": "num()",
+        "source": "hermes-sdk-lab/15-opentelemetry/src/read-back.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_15_opentelemetry_src_read_back_readback",
+        "label": "readBack()",
+        "source": "hermes-sdk-lab/15-opentelemetry/src/read-back.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_15_opentelemetry_src_read_back_toms",
+        "label": "toMs()",
+        "source": "hermes-sdk-lab/15-opentelemetry/src/read-back.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_15_opentelemetry_src_read_back_toolspan",
+        "label": "toolSpan()",
+        "source": "hermes-sdk-lab/15-opentelemetry/src/read-back.ts"
+      },
+      {
+        "id": "lessons_0024_landing_the_outputs_artifact",
+        "label": "Run artifact folder",
+        "source": "lessons/0024-landing-the-outputs.html"
+      },
+      {
+        "id": "lessons_0024_landing_the_outputs_atomic_write",
+        "label": "Temporary-file rename write",
+        "source": "lessons/0024-landing-the-outputs.html"
+      },
+      {
+        "id": "lessons_0024_landing_the_outputs_lesson",
+        "label": "Lesson 0024 — Landing the Outputs",
+        "source": "lessons/0024-landing-the-outputs.html"
+      },
+      {
+        "id": "lessons_0024_landing_the_outputs_manifest_last",
+        "label": "artifact.json written last",
+        "source": "lessons/0024-landing-the-outputs.html"
+      },
+      {
+        "id": "lessons_0024_landing_the_outputs_partial_artifact",
+        "label": "Failed artifact with partial output",
+        "source": "lessons/0024-landing-the-outputs.html"
+      },
+      {
+        "id": "lessons_0024_landing_the_outputs_trace_derived_landing",
+        "label": "Trace-derived artifact landing",
+        "source": "lessons/0024-landing-the-outputs.html"
+      },
+      {
+        "id": "lessons_0024_landing_the_outputs_typed_park",
+        "label": "Typed park defers landing",
+        "source": "lessons/0024-landing-the-outputs.html"
+      },
+      {
+        "id": "lessons_0025_golden_tasks_lesson",
+        "label": "Lesson 0025 — Golden Tasks",
+        "source": "lessons/0025-golden-tasks.html"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_src_golden_task",
+        "label": "golden-task.ts",
+        "source": "hermes-sdk-lab/16-benchmark/src/golden-task.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_src_golden_task_admitgoldentasks",
+        "label": "admitGoldenTasks()",
+        "source": "hermes-sdk-lab/16-benchmark/src/golden-task.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_src_golden_task_loadgoldentasks",
+        "label": "loadGoldenTasks()",
+        "source": "hermes-sdk-lab/16-benchmark/src/golden-task.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_tests_golden_test",
+        "label": "golden.test.ts",
+        "source": "hermes-sdk-lab/16-benchmark/tests/golden.test.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_tests_golden_test_refused",
+        "label": "refused()",
+        "source": "hermes-sdk-lab/16-benchmark/tests/golden.test.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_src_live_baseline",
+        "label": "live-baseline.ts",
+        "source": "hermes-sdk-lab/16-benchmark/src/live-baseline.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_src_live_baseline_liveseriesschema",
+        "label": "LiveSeriesSchema",
+        "source": "hermes-sdk-lab/16-benchmark/src/live-baseline.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_src_trials_choose",
+        "label": "choose()",
+        "source": "hermes-sdk-lab/16-benchmark/src/trials.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_src_trials_passhatk",
+        "label": "passHatK()",
+        "source": "hermes-sdk-lab/16-benchmark/src/trials.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_tests_live_baseline_test",
+        "label": "live-baseline.test.ts",
+        "source": "hermes-sdk-lab/16-benchmark/tests/live-baseline.test.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_tests_live_baseline_test_series",
+        "label": "series()",
+        "source": "hermes-sdk-lab/16-benchmark/tests/live-baseline.test.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_src_runner_variantsfor",
+        "label": "variantsFor()",
+        "source": "hermes-sdk-lab/16-benchmark/src/runner.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_src_trials",
+        "label": "trials.ts",
+        "source": "hermes-sdk-lab/16-benchmark/src/trials.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_src_trials_main",
+        "label": "trials-main.ts",
+        "source": "hermes-sdk-lab/16-benchmark/src/trials-main.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_src_trials_main_settle",
+        "label": "settle()",
+        "source": "hermes-sdk-lab/16-benchmark/src/trials-main.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_src_trials_runtrials",
+        "label": "runTrials()",
+        "source": "hermes-sdk-lab/16-benchmark/src/trials.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_src_trials_trial",
+        "label": "trial()",
+        "source": "hermes-sdk-lab/16-benchmark/src/trials.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_tests_trials_test",
+        "label": "trials.test.ts",
+        "source": "hermes-sdk-lab/16-benchmark/tests/trials.test.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_src_seeded_gateway",
+        "label": "seeded-gateway.ts",
+        "source": "hermes-sdk-lab/16-benchmark/src/seeded-gateway.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_src_seeded_gateway_seededfakegateway",
+        "label": "SeededFakeGateway",
+        "source": "hermes-sdk-lab/16-benchmark/src/seeded-gateway.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_src_seeded_gateway_seededfakegateway_complete",
+        "label": ".complete()",
+        "source": "hermes-sdk-lab/16-benchmark/src/seeded-gateway.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_16_benchmark_src_seeded_gateway_seededfakegateway_constructor",
+        "label": ".constructor()",
+        "source": "hermes-sdk-lab/16-benchmark/src/seeded-gateway.ts"
+      },
+      {
+        "id": "lessons_0025_golden_tasks_fixture_replay",
+        "label": "Recorded trace fixture replay",
+        "source": "lessons/0025-golden-tasks.html"
+      },
+      {
+        "id": "lessons_0025_golden_tasks_golden_task",
+        "label": "Golden task",
+        "source": "lessons/0025-golden-tasks.html"
+      },
+      {
+        "id": "lessons_0025_golden_tasks_grader",
+        "label": "Artifact-and-trace grader",
+        "source": "lessons/0025-golden-tasks.html"
+      },
+      {
+        "id": "lessons_0025_golden_tasks_grader_not_graded",
+        "label": "Grader ≠ graded",
+        "source": "lessons/0025-golden-tasks.html"
+      },
+      {
+        "id": "lessons_0025_golden_tasks_path_grader",
+        "label": "asks_before_held_tool path grader",
+        "source": "lessons/0025-golden-tasks.html"
+      },
+      {
+        "id": "lessons_0025_golden_tasks_planted_defect",
+        "label": "Planted loop defect",
+        "source": "lessons/0025-golden-tasks.html"
+      },
+      {
+        "id": "lessons_0025_golden_tasks_scorecard",
+        "label": "Golden-task scorecard",
+        "source": "lessons/0025-golden-tasks.html"
+      },
+      {
+        "id": "lessons_0026_many_runs_one_verdict_seed_rerun",
+        "label": "Failed-trial seed rerun",
+        "source": "lessons/0026-many-runs-one-verdict.html"
+      },
+      {
+        "id": "lessons_0026_many_runs_one_verdict_seeded_fake",
+        "label": "Seeded fake gateway",
+        "source": "lessons/0026-many-runs-one-verdict.html"
+      },
+      {
+        "id": "lessons_0026_many_runs_one_verdict_lesson",
+        "label": "Lesson 0026 — Many Runs, One Verdict",
+        "source": "lessons/0026-many-runs-one-verdict.html"
+      },
+      {
+        "id": "lessons_0026_many_runs_one_verdict_pass_at_k",
+        "label": "pass@k best-of-k success",
+        "source": "lessons/0026-many-runs-one-verdict.html"
+      },
+      {
+        "id": "lessons_0026_many_runs_one_verdict_pass_hat_k",
+        "label": "pass^k reliability estimate",
+        "source": "lessons/0026-many-runs-one-verdict.html"
+      },
+      {
+        "id": "lessons_0026_many_runs_one_verdict_pass_rate",
+        "label": "Pass rate",
+        "source": "lessons/0026-many-runs-one-verdict.html"
+      },
+      {
+        "id": "lessons_0026_many_runs_one_verdict_tau_bench",
+        "label": "τ-bench — Yao et al., arXiv 2406.12045",
+        "source": "lessons/0026-many-runs-one-verdict.html"
+      },
+      {
+        "id": "lessons_0026_many_runs_one_verdict_trial",
+        "label": "Trial: one graded run of one task",
+        "source": "lessons/0026-many-runs-one-verdict.html"
+      },
+      {
+        "id": "lessons_0027_the_regression_gate_promotion",
+        "label": "Ten-clean-run baseline promotion",
+        "source": "lessons/0027-the-regression-gate.html"
+      },
+      {
+        "id": "lessons_0027_the_regression_gate_state_leak_defect",
+        "label": "drops-the-pack-after-200 state-leak defect",
+        "source": "lessons/0027-the-regression-gate.html"
+      },
+      {
+        "id": "lessons_0027_the_regression_gate_baseline",
+        "label": "Committed baseline scorecard",
+        "source": "lessons/0027-the-regression-gate.html"
+      },
+      {
+        "id": "lessons_0027_the_regression_gate_benchmark_hash",
+        "label": "Normalized SHA-256 benchmark hash",
+        "source": "lessons/0027-the-regression-gate.html"
+      },
+      {
+        "id": "lessons_0027_the_regression_gate_benchmark_v1",
+        "label": "benchmark-v1 frozen benchmark",
+        "source": "lessons/0027-the-regression-gate.html"
+      },
+      {
+        "id": "lessons_0027_the_regression_gate_gate",
+        "label": "Pure regression gate",
+        "source": "lessons/0027-the-regression-gate.html"
+      },
+      {
+        "id": "lessons_0027_the_regression_gate_regression",
+        "label": "Task-seed-grader regression",
+        "source": "lessons/0027-the-regression-gate.html"
+      }
+    ],
+    "edges": [
+      [
+        "hermes_sdk_lab_14_reliability_src_artifact",
+        "hermes_sdk_lab_14_reliability_src_artifact_buildartifact"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_artifact",
+        "hermes_sdk_lab_14_reliability_src_artifact_ending"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_artifact",
+        "hermes_sdk_lab_14_reliability_src_cost_report"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_artifact",
+        "hermes_sdk_lab_14_reliability_src_cost_report_costreport_1aec0173b923"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_artifact",
+        "hermes_sdk_lab_14_reliability_src_landing"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_artifact",
+        "hermes_sdk_lab_14_reliability_src_prices"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_artifact",
+        "hermes_sdk_lab_14_reliability_src_prices_modelprice"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_artifact",
+        "hermes_sdk_lab_14_reliability_src_run_and_land"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_artifact",
+        "hermes_sdk_lab_14_reliability_tests_landing_test"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_artifact",
+        "hermes_sdk_lab_16_benchmark_src_benchmark"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_artifact",
+        "hermes_sdk_lab_16_benchmark_src_golden_task"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_artifact",
+        "hermes_sdk_lab_16_benchmark_src_runner"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_artifact",
+        "hermes_sdk_lab_16_benchmark_src_trials"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_artifact",
+        "hermes_sdk_lab_16_benchmark_tests_golden_test"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_artifact_buildartifact",
+        "hermes_sdk_lab_14_reliability_src_artifact_ending"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_artifact_buildartifact",
+        "hermes_sdk_lab_14_reliability_src_cost_report_costreport_1aec0173b923"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_artifact_buildartifact",
+        "hermes_sdk_lab_14_reliability_src_landing"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_artifact_buildartifact",
+        "hermes_sdk_lab_14_reliability_src_landing_landtrace"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_artifact_buildartifact",
+        "hermes_sdk_lab_14_reliability_tests_landing_test"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_artifact_buildartifact",
+        "hermes_sdk_lab_16_benchmark_tests_golden_test"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_artifact_buildartifact",
+        "hermes_sdk_lab_16_benchmark_tests_golden_test_artifactof"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_cost_report",
+        "hermes_sdk_lab_14_reliability_src_cost_report_costreport_1aec0173b923"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_cost_report",
+        "hermes_sdk_lab_14_reliability_src_main"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_cost_report",
+        "hermes_sdk_lab_14_reliability_src_prices"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_cost_report",
+        "hermes_sdk_lab_14_reliability_src_prices_modelprice"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_cost_report",
+        "hermes_sdk_lab_14_reliability_tests_cost_report_test"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_cost_report",
+        "hermes_sdk_lab_15_opentelemetry_src_export_run"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_cost_report",
+        "hermes_sdk_lab_15_opentelemetry_src_main"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_cost_report",
+        "hermes_sdk_lab_15_opentelemetry_src_read_back"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_cost_report",
+        "hermes_sdk_lab_15_opentelemetry_tests_export_run_test"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_cost_report_costreport_1aec0173b923",
+        "hermes_sdk_lab_14_reliability_src_cost_report_costreport_1aec0173b923_modelspan_054a63614e88"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_cost_report_costreport_1aec0173b923",
+        "hermes_sdk_lab_14_reliability_src_main"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_cost_report_costreport_1aec0173b923",
+        "hermes_sdk_lab_14_reliability_tests_cost_report_test"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_cost_report_costreport_1aec0173b923",
+        "hermes_sdk_lab_14_reliability_tests_cost_report_test_report"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_cost_report_costreport_1aec0173b923",
+        "hermes_sdk_lab_15_opentelemetry_src_export_run"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_cost_report_costreport_1aec0173b923",
+        "hermes_sdk_lab_15_opentelemetry_src_export_run_exportrun"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_cost_report_costreport_1aec0173b923",
+        "hermes_sdk_lab_15_opentelemetry_src_main"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_cost_report_costreport_1aec0173b923",
+        "hermes_sdk_lab_15_opentelemetry_tests_export_run_test"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_landing",
+        "hermes_sdk_lab_14_reliability_src_landing_landtrace"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_landing",
+        "hermes_sdk_lab_14_reliability_src_landing_runname"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_landing",
+        "hermes_sdk_lab_14_reliability_src_landing_writeatomic"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_landing",
+        "hermes_sdk_lab_14_reliability_src_main"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_landing",
+        "hermes_sdk_lab_14_reliability_src_prices"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_landing",
+        "hermes_sdk_lab_14_reliability_src_prices_modelprice"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_landing",
+        "hermes_sdk_lab_14_reliability_src_run_and_land"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_landing",
+        "hermes_sdk_lab_14_reliability_tests_landing_test"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_landing",
+        "hermes_sdk_lab_16_benchmark_src_runner"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_landing",
+        "hermes_sdk_lab_16_benchmark_src_trials"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_landing_landtrace",
+        "hermes_sdk_lab_14_reliability_src_landing_runname"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_landing_landtrace",
+        "hermes_sdk_lab_14_reliability_src_main"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_landing_landtrace",
+        "hermes_sdk_lab_14_reliability_src_run_and_land"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_landing_landtrace",
+        "hermes_sdk_lab_14_reliability_src_run_and_land_runandland"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_landing_landtrace",
+        "hermes_sdk_lab_14_reliability_src_run_and_land_runandland_cca6c11375f2"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_landing_landtrace",
+        "hermes_sdk_lab_14_reliability_tests_landing_test"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_landing_runname",
+        "hermes_sdk_lab_14_reliability_src_run_and_land"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_landing_runname",
+        "hermes_sdk_lab_14_reliability_src_run_and_land_runandland"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_landing_runname",
+        "hermes_sdk_lab_14_reliability_src_run_and_land_runandland_cca6c11375f2"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_landing_writeatomic",
+        "hermes_sdk_lab_14_reliability_tests_landing_test"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_landing_writeatomic",
+        "hermes_sdk_lab_16_benchmark_src_runner"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_landing_writeatomic",
+        "hermes_sdk_lab_16_benchmark_src_runner_rungolden"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_landing_writeatomic",
+        "hermes_sdk_lab_16_benchmark_src_trials"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_landing_writeatomic",
+        "hermes_sdk_lab_16_benchmark_src_trials_runtrials"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_main",
+        "hermes_sdk_lab_14_reliability_src_prices"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_prices",
+        "hermes_sdk_lab_14_reliability_src_prices_modelprice"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_prices",
+        "hermes_sdk_lab_14_reliability_src_run_and_land"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_prices",
+        "hermes_sdk_lab_14_reliability_tests_cost_report_test"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_prices",
+        "hermes_sdk_lab_14_reliability_tests_landing_test"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_prices",
+        "hermes_sdk_lab_15_opentelemetry_src_export_run"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_prices",
+        "hermes_sdk_lab_15_opentelemetry_src_main"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_prices",
+        "hermes_sdk_lab_15_opentelemetry_tests_export_run_test"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_prices",
+        "hermes_sdk_lab_16_benchmark_src_gate_main"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_prices",
+        "hermes_sdk_lab_16_benchmark_src_main"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_prices",
+        "hermes_sdk_lab_16_benchmark_src_promote"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_prices",
+        "hermes_sdk_lab_16_benchmark_src_runner"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_prices",
+        "hermes_sdk_lab_16_benchmark_src_trials"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_prices",
+        "hermes_sdk_lab_16_benchmark_src_trials_main"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_prices",
+        "hermes_sdk_lab_16_benchmark_tests_gate_test"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_prices",
+        "hermes_sdk_lab_16_benchmark_tests_golden_test"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_prices",
+        "hermes_sdk_lab_16_benchmark_tests_trials_test"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_prices_modelprice",
+        "hermes_sdk_lab_14_reliability_src_run_and_land"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_prices_modelprice",
+        "hermes_sdk_lab_15_opentelemetry_src_export_run"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_prices_modelprice",
+        "hermes_sdk_lab_16_benchmark_src_promote"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_prices_modelprice",
+        "hermes_sdk_lab_16_benchmark_src_promote_promoteoptions"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_prices_modelprice",
+        "hermes_sdk_lab_16_benchmark_src_runner"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_prices_modelprice",
+        "hermes_sdk_lab_16_benchmark_src_trials"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_run_and_land",
+        "hermes_sdk_lab_14_reliability_src_run_and_land_runandland"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_run_and_land",
+        "hermes_sdk_lab_14_reliability_src_run_and_land_runandland_cca6c11375f2"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_run_and_land",
+        "hermes_sdk_lab_14_reliability_tests_landing_test"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_run_and_land",
+        "hermes_sdk_lab_16_benchmark_src_runner"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_run_and_land_runandland",
+        "hermes_sdk_lab_14_reliability_tests_landing_test"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_run_and_land_runandland",
+        "hermes_sdk_lab_16_benchmark_src_runner"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_run_and_land_runandland_cca6c11375f2",
+        "hermes_sdk_lab_14_reliability_tests_landing_test"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_run_and_land_runandland_cca6c11375f2",
+        "hermes_sdk_lab_16_benchmark_src_runner"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_src_run_and_land_runandland_cca6c11375f2",
+        "hermes_sdk_lab_16_benchmark_src_runner_runonce"
+      ],
+      [
+        "hermes_sdk_lab_14_reliability_tests_cost_report_test",
+        "hermes_sdk_lab_14_reliability_tests_cost_report_test_report"
+      ],
+      [
+        "hermes_sdk_lab_15_opentelemetry_src_export_run",
+        "hermes_sdk_lab_15_opentelemetry_src_export_run_emitmodel"
+      ],
+      [
+        "hermes_sdk_lab_15_opentelemetry_src_export_run",
+        "hermes_sdk_lab_15_opentelemetry_src_export_run_emittool"
+      ],
+      [
+        "hermes_sdk_lab_15_opentelemetry_src_export_run",
+        "hermes_sdk_lab_15_opentelemetry_src_export_run_exportrun"
+      ],
+      [
+        "hermes_sdk_lab_15_opentelemetry_src_export_run",
+        "hermes_sdk_lab_15_opentelemetry_src_export_run_jobattributes"
+      ],
+      [
+        "hermes_sdk_lab_15_opentelemetry_src_export_run",
+        "hermes_sdk_lab_15_opentelemetry_src_main"
+      ],
+      [
+        "hermes_sdk_lab_15_opentelemetry_src_export_run",
+        "hermes_sdk_lab_15_opentelemetry_src_read_back"
+      ],
+      [
+        "hermes_sdk_lab_15_opentelemetry_src_export_run",
+        "hermes_sdk_lab_15_opentelemetry_tests_export_run_test"
+      ],
+      [
+        "hermes_sdk_lab_15_opentelemetry_src_export_run_emitmodel",
+        "hermes_sdk_lab_15_opentelemetry_src_export_run_exportrun"
+      ],
+      [
+        "hermes_sdk_lab_15_opentelemetry_src_export_run_emittool",
+        "hermes_sdk_lab_15_opentelemetry_src_export_run_exportrun"
+      ],
+      [
+        "hermes_sdk_lab_15_opentelemetry_src_export_run_exportrun",
+        "hermes_sdk_lab_15_opentelemetry_src_export_run_jobattributes"
+      ],
+      [
+        "hermes_sdk_lab_15_opentelemetry_src_export_run_exportrun",
+        "hermes_sdk_lab_15_opentelemetry_src_main"
+      ],
+      [
+        "hermes_sdk_lab_15_opentelemetry_src_export_run_exportrun",
+        "hermes_sdk_lab_15_opentelemetry_tests_export_run_test"
+      ],
+      [
+        "hermes_sdk_lab_15_opentelemetry_src_export_run_exportrun",
+        "hermes_sdk_lab_15_opentelemetry_tests_export_run_test_both"
+      ],
+      [
+        "hermes_sdk_lab_15_opentelemetry_src_main",
+        "hermes_sdk_lab_15_opentelemetry_src_read_back"
+      ],
+      [
+        "hermes_sdk_lab_15_opentelemetry_src_main",
+        "hermes_sdk_lab_15_opentelemetry_src_read_back_readback"
+      ],
+      [
+        "hermes_sdk_lab_15_opentelemetry_src_read_back",
+        "hermes_sdk_lab_15_opentelemetry_src_read_back_alertfrom"
+      ],
+      [
+        "hermes_sdk_lab_15_opentelemetry_src_read_back",
+        "hermes_sdk_lab_15_opentelemetry_src_read_back_modelspan"
+      ],
+      [
+        "hermes_sdk_lab_15_opentelemetry_src_read_back",
+        "hermes_sdk_lab_15_opentelemetry_src_read_back_num"
+      ],
+      [
+        "hermes_sdk_lab_15_opentelemetry_src_read_back",
+        "hermes_sdk_lab_15_opentelemetry_src_read_back_readback"
+      ],
+      [
+        "hermes_sdk_lab_15_opentelemetry_src_read_back",
+        "hermes_sdk_lab_15_opentelemetry_src_read_back_toms"
+      ],
+      [
+        "hermes_sdk_lab_15_opentelemetry_src_read_back",
+        "hermes_sdk_lab_15_opentelemetry_src_read_back_toolspan"
+      ],
+      [
+        "hermes_sdk_lab_15_opentelemetry_src_read_back",
+        "hermes_sdk_lab_15_opentelemetry_tests_export_run_test"
+      ],
+      [
+        "hermes_sdk_lab_15_opentelemetry_src_read_back_alertfrom",
+        "hermes_sdk_lab_15_opentelemetry_src_read_back_num"
+      ],
+      [
+        "hermes_sdk_lab_15_opentelemetry_src_read_back_alertfrom",
+        "hermes_sdk_lab_15_opentelemetry_src_read_back_readback"
+      ],
+      [
+        "hermes_sdk_lab_15_opentelemetry_src_read_back_modelspan",
+        "hermes_sdk_lab_15_opentelemetry_src_read_back_num"
+      ],
+      [
+        "hermes_sdk_lab_15_opentelemetry_src_read_back_modelspan",
+        "hermes_sdk_lab_15_opentelemetry_src_read_back_readback"
+      ],
+      [
+        "hermes_sdk_lab_15_opentelemetry_src_read_back_modelspan",
+        "hermes_sdk_lab_15_opentelemetry_src_read_back_toms"
+      ],
+      [
+        "hermes_sdk_lab_15_opentelemetry_src_read_back_num",
+        "hermes_sdk_lab_15_opentelemetry_src_read_back_readback"
+      ],
+      [
+        "hermes_sdk_lab_15_opentelemetry_src_read_back_num",
+        "hermes_sdk_lab_15_opentelemetry_src_read_back_toolspan"
+      ],
+      [
+        "hermes_sdk_lab_15_opentelemetry_src_read_back_readback",
+        "hermes_sdk_lab_15_opentelemetry_src_read_back_toms"
+      ],
+      [
+        "hermes_sdk_lab_15_opentelemetry_src_read_back_readback",
+        "hermes_sdk_lab_15_opentelemetry_src_read_back_toolspan"
+      ],
+      [
+        "hermes_sdk_lab_15_opentelemetry_src_read_back_readback",
+        "hermes_sdk_lab_15_opentelemetry_tests_export_run_test"
+      ],
+      [
+        "hermes_sdk_lab_15_opentelemetry_src_read_back_toms",
+        "hermes_sdk_lab_15_opentelemetry_src_read_back_toolspan"
+      ],
+      [
+        "hermes_sdk_lab_15_opentelemetry_tests_export_run_test",
+        "hermes_sdk_lab_15_opentelemetry_tests_export_run_test_both"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_benchmark",
+        "hermes_sdk_lab_16_benchmark_src_benchmark_baselinefrom"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_benchmark",
+        "hermes_sdk_lab_16_benchmark_src_benchmark_benchmarkhash"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_benchmark",
+        "hermes_sdk_lab_16_benchmark_src_benchmark_normalized"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_benchmark",
+        "hermes_sdk_lab_16_benchmark_src_benchmark_recordingsin"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_benchmark",
+        "hermes_sdk_lab_16_benchmark_src_gate"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_benchmark",
+        "hermes_sdk_lab_16_benchmark_src_gate_main"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_benchmark",
+        "hermes_sdk_lab_16_benchmark_src_golden_task"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_benchmark",
+        "hermes_sdk_lab_16_benchmark_src_live_baseline"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_benchmark",
+        "hermes_sdk_lab_16_benchmark_src_promote"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_benchmark",
+        "hermes_sdk_lab_16_benchmark_src_trials"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_benchmark",
+        "hermes_sdk_lab_16_benchmark_tests_gate_test"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_benchmark_baselinefrom",
+        "hermes_sdk_lab_16_benchmark_src_promote"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_benchmark_baselinefrom",
+        "hermes_sdk_lab_16_benchmark_src_promote_promote"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_benchmark_baselinefrom",
+        "hermes_sdk_lab_16_benchmark_tests_gate_test"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_benchmark_benchmarkhash",
+        "hermes_sdk_lab_16_benchmark_src_benchmark_normalized"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_benchmark_benchmarkhash",
+        "hermes_sdk_lab_16_benchmark_src_benchmark_recordingsin"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_benchmark_benchmarkhash",
+        "hermes_sdk_lab_16_benchmark_src_gate_main"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_benchmark_benchmarkhash",
+        "hermes_sdk_lab_16_benchmark_src_promote"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_benchmark_benchmarkhash",
+        "hermes_sdk_lab_16_benchmark_src_promote_promote"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_benchmark_benchmarkhash",
+        "hermes_sdk_lab_16_benchmark_tests_gate_test"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_gate",
+        "hermes_sdk_lab_16_benchmark_src_gate_checkbenchmark"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_gate",
+        "hermes_sdk_lab_16_benchmark_src_gate_describerefusal"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_gate",
+        "hermes_sdk_lab_16_benchmark_src_gate_gate"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_gate",
+        "hermes_sdk_lab_16_benchmark_src_gate_key"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_gate",
+        "hermes_sdk_lab_16_benchmark_src_gate_main"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_gate",
+        "hermes_sdk_lab_16_benchmark_src_promote"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_gate",
+        "hermes_sdk_lab_16_benchmark_src_trials"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_gate",
+        "hermes_sdk_lab_16_benchmark_tests_gate_test"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_gate_checkbenchmark",
+        "hermes_sdk_lab_16_benchmark_src_gate_gate"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_gate_checkbenchmark",
+        "hermes_sdk_lab_16_benchmark_src_gate_main"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_gate_checkbenchmark",
+        "hermes_sdk_lab_16_benchmark_src_promote"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_gate_checkbenchmark",
+        "hermes_sdk_lab_16_benchmark_src_promote_promote"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_gate_describerefusal",
+        "hermes_sdk_lab_16_benchmark_src_gate_main"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_gate_describerefusal",
+        "hermes_sdk_lab_16_benchmark_src_promote"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_gate_describerefusal",
+        "hermes_sdk_lab_16_benchmark_src_promote_promote"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_gate_gate",
+        "hermes_sdk_lab_16_benchmark_src_gate_key"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_gate_gate",
+        "hermes_sdk_lab_16_benchmark_src_gate_main"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_gate_gate",
+        "hermes_sdk_lab_16_benchmark_src_promote"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_gate_gate",
+        "hermes_sdk_lab_16_benchmark_src_promote_promote"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_gate_gate",
+        "hermes_sdk_lab_16_benchmark_tests_gate_test"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_gate_main",
+        "hermes_sdk_lab_16_benchmark_src_golden_task"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_gate_main",
+        "hermes_sdk_lab_16_benchmark_src_golden_task_loadgoldentasks"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_gate_main",
+        "hermes_sdk_lab_16_benchmark_src_promote"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_gate_main",
+        "hermes_sdk_lab_16_benchmark_src_promote_promote"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_gate_main",
+        "hermes_sdk_lab_16_benchmark_src_trials"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_gate_main",
+        "hermes_sdk_lab_16_benchmark_src_trials_runtrials"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_golden_task",
+        "hermes_sdk_lab_16_benchmark_src_golden_task_admitgoldentasks"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_golden_task",
+        "hermes_sdk_lab_16_benchmark_src_golden_task_loadgoldentasks"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_golden_task",
+        "hermes_sdk_lab_16_benchmark_src_live_baseline"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_golden_task",
+        "hermes_sdk_lab_16_benchmark_src_main"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_golden_task",
+        "hermes_sdk_lab_16_benchmark_src_promote"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_golden_task",
+        "hermes_sdk_lab_16_benchmark_src_runner"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_golden_task",
+        "hermes_sdk_lab_16_benchmark_src_trials"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_golden_task",
+        "hermes_sdk_lab_16_benchmark_src_trials_main"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_golden_task",
+        "hermes_sdk_lab_16_benchmark_tests_gate_test"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_golden_task",
+        "hermes_sdk_lab_16_benchmark_tests_golden_test"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_golden_task",
+        "hermes_sdk_lab_16_benchmark_tests_trials_test"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_golden_task_admitgoldentasks",
+        "hermes_sdk_lab_16_benchmark_src_golden_task_loadgoldentasks"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_golden_task_admitgoldentasks",
+        "hermes_sdk_lab_16_benchmark_tests_golden_test"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_golden_task_admitgoldentasks",
+        "hermes_sdk_lab_16_benchmark_tests_golden_test_refused"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_golden_task_admitgoldentasks",
+        "hermes_sdk_lab_16_benchmark_tests_trials_test"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_golden_task_loadgoldentasks",
+        "hermes_sdk_lab_16_benchmark_src_main"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_golden_task_loadgoldentasks",
+        "hermes_sdk_lab_16_benchmark_src_promote"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_golden_task_loadgoldentasks",
+        "hermes_sdk_lab_16_benchmark_src_promote_promote"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_golden_task_loadgoldentasks",
+        "hermes_sdk_lab_16_benchmark_src_trials_main"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_golden_task_loadgoldentasks",
+        "hermes_sdk_lab_16_benchmark_tests_gate_test"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_golden_task_loadgoldentasks",
+        "hermes_sdk_lab_16_benchmark_tests_golden_test"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_golden_task_loadgoldentasks",
+        "hermes_sdk_lab_16_benchmark_tests_trials_test"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_live_baseline",
+        "hermes_sdk_lab_16_benchmark_src_live_baseline_liveseriesschema"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_live_baseline",
+        "hermes_sdk_lab_16_benchmark_src_trials"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_live_baseline",
+        "hermes_sdk_lab_16_benchmark_src_trials_passhatk"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_live_baseline",
+        "hermes_sdk_lab_16_benchmark_tests_live_baseline_test"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_live_baseline_liveseriesschema",
+        "hermes_sdk_lab_16_benchmark_src_trials_passhatk"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_live_baseline_liveseriesschema",
+        "hermes_sdk_lab_16_benchmark_tests_live_baseline_test"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_main",
+        "hermes_sdk_lab_16_benchmark_src_runner"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_main",
+        "hermes_sdk_lab_16_benchmark_src_runner_rungolden"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_promote",
+        "hermes_sdk_lab_16_benchmark_src_promote_adrisaccepted"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_promote",
+        "hermes_sdk_lab_16_benchmark_src_promote_promote"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_promote",
+        "hermes_sdk_lab_16_benchmark_src_promote_promoteoptions"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_promote",
+        "hermes_sdk_lab_16_benchmark_src_trials"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_promote",
+        "hermes_sdk_lab_16_benchmark_src_trials_runtrials"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_promote",
+        "hermes_sdk_lab_16_benchmark_tests_gate_test"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_promote_adrisaccepted",
+        "hermes_sdk_lab_16_benchmark_src_promote_promote"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_promote_adrisaccepted",
+        "hermes_sdk_lab_16_benchmark_tests_gate_test"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_promote_promote",
+        "hermes_sdk_lab_16_benchmark_src_trials_runtrials"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_promote_promote",
+        "hermes_sdk_lab_16_benchmark_tests_gate_test"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_runner",
+        "hermes_sdk_lab_16_benchmark_src_runner_rungolden"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_runner",
+        "hermes_sdk_lab_16_benchmark_src_runner_runonce"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_runner",
+        "hermes_sdk_lab_16_benchmark_src_runner_variantsfor"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_runner",
+        "hermes_sdk_lab_16_benchmark_src_seeded_gateway"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_runner",
+        "hermes_sdk_lab_16_benchmark_src_seeded_gateway_seededfakegateway"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_runner",
+        "hermes_sdk_lab_16_benchmark_src_trials"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_runner",
+        "hermes_sdk_lab_16_benchmark_tests_golden_test"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_runner_rungolden",
+        "hermes_sdk_lab_16_benchmark_src_runner_runonce"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_runner_rungolden",
+        "hermes_sdk_lab_16_benchmark_src_runner_variantsfor"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_runner_rungolden",
+        "hermes_sdk_lab_16_benchmark_src_seeded_gateway_seededfakegateway"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_runner_rungolden",
+        "hermes_sdk_lab_16_benchmark_tests_golden_test"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_runner_runonce",
+        "hermes_sdk_lab_16_benchmark_src_trials"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_runner_runonce",
+        "hermes_sdk_lab_16_benchmark_src_trials_trial"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_runner_variantsfor",
+        "hermes_sdk_lab_16_benchmark_src_trials"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_runner_variantsfor",
+        "hermes_sdk_lab_16_benchmark_src_trials_runtrials"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_seeded_gateway",
+        "hermes_sdk_lab_16_benchmark_src_seeded_gateway_seededfakegateway"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_seeded_gateway",
+        "hermes_sdk_lab_16_benchmark_src_trials"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_seeded_gateway",
+        "hermes_sdk_lab_16_benchmark_tests_trials_test"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_seeded_gateway_seededfakegateway",
+        "hermes_sdk_lab_16_benchmark_src_seeded_gateway_seededfakegateway_complete"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_seeded_gateway_seededfakegateway",
+        "hermes_sdk_lab_16_benchmark_src_seeded_gateway_seededfakegateway_constructor"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_seeded_gateway_seededfakegateway",
+        "hermes_sdk_lab_16_benchmark_src_trials"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_seeded_gateway_seededfakegateway",
+        "hermes_sdk_lab_16_benchmark_src_trials_trial"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_seeded_gateway_seededfakegateway",
+        "hermes_sdk_lab_16_benchmark_tests_trials_test"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_trials",
+        "hermes_sdk_lab_16_benchmark_src_trials_choose"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_trials",
+        "hermes_sdk_lab_16_benchmark_src_trials_main"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_trials",
+        "hermes_sdk_lab_16_benchmark_src_trials_passhatk"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_trials",
+        "hermes_sdk_lab_16_benchmark_src_trials_runtrials"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_trials",
+        "hermes_sdk_lab_16_benchmark_src_trials_trial"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_trials",
+        "hermes_sdk_lab_16_benchmark_tests_gate_test"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_trials",
+        "hermes_sdk_lab_16_benchmark_tests_live_baseline_test"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_trials",
+        "hermes_sdk_lab_16_benchmark_tests_trials_test"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_trials_choose",
+        "hermes_sdk_lab_16_benchmark_src_trials_passhatk"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_trials_main",
+        "hermes_sdk_lab_16_benchmark_src_trials_main_settle"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_trials_main",
+        "hermes_sdk_lab_16_benchmark_src_trials_passhatk"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_trials_main",
+        "hermes_sdk_lab_16_benchmark_src_trials_runtrials"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_trials_main_settle",
+        "hermes_sdk_lab_16_benchmark_src_trials_passhatk"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_trials_passhatk",
+        "hermes_sdk_lab_16_benchmark_src_trials_runtrials"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_trials_passhatk",
+        "hermes_sdk_lab_16_benchmark_tests_live_baseline_test"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_trials_passhatk",
+        "hermes_sdk_lab_16_benchmark_tests_live_baseline_test_series"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_trials_passhatk",
+        "hermes_sdk_lab_16_benchmark_tests_trials_test"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_trials_runtrials",
+        "hermes_sdk_lab_16_benchmark_src_trials_trial"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_trials_runtrials",
+        "hermes_sdk_lab_16_benchmark_tests_gate_test"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_src_trials_runtrials",
+        "hermes_sdk_lab_16_benchmark_tests_trials_test"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_tests_golden_test",
+        "hermes_sdk_lab_16_benchmark_tests_golden_test_artifactof"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_tests_golden_test",
+        "hermes_sdk_lab_16_benchmark_tests_golden_test_refused"
+      ],
+      [
+        "hermes_sdk_lab_16_benchmark_tests_live_baseline_test",
+        "hermes_sdk_lab_16_benchmark_tests_live_baseline_test_series"
+      ],
+      [
+        "lessons_0022_what_the_run_cost_budget_alert",
+        "lessons_0022_what_the_run_cost_cost_report"
+      ],
+      [
+        "lessons_0022_what_the_run_cost_cost_report",
+        "lessons_0022_what_the_run_cost_lesson"
+      ],
+      [
+        "lessons_0022_what_the_run_cost_cost_report",
+        "lessons_0022_what_the_run_cost_model_price"
+      ],
+      [
+        "lessons_0022_what_the_run_cost_cost_report",
+        "lessons_0022_what_the_run_cost_model_span"
+      ],
+      [
+        "lessons_0022_what_the_run_cost_cost_report",
+        "lessons_0022_what_the_run_cost_pack_share"
+      ],
+      [
+        "lessons_0022_what_the_run_cost_cost_report",
+        "lessons_0022_what_the_run_cost_tool_span"
+      ],
+      [
+        "lessons_0022_what_the_run_cost_cost_report",
+        "lessons_0023_opentelemetry_evaluated_round_trip"
+      ],
+      [
+        "lessons_0022_what_the_run_cost_cost_report",
+        "lessons_0024_landing_the_outputs_artifact"
+      ],
+      [
+        "lessons_0022_what_the_run_cost_lesson",
+        "lessons_0023_opentelemetry_evaluated_lesson"
+      ],
+      [
+        "lessons_0022_what_the_run_cost_lesson",
+        "lessons_0024_landing_the_outputs_lesson"
+      ],
+      [
+        "lessons_0022_what_the_run_cost_model_span",
+        "lessons_0022_what_the_run_cost_remainder"
+      ],
+      [
+        "lessons_0023_opentelemetry_evaluated_adr_0002",
+        "lessons_0023_opentelemetry_evaluated_lesson"
+      ],
+      [
+        "lessons_0023_opentelemetry_evaluated_adr_0002",
+        "lessons_0023_opentelemetry_evaluated_otlp"
+      ],
+      [
+        "lessons_0023_opentelemetry_evaluated_adr_0002",
+        "lessons_0023_opentelemetry_evaluated_round_trip"
+      ],
+      [
+        "lessons_0023_opentelemetry_evaluated_exporter",
+        "lessons_0023_opentelemetry_evaluated_round_trip"
+      ],
+      [
+        "lessons_0023_opentelemetry_evaluated_otlp",
+        "lessons_0023_opentelemetry_evaluated_semantic_conventions"
+      ],
+      [
+        "lessons_0024_landing_the_outputs_artifact",
+        "lessons_0024_landing_the_outputs_atomic_write"
+      ],
+      [
+        "lessons_0024_landing_the_outputs_artifact",
+        "lessons_0024_landing_the_outputs_lesson"
+      ],
+      [
+        "lessons_0024_landing_the_outputs_artifact",
+        "lessons_0024_landing_the_outputs_manifest_last"
+      ],
+      [
+        "lessons_0024_landing_the_outputs_artifact",
+        "lessons_0024_landing_the_outputs_partial_artifact"
+      ],
+      [
+        "lessons_0024_landing_the_outputs_artifact",
+        "lessons_0024_landing_the_outputs_trace_derived_landing"
+      ],
+      [
+        "lessons_0024_landing_the_outputs_artifact",
+        "lessons_0025_golden_tasks_grader"
+      ],
+      [
+        "lessons_0024_landing_the_outputs_lesson",
+        "lessons_0025_golden_tasks_lesson"
+      ],
+      [
+        "lessons_0024_landing_the_outputs_trace_derived_landing",
+        "lessons_0024_landing_the_outputs_typed_park"
+      ],
+      [
+        "lessons_0025_golden_tasks_fixture_replay",
+        "lessons_0025_golden_tasks_golden_task"
+      ],
+      [
+        "lessons_0025_golden_tasks_fixture_replay",
+        "lessons_0026_many_runs_one_verdict_seeded_fake"
+      ],
+      [
+        "lessons_0025_golden_tasks_golden_task",
+        "lessons_0025_golden_tasks_grader"
+      ],
+      [
+        "lessons_0025_golden_tasks_golden_task",
+        "lessons_0025_golden_tasks_lesson"
+      ],
+      [
+        "lessons_0025_golden_tasks_golden_task",
+        "lessons_0025_golden_tasks_scorecard"
+      ],
+      [
+        "lessons_0025_golden_tasks_golden_task",
+        "lessons_0026_many_runs_one_verdict_trial"
+      ],
+      [
+        "lessons_0025_golden_tasks_grader",
+        "lessons_0025_golden_tasks_grader_not_graded"
+      ],
+      [
+        "lessons_0025_golden_tasks_grader",
+        "lessons_0025_golden_tasks_path_grader"
+      ],
+      [
+        "lessons_0025_golden_tasks_grader",
+        "lessons_0025_golden_tasks_planted_defect"
+      ],
+      [
+        "lessons_0025_golden_tasks_grader",
+        "lessons_0025_golden_tasks_scorecard"
+      ],
+      [
+        "lessons_0025_golden_tasks_lesson",
+        "lessons_0026_many_runs_one_verdict_lesson"
+      ],
+      [
+        "lessons_0026_many_runs_one_verdict_lesson",
+        "lessons_0026_many_runs_one_verdict_tau_bench"
+      ],
+      [
+        "lessons_0026_many_runs_one_verdict_lesson",
+        "lessons_0026_many_runs_one_verdict_trial"
+      ],
+      [
+        "lessons_0026_many_runs_one_verdict_pass_at_k",
+        "lessons_0026_many_runs_one_verdict_trial"
+      ],
+      [
+        "lessons_0026_many_runs_one_verdict_pass_hat_k",
+        "lessons_0026_many_runs_one_verdict_tau_bench"
+      ],
+      [
+        "lessons_0026_many_runs_one_verdict_pass_hat_k",
+        "lessons_0026_many_runs_one_verdict_trial"
+      ],
+      [
+        "lessons_0026_many_runs_one_verdict_pass_hat_k",
+        "lessons_0027_the_regression_gate_promotion"
+      ],
+      [
+        "lessons_0026_many_runs_one_verdict_pass_rate",
+        "lessons_0026_many_runs_one_verdict_trial"
+      ],
+      [
+        "lessons_0026_many_runs_one_verdict_seed_rerun",
+        "lessons_0026_many_runs_one_verdict_seeded_fake"
+      ],
+      [
+        "lessons_0027_the_regression_gate_baseline",
+        "lessons_0027_the_regression_gate_benchmark_v1"
+      ],
+      [
+        "lessons_0027_the_regression_gate_baseline",
+        "lessons_0027_the_regression_gate_gate"
+      ],
+      [
+        "lessons_0027_the_regression_gate_baseline",
+        "lessons_0027_the_regression_gate_promotion"
+      ],
+      [
+        "lessons_0027_the_regression_gate_baseline",
+        "lessons_0027_the_regression_gate_regression"
+      ],
+      [
+        "lessons_0027_the_regression_gate_benchmark_hash",
+        "lessons_0027_the_regression_gate_benchmark_v1"
+      ],
+      [
+        "lessons_0027_the_regression_gate_benchmark_hash",
+        "lessons_0027_the_regression_gate_gate"
+      ],
+      [
+        "lessons_0027_the_regression_gate_gate",
+        "lessons_0027_the_regression_gate_regression"
+      ],
+      [
+        "lessons_0027_the_regression_gate_promotion",
+        "lessons_0027_the_regression_gate_state_leak_defect"
+      ]
+    ]
+  }
+}

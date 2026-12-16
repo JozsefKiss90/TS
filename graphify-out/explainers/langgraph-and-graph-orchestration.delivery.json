@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "e55656af-b062-42fd-806f-f33fabc9590a",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "/home/jozsef/Code/TS/graphify-out/explainers/langgraph-and-graph-orchestration.archify.md",
+  "output": "/home/jozsef/Code/TS/graphify-out/explainers/langgraph-and-graph-orchestration.html",
+  "specification": {
+    "sha256": "cc97ed3d6ec1e387295eede2f0416bb69bc7e7302595dc9a955c8d41af1f2c2a",
+    "bytes": 20477
+  },
+  "artifact": {
+    "sha256": "56573f10539f5bfb8fafb232cfab1d38c34c477be05423b7caf6a3ac893d6b4b",
+    "bytes": 2063970
+  },
+  "explainer": {
+    "preparedSha256": "60acdfea18c19f07df2b9679fd9fc5dacbcda3233dafae4976a5af31a9c4bb8c",
+    "dependencies": [
+      {
+        "kind": "repository",
+        "id": "adr",
+        "path": "docs/adr/0001-skip-langgraph-js-keep-the-port.md",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "932807170414e640945eda686bb252f663600acd4efb4303f40c9b6b59cf1895",
+        "bytes": 5099
+      },
+      {
+        "kind": "repository",
+        "id": "adr-future",
+        "path": "docs/adr/0001-skip-langgraph-js-keep-the-port.md",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "932807170414e640945eda686bb252f663600acd4efb4303f40c9b6b59cf1895",
+        "bytes": 5099
+      },
+      {
+        "kind": "repository",
+        "id": "native",
+        "path": "hermes-sdk-lab/12-workflow-graph/src/interpreter.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "4b61eb6c78455f9178f9601a64475d2e7e0d5d6b028e2c2d4b7fd303352f483b",
+        "bytes": 5315
+      },
+      {
+        "kind": "repository",
+        "id": "runner",
+        "path": "hermes-sdk-lab/13-graph-orchestration/src/langgraph-runner.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "a5e4a481b5b102f9ba408598d768359f9176abd30ff9e2ab81c6c56cbda9b862",
+        "bytes": 9907
+      },
+      {
+        "kind": "repository",
+        "id": "port",
+        "path": "hermes-sdk-lab/13-graph-orchestration/src/langgraph-runner.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "a5e4a481b5b102f9ba408598d768359f9176abd30ff9e2ab81c6c56cbda9b862",
+        "bytes": 9907
+      },
+      {
+        "kind": "repository",
+        "id": "command",
+        "path": "hermes-sdk-lab/13-graph-orchestration/src/langgraph-runner.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "a5e4a481b5b102f9ba408598d768359f9176abd30ff9e2ab81c6c56cbda9b862",
+        "bytes": 9907
+      },
+      {
+        "kind": "repository",
+        "id": "shape",
+        "path": "hermes-sdk-lab/12-workflow-graph/src/workflow-graph.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "519361562854a46bb96a183eca4b1183db75e35daa52e1cb14489515fa5bbdf8",
+        "bytes": 4861
+      },
+      {
+        "kind": "repository",
+        "id": "derive",
+        "path": "hermes-sdk-lab/13-graph-orchestration/src/graph-for-spec.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "413a0ae7238dd5063e31f7c0cff376c57f1ee18fa70a0e87216e305875879238",
+        "bytes": 5613
+      },
+      {
+        "kind": "repository",
+        "id": "dispatch",
+        "path": "hermes-sdk-lab/13-graph-orchestration/src/dispatch.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "7fe793204d28caa0c3703cc949649f6ec85e14e4ec81927b140b99383079b4ea",
+        "bytes": 972
+      },
+      {
+        "kind": "repository",
+        "id": "handlers",
+        "path": "hermes-sdk-lab/12-workflow-graph/src/handlers.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "06717b284831e6a5c830bf010bb6a192a0a20ddc52f6263851db8c5813a71bc6",
+        "bytes": 21435
+      },
+      {
+        "kind": "repository",
+        "id": "drive",
+        "path": "hermes-sdk-lab/12-workflow-graph/src/handlers.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "06717b284831e6a5c830bf010bb6a192a0a20ddc52f6263851db8c5813a71bc6",
+        "bytes": 21435
+      },
+      {
+        "kind": "repository",
+        "id": "guards",
+        "path": "hermes-sdk-lab/12-workflow-graph/src/guards.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "f1dc5fa226917f048064af9439eb7e58c8af7f9a361c26ac76b76c2df5c208d0",
+        "bytes": 1735
+      },
+      {
+        "kind": "repository",
+        "id": "walker",
+        "path": "hermes-sdk-lab/12-workflow-graph/src/walker.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "22a4a5cfe96b919a97859e627774c47d8887f17c2439e134b5583206d7ffd490",
+        "bytes": 5220
+      },
+      {
+        "kind": "repository",
+        "id": "checkpoint",
+        "path": "hermes-sdk-lab/12-workflow-graph/src/checkpoint.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "e52894e5fb282ee522073f5da94f2051379c4a507609c0c77caed0d362cd6b5e",
+        "bytes": 1873
+      },
+      {
+        "kind": "repository",
+        "id": "files",
+        "path": "hermes-sdk-lab/12-workflow-graph/src/main.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "e6f71a284940b50ddee2b52e784ead26c8af22b44d9948f692fbf8fb81f90ad3",
+        "bytes": 22273
+      },
+      {
+        "kind": "repository",
+        "id": "trace",
+        "path": "hermes-sdk-lab/12-workflow-graph/src/main.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "e6f71a284940b50ddee2b52e784ead26c8af22b44d9948f692fbf8fb81f90ad3",
+        "bytes": 22273
+      },
+      {
+        "kind": "repository",
+        "id": "queue",
+        "path": "hermes-sdk-lab/12-workflow-graph/src/queue.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "99d59dec35103b3135611ab64b794c6dbd6cd8e0fdbb3eb50eb12a7ec3f80280",
+        "bytes": 2274
+      },
+      {
+        "kind": "repository",
+        "id": "file-resume",
+        "path": "hermes-sdk-lab/12-workflow-graph/src/main.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "e6f71a284940b50ddee2b52e784ead26c8af22b44d9948f692fbf8fb81f90ad3",
+        "bytes": 22273
+      },
+      {
+        "kind": "repository",
+        "id": "thread",
+        "path": "hermes-sdk-lab/13-graph-orchestration/src/job-thread.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "6a07918882522b3de05fa5313999d1bbaac990d1ff16c51dccdb7f07d4894c58",
+        "bytes": 4569
+      },
+      {
+        "kind": "repository",
+        "id": "swap",
+        "path": "hermes-sdk-lab/13-graph-orchestration/vitest.config.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "49280068247743fbd763317cb4cf7a023b61e4cd1e557d464af259948e6db1c0",
+        "bytes": 1483
+      },
+      {
+        "kind": "repository",
+        "id": "port-test",
+        "path": "hermes-sdk-lab/13-graph-orchestration/tests/port.test.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "777b9ecf3fb76dc8cd5b01a222ede52c8d20dba7640bad611428ed0652e92501",
+        "bytes": 1690
+      },
+      {
+        "kind": "repository",
+        "id": "resume-test",
+        "path": "hermes-sdk-lab/13-graph-orchestration/tests/native-resume.test.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "2a76ef52ecca956389494a42d0ffb3430e9a52d80593d78253a6260e73730567",
+        "bytes": 5676
+      },
+      {
+        "kind": "repository",
+        "id": "limits",
+        "path": "hermes-sdk-lab/13-graph-orchestration/README.md",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "18d56a5179d967b390bd57c8a956168d915fbd68a2dbeb1b0448762f781da778",
+        "bytes": 15133
+      },
+      {
+        "kind": "repository",
+        "id": "rule-limits",
+        "path": "hermes-sdk-lab/13-graph-orchestration/README.md",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "18d56a5179d967b390bd57c8a956168d915fbd68a2dbeb1b0448762f781da778",
+        "bytes": 15133
+      },
+      {
+        "kind": "repository",
+        "id": "historical",
+        "path": "hermes-sdk-lab/13-graph-orchestration/README.md",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "18d56a5179d967b390bd57c8a956168d915fbd68a2dbeb1b0448762f781da778",
+        "bytes": 15133
+      },
+      {
+        "kind": "repository",
+        "id": "lesson17",
+        "path": "lessons/0017-thinking-in-state-graphs.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "1151327d4606ea564a2c83de4b462e3ab261e1946d932c185eff9c2c9064b3e7",
+        "bytes": 20238
+      },
+      {
+        "kind": "repository",
+        "id": "lesson18",
+        "path": "lessons/0018-the-loop-walks-the-graph.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "26d8cab167dff45d98fdac375befa1a04c1ecc64b64030251258c7dbee2e03ee",
+        "bytes": 19223
+      },
+      {
+        "kind": "repository",
+        "id": "lesson19",
+        "path": "lessons/0019-interruption-is-a-state.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "8f971055aa990cbe3778fbb7fea8a97ebbbdf0ceebb88f8e0a5cf6d96286b61a",
+        "bytes": 18628
+      },
+      {
+        "kind": "repository",
+        "id": "lesson20",
+        "path": "lessons/0020-langgraph-js-evaluated.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "84a46e40c662a10502b1ca40532da7580162016ef6152dbff40805a895510124",
+        "bytes": 20043
+      },
+      {
+        "kind": "repository",
+        "id": "lesson21",
+        "path": "lessons/0021-the-spec-decides-the-graph.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "0fab7205dbcd8c299ab7abf3637f5553d60cb70883f199f91e936825a02bd161",
+        "bytes": 18660
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "engine-map",
+        "inline": true,
+        "sha256": "0d190f7215393f20d8c4d82b950f0b768bb652226b90abf995febee6a2b43813",
+        "bytes": 2774
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "file-execution",
+        "inline": true,
+        "sha256": "f1ca877428dbdba59ac637b2f8bc8a818b3971261ac0ab7b936f46b2322f42e5",
+        "bytes": 2856
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "thread-execution",
+        "inline": true,
+        "sha256": "a88838439efab25262c86e4d45ac3288f557b53d20e9c4c0bccadaebdd5f26ba",
+        "bytes": 2535
+      }
+    ]
+  }
+}

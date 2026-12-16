@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "a99f0487-6dfa-4990-afa2-c65555807d89",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "/home/jozsef/Code/TS/summaries/reliability-and-evaluation/chapters/reliability-and-evaluation-phase-4-2.archify.md",
+  "output": "/home/jozsef/Code/TS/summaries/reliability-and-evaluation/chapters/reliability-and-evaluation-phase-4-2.html",
+  "specification": {
+    "sha256": "e479d87bfd8cb6cd7fd8a07e4f2a92b40e04ee1046a3b172d75bceab49a763f9",
+    "bytes": 13168
+  },
+  "artifact": {
+    "sha256": "ca0ec62f0ed97a8326620640197b557c7f7563312e5b7af21cccfe7fe1202f21",
+    "bytes": 2115812
+  },
+  "explainer": {
+    "preparedSha256": "d05ba28d6cf2de18a6f7cd3c6ab5feed78295c8755e8c45ed777a613a99a7ca3",
+    "dependencies": [
+      {
+        "kind": "repository",
+        "id": "l22-questions",
+        "path": "lessons/0022-what-the-run-cost.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "e74f1f10f14baa062c378e594011bed7c2fd90c85542c9abcd059f409bc5593b",
+        "bytes": 20629
+      },
+      {
+        "kind": "repository",
+        "id": "l22-spans",
+        "path": "lessons/0022-what-the-run-cost.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "e74f1f10f14baa062c378e594011bed7c2fd90c85542c9abcd059f409bc5593b",
+        "bytes": 20629
+      },
+      {
+        "kind": "repository",
+        "id": "l22-agree",
+        "path": "lessons/0022-what-the-run-cost.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "e74f1f10f14baa062c378e594011bed7c2fd90c85542c9abcd059f409bc5593b",
+        "bytes": 20629
+      },
+      {
+        "kind": "repository",
+        "id": "l22-alert",
+        "path": "lessons/0022-what-the-run-cost.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "e74f1f10f14baa062c378e594011bed7c2fd90c85542c9abcd059f409bc5593b",
+        "bytes": 20629
+      },
+      {
+        "kind": "repository",
+        "id": "l23-intro",
+        "path": "lessons/0023-opentelemetry-evaluated.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "3a57b233b2666f36ad8f0751357becadd91cdf5ec6ff463066bb47226a6ce2ea",
+        "bytes": 19493
+      },
+      {
+        "kind": "repository",
+        "id": "l23-path",
+        "path": "lessons/0023-opentelemetry-evaluated.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "3a57b233b2666f36ad8f0751357becadd91cdf5ec6ff463066bb47226a6ce2ea",
+        "bytes": 19493
+      },
+      {
+        "kind": "repository",
+        "id": "l23-moved",
+        "path": "lessons/0023-opentelemetry-evaluated.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "3a57b233b2666f36ad8f0751357becadd91cdf5ec6ff463066bb47226a6ce2ea",
+        "bytes": 19493
+      },
+      {
+        "kind": "repository",
+        "id": "l23-decision",
+        "path": "lessons/0023-opentelemetry-evaluated.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "3a57b233b2666f36ad8f0751357becadd91cdf5ec6ff463066bb47226a6ce2ea",
+        "bytes": 19493
+      },
+      {
+        "kind": "repository",
+        "id": "adr2",
+        "path": "docs/adr/0002-adopt-otlp-as-the-export-format.md",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "e45ec48890323561ba0d58fb288c3dd4f2127c39574584f37d1b1b5080cba0d4",
+        "bytes": 7032
+      },
+      {
+        "kind": "repository",
+        "id": "o15-main",
+        "path": "hermes-sdk-lab/15-opentelemetry/src/main.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "72ec712d8fb264879cd7c3e532d1ff99dfeb2b46131a11f20f108c7d94ae8582",
+        "bytes": 3463
+      },
+      {
+        "kind": "repository",
+        "id": "o15-test",
+        "path": "hermes-sdk-lab/15-opentelemetry/tests/export-run.test.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "ac91ec5cfd011f7a97f59213c3ef66e9f24b5c44344f6a49fff4802fb63968d1",
+        "bytes": 10360
+      },
+      {
+        "kind": "repository",
+        "id": "o15-readback",
+        "path": "hermes-sdk-lab/15-opentelemetry/src/read-back.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "d5050fd4625eab8b78205dca4ed134562b04c1ee5ac33f13eda4cdc28ff89221",
+        "bytes": 5357
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "alert-placement",
+        "inline": true,
+        "sha256": "28e043e4cae6a3ff13604eab1792ab9bc78ff0d428bf097541f3282c30fde7cf",
+        "bytes": 990
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "two-routes",
+        "inline": true,
+        "sha256": "55591960a9309f1b955e5e0d406952d2d922ce477467fa7eb1ad42419de6ac2c",
+        "bytes": 1482
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "span-parents",
+        "inline": true,
+        "sha256": "73658068b67d860b33b40a74eec824925b1ab1c4254fd6fb3b1afd47c49f736f",
+        "bytes": 611
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "read-back",
+        "inline": true,
+        "sha256": "7f92ad61f0a9a18ca4e7c20a131f1e9f00de45d39cbea5f7d0c63ace2d955f49",
+        "bytes": 1173
+      }
+    ]
+  }
+}

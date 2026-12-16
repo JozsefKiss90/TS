@@ -1,0 +1,121 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "One trace file, two routes to the same spans",
+    "output": "two-routes.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "lane-0",
+      "label": "One trace file, two routes to the same spans · 1"
+    },
+    {
+      "id": "lane-1",
+      "label": "One trace file, two routes to the same spans · 2"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "file",
+      "label": "Trace file",
+      "type": "database",
+      "width": 104,
+      "col": 0,
+      "lane": "lane-0"
+    },
+    {
+      "id": "report",
+      "label": "costReport, lab 14",
+      "type": "backend",
+      "width": 157,
+      "col": 1,
+      "lane": "lane-0"
+    },
+    {
+      "id": "export",
+      "label": "exportRun",
+      "type": "backend",
+      "width": 98,
+      "col": 2,
+      "lane": "lane-0"
+    },
+    {
+      "id": "tracer",
+      "label": "Tracer",
+      "type": "backend",
+      "col": 3,
+      "lane": "lane-0"
+    },
+    {
+      "id": "processor",
+      "label": "Span processor",
+      "type": "backend",
+      "width": 131,
+      "col": 4,
+      "lane": "lane-0"
+    },
+    {
+      "id": "memory",
+      "label": "In-memory exporter",
+      "type": "database",
+      "width": 157,
+      "col": 0,
+      "lane": "lane-1"
+    },
+    {
+      "id": "back",
+      "label": "readBack",
+      "type": "backend",
+      "col": 1,
+      "lane": "lane-1"
+    },
+    {
+      "id": "same",
+      "label": "Equal to lab 14?",
+      "type": "security",
+      "width": 144,
+      "icon": "decision",
+      "col": 2,
+      "lane": "lane-1"
+    }
+  ],
+  "edges": [
+    {
+      "id": "file-to-report-1",
+      "from": "file",
+      "to": "report"
+    },
+    {
+      "id": "report-to-export-1",
+      "from": "report",
+      "to": "export"
+    },
+    {
+      "id": "export-to-tracer-1",
+      "from": "export",
+      "to": "tracer"
+    },
+    {
+      "id": "tracer-to-processor-1",
+      "from": "tracer",
+      "to": "processor"
+    },
+    {
+      "id": "processor-to-memory-1",
+      "from": "processor",
+      "to": "memory"
+    },
+    {
+      "id": "memory-to-back-1",
+      "from": "memory",
+      "to": "back"
+    },
+    {
+      "id": "back-to-same-1",
+      "from": "back",
+      "to": "same"
+    }
+  ]
+}

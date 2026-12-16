@@ -1,0 +1,100 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "How landTrace lands one trace file",
+    "output": "landing-order.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "lane-0",
+      "label": "How landTrace lands one trace file"
+    },
+    {
+      "id": "lane-1",
+      "label": "Branch 1"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "read",
+      "label": "Read the trace file",
+      "type": "database",
+      "width": 164,
+      "col": 0,
+      "lane": "lane-0"
+    },
+    {
+      "id": "parsed",
+      "label": "Every line parses?",
+      "type": "security",
+      "width": 157,
+      "icon": "decision",
+      "col": 1,
+      "lane": "lane-0"
+    },
+    {
+      "id": "refuse",
+      "label": "Land nothing",
+      "type": "external",
+      "width": 118,
+      "col": 2,
+      "lane": "lane-0"
+    },
+    {
+      "id": "build",
+      "label": "Build the artifact",
+      "type": "backend",
+      "width": 157,
+      "col": 2,
+      "lane": "lane-1"
+    },
+    {
+      "id": "cost",
+      "label": "Write the cost report",
+      "type": "backend",
+      "width": 177,
+      "col": 3,
+      "lane": "lane-0"
+    },
+    {
+      "id": "art",
+      "label": "Write artifact.json",
+      "type": "backend",
+      "width": 164,
+      "col": 4,
+      "lane": "lane-0"
+    }
+  ],
+  "edges": [
+    {
+      "id": "read-to-parsed-1",
+      "from": "read",
+      "to": "parsed"
+    },
+    {
+      "id": "parsed-to-refuse-1",
+      "from": "parsed",
+      "to": "refuse",
+      "label": "no"
+    },
+    {
+      "id": "parsed-to-build-1",
+      "from": "parsed",
+      "to": "build",
+      "label": "yes"
+    },
+    {
+      "id": "build-to-cost-1",
+      "from": "build",
+      "to": "cost"
+    },
+    {
+      "id": "cost-to-art-1",
+      "from": "cost",
+      "to": "art",
+      "label": "last"
+    }
+  ]
+}

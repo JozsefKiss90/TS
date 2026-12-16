@@ -1,22 +1,142 @@
 {
   "schemaVersion": 1,
-  "receiptId": "eede4c57-ebaa-4ac2-ab16-b36fb7054645",
+  "receiptId": "9949a289-01c3-4fa4-a61c-60dbfed48f57",
   "status": "current",
   "command": "deliver",
   "type": "explainer",
   "input": "/home/jozsef/Code/TS/summaries/langgraph-orchestration/chapters/langgraph-orchestration-phase-3-3.archify.md",
   "output": "/home/jozsef/Code/TS/summaries/langgraph-orchestration/chapters/langgraph-orchestration-phase-3-3.html",
   "specification": {
-    "sha256": "9ac5234f0d95a0c4618a97c22baf5c381e85756cb624ecb893e4dea39fe97779",
-    "bytes": 5385
+    "sha256": "436e3bf1ca66023a7640a59acfc5a2aaada196e2735e1f81e2a7e57e8f8d1682",
+    "bytes": 13864
   },
   "artifact": {
-    "sha256": "bac8bb78898012fa0f5a09b24c57205c77584d4381e18a7f6b7deb7bbd6b41de",
-    "bytes": 700228
+    "sha256": "984e3ecde214927db8377e0d4895361e079f4035d432341afc951d20ec76bf34",
+    "bytes": 1320572
   },
   "explainer": {
-    "preparedSha256": "5203c17cc9bf6a919ddfd054453c46701fbf65d2f457aa0743f02be61f9a497f",
+    "preparedSha256": "ab75b94238c3062fcb5e489532daccdbdb56262bcb9a115f8088ca8e0f2d82b9",
     "dependencies": [
+      {
+        "kind": "repository",
+        "id": "gfs-rules",
+        "path": "hermes-sdk-lab/13-graph-orchestration/src/graph-for-spec.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "413a0ae7238dd5063e31f7c0cff376c57f1ee18fa70a0e87216e305875879238",
+        "bytes": 5613
+      },
+      {
+        "kind": "repository",
+        "id": "gfs-tests",
+        "path": "hermes-sdk-lab/13-graph-orchestration/tests/graph-for-spec.test.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "332cd57da8dde2b58ff397e3b1e9dfa390b940cde6d25f35367f75b51018a524",
+        "bytes": 7146
+      },
+      {
+        "kind": "repository",
+        "id": "gfs-walk",
+        "path": "hermes-sdk-lab/13-graph-orchestration/tests/graph-for-spec.test.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "332cd57da8dde2b58ff397e3b1e9dfa390b940cde6d25f35367f75b51018a524",
+        "bytes": 7146
+      },
+      {
+        "kind": "repository",
+        "id": "orch-channels",
+        "path": "hermes-sdk-lab/13-graph-orchestration/src/langgraph-runner.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "a5e4a481b5b102f9ba408598d768359f9176abd30ff9e2ab81c6c56cbda9b862",
+        "bytes": 9907
+      },
+      {
+        "kind": "repository",
+        "id": "orch-nodes",
+        "path": "hermes-sdk-lab/13-graph-orchestration/src/langgraph-runner.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "a5e4a481b5b102f9ba408598d768359f9176abd30ff9e2ab81c6c56cbda9b862",
+        "bytes": 9907
+      },
+      {
+        "kind": "repository",
+        "id": "orch-outcome",
+        "path": "hermes-sdk-lab/13-graph-orchestration/src/langgraph-runner.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "a5e4a481b5b102f9ba408598d768359f9176abd30ff9e2ab81c6c56cbda9b862",
+        "bytes": 9907
+      },
+      {
+        "kind": "repository",
+        "id": "lab13-head",
+        "path": "hermes-sdk-lab/13-graph-orchestration/src/main.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "281e404e2556718056ad934c0c5eed4cdfa9c9edd6c53f40f0c81653b8a70c23",
+        "bytes": 11716
+      },
+      {
+        "kind": "repository",
+        "id": "lab13-abc",
+        "path": "hermes-sdk-lab/13-graph-orchestration/src/main.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "281e404e2556718056ad934c0c5eed4cdfa9c9edd6c53f40f0c81653b8a70c23",
+        "bytes": 11716
+      },
+      {
+        "kind": "repository",
+        "id": "lab13-de",
+        "path": "hermes-sdk-lab/13-graph-orchestration/src/main.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "281e404e2556718056ad934c0c5eed4cdfa9c9edd6c53f40f0c81653b8a70c23",
+        "bytes": 11716
+      },
+      {
+        "kind": "repository",
+        "id": "adr-evidence",
+        "path": "docs/adr/0001-skip-langgraph-js-keep-the-port.md",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "932807170414e640945eda686bb252f663600acd4efb4303f40c9b6b59cf1895",
+        "bytes": 5099
+      },
+      {
+        "kind": "repository",
+        "id": "adr-port",
+        "path": "docs/adr/0001-skip-langgraph-js-keep-the-port.md",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "932807170414e640945eda686bb252f663600acd4efb4303f40c9b6b59cf1895",
+        "bytes": 5099
+      },
+      {
+        "kind": "repository",
+        "id": "l20-port",
+        "path": "lessons/0020-langgraph-js-evaluated.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "84a46e40c662a10502b1ca40532da7580162016ef6152dbff40805a895510124",
+        "bytes": 20043
+      },
+      {
+        "kind": "repository",
+        "id": "l20-layers",
+        "path": "lessons/0020-langgraph-js-evaluated.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "84a46e40c662a10502b1ca40532da7580162016ef6152dbff40805a895510124",
+        "bytes": 20043
+      },
+      {
+        "kind": "repository",
+        "id": "l20-resume",
+        "path": "lessons/0020-langgraph-js-evaluated.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "84a46e40c662a10502b1ca40532da7580162016ef6152dbff40805a895510124",
+        "bytes": 20043
+      },
+      {
+        "kind": "repository",
+        "id": "l21-port",
+        "path": "lessons/0021-the-spec-decides-the-graph.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "0fab7205dbcd8c299ab7abf3637f5553d60cb70883f199f91e936825a02bd161",
+        "bytes": 18660
+      },
       {
         "kind": "repository",
         "id": "adr-head",
@@ -28,14 +148,6 @@
       {
         "kind": "repository",
         "id": "adr-options",
-        "path": "docs/adr/0001-skip-langgraph-js-keep-the-port.md",
-        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
-        "sha256": "932807170414e640945eda686bb252f663600acd4efb4303f40c9b6b59cf1895",
-        "bytes": 5099
-      },
-      {
-        "kind": "repository",
-        "id": "adr-evidence",
         "path": "docs/adr/0001-skip-langgraph-js-keep-the-port.md",
         "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
         "sha256": "932807170414e640945eda686bb252f663600acd4efb4303f40c9b6b59cf1895",
@@ -72,6 +184,13 @@
         "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
         "sha256": "0fab7205dbcd8c299ab7abf3637f5553d60cb70883f199f91e936825a02bd161",
         "bytes": 18660
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "engine-port",
+        "inline": true,
+        "sha256": "89e32da77b79e0e46e9e20f8640bee2427a2ba3009b833b35b8116a25e5cc164",
+        "bytes": 1798
       },
       {
         "kind": "diagram-spec",

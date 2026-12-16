@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Text to the model, a reference to the trace",
+    "output": "pack-destinations.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 3,
+    "cellW": 176,
+    "cellH": 76,
+    "gapX": 100,
+    "gapY": 110
+  },
+  "components": [
+    {
+      "id": "pack",
+      "label": "Admitted pack",
+      "type": "backend",
+      "row": 0,
+      "col": 0
+    },
+    {
+      "id": "turn",
+      "label": "First turn",
+      "type": "backend",
+      "row": 0,
+      "col": 1
+    },
+    {
+      "id": "model",
+      "label": "Model calls 1 to n",
+      "type": "external",
+      "row": 0,
+      "col": 2,
+      "size": [
+        135,
+        60
+      ]
+    },
+    {
+      "id": "event",
+      "label": "evidence_used event",
+      "type": "database",
+      "row": 1,
+      "col": 1,
+      "size": [
+        142,
+        60
+      ]
+    },
+    {
+      "id": "graph",
+      "label": "Knowledge graph",
+      "type": "database",
+      "row": 1,
+      "col": 2
+    }
+  ],
+  "connections": [
+    {
+      "id": "pack-to-turn-1",
+      "from": "pack",
+      "to": "turn",
+      "label": "text"
+    },
+    {
+      "id": "pack-to-event-1",
+      "from": "pack",
+      "to": "event",
+      "label": "ids"
+    },
+    {
+      "id": "turn-to-model-1",
+      "from": "turn",
+      "to": "model",
+      "label": "resent"
+    },
+    {
+      "id": "event-to-graph-1",
+      "from": "event",
+      "to": "graph",
+      "label": "ids and snapshot"
+    }
+  ]
+}

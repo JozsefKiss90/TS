@@ -1,0 +1,94 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "How admitGoldenTasks answers",
+    "output": "golden-admission.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "lane-0",
+      "label": "How admitGoldenTasks answers"
+    },
+    {
+      "id": "lane-1",
+      "label": "Branch 1"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "raw",
+      "label": "Raw file, typed unknown",
+      "type": "external",
+      "width": 190,
+      "col": 0,
+      "lane": "lane-0"
+    },
+    {
+      "id": "fields",
+      "label": "Every field parses?",
+      "type": "security",
+      "width": 164,
+      "icon": "decision",
+      "col": 1,
+      "lane": "lane-0"
+    },
+    {
+      "id": "rules",
+      "label": "Cross-field rules hold?",
+      "type": "security",
+      "width": 190,
+      "icon": "decision",
+      "col": 2,
+      "lane": "lane-0"
+    },
+    {
+      "id": "refused",
+      "label": "The reason, no tasks",
+      "type": "external",
+      "width": 170,
+      "col": 3,
+      "lane": "lane-0"
+    },
+    {
+      "id": "tasks",
+      "label": "Admitted tasks",
+      "type": "backend",
+      "width": 131,
+      "col": 3,
+      "lane": "lane-1"
+    }
+  ],
+  "edges": [
+    {
+      "id": "raw-to-fields-1",
+      "from": "raw",
+      "to": "fields"
+    },
+    {
+      "id": "fields-to-refused-1",
+      "from": "fields",
+      "to": "refused",
+      "label": "no"
+    },
+    {
+      "id": "fields-to-rules-1",
+      "from": "fields",
+      "to": "rules",
+      "label": "yes"
+    },
+    {
+      "id": "rules-to-refused-1",
+      "from": "rules",
+      "to": "refused",
+      "label": "no"
+    },
+    {
+      "id": "rules-to-tasks-1",
+      "from": "rules",
+      "to": "tasks",
+      "label": "yes"
+    }
+  ]
+}

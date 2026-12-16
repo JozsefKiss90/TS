@@ -1,0 +1,79 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "From export file to admitted items",
+    "output": "export-translation.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "lane-0",
+      "label": "From export file to admitted items"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "file",
+      "label": "Export file",
+      "type": "database",
+      "width": 111,
+      "col": 0,
+      "lane": "lane-0"
+    },
+    {
+      "id": "parse",
+      "label": "Export parse",
+      "type": "security",
+      "width": 118,
+      "col": 1,
+      "lane": "lane-0"
+    },
+    {
+      "id": "translate",
+      "label": "Translate each row",
+      "type": "backend",
+      "width": 157,
+      "col": 2,
+      "lane": "lane-0"
+    },
+    {
+      "id": "check",
+      "label": "Item schema parse",
+      "type": "security",
+      "width": 151,
+      "col": 3,
+      "lane": "lane-0"
+    },
+    {
+      "id": "entries",
+      "label": "Adapter entries",
+      "type": "backend",
+      "width": 137,
+      "col": 4,
+      "lane": "lane-0"
+    }
+  ],
+  "edges": [
+    {
+      "id": "file-to-parse-1",
+      "from": "file",
+      "to": "parse"
+    },
+    {
+      "id": "parse-to-translate-1",
+      "from": "parse",
+      "to": "translate"
+    },
+    {
+      "id": "translate-to-check-1",
+      "from": "translate",
+      "to": "check"
+    },
+    {
+      "id": "check-to-entries-1",
+      "from": "check",
+      "to": "entries"
+    }
+  ]
+}

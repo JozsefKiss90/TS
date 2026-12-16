@@ -1,0 +1,116 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Three checks between the tool function and a bundle",
+    "output": "three-checks.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "lane-0",
+      "label": "Three checks between the tool function and a bundle · 1"
+    },
+    {
+      "id": "lane-1",
+      "label": "Three checks between the tool function and a bundle · 2"
+    },
+    {
+      "id": "lane-2",
+      "label": "Three checks between the tool function and a bundle · 3"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "fn",
+      "label": "Tool function returns bundle",
+      "type": "backend",
+      "width": 223,
+      "col": 0,
+      "lane": "lane-0"
+    },
+    {
+      "id": "g1",
+      "label": "Server output parse",
+      "type": "security",
+      "width": 164,
+      "col": 1,
+      "lane": "lane-0"
+    },
+    {
+      "id": "refused",
+      "label": "isError result",
+      "type": "external",
+      "width": 131,
+      "col": 2,
+      "lane": "lane-0"
+    },
+    {
+      "id": "wire",
+      "label": "Frame on transport",
+      "type": "backend",
+      "width": 157,
+      "col": 2,
+      "lane": "lane-1"
+    },
+    {
+      "id": "g2",
+      "label": "SDK client check",
+      "type": "security",
+      "width": 144,
+      "col": 3,
+      "lane": "lane-0"
+    },
+    {
+      "id": "g3",
+      "label": "Client Zod parse",
+      "type": "security",
+      "width": 144,
+      "col": 4,
+      "lane": "lane-0"
+    },
+    {
+      "id": "bundle",
+      "label": "EvidenceBundle",
+      "type": "backend",
+      "width": 131,
+      "col": 4,
+      "lane": "lane-2"
+    }
+  ],
+  "edges": [
+    {
+      "id": "fn-to-g1-1",
+      "from": "fn",
+      "to": "g1"
+    },
+    {
+      "id": "g1-to-refused-1",
+      "from": "g1",
+      "to": "refused",
+      "label": "refused"
+    },
+    {
+      "id": "g1-to-wire-1",
+      "from": "g1",
+      "to": "wire",
+      "label": "admitted"
+    },
+    {
+      "id": "wire-to-g2-1",
+      "from": "wire",
+      "to": "g2"
+    },
+    {
+      "id": "g2-to-g3-1",
+      "from": "g2",
+      "to": "g3",
+      "label": "unknown"
+    },
+    {
+      "id": "g3-to-bundle-1",
+      "from": "g3",
+      "to": "bundle"
+    }
+  ]
+}

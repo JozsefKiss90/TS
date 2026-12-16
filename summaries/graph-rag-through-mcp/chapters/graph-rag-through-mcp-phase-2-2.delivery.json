@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "729205ac-2b37-4823-bfca-2d4e19e01e46",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "/home/jozsef/Code/TS/summaries/graph-rag-through-mcp/chapters/graph-rag-through-mcp-phase-2-2.archify.md",
+  "output": "/home/jozsef/Code/TS/summaries/graph-rag-through-mcp/chapters/graph-rag-through-mcp-phase-2-2.html",
+  "specification": {
+    "sha256": "a9059e64bbc6f94e062e256112579812ebd68eed4288c68223982087cb83b6c6",
+    "bytes": 12756
+  },
+  "artifact": {
+    "sha256": "eb96ccfc2c9c22c321b23bfaeef1f2cf61f75627c2f18bb009c9d79cf7c6abfd",
+    "bytes": 1783396
+  },
+  "explainer": {
+    "preparedSha256": "5751f7c4bf62de016fb560563c7eaafb1b1b5916cd591084cb4653a8e3de9218",
+    "dependencies": [
+      {
+        "kind": "repository",
+        "id": "lab10-evidence",
+        "path": "hermes-sdk-lab/10-graph-evidence/src/evidence.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "7a2a294732e5539d7bf6a10d60392b7171b7995012215ef4d8e76f12b304ea56",
+        "bytes": 4532
+      },
+      {
+        "kind": "repository",
+        "id": "lab10-evidence-test",
+        "path": "hermes-sdk-lab/10-graph-evidence/tests/evidence.test.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "811d3301a90a50402e3ff4b8527fe2b4f92111bbfcba095f7714459d0fed15b0",
+        "bytes": 4217
+      },
+      {
+        "kind": "repository",
+        "id": "lab10-client",
+        "path": "hermes-sdk-lab/10-graph-evidence/src/client.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "2ea9a47bc55091b099dfddc82df01b4559f0e68c1a1bc3e992564353ff479b7a",
+        "bytes": 2703
+      },
+      {
+        "kind": "repository",
+        "id": "lab10-export",
+        "path": "hermes-sdk-lab/10-graph-evidence/src/export-adapter.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "dcd80142b5bfb4579586ff11612aa9459d3b0f545b0ec4decd49b85a0069feb6",
+        "bytes": 6072
+      },
+      {
+        "kind": "repository",
+        "id": "lab10-export-test",
+        "path": "hermes-sdk-lab/10-graph-evidence/tests/export-adapter.test.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "4bf7a215e46570d35f9755d4209d1acefb2922c3b2abc584c29dfc070b3f16dc",
+        "bytes": 3934
+      },
+      {
+        "kind": "repository",
+        "id": "lab10-json-search",
+        "path": "hermes-sdk-lab/10-graph-evidence/src/export-adapter.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "dcd80142b5bfb4579586ff11612aa9459d3b0f545b0ec4decd49b85a0069feb6",
+        "bytes": 6072
+      },
+      {
+        "kind": "repository",
+        "id": "lab10-fake-search",
+        "path": "hermes-sdk-lab/10-graph-evidence/src/fake-graph.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "2015098567f3373e586bec01749d8e90cc87b3578bb74751da4bcf0ee59fb102",
+        "bytes": 2206
+      },
+      {
+        "kind": "repository",
+        "id": "lab11-mcp-search",
+        "path": "hermes-sdk-lab/11-evidence-in-the-loop/src/mcp-evidence.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "bc52f58fce06745a80738dd3fa548c5ece5c093e585bccbca3601908048f1aaf",
+        "bytes": 2836
+      },
+      {
+        "kind": "repository",
+        "id": "lab11-scripted",
+        "path": "hermes-sdk-lab/11-evidence-in-the-loop/tests/context-pack.test.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "bff2e47c617c0656552f62bd89d120e0208f8c8586d1feb2bf58f5b3dcb974ed",
+        "bytes": 7550
+      },
+      {
+        "kind": "repository",
+        "id": "lab11-port",
+        "path": "hermes-sdk-lab/11-evidence-in-the-loop/src/context-pack.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "f32b00778e47b57f840d0681a80807b5692764433aeb91cdd09fa350ccf37a34",
+        "bytes": 10020
+      },
+      {
+        "kind": "repository",
+        "id": "lab11-mcp",
+        "path": "hermes-sdk-lab/11-evidence-in-the-loop/src/mcp-evidence.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "bc52f58fce06745a80738dd3fa548c5ece5c093e585bccbca3601908048f1aaf",
+        "bytes": 2836
+      },
+      {
+        "kind": "repository",
+        "id": "lab11-mcp-test",
+        "path": "hermes-sdk-lab/11-evidence-in-the-loop/tests/mcp-evidence.test.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "c5f3d30e8834c655e61efdfb963772f24b39f32419cf258ce3c1364fd63ac9ce",
+        "bytes": 3891
+      },
+      {
+        "kind": "repository",
+        "id": "lab11-pack-test",
+        "path": "hermes-sdk-lab/11-evidence-in-the-loop/tests/context-pack.test.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "bff2e47c617c0656552f62bd89d120e0208f8c8586d1feb2bf58f5b3dcb974ed",
+        "bytes": 7550
+      },
+      {
+        "kind": "repository",
+        "id": "lab11-grounded-test",
+        "path": "hermes-sdk-lab/11-evidence-in-the-loop/tests/loop-grounded.test.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "3ebefdddae5dc2c424776e03475b194ceb002ee7ff90a666806d174fcdecacf6",
+        "bytes": 6875
+      },
+      {
+        "kind": "repository",
+        "id": "lab10-stdio-test",
+        "path": "hermes-sdk-lab/10-graph-evidence/tests/client-stdio.test.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "ba023a3db60d7acbc10b52995a1099998418fa4dd983189ba2046a4a323b0e57",
+        "bytes": 1636
+      },
+      {
+        "kind": "repository",
+        "id": "lab10-fake-test",
+        "path": "hermes-sdk-lab/10-graph-evidence/tests/fake-graph.test.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "fdd047e714ad5680652df59f195c1f334ef872636fc8bcb38621c807ccad04c6",
+        "bytes": 1729
+      },
+      {
+        "kind": "repository",
+        "id": "lab10-helpers",
+        "path": "hermes-sdk-lab/10-graph-evidence/tests/helpers.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "3d0c9e0f420bea8ed2d474d48d495bd15b661dc77cd53e9bef95db36d49ed165",
+        "bytes": 546
+      },
+      {
+        "kind": "repository",
+        "id": "l14-out-parse",
+        "path": "lessons/0014-evidence-with-provenance.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "210c75cdea1017676db1d933d1398fdc2c6a77e1c2affa725cedcd154dc02f4a",
+        "bytes": 21863
+      },
+      {
+        "kind": "repository",
+        "id": "l15-memory",
+        "path": "lessons/0015-test-it-without-an-llm.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "8aff389b30e9fe42da964c1a1dc5041c51dc33238f9f3682be90777ddc00a876",
+        "bytes": 21499
+      },
+      {
+        "kind": "repository",
+        "id": "l15-checks",
+        "path": "lessons/0015-test-it-without-an-llm.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "8aff389b30e9fe42da964c1a1dc5041c51dc33238f9f3682be90777ddc00a876",
+        "bytes": 21499
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "evidence-shape",
+        "inline": true,
+        "sha256": "a1cc4c8a36371f8992399d5d048461b1ea7dc237bd48ad74f66ca44294254962",
+        "bytes": 1273
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "export-translation",
+        "inline": true,
+        "sha256": "c356bc2231c36520c4ae6d7dcf56ebf0bab95c4065478cbf8ccaa0d3431d7001",
+        "bytes": 965
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "three-checks",
+        "inline": true,
+        "sha256": "01d8598853272866e2d23b34e1d0595dafbc0c02c1653e5c5ee6bffc710c1360",
+        "bytes": 1459
+      }
+    ]
+  }
+}

@@ -427,6 +427,21 @@ test("a chapter that needs more than four diagrams is split, and stays in its ph
   for (const panel of doc.chapters[1].panels) assert.match(panel.id, /^graph-admission-phase-3-[0-9a-f]{8}$/);
 });
 
+test("a split spreads diagrams evenly over the fewest chapters, so no chapter is left with one panel", () => {
+  // Nine pairs, each one community with an edge inside it: filled four at a time they leave 4 + 4 + 1.
+  const ids = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+  const pairs = ids.flatMap((c) => [labNode(`a${c}`, `a${c}.ts`, 100 + c), labNode(`b${c}`, `b${c}.ts`, 100 + c)]);
+  const links = ids.flatMap((c) => [[`a${c}`, `b${c}`], ["lab12_walker_walktrace", `a${c}`], ["lab12_walker_walktrace", `b${c}`]]);
+  const req = { ...admission, seeds: ["lab12_walker_walktrace"], phases: [3], panels: 10 };
+  const p = plan(req, { graph: graphWith(pairs, links) });
+  assert.equal(p.status, 0, p.stderr);
+  const doc = readJson(p.out);
+  const diagrams = doc.chapters.map((c) => c.panels.filter((x) => x.diagram).length);
+  const total = diagrams.reduce((a, b) => a + b, 0);
+  assert.equal(doc.chapters.length, Math.ceil(total / 4), `diagrams per chapter: ${diagrams.join("/")}`);
+  assert.ok(Math.max(...diagrams) - Math.min(...diagrams) <= 1, `diagrams per chapter: ${diagrams.join("/")}`);
+});
+
 function checkFindings(p) {
   const { status, report } = check(p);
   return { status, rules: report.findings.map((f) => f.rule) };

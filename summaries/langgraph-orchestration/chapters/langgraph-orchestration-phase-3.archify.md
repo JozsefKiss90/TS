@@ -1,8 +1,8 @@
 # Phase 3: LangGraph and graph orchestration {#langgraph-orchestration-phase-3}
 
-Lab 12 runs a job as a walk over a graph file. Each handler names the next node, and `runGraph` checks the edge before it saves a checkpoint and moves. A held tool call can stop the run with no process behind it, and a second process answers it through the checkpoint file.[](source:interp-loop)[](source:main-parts)
+Lab 12 runs a job as a walk over a graph file. Each handler names the next node, and `runGraph` checks the edge before it saves a checkpoint and moves. Nine scenarios give the same report through the supervisor and through the graph. A held tool call stops the run, and a second process answers it through the checkpoint file.[](source:interp-loop)[](source:same-job)[](source:main-parts)
 
-@answer scope="Lessons 0018 and 0019 · lab 12 code and tests · lab 13 runner where it reuses lab 12"
+@answer scope="Lessons 0018 and 0019 · lab 12 interpreter, tests and parts G to J · lab 13 runner where it reuses lab 12"
 @meta locale=en repo_url=https://github.com/JozsefKiss90/TS repo_revision=47a044493becde71515dc0c3546c085a0bdedd80
 @source interp-types title="interpreter.ts: Move, Park, Position and the refusal types" path=hermes-sdk-lab/12-workflow-graph/src/interpreter.ts lines=34:83
 @source interp-loop title="interpreter.ts: the runGraph loop" path=hermes-sdk-lab/12-workflow-graph/src/interpreter.ts lines=85:131
@@ -20,8 +20,6 @@ Lab 12 runs a job as a walk over a graph file. Each handler names the next node,
 @source main-files title="main.ts: the checkpoint file and the checkpoint read" path=hermes-sdk-lab/12-workflow-graph/src/main.ts lines=169:189
 @source main-trace title="main.ts: the appending trace file" path=hermes-sdk-lab/12-workflow-graph/src/main.ts lines=325:340
 @source main-parts title="main.ts: parts G to J, one process each" path=hermes-sdk-lab/12-workflow-graph/src/main.ts lines=369:481
-@source queue title="queue.ts: parkedJobs and answerParked" path=hermes-sdk-lab/12-workflow-graph/src/queue.ts lines=21:49
-@source queue-tests title="queue.test.ts: the filter and the three refusals" path=hermes-sdk-lab/12-workflow-graph/tests/queue.test.ts lines=29:82
 
 ## What does one step of the graph interpreter do? {#langgraph-orchestration-phase-3-58816adf}
 
@@ -106,26 +104,3 @@ The lab 12 wiring keeps two files for a parked job. The checkpoint file is repla
 Every part reads the graph through the same `loadGraph` call.[](source:load) Each checkpoint read goes through `admitCheckpoint`, so bytes on disk are parsed and never cast.[](source:main-files)
 
 Part I writes the verdict and records no event. Part J reads the verdict back, and its handler records the approval event. The trace cannot show that three processes wrote it.[](source:main-parts)
-
-## What is the approval queue? {#langgraph-orchestration-phase-3-09a0fd16}
-
-The **approval queue** is the set of checkpoints at `awaiting_approval` with no verdict yet. The function `parkedJobs` filters a list of checkpoints, and nothing else writes the queue.[](source:queue)
-
-@workflow id=answer-parked title="The checks in answerParked, in order"
-| cp | Parked checkpoint | database |
-| at-node | At the waiting node? | backend |
-| unanswered | No verdict yet? | backend |
-| pending | Call pending? | backend |
-| answered | Verdict in state | database |
-| refused | Reason returned | external |
-| cp > at-node | |
-| at-node > unanswered | yes |
-| at-node > refused | no |
-| unanswered > pending | yes |
-| unanswered > refused | no |
-| pending > answered | yes |
-| pending > refused | no |
-
-The function `answerParked` writes the verdict into a copy of the checkpoint's state. It refuses a job at another node, a job already answered, and a job with nothing pending.[](source:queue)
-
-Both functions are pure. The tests show that the answered checkpoint still passes `admitCheckpoint` after a JSON round trip. The input checkpoint keeps its null verdict.[](source:queue-tests)

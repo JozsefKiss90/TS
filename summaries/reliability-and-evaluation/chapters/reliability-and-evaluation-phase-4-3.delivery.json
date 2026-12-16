@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "23c33396-946a-4389-9fdc-987648d4dbe9",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "/home/jozsef/Code/TS/summaries/reliability-and-evaluation/chapters/reliability-and-evaluation-phase-4-3.archify.md",
+  "output": "/home/jozsef/Code/TS/summaries/reliability-and-evaluation/chapters/reliability-and-evaluation-phase-4-3.html",
+  "specification": {
+    "sha256": "d5dfa10a671761a24976f52b9ec1a1149a83bae74cfeee5dc806ab126923761a",
+    "bytes": 12750
+  },
+  "artifact": {
+    "sha256": "012daae8af637417c684fff73c1a2c38a1a51e4c507ae31886f286e34fe1a4a5",
+    "bytes": 2149830
+  },
+  "explainer": {
+    "preparedSha256": "a08467f16d621905f2b0c876cd9166448437177dac5193cc821243940771b79e",
+    "dependencies": [
+      {
+        "kind": "repository",
+        "id": "l24-folder",
+        "path": "lessons/0024-landing-the-outputs.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "db3bca98971c10c5096d7a2e419ed8e5e284f095aecd94933f108916e92c2c7d",
+        "bytes": 20861
+      },
+      {
+        "kind": "repository",
+        "id": "l24-ends",
+        "path": "lessons/0024-landing-the-outputs.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "db3bca98971c10c5096d7a2e419ed8e5e284f095aecd94933f108916e92c2c7d",
+        "bytes": 20861
+      },
+      {
+        "kind": "repository",
+        "id": "l24-tear",
+        "path": "lessons/0024-landing-the-outputs.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "db3bca98971c10c5096d7a2e419ed8e5e284f095aecd94933f108916e92c2c7d",
+        "bytes": 20861
+      },
+      {
+        "kind": "repository",
+        "id": "l25-graders",
+        "path": "lessons/0025-golden-tasks.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "66997562fca7f5d73ec7100e6f2127eb8074475dce280a4b2ba5ed119129be61",
+        "bytes": 19982
+      },
+      {
+        "kind": "repository",
+        "id": "b16-golden",
+        "path": "hermes-sdk-lab/16-benchmark/src/golden-task.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "119270e3d94246ec288240dd6d97b93c157985f5d365f923b1bd2855901d944f",
+        "bytes": 5392
+      },
+      {
+        "kind": "repository",
+        "id": "b16-golden-test",
+        "path": "hermes-sdk-lab/16-benchmark/tests/golden.test.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "c55b5b365e5b7aa88e9f5d813bb64b32b6875a35d2ed7d0699390d5a5a6cef7b",
+        "bytes": 14248
+      },
+      {
+        "kind": "repository",
+        "id": "b16-passhatk",
+        "path": "hermes-sdk-lab/16-benchmark/src/trials.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "886671639729ad9aa97a296a21116b7549a93b0f31fa8293c8a0c3d01d46e58d",
+        "bytes": 7645
+      },
+      {
+        "kind": "repository",
+        "id": "b16-trials",
+        "path": "hermes-sdk-lab/16-benchmark/src/trials.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "886671639729ad9aa97a296a21116b7549a93b0f31fa8293c8a0c3d01d46e58d",
+        "bytes": 7645
+      },
+      {
+        "kind": "repository",
+        "id": "b16-variants",
+        "path": "hermes-sdk-lab/16-benchmark/src/runner.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "c17f704ac192081d79588c1a52a173731e72c640e17d559f344dd2afc2ffc05b",
+        "bytes": 6581
+      },
+      {
+        "kind": "repository",
+        "id": "b16-trials-main",
+        "path": "hermes-sdk-lab/16-benchmark/src/trials-main.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "e68e654502df4986381f37c7916d8c48ac5d124b4beb9e0c68b49836b5335aa9",
+        "bytes": 5481
+      },
+      {
+        "kind": "repository",
+        "id": "b16-trials-test",
+        "path": "hermes-sdk-lab/16-benchmark/tests/trials.test.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "05e015184af6d31657e085d74e6ba23686caf56545f1fd07489b53bd9342eb74",
+        "bytes": 10545
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "folder-states",
+        "inline": true,
+        "sha256": "fd21248d118e26e2e054db7773b582a30343cf69b617a87d76f18a5208027863",
+        "bytes": 1082
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "golden-admission",
+        "inline": true,
+        "sha256": "5889404a12e6a2b49cc8e5bf135270597b88692099726acca46620f7414be6dd",
+        "bytes": 1145
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "pass-hat-k",
+        "inline": true,
+        "sha256": "1d7d0a6507296d9e0a2f69937716ac4ed05005b031598bf0a669dd19bb272886",
+        "bytes": 1167
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "trial-run",
+        "inline": true,
+        "sha256": "019a2e73b3688b135c150d1e3b9d1a3f22218409a56ede8925226ff2ebad4088",
+        "bytes": 1120
+      }
+    ]
+  }
+}

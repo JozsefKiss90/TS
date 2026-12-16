@@ -5,16 +5,16 @@
   "status": "pass",
   "type": "explainer",
   "quality": "showcase",
-  "startedAt": "2026-12-16T00:35:59.488Z",
+  "startedAt": "2026-12-16T17:06:39.251Z",
   "specification": {
     "path": "/home/jozsef/Code/TS/summaries/langgraph-orchestration/chapters/langgraph-orchestration-phase-3-2.archify.md",
-    "sha256": "6a122001a271ff7a771bd7c3f9134c3bb1a78f24cedea18047d418de2ee7e1b4",
-    "bytes": 14531
+    "sha256": "8b76ef078d729684c3999a03521cc00c3c83a484a85c3f43d11661f58d4a366a",
+    "bytes": 7481
   },
   "artifact": {
     "path": "/home/jozsef/Code/TS/summaries/langgraph-orchestration/chapters/langgraph-orchestration-phase-3-2.html",
-    "sha256": "2b01ed707d204bf6fe8f76176cb69f91a0acc6f0adcbebf6a9109dc7073b04de",
-    "bytes": 1886992
+    "sha256": "93f658ba2003942f5bf09243e080de06718cad5f789195387b6ae017747dcb93",
+    "bytes": 1683801
   },
   "stages": {
     "browser-check": {
@@ -44,8 +44,8 @@
         "ok": true,
         "command": "validate",
         "specification": {
-          "sha256": "6a122001a271ff7a771bd7c3f9134c3bb1a78f24cedea18047d418de2ee7e1b4",
-          "bytes": 14531
+          "sha256": "8b76ef078d729684c3999a03521cc00c3c83a484a85c3f43d11661f58d4a366a",
+          "bytes": 7481
         },
         "validation": {
           "checksPassed": 5,
@@ -60,7 +60,7 @@
     "deliver": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 494,
+      "durationMs": 491,
       "command": [
         "/home/jozsef/.local/share/fnm/node-versions/v22.23.5/installation/bin/node",
         "/home/jozsef/.agents/skills/archify/bin/archify.mjs",
@@ -76,14 +76,14 @@
       ],
       "receipt": {
         "schemaVersion": 1,
-        "receiptId": "53df96e4-a2c1-4fdb-b128-b89731a5d541",
+        "receiptId": "355da575-69fa-44c6-a2b7-e8303a440e55",
         "ok": true,
         "command": "deliver",
         "type": "explainer",
         "input": "/home/jozsef/Code/TS/summaries/langgraph-orchestration/chapters/langgraph-orchestration-phase-3-2.archify.md",
         "output": "/home/jozsef/Code/TS/summaries/langgraph-orchestration/chapters/langgraph-orchestration-phase-3-2.html",
         "explainer": {
-          "preparedSha256": "d9b1e207c9f1ed82f78217a3e2bc9d1a1266cde59357eb154c90f59352100ef3",
+          "preparedSha256": "7bab2a905e98b97ab52291512e2b4ea72b8f823e696e9264ebe0574de2a2cc71",
           "dependencies": [
             {
               "kind": "repository",
@@ -175,123 +175,26 @@
             },
             {
               "kind": "repository",
-              "id": "gfs-rules",
-              "path": "hermes-sdk-lab/13-graph-orchestration/src/graph-for-spec.ts",
+              "id": "queue",
+              "path": "hermes-sdk-lab/12-workflow-graph/src/queue.ts",
               "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
-              "sha256": "413a0ae7238dd5063e31f7c0cff376c57f1ee18fa70a0e87216e305875879238",
-              "bytes": 5613
+              "sha256": "99d59dec35103b3135611ab64b794c6dbd6cd8e0fdbb3eb50eb12a7ec3f80280",
+              "bytes": 2274
             },
             {
               "kind": "repository",
-              "id": "gfs-tests",
-              "path": "hermes-sdk-lab/13-graph-orchestration/tests/graph-for-spec.test.ts",
+              "id": "queue-tests",
+              "path": "hermes-sdk-lab/12-workflow-graph/tests/queue.test.ts",
               "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
-              "sha256": "332cd57da8dde2b58ff397e3b1e9dfa390b940cde6d25f35367f75b51018a524",
-              "bytes": 7146
+              "sha256": "92cdda73269bb72716e420a10704d5f82be59d72e71b01cc0dc5bb806951a893",
+              "bytes": 3613
             },
             {
-              "kind": "repository",
-              "id": "gfs-walk",
-              "path": "hermes-sdk-lab/13-graph-orchestration/tests/graph-for-spec.test.ts",
-              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
-              "sha256": "332cd57da8dde2b58ff397e3b1e9dfa390b940cde6d25f35367f75b51018a524",
-              "bytes": 7146
-            },
-            {
-              "kind": "repository",
-              "id": "orch-channels",
-              "path": "hermes-sdk-lab/13-graph-orchestration/src/langgraph-runner.ts",
-              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
-              "sha256": "a5e4a481b5b102f9ba408598d768359f9176abd30ff9e2ab81c6c56cbda9b862",
-              "bytes": 9907
-            },
-            {
-              "kind": "repository",
-              "id": "orch-nodes",
-              "path": "hermes-sdk-lab/13-graph-orchestration/src/langgraph-runner.ts",
-              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
-              "sha256": "a5e4a481b5b102f9ba408598d768359f9176abd30ff9e2ab81c6c56cbda9b862",
-              "bytes": 9907
-            },
-            {
-              "kind": "repository",
-              "id": "orch-outcome",
-              "path": "hermes-sdk-lab/13-graph-orchestration/src/langgraph-runner.ts",
-              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
-              "sha256": "a5e4a481b5b102f9ba408598d768359f9176abd30ff9e2ab81c6c56cbda9b862",
-              "bytes": 9907
-            },
-            {
-              "kind": "repository",
-              "id": "lab13-head",
-              "path": "hermes-sdk-lab/13-graph-orchestration/src/main.ts",
-              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
-              "sha256": "281e404e2556718056ad934c0c5eed4cdfa9c9edd6c53f40f0c81653b8a70c23",
-              "bytes": 11716
-            },
-            {
-              "kind": "repository",
-              "id": "lab13-abc",
-              "path": "hermes-sdk-lab/13-graph-orchestration/src/main.ts",
-              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
-              "sha256": "281e404e2556718056ad934c0c5eed4cdfa9c9edd6c53f40f0c81653b8a70c23",
-              "bytes": 11716
-            },
-            {
-              "kind": "repository",
-              "id": "lab13-de",
-              "path": "hermes-sdk-lab/13-graph-orchestration/src/main.ts",
-              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
-              "sha256": "281e404e2556718056ad934c0c5eed4cdfa9c9edd6c53f40f0c81653b8a70c23",
-              "bytes": 11716
-            },
-            {
-              "kind": "repository",
-              "id": "adr-evidence",
-              "path": "docs/adr/0001-skip-langgraph-js-keep-the-port.md",
-              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
-              "sha256": "932807170414e640945eda686bb252f663600acd4efb4303f40c9b6b59cf1895",
-              "bytes": 5099
-            },
-            {
-              "kind": "repository",
-              "id": "adr-port",
-              "path": "docs/adr/0001-skip-langgraph-js-keep-the-port.md",
-              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
-              "sha256": "932807170414e640945eda686bb252f663600acd4efb4303f40c9b6b59cf1895",
-              "bytes": 5099
-            },
-            {
-              "kind": "repository",
-              "id": "l20-port",
-              "path": "lessons/0020-langgraph-js-evaluated.html",
-              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
-              "sha256": "84a46e40c662a10502b1ca40532da7580162016ef6152dbff40805a895510124",
-              "bytes": 20043
-            },
-            {
-              "kind": "repository",
-              "id": "l20-layers",
-              "path": "lessons/0020-langgraph-js-evaluated.html",
-              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
-              "sha256": "84a46e40c662a10502b1ca40532da7580162016ef6152dbff40805a895510124",
-              "bytes": 20043
-            },
-            {
-              "kind": "repository",
-              "id": "l20-resume",
-              "path": "lessons/0020-langgraph-js-evaluated.html",
-              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
-              "sha256": "84a46e40c662a10502b1ca40532da7580162016ef6152dbff40805a895510124",
-              "bytes": 20043
-            },
-            {
-              "kind": "repository",
-              "id": "l21-port",
-              "path": "lessons/0021-the-spec-decides-the-graph.html",
-              "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
-              "sha256": "0fab7205dbcd8c299ab7abf3637f5553d60cb70883f199f91e936825a02bd161",
-              "bytes": 18660
+              "kind": "diagram-spec",
+              "id": "answer-parked",
+              "inline": true,
+              "sha256": "6ce1cc3829a8c7872ce0af0d001858d55f41978d3fb5ded4400ede845953e5a5",
+              "bytes": 1452
             },
             {
               "kind": "diagram-spec",
@@ -306,23 +209,16 @@
               "inline": true,
               "sha256": "3faccdbe7755d5c0ea3ebb37d19146306ab447a4390b5ca16e8373e938341a46",
               "bytes": 2662
-            },
-            {
-              "kind": "diagram-spec",
-              "id": "engine-port",
-              "inline": true,
-              "sha256": "89e32da77b79e0e46e9e20f8640bee2427a2ba3009b833b35b8116a25e5cc164",
-              "bytes": 1798
             }
           ]
         },
         "specification": {
-          "sha256": "6a122001a271ff7a771bd7c3f9134c3bb1a78f24cedea18047d418de2ee7e1b4",
-          "bytes": 14531
+          "sha256": "8b76ef078d729684c3999a03521cc00c3c83a484a85c3f43d11661f58d4a366a",
+          "bytes": 7481
         },
         "artifact": {
-          "sha256": "2b01ed707d204bf6fe8f76176cb69f91a0acc6f0adcbebf6a9109dc7073b04de",
-          "bytes": 1886992
+          "sha256": "93f658ba2003942f5bf09243e080de06718cad5f789195387b6ae017747dcb93",
+          "bytes": 1683801
         },
         "validation": {
           "checksPassed": 5,
@@ -348,7 +244,7 @@
     "check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 205,
+      "durationMs": 196,
       "command": [
         "/home/jozsef/.local/share/fnm/node-versions/v22.23.5/installation/bin/node",
         "/home/jozsef/.agents/skills/archify/bin/archify.mjs",
@@ -361,15 +257,15 @@
         "file": "/home/jozsef/Code/TS/summaries/langgraph-orchestration/chapters/langgraph-orchestration-phase-3-2.html",
         "family": "explainer",
         "artifact": {
-          "sha256": "2b01ed707d204bf6fe8f76176cb69f91a0acc6f0adcbebf6a9109dc7073b04de",
-          "bytes": 1886992
+          "sha256": "93f658ba2003942f5bf09243e080de06718cad5f789195387b6ae017747dcb93",
+          "bytes": 1683801
         },
         "checks": [
           {
             "name": "explainer_structure",
             "ok": true,
             "details": [
-              "143 unique DOM IDs"
+              "92 unique DOM IDs"
             ]
           },
           {
@@ -381,16 +277,16 @@
             "name": "explainer_dependencies",
             "ok": true,
             "details": [
-              "29 frozen dependencies"
+              "16 frozen dependencies"
             ]
           },
           {
             "name": "explainer_native_diagrams",
             "ok": true,
             "details": [
+              "answer-parked: pass",
               "graph-admission: pass",
-              "job-lifecycle: pass",
-              "engine-port: pass"
+              "job-lifecycle: pass"
             ]
           },
           {
@@ -410,6 +306,133 @@
           },
           "issues": [],
           "nativeDiagrams": [
+            {
+              "id": "answer-parked",
+              "receipt": {
+                "ok": true,
+                "file": "<explainer:answer-parked>",
+                "artifact": {
+                  "sha256": "7513489d56df0e876b5c7023d863f28378acdef29a0c4c7fe3dd1fd3379c4ad5",
+                  "bytes": 933717
+                },
+                "checks": [
+                  {
+                    "name": "single_svg",
+                    "ok": true,
+                    "details": [
+                      "found 1 <svg> block(s)"
+                    ]
+                  },
+                  {
+                    "name": "finite_svg",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "orthogonal_arrows",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "label_route_clearance",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_crossings",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_corridors",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "container_border_runs",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "route_rhythm",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "legend_clearance",
+                    "ok": true,
+                    "details": []
+                  }
+                ],
+                "composition": {
+                  "schemaVersion": 1,
+                  "profile": "showcase",
+                  "status": "pass",
+                  "summary": {
+                    "errors": 0,
+                    "warnings": 0
+                  },
+                  "metrics": {
+                    "properCrossings": 0,
+                    "resolvedCrossovers": 0,
+                    "ambiguousCorridors": 0,
+                    "arrowheadCollisions": 0,
+                    "containerBorderRuns": 0,
+                    "labelRouteClearanceIssues": 0,
+                    "labelCanvasOverflowIssues": 0,
+                    "minLabelRouteClearance": 15,
+                    "desktopReadabilityIssues": 0,
+                    "viewportHeightIssues": 0,
+                    "minProjectedNodeTextPx": 7.88135593220339,
+                    "maxBends": 0,
+                    "routesOverSuggestedBends": 0,
+                    "maxStretch": 1,
+                    "routesOverSuggestedStretch": 0,
+                    "minSegmentPx": 8,
+                    "minInteriorSegmentPx": null,
+                    "shortSegmentCount": 3,
+                    "shortEndpointSegmentCount": 3,
+                    "shortInteriorSegmentCount": 0,
+                    "microSegmentCount": 0
+                  },
+                  "suggestedLimits": {
+                    "bendsPerRelationship": 2,
+                    "stretch": 1.35,
+                    "segmentPx": 16,
+                    "microSegmentPx": 8
+                  },
+                  "routeReview": {
+                    "crossings": [],
+                    "detours": []
+                  },
+                  "leadingSpace": {
+                    "measured": false,
+                    "reviewSuggested": false
+                  },
+                  "desktopReadability": {
+                    "budgetBasis": "legacy-930",
+                    "readerContract": "declared-wide-v1",
+                    "availableDiagramWidth": 930,
+                    "actualBudgetPx": 930,
+                    "limit": "legacy",
+                    "requestedTargetPx": null,
+                    "requestedTargetMet": null,
+                    "hardFloorPx": 6,
+                    "hardFloorMet": true,
+                    "minimumOwner": {
+                      "kind": "edge",
+                      "id": "at-node-to-refused-1",
+                      "from": "at-node",
+                      "to": "refused"
+                    },
+                    "minimumSourceTextPx": 8,
+                    "minimumProjectedTextPx": 7.88135593220339,
+                    "semanticTextCount": 12
+                  },
+                  "issues": []
+                }
+              }
+            },
             {
               "id": "graph-admission",
               "receipt": {
@@ -663,144 +686,11 @@
                   "issues": []
                 }
               }
-            },
-            {
-              "id": "engine-port",
-              "receipt": {
-                "ok": true,
-                "file": "<explainer:engine-port>",
-                "artifact": {
-                  "sha256": "cd531eacd199931e8ada90e7f5580e21b3e61b3b56b3eabb904c74cb1af2440a",
-                  "bytes": 933781
-                },
-                "checks": [
-                  {
-                    "name": "single_svg",
-                    "ok": true,
-                    "details": [
-                      "found 1 <svg> block(s)"
-                    ]
-                  },
-                  {
-                    "name": "finite_svg",
-                    "ok": true,
-                    "details": []
-                  },
-                  {
-                    "name": "orthogonal_arrows",
-                    "ok": true,
-                    "details": []
-                  },
-                  {
-                    "name": "label_route_clearance",
-                    "ok": true,
-                    "details": []
-                  },
-                  {
-                    "name": "relationship_crossings",
-                    "ok": true,
-                    "details": []
-                  },
-                  {
-                    "name": "relationship_corridors",
-                    "ok": true,
-                    "details": []
-                  },
-                  {
-                    "name": "container_border_runs",
-                    "ok": true,
-                    "details": []
-                  },
-                  {
-                    "name": "route_rhythm",
-                    "ok": true,
-                    "details": []
-                  },
-                  {
-                    "name": "legend_clearance",
-                    "ok": true,
-                    "details": []
-                  }
-                ],
-                "composition": {
-                  "schemaVersion": 1,
-                  "profile": "showcase",
-                  "status": "pass",
-                  "summary": {
-                    "errors": 0,
-                    "warnings": 0
-                  },
-                  "metrics": {
-                    "properCrossings": 0,
-                    "resolvedCrossovers": 0,
-                    "ambiguousCorridors": 0,
-                    "arrowheadCollisions": 0,
-                    "containerBorderRuns": 0,
-                    "labelRouteClearanceIssues": 0,
-                    "labelCanvasOverflowIssues": 0,
-                    "minLabelRouteClearance": 31,
-                    "desktopReadabilityIssues": 0,
-                    "viewportHeightIssues": 0,
-                    "minProjectedNodeTextPx": 10,
-                    "maxBends": 2,
-                    "routesOverSuggestedBends": 0,
-                    "maxStretch": 1.065,
-                    "routesOverSuggestedStretch": 0,
-                    "minSegmentPx": 16,
-                    "minInteriorSegmentPx": 165,
-                    "shortSegmentCount": 0,
-                    "shortEndpointSegmentCount": 0,
-                    "shortInteriorSegmentCount": 0,
-                    "microSegmentCount": 0
-                  },
-                  "suggestedLimits": {
-                    "bendsPerRelationship": 2,
-                    "stretch": 1.35,
-                    "segmentPx": 16,
-                    "microSegmentPx": 8
-                  },
-                  "routeReview": {
-                    "crossings": [],
-                    "detours": []
-                  },
-                  "leadingSpace": {
-                    "measured": true,
-                    "emptyTopPx": 44,
-                    "emptyTopRatio": 0.076,
-                    "occupiedTop": 44,
-                    "viewBoxTop": 0,
-                    "canvasHeight": 580,
-                    "typicalNodeHeight": 60,
-                    "reviewSuggested": false
-                  },
-                  "desktopReadability": {
-                    "budgetBasis": "legacy-930",
-                    "readerContract": "declared-wide-v1",
-                    "availableDiagramWidth": 930,
-                    "actualBudgetPx": 930,
-                    "limit": "legacy",
-                    "requestedTargetPx": 7.5,
-                    "requestedTargetMet": true,
-                    "hardFloorPx": 6,
-                    "hardFloorMet": true,
-                    "minimumOwner": {
-                      "kind": "edge",
-                      "id": "port-to-native-1",
-                      "from": "port",
-                      "to": "native"
-                    },
-                    "minimumSourceTextPx": 10,
-                    "minimumProjectedTextPx": 10,
-                    "semanticTextCount": 10
-                  },
-                  "issues": []
-                }
-              }
             }
           ]
         },
         "provenance": "current",
-        "deliveryReceiptId": "53df96e4-a2c1-4fdb-b128-b89731a5d541"
+        "deliveryReceiptId": "355da575-69fa-44c6-a2b7-e8303a440e55"
       }
     }
   },
@@ -814,8 +704,8 @@
     "summaryReceipt": "/home/jozsef/Code/TS/summaries/langgraph-orchestration/chapters/langgraph-orchestration-phase-3-2.finalize-summary.json"
   },
   "visualReview": "not-requested",
-  "finishedAt": "2026-12-16T00:36:01.230Z",
-  "durationMs": 1742,
+  "finishedAt": "2026-12-16T17:06:40.850Z",
+  "durationMs": 1599,
   "update": {
     "status": "current",
     "installedVersion": "3.3.5",

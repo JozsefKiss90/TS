@@ -1,0 +1,105 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Graders see the task and what landed",
+    "output": "grading.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "lane-0",
+      "label": "Graders see the task and what landed"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "task",
+      "label": "Golden task",
+      "type": "database",
+      "width": 111,
+      "col": 0,
+      "lane": "lane-0"
+    },
+    {
+      "id": "fake",
+      "label": "Fake gateway",
+      "type": "backend",
+      "width": 118,
+      "col": 1,
+      "lane": "lane-0"
+    },
+    {
+      "id": "loop",
+      "label": "Loop under test",
+      "type": "backend",
+      "width": 137,
+      "col": 2,
+      "lane": "lane-0"
+    },
+    {
+      "id": "landed",
+      "label": "Trace and artifact",
+      "type": "database",
+      "width": 157,
+      "col": 3,
+      "lane": "lane-0"
+    },
+    {
+      "id": "graders",
+      "label": "Graders",
+      "type": "security",
+      "col": 4,
+      "lane": "lane-0"
+    },
+    {
+      "id": "card",
+      "label": "Scorecard",
+      "type": "database",
+      "width": 98,
+      "col": 5,
+      "lane": "lane-0"
+    }
+  ],
+  "edges": [
+    {
+      "id": "task-to-fake-1",
+      "from": "task",
+      "to": "fake",
+      "label": "recorded replies"
+    },
+    {
+      "id": "task-to-loop-1",
+      "from": "task",
+      "to": "loop",
+      "label": "spec"
+    },
+    {
+      "id": "fake-to-loop-1",
+      "from": "fake",
+      "to": "loop"
+    },
+    {
+      "id": "loop-to-landed-1",
+      "from": "loop",
+      "to": "landed",
+      "label": "runAndLand"
+    },
+    {
+      "id": "landed-to-graders-1",
+      "from": "landed",
+      "to": "graders"
+    },
+    {
+      "id": "task-to-graders-1",
+      "from": "task",
+      "to": "graders",
+      "label": "expect, spec, pack"
+    },
+    {
+      "id": "graders-to-card-1",
+      "from": "graders",
+      "to": "card"
+    }
+  ]
+}

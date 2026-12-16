@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "8234ef29-5e87-4884-8aa2-cef54bf2cc37",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "/home/jozsef/Code/TS/summaries/graph-rag-through-mcp/chapters/graph-rag-through-mcp-phase-2-3.archify.md",
+  "output": "/home/jozsef/Code/TS/summaries/graph-rag-through-mcp/chapters/graph-rag-through-mcp-phase-2-3.html",
+  "specification": {
+    "sha256": "7ffb12ce55554fb2719c894334e600856260758c6706dbd7c10204af2b3a5930",
+    "bytes": 9494
+  },
+  "artifact": {
+    "sha256": "903dfd6016b0052e3b0ac39101ff98911a0c771165434a1fcd919d69ac56e768",
+    "bytes": 1596552
+  },
+  "explainer": {
+    "preparedSha256": "da93e1474a4fc2c8a6db75c2cec5f3278e38c162352a122c096f80f038a6ee52",
+    "dependencies": [
+      {
+        "kind": "repository",
+        "id": "lab11-rules",
+        "path": "hermes-sdk-lab/11-evidence-in-the-loop/src/context-pack.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "f32b00778e47b57f840d0681a80807b5692764433aeb91cdd09fa350ccf37a34",
+        "bytes": 10020
+      },
+      {
+        "kind": "repository",
+        "id": "lab11-dispatch",
+        "path": "hermes-sdk-lab/11-evidence-in-the-loop/src/context-pack.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "f32b00778e47b57f840d0681a80807b5692764433aeb91cdd09fa350ccf37a34",
+        "bytes": 10020
+      },
+      {
+        "kind": "repository",
+        "id": "lab11-part-d",
+        "path": "hermes-sdk-lab/11-evidence-in-the-loop/src/main.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "cb9acaf8c4d36df2adca6ab629bd8c0c8bc10e934d1e8b158ac375342596c4ca",
+        "bytes": 10474
+      },
+      {
+        "kind": "repository",
+        "id": "lab11-stdio",
+        "path": "hermes-sdk-lab/11-evidence-in-the-loop/src/main.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "cb9acaf8c4d36df2adca6ab629bd8c0c8bc10e934d1e8b158ac375342596c4ca",
+        "bytes": 10474
+      },
+      {
+        "kind": "repository",
+        "id": "lab11-part-c",
+        "path": "hermes-sdk-lab/11-evidence-in-the-loop/src/main.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "cb9acaf8c4d36df2adca6ab629bd8c0c8bc10e934d1e8b158ac375342596c4ca",
+        "bytes": 10474
+      },
+      {
+        "kind": "repository",
+        "id": "lab11-over-stdio",
+        "path": "hermes-sdk-lab/11-evidence-in-the-loop/src/mcp-evidence.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "bc52f58fce06745a80738dd3fa548c5ece5c093e585bccbca3601908048f1aaf",
+        "bytes": 2836
+      },
+      {
+        "kind": "repository",
+        "id": "l16-fifth",
+        "path": "lessons/0016-evidence-enters-the-loop.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "ddda98a48ba9c1fbaaebc50c0f95ddef56970d16b14128831f34cd5cc3e4f159",
+        "bytes": 20887
+      },
+      {
+        "kind": "repository",
+        "id": "l16-cost",
+        "path": "lessons/0016-evidence-enters-the-loop.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "ddda98a48ba9c1fbaaebc50c0f95ddef56970d16b14128831f34cd5cc3e4f159",
+        "bytes": 20887
+      },
+      {
+        "kind": "repository",
+        "id": "l16-status",
+        "path": "lessons/0016-evidence-enters-the-loop.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "ddda98a48ba9c1fbaaebc50c0f95ddef56970d16b14128831f34cd5cc3e4f159",
+        "bytes": 20887
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "pack-admission",
+        "inline": true,
+        "sha256": "6d5398e68f9e8cc55a3dc089609dea26634a96073106decfdbea92c0d7ee1406",
+        "bytes": 1190
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "pack-over-stdio",
+        "inline": true,
+        "sha256": "fe03e7137f23b5da314da60e13509ceae15535805739e32ae3c094b4599539bc",
+        "bytes": 1178
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "pack-destinations",
+        "inline": true,
+        "sha256": "366e06bb4144a1443f21f6d0cdc6aab69fb72cf1c266267978cd3824db177e52",
+        "bytes": 970
+      }
+    ]
+  }
+}

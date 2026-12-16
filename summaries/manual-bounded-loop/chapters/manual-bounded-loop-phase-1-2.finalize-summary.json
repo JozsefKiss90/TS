@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "explainer",
+  "quality": "showcase",
+  "specification": {
+    "path": "/home/jozsef/Code/TS/summaries/manual-bounded-loop/chapters/manual-bounded-loop-phase-1-2.archify.md",
+    "sha256": "d9b84fdf7c41467cb901b4ac4394a58f9801ca2a2f94b21bd857f911397bd8b8",
+    "bytes": 10701
+  },
+  "artifact": {
+    "path": "/home/jozsef/Code/TS/summaries/manual-bounded-loop/chapters/manual-bounded-loop-phase-1-2.html",
+    "sha256": "26fc5b2d4b44583a54d3ef0db30ac1c7dbedae47c304002c9f6a759109c395be",
+    "bytes": 1686132
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "not-run"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/home/jozsef/Code/TS/summaries/manual-bounded-loop/chapters/manual-bounded-loop-phase-1-2.finalize.json",
+    "summaryReceipt": "/home/jozsef/Code/TS/summaries/manual-bounded-loop/chapters/manual-bounded-loop-phase-1-2.finalize-summary.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-15T23:58:23.826Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 1203,
+  "browserCheck": {
+    "requested": false,
+    "ran": false
+  }
+}

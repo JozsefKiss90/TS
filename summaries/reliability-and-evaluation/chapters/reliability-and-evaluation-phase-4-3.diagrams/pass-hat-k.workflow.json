@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "How passHatK answers",
+    "output": "pass-hat-k.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "lane-0",
+      "label": "How passHatK answers"
+    },
+    {
+      "id": "lane-1",
+      "label": "Branch 1"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "inputs",
+      "label": "n, c and k",
+      "type": "external",
+      "width": 104,
+      "col": 0,
+      "lane": "lane-0"
+    },
+    {
+      "id": "valid",
+      "label": "k from 1 to n, c from 0 to n?",
+      "type": "security",
+      "width": 230,
+      "icon": "decision",
+      "col": 1,
+      "lane": "lane-0"
+    },
+    {
+      "id": "throw",
+      "label": "Throws",
+      "type": "external",
+      "col": 2,
+      "lane": "lane-0"
+    },
+    {
+      "id": "few",
+      "label": "Fewer than k passed?",
+      "type": "security",
+      "width": 170,
+      "icon": "decision",
+      "col": 2,
+      "lane": "lane-1"
+    },
+    {
+      "id": "zero",
+      "label": "Returns 0",
+      "type": "backend",
+      "width": 98,
+      "col": 3,
+      "lane": "lane-0"
+    },
+    {
+      "id": "ratio",
+      "label": "Returns C(c, k) over C(n, k)",
+      "type": "backend",
+      "width": 223,
+      "col": 3,
+      "lane": "lane-1"
+    }
+  ],
+  "edges": [
+    {
+      "id": "inputs-to-valid-1",
+      "from": "inputs",
+      "to": "valid"
+    },
+    {
+      "id": "valid-to-throw-1",
+      "from": "valid",
+      "to": "throw",
+      "label": "no"
+    },
+    {
+      "id": "valid-to-few-1",
+      "from": "valid",
+      "to": "few",
+      "label": "yes"
+    },
+    {
+      "id": "few-to-zero-1",
+      "from": "few",
+      "to": "zero",
+      "label": "yes"
+    },
+    {
+      "id": "few-to-ratio-1",
+      "from": "few",
+      "to": "ratio",
+      "label": "no"
+    }
+  ]
+}

@@ -259,7 +259,8 @@ const hasStructure = (graph, group) => {
 
 /**
  * One phase's chapters. Panels are ordered by the earliest lesson they draw on;
- * a new chapter starts when the current one already needs MAX_DIAGRAMS diagrams.
+ * a new chapter starts when the current one holds its even share of the diagram
+ * panels, using the fewest chapters that keep each within MAX_DIAGRAMS.
  */
 /** A node label as a heading that passes the term gate: code-shaped words go in backticks. */
 function titleFor(label, gate) {
@@ -286,10 +287,15 @@ function chaptersFor({ graph, slug, topic, phase, nodes, grouping, lessonKey, ad
     })
     .sort((a, b) => byCode(a.key, b.key) || byCode(a.ids[0], b.ids[0]));
 
+  // Spread the diagram panels evenly over the fewest chapters that hold them:
+  // filling four at a time can leave a last chapter of one panel (4 + 4 + 1).
+  const needed = panels.filter((p) => p.diagram).length;
+  const parts = Math.max(1, Math.ceil(needed / MAX_DIAGRAMS));
+  const quota = (i) => Math.floor(needed / parts) + (i < needed % parts ? 1 : 0);
   const chapters = [];
   for (const panel of panels) {
     let chapter = chapters.at(-1);
-    if (!chapter || (panel.diagram && chapter.panels.filter((p) => p.diagram).length >= MAX_DIAGRAMS)) {
+    if (!chapter || (panel.diagram && chapter.panels.filter((p) => p.diagram).length >= quota(chapters.length - 1))) {
       const n = chapters.length + 1;
       const id = n === 1 ? base : `${base}-${n}`;
       chapter = { id, phase, title: n === 1 ? `Phase ${phase}: ${topic}` : `Phase ${phase}: ${topic} (part ${n})`, draft: `${id}.archify.md`, panels: [] };

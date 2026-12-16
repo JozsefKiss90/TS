@@ -1,0 +1,88 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "The three states of a run's folder",
+    "output": "folder-states.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "lane-0",
+      "label": "The three states of a run's folder"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "empty",
+      "label": "Empty folder",
+      "type": "backend",
+      "width": 118,
+      "col": 0,
+      "lane": "lane-0"
+    },
+    {
+      "id": "cost",
+      "label": "Cost report only",
+      "type": "backend",
+      "width": 144,
+      "col": 1,
+      "lane": "lane-0"
+    },
+    {
+      "id": "killed",
+      "label": "Killed here?",
+      "type": "security",
+      "width": 118,
+      "icon": "decision",
+      "col": 2,
+      "lane": "lane-0"
+    },
+    {
+      "id": "unread",
+      "label": "Reads as not landed",
+      "type": "external",
+      "width": 164,
+      "col": 3,
+      "lane": "lane-0"
+    },
+    {
+      "id": "landed",
+      "label": "Landed",
+      "type": "database",
+      "col": 4,
+      "lane": "lane-0"
+    }
+  ],
+  "edges": [
+    {
+      "id": "empty-to-cost-1",
+      "from": "empty",
+      "to": "cost",
+      "label": "cost report renamed in"
+    },
+    {
+      "id": "cost-to-killed-1",
+      "from": "cost",
+      "to": "killed"
+    },
+    {
+      "id": "killed-to-unread-1",
+      "from": "killed",
+      "to": "unread",
+      "label": "yes"
+    },
+    {
+      "id": "killed-to-landed-1",
+      "from": "killed",
+      "to": "landed",
+      "label": "no"
+    },
+    {
+      "id": "unread-to-landed-1",
+      "from": "unread",
+      "to": "landed",
+      "label": "land again"
+    }
+  ]
+}

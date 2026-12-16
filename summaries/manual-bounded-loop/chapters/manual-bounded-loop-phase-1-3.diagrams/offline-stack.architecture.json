@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "What runs in the lab 08 capstone test",
+    "output": "offline-stack.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 6,
+    "cellW": 176,
+    "cellH": 76,
+    "gapX": 100,
+    "gapY": 110
+  },
+  "components": [
+    {
+      "id": "test",
+      "label": "loop-offline.test.ts",
+      "type": "external",
+      "row": 0,
+      "col": 0,
+      "size": [
+        148,
+        60
+      ]
+    },
+    {
+      "id": "sup",
+      "label": "runTask",
+      "type": "backend",
+      "row": 0,
+      "col": 1
+    },
+    {
+      "id": "adapter",
+      "label": "AnthropicModelGateway",
+      "type": "backend",
+      "row": 0,
+      "col": 2,
+      "size": [
+        155,
+        60
+      ]
+    },
+    {
+      "id": "client",
+      "label": "SDK client",
+      "type": "backend",
+      "row": 0,
+      "col": 3
+    },
+    {
+      "id": "replay",
+      "label": "replayFetch",
+      "type": "security",
+      "row": 0,
+      "col": 4
+    },
+    {
+      "id": "fixtures",
+      "label": "Recorded exchanges",
+      "type": "database",
+      "row": 0,
+      "col": 5,
+      "size": [
+        135,
+        60
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "test-to-sup-1",
+      "from": "test",
+      "to": "sup",
+      "label": "spec and trace port"
+    },
+    {
+      "id": "sup-to-adapter-1",
+      "from": "sup",
+      "to": "adapter",
+      "label": "complete"
+    },
+    {
+      "id": "adapter-to-client-1",
+      "from": "adapter",
+      "to": "client",
+      "label": "messages"
+    },
+    {
+      "id": "client-to-replay-1",
+      "from": "client",
+      "to": "replay",
+      "label": "fetch"
+    },
+    {
+      "id": "replay-to-fixtures-1",
+      "from": "replay",
+      "to": "fixtures",
+      "label": "next response"
+    }
+  ]
+}

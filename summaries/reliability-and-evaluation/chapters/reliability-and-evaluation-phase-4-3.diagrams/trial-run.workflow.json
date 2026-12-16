@@ -1,0 +1,97 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "One task, n trials",
+    "output": "trial-run.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "lane-0",
+      "label": "One task, n trials · 1"
+    },
+    {
+      "id": "lane-1",
+      "label": "One task, n trials · 2"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "read",
+      "label": "Read recordings once",
+      "type": "database",
+      "width": 170,
+      "col": 0,
+      "lane": "lane-0"
+    },
+    {
+      "id": "seed",
+      "label": "Seed i, from 1 to n",
+      "type": "backend",
+      "width": 164,
+      "col": 1,
+      "lane": "lane-0"
+    },
+    {
+      "id": "pick",
+      "label": "Seed picks a recording",
+      "type": "backend",
+      "width": 184,
+      "col": 2,
+      "lane": "lane-0"
+    },
+    {
+      "id": "once",
+      "label": "Run, land and grade",
+      "type": "backend",
+      "width": 164,
+      "col": 3,
+      "lane": "lane-0"
+    },
+    {
+      "id": "row",
+      "label": "Trial row with seed",
+      "type": "database",
+      "width": 164,
+      "col": 4,
+      "lane": "lane-0"
+    },
+    {
+      "id": "card",
+      "label": "trials.json",
+      "type": "database",
+      "width": 111,
+      "col": 4,
+      "lane": "lane-1"
+    }
+  ],
+  "edges": [
+    {
+      "id": "read-to-seed-1",
+      "from": "read",
+      "to": "seed"
+    },
+    {
+      "id": "seed-to-pick-1",
+      "from": "seed",
+      "to": "pick"
+    },
+    {
+      "id": "pick-to-once-1",
+      "from": "pick",
+      "to": "once"
+    },
+    {
+      "id": "once-to-row-1",
+      "from": "once",
+      "to": "row"
+    },
+    {
+      "id": "row-to-card-1",
+      "from": "row",
+      "to": "card",
+      "label": "after n trials"
+    }
+  ]
+}

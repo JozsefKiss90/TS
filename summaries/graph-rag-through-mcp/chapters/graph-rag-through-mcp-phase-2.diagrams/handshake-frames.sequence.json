@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "The handshake, then requests",
+    "output": "handshake-frames.html",
+    "quality_profile": "showcase"
+  },
+  "participants": [
+    {
+      "id": "client",
+      "label": "Client",
+      "type": "external"
+    },
+    {
+      "id": "server",
+      "label": "Server child process",
+      "type": "backend"
+    }
+  ],
+  "messages": [
+    {
+      "id": "client-to-server-1",
+      "from": "client",
+      "to": "server",
+      "label": "initialize, id 1",
+      "y": 160
+    },
+    {
+      "id": "server-to-client-1",
+      "from": "server",
+      "to": "client",
+      "label": "capabilities and server name, id 1",
+      "y": 208,
+      "variant": "return"
+    },
+    {
+      "id": "client-to-server-2",
+      "from": "client",
+      "to": "server",
+      "label": "initialized notification",
+      "y": 256
+    },
+    {
+      "id": "client-to-server-3",
+      "from": "client",
+      "to": "server",
+      "label": "tools/list, id 2",
+      "y": 304
+    },
+    {
+      "id": "server-to-client-2",
+      "from": "server",
+      "to": "client",
+      "label": "the Zod schema as JSON Schema, id 2",
+      "y": 352,
+      "variant": "return"
+    },
+    {
+      "id": "client-to-server-4",
+      "from": "client",
+      "to": "server",
+      "label": "tools/call search_nodes, id 3",
+      "y": 400
+    },
+    {
+      "id": "server-to-client-3",
+      "from": "server",
+      "to": "client",
+      "label": "content blocks, or isError, id 3",
+      "y": 448,
+      "variant": "return"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "slug": "manual-bounded-loop",
+  "topic": "The manual bounded loop",
+  "phases": [
+    1
+  ],
+  "panels": 14,
+  "seeds": [
+    "lessons_0006_the_model_gateway_dependency_inversion",
+    "lessons_0006_the_model_gateway_fake_gateway",
+    "lessons_0006_the_model_gateway_model_gateway",
+    "lessons_0012_offline_by_construction_offline_capstone",
+    "lessons_0012_offline_by_construction_recorded_fixtures",
+    "lessons_0012_offline_by_construction_test_double_depth",
+    "lessons_0009_bounds_and_termination_budget_estimate",
+    "lessons_0009_bounds_and_termination_partial_artifact",
+    "lessons_0009_bounds_and_termination_termination",
+    "lessons_0010_approval_gates_and_permissions_approval_gate",
+    "lessons_0010_approval_gates_and_permissions_approval_port",
+    "lessons_0010_approval_gates_and_permissions_bounded_approval_wait",
+    "lessons_0011_the_trace_is_what_happened_trace",
+    "lessons_0011_the_trace_is_what_happened_trace_boundary",
+    "lessons_0011_the_trace_is_what_happened_trace_resume",
+    "lessons_0007_the_taskspec_is_a_contract_refinement",
+    "lessons_0007_the_taskspec_is_a_contract_schema_defaults",
+    "lessons_0007_the_taskspec_is_a_contract_taskspec",
+    "lessons_0008_tool_use_the_loops_heartbeat_tool_loop",
+    "lessons_0008_tool_use_the_loops_heartbeat_tool_permission",
+    "lessons_0008_tool_use_the_loops_heartbeat_transcript",
+    "hermes_sdk_lab_05_model_gateway_src_gateway_modelgateway",
+    "hermes_sdk_lab_05_model_gateway_src_fake_gateway_fakemodelgateway",
+    "hermes_sdk_lab_06_taskspec_src_task_spec_admittaskspec",
+    "hermes_sdk_lab_07_tool_loop_src_approval_gatetoolcall",
+    "hermes_sdk_lab_07_tool_loop_src_supervisor_racebounds",
+    "hermes_sdk_lab_07_tool_loop_src_trace_rebuildresumepoint",
+    "hermes_sdk_lab_08_tested_adapters_src_replay_replayfetch"
+  ],
+  "queries": [
+    "graphify query \"model gateway port taskspec tool loop bounds approval trace fixtures\" --budget 900",
+    "graphify query \"phase 1\" --seed lessons_0006_the_model_gateway_model_gateway --depth 1 --budget 600",
+    "graphify query \"phase 1\" --seed lessons_0008_tool_use_the_loops_heartbeat_tool_loop --depth 1 --budget 600",
+    "graphify query \"phase 1\" --seed lessons_0011_the_trace_is_what_happened_trace_resume --depth 1 --budget 600",
+    "graphify query \"phase 1\" --seed lessons_0012_offline_by_construction_recorded_fixtures --depth 1 --budget 600",
+    "lesson concept node ids for 0006-0012 and lab 05-08 symbols read from graphify-out/graph.json; lab symbols ranked by extracted-edge degree"
+  ]
+}

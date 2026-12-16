@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Part E's second call, stopped by the estimate",
+    "output": "budget-abort.html",
+    "quality_profile": "showcase"
+  },
+  "participants": [
+    {
+      "id": "sup",
+      "label": "runTask",
+      "type": "backend"
+    },
+    {
+      "id": "port",
+      "label": "The gateway",
+      "type": "backend"
+    },
+    {
+      "id": "api",
+      "label": "The API",
+      "type": "external"
+    }
+  ],
+  "messages": [
+    {
+      "id": "sup-to-port-1",
+      "from": "sup",
+      "to": "port",
+      "label": "complete with onProgress",
+      "y": 160
+    },
+    {
+      "id": "api-to-port-1",
+      "from": "api",
+      "to": "port",
+      "label": "message_start, 110 input tokens",
+      "y": 208,
+      "variant": "return"
+    },
+    {
+      "id": "port-to-sup-1",
+      "from": "port",
+      "to": "sup",
+      "label": "call_started, estimate 175",
+      "y": 256,
+      "variant": "return"
+    },
+    {
+      "id": "api-to-port-2",
+      "from": "api",
+      "to": "port",
+      "label": "three text deltas, 46 chars",
+      "y": 304,
+      "variant": "return"
+    },
+    {
+      "id": "port-to-sup-2",
+      "from": "port",
+      "to": "sup",
+      "label": "estimate reaches 191",
+      "y": 352,
+      "variant": "return"
+    },
+    {
+      "id": "sup-to-api-1",
+      "from": "sup",
+      "to": "api",
+      "label": "abort mid-generation",
+      "y": 400,
+      "variant": "emphasis"
+    },
+    {
+      "id": "port-to-sup-3",
+      "from": "port",
+      "to": "sup",
+      "label": "aborted, partial text kept",
+      "y": 448,
+      "variant": "return"
+    }
+  ]
+}

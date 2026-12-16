@@ -1,0 +1,27 @@
+{
+  "excludes": [
+    "NOTES.md",
+    "tools/**",
+    "lessons_review.md",
+    "wiki/**",
+    ".opencode/**",
+    "skills-lock.json",
+    ".claude/**",
+    "ROADMAP.md",
+    "assets/**",
+    ".agents/**",
+    "PLAN.md",
+    "docs/**",
+    ".github/**",
+    ".gitignore",
+    ".scratch/**",
+    "CLAUDE.md",
+    ".obsidian/**",
+    "MISSION.md",
+    ".serena/**",
+    "RESOURCES.md",
+    ".ua/**",
+    "learning-records/**"
+  ],
+  "gitignore": true
+}

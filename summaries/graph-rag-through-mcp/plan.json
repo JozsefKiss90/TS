@@ -1,0 +1,1673 @@
+{
+  "schema": 1,
+  "slug": "graph-rag-through-mcp",
+  "topic": "Graph RAG through MCP",
+  "phases": [
+    2
+  ],
+  "graph": {
+    "builtAtCommit": "47a044493becde71515dc0c3546c085a0bdedd80",
+    "currentCommit": "4be40abfcb68b4d7ea249fa2e60fa7fef263868e",
+    "sha256": "acbaf9dac4870a7e7d13a7a8aa52e599189897075e62cf5eea96b858f1fe1309",
+    "queries": [
+      "graphify query \"mcp server stdio evidence provenance knowledge graph context pack\" --budget 900",
+      "graphify query \"phase 2\" --seed lessons_0013_mcp_anatomy_mcp --depth 1 --budget 600",
+      "graphify query \"phase 2\" --seed lessons_0014_evidence_with_provenance_provenance --depth 1 --budget 600",
+      "graphify query \"phase 2\" --seed lessons_0015_test_it_without_an_llm_in_memory_transport --depth 1 --budget 600",
+      "graphify query \"phase 2\" --seed lessons_0016_evidence_enters_the_loop_context_pack --depth 1 --budget 600",
+      "lesson concept node ids for 0013-0016 and lab 09-11 symbols read from graphify-out/graph.json; lab symbols ranked by extracted-edge degree"
+    ]
+  },
+  "scope": {
+    "lessons": {
+      "0013": 2,
+      "0014": 2,
+      "0015": 2,
+      "0016": 2
+    },
+    "labs": {
+      "09-mcp-server": 2,
+      "10-graph-evidence": 2,
+      "11-evidence-in-the-loop": 2
+    },
+    "range": null
+  },
+  "grouping": "community",
+  "chapters": [
+    {
+      "id": "graph-rag-through-mcp-phase-2",
+      "phase": 2,
+      "title": "Phase 2: Graph RAG through MCP",
+      "draft": "graph-rag-through-mcp-phase-2.archify.md",
+      "panels": [
+        {
+          "id": "graph-rag-through-mcp-phase-2-a1e2f04b",
+          "title": "09-mcp-server/src/server.ts",
+          "nodes": [
+            "hermes_sdk_lab_09_mcp_server_src_graph",
+            "hermes_sdk_lab_09_mcp_server_src_graph_findnode",
+            "hermes_sdk_lab_09_mcp_server_src_graph_graph",
+            "hermes_sdk_lab_09_mcp_server_src_graph_graphnode",
+            "hermes_sdk_lab_09_mcp_server_src_graph_searchnodes",
+            "hermes_sdk_lab_09_mcp_server_src_server",
+            "hermes_sdk_lab_09_mcp_server_src_server_server",
+            "hermes_sdk_lab_09_mcp_server_src_server_transport"
+          ],
+          "sources": [
+            "hermes-sdk-lab/09-mcp-server/src/graph.ts",
+            "hermes-sdk-lab/09-mcp-server/src/server.ts"
+          ],
+          "diagram": true,
+          "related": []
+        },
+        {
+          "id": "graph-rag-through-mcp-phase-2-dcec1fa3",
+          "title": "Model Context Protocol tool surface",
+          "nodes": [
+            "lessons_0013_mcp_anatomy_lesson",
+            "lessons_0013_mcp_anatomy_mcp",
+            "lessons_0013_mcp_anatomy_resources",
+            "lessons_0013_mcp_anatomy_stdio_json_rpc"
+          ],
+          "sources": [
+            "lessons/0013-mcp-anatomy.html"
+          ],
+          "diagram": true,
+          "related": []
+        },
+        {
+          "id": "graph-rag-through-mcp-phase-2-24b6a729",
+          "title": "fixtures.ts",
+          "nodes": [
+            "hermes_sdk_lab_10_graph_evidence_src_build_server",
+            "hermes_sdk_lab_10_graph_evidence_src_evidence_evidencebundleschema",
+            "hermes_sdk_lab_10_graph_evidence_src_fixtures",
+            "hermes_sdk_lab_10_graph_evidence_src_fixtures_loadfixture",
+            "hermes_sdk_lab_10_graph_evidence_src_fixtures_parsefixture",
+            "hermes_sdk_lab_10_graph_evidence_src_fixtures_recordedcall",
+            "hermes_sdk_lab_10_graph_evidence_src_fixtures_recordedcallschema",
+            "hermes_sdk_lab_10_graph_evidence_src_record_fixtures",
+            "hermes_sdk_lab_10_graph_evidence_tests_fixtures_test"
+          ],
+          "sources": [
+            "hermes-sdk-lab/10-graph-evidence/src/build-server.ts",
+            "hermes-sdk-lab/10-graph-evidence/src/evidence.ts",
+            "hermes-sdk-lab/10-graph-evidence/src/fixtures.ts",
+            "hermes-sdk-lab/10-graph-evidence/src/record-fixtures.ts",
+            "hermes-sdk-lab/10-graph-evidence/tests/fixtures.test.ts"
+          ],
+          "diagram": true,
+          "related": [
+            "graph-rag-through-mcp-phase-2-fb5a7244",
+            "graph-rag-through-mcp-phase-2-bdc99bc6",
+            "graph-rag-through-mcp-phase-2-fa5a3238",
+            "graph-rag-through-mcp-phase-2-d66a27a6",
+            "graph-rag-through-mcp-phase-2-7b69d79c"
+          ]
+        },
+        {
+          "id": "graph-rag-through-mcp-phase-2-fb5a7244",
+          "title": "EvidenceItem",
+          "nodes": [
+            "hermes_sdk_lab_10_graph_evidence_src_build_server_buildserver",
+            "hermes_sdk_lab_10_graph_evidence_src_evidence_evidenceitem",
+            "hermes_sdk_lab_10_graph_evidence_src_export_adapter_entry",
+            "hermes_sdk_lab_10_graph_evidence_src_export_adapter_jsonexportadapter",
+            "hermes_sdk_lab_10_graph_evidence_src_export_adapter_jsonexportadapter_all",
+            "hermes_sdk_lab_10_graph_evidence_src_export_adapter_jsonexportadapter_node",
+            "hermes_sdk_lab_10_graph_evidence_src_fake_graph",
+            "hermes_sdk_lab_10_graph_evidence_src_fake_graph_fakeknowledgegraph",
+            "hermes_sdk_lab_10_graph_evidence_src_fake_graph_fakeknowledgegraph_all",
+            "hermes_sdk_lab_10_graph_evidence_src_fake_graph_fakeknowledgegraph_constructor",
+            "hermes_sdk_lab_10_graph_evidence_src_fake_graph_fakeknowledgegraph_node",
+            "hermes_sdk_lab_10_graph_evidence_src_graph_port",
+            "hermes_sdk_lab_10_graph_evidence_src_graph_port_knowledgegraph",
+            "hermes_sdk_lab_10_graph_evidence_src_graph_port_knowledgegraph_all",
+            "hermes_sdk_lab_10_graph_evidence_src_graph_port_knowledgegraph_node",
+            "hermes_sdk_lab_10_graph_evidence_src_graph_port_knowledgegraph_search",
+            "hermes_sdk_lab_10_graph_evidence_src_server",
+            "hermes_sdk_lab_10_graph_evidence_tests_fixtures_test_replay",
+            "hermes_sdk_lab_10_graph_evidence_tests_server_in_memory_test",
+            "hermes_sdk_lab_10_graph_evidence_tests_server_in_memory_test_connect"
+          ],
+          "sources": [
+            "hermes-sdk-lab/10-graph-evidence/src/build-server.ts",
+            "hermes-sdk-lab/10-graph-evidence/src/evidence.ts",
+            "hermes-sdk-lab/10-graph-evidence/src/export-adapter.ts",
+            "hermes-sdk-lab/10-graph-evidence/src/fake-graph.ts",
+            "hermes-sdk-lab/10-graph-evidence/src/graph-port.ts",
+            "hermes-sdk-lab/10-graph-evidence/src/server.ts",
+            "hermes-sdk-lab/10-graph-evidence/tests/fixtures.test.ts",
+            "hermes-sdk-lab/10-graph-evidence/tests/server-in-memory.test.ts"
+          ],
+          "diagram": true,
+          "related": [
+            "graph-rag-through-mcp-phase-2-24b6a729",
+            "graph-rag-through-mcp-phase-2-bdc99bc6",
+            "graph-rag-through-mcp-phase-2-fa5a3238",
+            "graph-rag-through-mcp-phase-2-5d1f354f",
+            "graph-rag-through-mcp-phase-2-d66a27a6",
+            "graph-rag-through-mcp-phase-2-7b69d79c",
+            "graph-rag-through-mcp-phase-2-ae7e82bc"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "graph-rag-through-mcp-phase-2-2",
+      "phase": 2,
+      "title": "Phase 2: Graph RAG through MCP (part 2)",
+      "draft": "graph-rag-through-mcp-phase-2-2.archify.md",
+      "panels": [
+        {
+          "id": "graph-rag-through-mcp-phase-2-bdc99bc6",
+          "title": "evidence.ts",
+          "nodes": [
+            "hermes_sdk_lab_10_graph_evidence_src_client",
+            "hermes_sdk_lab_10_graph_evidence_src_evidence",
+            "hermes_sdk_lab_10_graph_evidence_tests_evidence_test"
+          ],
+          "sources": [
+            "hermes-sdk-lab/10-graph-evidence/src/client.ts",
+            "hermes-sdk-lab/10-graph-evidence/src/evidence.ts",
+            "hermes-sdk-lab/10-graph-evidence/tests/evidence.test.ts"
+          ],
+          "diagram": true,
+          "related": [
+            "graph-rag-through-mcp-phase-2-24b6a729",
+            "graph-rag-through-mcp-phase-2-fb5a7244",
+            "graph-rag-through-mcp-phase-2-fa5a3238",
+            "graph-rag-through-mcp-phase-2-d66a27a6",
+            "graph-rag-through-mcp-phase-2-ae7e82bc"
+          ]
+        },
+        {
+          "id": "graph-rag-through-mcp-phase-2-fa5a3238",
+          "title": "export-adapter.ts",
+          "nodes": [
+            "hermes_sdk_lab_10_graph_evidence_src_export_adapter",
+            "hermes_sdk_lab_10_graph_evidence_src_export_adapter_jsonexportadapter_constructor",
+            "hermes_sdk_lab_10_graph_evidence_src_export_adapter_parseoutcome",
+            "hermes_sdk_lab_10_graph_evidence_tests_export_adapter_test",
+            "hermes_sdk_lab_10_graph_evidence_tests_export_adapter_test_adapter"
+          ],
+          "sources": [
+            "hermes-sdk-lab/10-graph-evidence/src/export-adapter.ts",
+            "hermes-sdk-lab/10-graph-evidence/tests/export-adapter.test.ts"
+          ],
+          "diagram": true,
+          "related": [
+            "graph-rag-through-mcp-phase-2-24b6a729",
+            "graph-rag-through-mcp-phase-2-fb5a7244",
+            "graph-rag-through-mcp-phase-2-bdc99bc6"
+          ]
+        },
+        {
+          "id": "graph-rag-through-mcp-phase-2-5d1f354f",
+          "title": ".`search()`",
+          "nodes": [
+            "hermes_sdk_lab_10_graph_evidence_src_export_adapter_jsonexportadapter_search",
+            "hermes_sdk_lab_10_graph_evidence_src_fake_graph_fakeknowledgegraph_search",
+            "hermes_sdk_lab_11_evidence_in_the_loop_src_mcp_evidence_mcpevidenceadapter_search",
+            "hermes_sdk_lab_11_evidence_in_the_loop_tests_context_pack_test_scriptedgraph"
+          ],
+          "sources": [
+            "hermes-sdk-lab/10-graph-evidence/src/export-adapter.ts",
+            "hermes-sdk-lab/10-graph-evidence/src/fake-graph.ts",
+            "hermes-sdk-lab/11-evidence-in-the-loop/src/mcp-evidence.ts",
+            "hermes-sdk-lab/11-evidence-in-the-loop/tests/context-pack.test.ts"
+          ],
+          "diagram": false,
+          "related": [
+            "graph-rag-through-mcp-phase-2-fb5a7244",
+            "graph-rag-through-mcp-phase-2-d66a27a6"
+          ]
+        },
+        {
+          "id": "graph-rag-through-mcp-phase-2-d66a27a6",
+          "title": "McpEvidenceAdapter",
+          "nodes": [
+            "hermes_sdk_lab_10_graph_evidence_tests_client_stdio_test",
+            "hermes_sdk_lab_10_graph_evidence_tests_fake_graph_test",
+            "hermes_sdk_lab_10_graph_evidence_tests_helpers",
+            "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_assemblecontextpack",
+            "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_evidenceport",
+            "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_evidenceport_search",
+            "hermes_sdk_lab_11_evidence_in_the_loop_src_mcp_evidence",
+            "hermes_sdk_lab_11_evidence_in_the_loop_src_mcp_evidence_mcpevidenceadapter",
+            "hermes_sdk_lab_11_evidence_in_the_loop_src_mcp_evidence_mcpevidenceadapter_close",
+            "hermes_sdk_lab_11_evidence_in_the_loop_src_mcp_evidence_mcpevidenceadapter_constructor",
+            "hermes_sdk_lab_11_evidence_in_the_loop_tests_context_pack_test",
+            "hermes_sdk_lab_11_evidence_in_the_loop_tests_loop_grounded_test",
+            "hermes_sdk_lab_11_evidence_in_the_loop_tests_loop_grounded_test_packovermcp",
+            "hermes_sdk_lab_11_evidence_in_the_loop_tests_mcp_evidence_test",
+            "hermes_sdk_lab_11_evidence_in_the_loop_tests_mcp_evidence_test_sourceover"
+          ],
+          "sources": [
+            "hermes-sdk-lab/10-graph-evidence/tests/client-stdio.test.ts",
+            "hermes-sdk-lab/10-graph-evidence/tests/fake-graph.test.ts",
+            "hermes-sdk-lab/10-graph-evidence/tests/helpers.ts",
+            "hermes-sdk-lab/11-evidence-in-the-loop/src/context-pack.ts",
+            "hermes-sdk-lab/11-evidence-in-the-loop/src/mcp-evidence.ts",
+            "hermes-sdk-lab/11-evidence-in-the-loop/tests/context-pack.test.ts",
+            "hermes-sdk-lab/11-evidence-in-the-loop/tests/loop-grounded.test.ts",
+            "hermes-sdk-lab/11-evidence-in-the-loop/tests/mcp-evidence.test.ts"
+          ],
+          "diagram": true,
+          "related": [
+            "graph-rag-through-mcp-phase-2-24b6a729",
+            "graph-rag-through-mcp-phase-2-fb5a7244",
+            "graph-rag-through-mcp-phase-2-bdc99bc6",
+            "graph-rag-through-mcp-phase-2-5d1f354f",
+            "graph-rag-through-mcp-phase-2-ae7e82bc",
+            "graph-rag-through-mcp-phase-2-2b86569d",
+            "graph-rag-through-mcp-phase-2-1631e2a9"
+          ]
+        },
+        {
+          "id": "graph-rag-through-mcp-phase-2-7b69d79c",
+          "title": "`dev_graph` confidence lifecycle",
+          "nodes": [
+            "lessons_0014_evidence_with_provenance_confidence_lifecycle",
+            "lessons_0014_evidence_with_provenance_knowledge_graph_boundary",
+            "lessons_0014_evidence_with_provenance_lesson",
+            "lessons_0014_evidence_with_provenance_provenance",
+            "lessons_0015_test_it_without_an_llm_in_memory_transport",
+            "lessons_0015_test_it_without_an_llm_lesson",
+            "lessons_0015_test_it_without_an_llm_recorded_bundle",
+            "lessons_0015_test_it_without_an_llm_three_guards"
+          ],
+          "sources": [
+            "lessons/0014-evidence-with-provenance.html",
+            "lessons/0015-test-it-without-an-llm.html"
+          ],
+          "diagram": true,
+          "related": [
+            "graph-rag-through-mcp-phase-2-24b6a729",
+            "graph-rag-through-mcp-phase-2-fb5a7244",
+            "graph-rag-through-mcp-phase-2-1631e2a9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "graph-rag-through-mcp-phase-2-3",
+      "phase": 2,
+      "title": "Phase 2: Graph RAG through MCP (part 3)",
+      "draft": "graph-rag-through-mcp-phase-2-3.archify.md",
+      "panels": [
+        {
+          "id": "graph-rag-through-mcp-phase-2-ae7e82bc",
+          "title": "context-pack.ts",
+          "nodes": [
+            "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack",
+            "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_admitcontextpack",
+            "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_packfordispatch",
+            "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_packheader",
+            "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_renderpack",
+            "hermes_sdk_lab_11_evidence_in_the_loop_src_main_partd_thefourrules"
+          ],
+          "sources": [
+            "hermes-sdk-lab/11-evidence-in-the-loop/src/context-pack.ts",
+            "hermes-sdk-lab/11-evidence-in-the-loop/src/main.ts"
+          ],
+          "diagram": true,
+          "related": [
+            "graph-rag-through-mcp-phase-2-fb5a7244",
+            "graph-rag-through-mcp-phase-2-bdc99bc6",
+            "graph-rag-through-mcp-phase-2-d66a27a6",
+            "graph-rag-through-mcp-phase-2-2b86569d"
+          ]
+        },
+        {
+          "id": "graph-rag-through-mcp-phase-2-2b86569d",
+          "title": "`assembleOverStdio()`",
+          "nodes": [
+            "hermes_sdk_lab_11_evidence_in_the_loop_src_main",
+            "hermes_sdk_lab_11_evidence_in_the_loop_src_main_assembleoverstdio",
+            "hermes_sdk_lab_11_evidence_in_the_loop_src_mcp_evidence_mcpevidenceadapter_overstdio"
+          ],
+          "sources": [
+            "hermes-sdk-lab/11-evidence-in-the-loop/src/main.ts",
+            "hermes-sdk-lab/11-evidence-in-the-loop/src/mcp-evidence.ts"
+          ],
+          "diagram": true,
+          "related": [
+            "graph-rag-through-mcp-phase-2-d66a27a6",
+            "graph-rag-through-mcp-phase-2-ae7e82bc"
+          ]
+        },
+        {
+          "id": "graph-rag-through-mcp-phase-2-1631e2a9",
+          "title": "Admitted Context Pack",
+          "nodes": [
+            "lessons_0016_evidence_enters_the_loop_context_pack",
+            "lessons_0016_evidence_enters_the_loop_evidence_port",
+            "lessons_0016_evidence_enters_the_loop_evidence_used",
+            "lessons_0016_evidence_enters_the_loop_lesson"
+          ],
+          "sources": [
+            "docs/adr/0002-adopt-otlp-as-the-export-format.md",
+            "lessons/0016-evidence-enters-the-loop.html"
+          ],
+          "diagram": true,
+          "related": [
+            "graph-rag-through-mcp-phase-2-d66a27a6",
+            "graph-rag-through-mcp-phase-2-7b69d79c"
+          ]
+        }
+      ]
+    }
+  ],
+  "navigator": {
+    "nodes": [
+      {
+        "id": "hermes_sdk_lab_09_mcp_server_src_graph",
+        "label": "graph.ts",
+        "source": "hermes-sdk-lab/09-mcp-server/src/graph.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_09_mcp_server_src_graph_findnode",
+        "label": "findNode()",
+        "source": "hermes-sdk-lab/09-mcp-server/src/graph.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_09_mcp_server_src_graph_graph",
+        "label": "GRAPH",
+        "source": "hermes-sdk-lab/09-mcp-server/src/graph.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_09_mcp_server_src_graph_graphnode",
+        "label": "GraphNode",
+        "source": "hermes-sdk-lab/09-mcp-server/src/graph.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_09_mcp_server_src_graph_searchnodes",
+        "label": "searchNodes()",
+        "source": "hermes-sdk-lab/09-mcp-server/src/graph.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_09_mcp_server_src_server",
+        "label": "09-mcp-server/src/server.ts",
+        "source": "hermes-sdk-lab/09-mcp-server/src/server.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_09_mcp_server_src_server_server",
+        "label": "server",
+        "source": "hermes-sdk-lab/09-mcp-server/src/server.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_09_mcp_server_src_server_transport",
+        "label": "transport",
+        "source": "hermes-sdk-lab/09-mcp-server/src/server.ts"
+      },
+      {
+        "id": "lessons_0013_mcp_anatomy_lesson",
+        "label": "MCP Anatomy",
+        "source": "lessons/0013-mcp-anatomy.html"
+      },
+      {
+        "id": "lessons_0013_mcp_anatomy_mcp",
+        "label": "Model Context Protocol tool surface",
+        "source": "lessons/0013-mcp-anatomy.html"
+      },
+      {
+        "id": "lessons_0013_mcp_anatomy_resources",
+        "label": "MCP resources versus tools",
+        "source": "lessons/0013-mcp-anatomy.html"
+      },
+      {
+        "id": "lessons_0013_mcp_anatomy_stdio_json_rpc",
+        "label": "Standard-io JSON-RPC transport",
+        "source": "lessons/0013-mcp-anatomy.html"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_src_build_server",
+        "label": "build-server.ts",
+        "source": "hermes-sdk-lab/10-graph-evidence/src/build-server.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_src_evidence_evidencebundleschema",
+        "label": "EvidenceBundleSchema",
+        "source": "hermes-sdk-lab/10-graph-evidence/src/evidence.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_src_fixtures",
+        "label": "fixtures.ts",
+        "source": "hermes-sdk-lab/10-graph-evidence/src/fixtures.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_src_fixtures_loadfixture",
+        "label": "loadFixture()",
+        "source": "hermes-sdk-lab/10-graph-evidence/src/fixtures.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_src_fixtures_parsefixture",
+        "label": "parseFixture()",
+        "source": "hermes-sdk-lab/10-graph-evidence/src/fixtures.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_src_fixtures_recordedcall",
+        "label": "RecordedCall",
+        "source": "hermes-sdk-lab/10-graph-evidence/src/fixtures.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_src_fixtures_recordedcallschema",
+        "label": "RecordedCallSchema",
+        "source": "hermes-sdk-lab/10-graph-evidence/src/fixtures.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_src_record_fixtures",
+        "label": "10-graph-evidence/src/record-fixtures.ts",
+        "source": "hermes-sdk-lab/10-graph-evidence/src/record-fixtures.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_tests_fixtures_test",
+        "label": "fixtures.test.ts",
+        "source": "hermes-sdk-lab/10-graph-evidence/tests/fixtures.test.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_src_build_server_buildserver",
+        "label": "buildServer()",
+        "source": "hermes-sdk-lab/10-graph-evidence/src/build-server.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_src_evidence_evidenceitem",
+        "label": "EvidenceItem",
+        "source": "hermes-sdk-lab/10-graph-evidence/src/evidence.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_src_export_adapter_entry",
+        "label": "Entry",
+        "source": "hermes-sdk-lab/10-graph-evidence/src/export-adapter.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_src_export_adapter_jsonexportadapter",
+        "label": "JsonExportAdapter",
+        "source": "hermes-sdk-lab/10-graph-evidence/src/export-adapter.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_src_export_adapter_jsonexportadapter_all",
+        "label": ".all()",
+        "source": "hermes-sdk-lab/10-graph-evidence/src/export-adapter.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_src_export_adapter_jsonexportadapter_node",
+        "label": ".node()",
+        "source": "hermes-sdk-lab/10-graph-evidence/src/export-adapter.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_src_fake_graph",
+        "label": "fake-graph.ts",
+        "source": "hermes-sdk-lab/10-graph-evidence/src/fake-graph.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_src_fake_graph_fakeknowledgegraph",
+        "label": "FakeKnowledgeGraph",
+        "source": "hermes-sdk-lab/10-graph-evidence/src/fake-graph.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_src_fake_graph_fakeknowledgegraph_all",
+        "label": ".all()",
+        "source": "hermes-sdk-lab/10-graph-evidence/src/fake-graph.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_src_fake_graph_fakeknowledgegraph_constructor",
+        "label": ".constructor()",
+        "source": "hermes-sdk-lab/10-graph-evidence/src/fake-graph.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_src_fake_graph_fakeknowledgegraph_node",
+        "label": ".node()",
+        "source": "hermes-sdk-lab/10-graph-evidence/src/fake-graph.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_src_graph_port",
+        "label": "graph-port.ts",
+        "source": "hermes-sdk-lab/10-graph-evidence/src/graph-port.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_src_graph_port_knowledgegraph",
+        "label": "KnowledgeGraph",
+        "source": "hermes-sdk-lab/10-graph-evidence/src/graph-port.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_src_graph_port_knowledgegraph_all",
+        "label": ".all()",
+        "source": "hermes-sdk-lab/10-graph-evidence/src/graph-port.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_src_graph_port_knowledgegraph_node",
+        "label": ".node()",
+        "source": "hermes-sdk-lab/10-graph-evidence/src/graph-port.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_src_graph_port_knowledgegraph_search",
+        "label": ".search()",
+        "source": "hermes-sdk-lab/10-graph-evidence/src/graph-port.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_src_server",
+        "label": "10-graph-evidence/src/server.ts",
+        "source": "hermes-sdk-lab/10-graph-evidence/src/server.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_tests_fixtures_test_replay",
+        "label": "replay()",
+        "source": "hermes-sdk-lab/10-graph-evidence/tests/fixtures.test.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_tests_server_in_memory_test",
+        "label": "server-in-memory.test.ts",
+        "source": "hermes-sdk-lab/10-graph-evidence/tests/server-in-memory.test.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_tests_server_in_memory_test_connect",
+        "label": "connect()",
+        "source": "hermes-sdk-lab/10-graph-evidence/tests/server-in-memory.test.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_src_client",
+        "label": "10-graph-evidence/src/client.ts",
+        "source": "hermes-sdk-lab/10-graph-evidence/src/client.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_src_evidence",
+        "label": "evidence.ts",
+        "source": "hermes-sdk-lab/10-graph-evidence/src/evidence.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_tests_evidence_test",
+        "label": "evidence.test.ts",
+        "source": "hermes-sdk-lab/10-graph-evidence/tests/evidence.test.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_src_export_adapter",
+        "label": "export-adapter.ts",
+        "source": "hermes-sdk-lab/10-graph-evidence/src/export-adapter.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_src_export_adapter_jsonexportadapter_constructor",
+        "label": ".constructor()",
+        "source": "hermes-sdk-lab/10-graph-evidence/src/export-adapter.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_src_export_adapter_parseoutcome",
+        "label": "ParseOutcome",
+        "source": "hermes-sdk-lab/10-graph-evidence/src/export-adapter.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_tests_export_adapter_test",
+        "label": "export-adapter.test.ts",
+        "source": "hermes-sdk-lab/10-graph-evidence/tests/export-adapter.test.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_tests_export_adapter_test_adapter",
+        "label": "adapter()",
+        "source": "hermes-sdk-lab/10-graph-evidence/tests/export-adapter.test.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_src_export_adapter_jsonexportadapter_search",
+        "label": ".search()",
+        "source": "hermes-sdk-lab/10-graph-evidence/src/export-adapter.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_src_fake_graph_fakeknowledgegraph_search",
+        "label": ".search()",
+        "source": "hermes-sdk-lab/10-graph-evidence/src/fake-graph.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_11_evidence_in_the_loop_src_mcp_evidence_mcpevidenceadapter_search",
+        "label": ".search()",
+        "source": "hermes-sdk-lab/11-evidence-in-the-loop/src/mcp-evidence.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_11_evidence_in_the_loop_tests_context_pack_test_scriptedgraph",
+        "label": "ScriptedGraph",
+        "source": "hermes-sdk-lab/11-evidence-in-the-loop/tests/context-pack.test.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_tests_client_stdio_test",
+        "label": "client-stdio.test.ts",
+        "source": "hermes-sdk-lab/10-graph-evidence/tests/client-stdio.test.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_tests_fake_graph_test",
+        "label": "fake-graph.test.ts",
+        "source": "hermes-sdk-lab/10-graph-evidence/tests/fake-graph.test.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_10_graph_evidence_tests_helpers",
+        "label": "10-graph-evidence/tests/helpers.ts",
+        "source": "hermes-sdk-lab/10-graph-evidence/tests/helpers.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_assemblecontextpack",
+        "label": "assembleContextPack()",
+        "source": "hermes-sdk-lab/11-evidence-in-the-loop/src/context-pack.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_evidenceport",
+        "label": "EvidencePort",
+        "source": "hermes-sdk-lab/11-evidence-in-the-loop/src/context-pack.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_evidenceport_search",
+        "label": ".search()",
+        "source": "hermes-sdk-lab/11-evidence-in-the-loop/src/context-pack.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_11_evidence_in_the_loop_src_mcp_evidence",
+        "label": "mcp-evidence.ts",
+        "source": "hermes-sdk-lab/11-evidence-in-the-loop/src/mcp-evidence.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_11_evidence_in_the_loop_src_mcp_evidence_mcpevidenceadapter",
+        "label": "McpEvidenceAdapter",
+        "source": "hermes-sdk-lab/11-evidence-in-the-loop/src/mcp-evidence.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_11_evidence_in_the_loop_src_mcp_evidence_mcpevidenceadapter_close",
+        "label": ".close()",
+        "source": "hermes-sdk-lab/11-evidence-in-the-loop/src/mcp-evidence.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_11_evidence_in_the_loop_src_mcp_evidence_mcpevidenceadapter_constructor",
+        "label": ".constructor()",
+        "source": "hermes-sdk-lab/11-evidence-in-the-loop/src/mcp-evidence.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_11_evidence_in_the_loop_tests_context_pack_test",
+        "label": "context-pack.test.ts",
+        "source": "hermes-sdk-lab/11-evidence-in-the-loop/tests/context-pack.test.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_11_evidence_in_the_loop_tests_loop_grounded_test",
+        "label": "loop-grounded.test.ts",
+        "source": "hermes-sdk-lab/11-evidence-in-the-loop/tests/loop-grounded.test.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_11_evidence_in_the_loop_tests_loop_grounded_test_packovermcp",
+        "label": "packOverMcp()",
+        "source": "hermes-sdk-lab/11-evidence-in-the-loop/tests/loop-grounded.test.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_11_evidence_in_the_loop_tests_mcp_evidence_test",
+        "label": "mcp-evidence.test.ts",
+        "source": "hermes-sdk-lab/11-evidence-in-the-loop/tests/mcp-evidence.test.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_11_evidence_in_the_loop_tests_mcp_evidence_test_sourceover",
+        "label": "sourceOver()",
+        "source": "hermes-sdk-lab/11-evidence-in-the-loop/tests/mcp-evidence.test.ts"
+      },
+      {
+        "id": "lessons_0014_evidence_with_provenance_confidence_lifecycle",
+        "label": "dev_graph confidence lifecycle",
+        "source": "lessons/0014-evidence-with-provenance.html"
+      },
+      {
+        "id": "lessons_0014_evidence_with_provenance_knowledge_graph_boundary",
+        "label": "KnowledgeGraph export and output boundaries",
+        "source": "lessons/0014-evidence-with-provenance.html"
+      },
+      {
+        "id": "lessons_0014_evidence_with_provenance_lesson",
+        "label": "Evidence With Provenance",
+        "source": "lessons/0014-evidence-with-provenance.html"
+      },
+      {
+        "id": "lessons_0014_evidence_with_provenance_provenance",
+        "label": "W3C PROV-DM provenance",
+        "source": "lessons/0014-evidence-with-provenance.html"
+      },
+      {
+        "id": "lessons_0015_test_it_without_an_llm_in_memory_transport",
+        "label": "In-memory MCP transport",
+        "source": "lessons/0015-test-it-without-an-llm.html"
+      },
+      {
+        "id": "lessons_0015_test_it_without_an_llm_lesson",
+        "label": "Test It Without an LLM",
+        "source": "lessons/0015-test-it-without-an-llm.html"
+      },
+      {
+        "id": "lessons_0015_test_it_without_an_llm_recorded_bundle",
+        "label": "Recorded bundle replay through a fake graph",
+        "source": "lessons/0015-test-it-without-an-llm.html"
+      },
+      {
+        "id": "lessons_0015_test_it_without_an_llm_three_guards",
+        "label": "Three guards on an evidence answer",
+        "source": "lessons/0015-test-it-without-an-llm.html"
+      },
+      {
+        "id": "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack",
+        "label": "context-pack.ts",
+        "source": "hermes-sdk-lab/11-evidence-in-the-loop/src/context-pack.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_admitcontextpack",
+        "label": "admitContextPack()",
+        "source": "hermes-sdk-lab/11-evidence-in-the-loop/src/context-pack.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_packfordispatch",
+        "label": "packForDispatch()",
+        "source": "hermes-sdk-lab/11-evidence-in-the-loop/src/context-pack.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_packheader",
+        "label": "packHeader()",
+        "source": "hermes-sdk-lab/11-evidence-in-the-loop/src/context-pack.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_renderpack",
+        "label": "renderPack()",
+        "source": "hermes-sdk-lab/11-evidence-in-the-loop/src/context-pack.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_11_evidence_in_the_loop_src_main_partd_thefourrules",
+        "label": "partD_theFourRules()",
+        "source": "hermes-sdk-lab/11-evidence-in-the-loop/src/main.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_11_evidence_in_the_loop_src_main",
+        "label": "11-evidence-in-the-loop/src/main.ts",
+        "source": "hermes-sdk-lab/11-evidence-in-the-loop/src/main.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_11_evidence_in_the_loop_src_main_assembleoverstdio",
+        "label": "assembleOverStdio()",
+        "source": "hermes-sdk-lab/11-evidence-in-the-loop/src/main.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_11_evidence_in_the_loop_src_mcp_evidence_mcpevidenceadapter_overstdio",
+        "label": ".overStdio()",
+        "source": "hermes-sdk-lab/11-evidence-in-the-loop/src/mcp-evidence.ts"
+      },
+      {
+        "id": "lessons_0016_evidence_enters_the_loop_context_pack",
+        "label": "Admitted Context Pack",
+        "source": "lessons/0016-evidence-enters-the-loop.html"
+      },
+      {
+        "id": "lessons_0016_evidence_enters_the_loop_evidence_port",
+        "label": "EvidencePort before planning",
+        "source": "lessons/0016-evidence-enters-the-loop.html"
+      },
+      {
+        "id": "lessons_0016_evidence_enters_the_loop_evidence_used",
+        "label": "Evidence text versus evidence_used reference",
+        "source": "lessons/0016-evidence-enters-the-loop.html"
+      },
+      {
+        "id": "lessons_0016_evidence_enters_the_loop_lesson",
+        "label": "Evidence Enters the Loop",
+        "source": "lessons/0016-evidence-enters-the-loop.html"
+      }
+    ],
+    "edges": [
+      [
+        "hermes_sdk_lab_09_mcp_server_src_graph",
+        "hermes_sdk_lab_09_mcp_server_src_graph_findnode"
+      ],
+      [
+        "hermes_sdk_lab_09_mcp_server_src_graph",
+        "hermes_sdk_lab_09_mcp_server_src_graph_graph"
+      ],
+      [
+        "hermes_sdk_lab_09_mcp_server_src_graph",
+        "hermes_sdk_lab_09_mcp_server_src_graph_graphnode"
+      ],
+      [
+        "hermes_sdk_lab_09_mcp_server_src_graph",
+        "hermes_sdk_lab_09_mcp_server_src_graph_searchnodes"
+      ],
+      [
+        "hermes_sdk_lab_09_mcp_server_src_graph",
+        "hermes_sdk_lab_09_mcp_server_src_server"
+      ],
+      [
+        "hermes_sdk_lab_09_mcp_server_src_graph_findnode",
+        "hermes_sdk_lab_09_mcp_server_src_server"
+      ],
+      [
+        "hermes_sdk_lab_09_mcp_server_src_graph_graph",
+        "hermes_sdk_lab_09_mcp_server_src_server"
+      ],
+      [
+        "hermes_sdk_lab_09_mcp_server_src_graph_searchnodes",
+        "hermes_sdk_lab_09_mcp_server_src_server"
+      ],
+      [
+        "hermes_sdk_lab_09_mcp_server_src_server",
+        "hermes_sdk_lab_09_mcp_server_src_server_server"
+      ],
+      [
+        "hermes_sdk_lab_09_mcp_server_src_server",
+        "hermes_sdk_lab_09_mcp_server_src_server_transport"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_build_server",
+        "hermes_sdk_lab_10_graph_evidence_src_build_server_buildserver"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_build_server",
+        "hermes_sdk_lab_10_graph_evidence_src_evidence"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_build_server",
+        "hermes_sdk_lab_10_graph_evidence_src_evidence_evidencebundleschema"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_build_server",
+        "hermes_sdk_lab_10_graph_evidence_src_graph_port"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_build_server",
+        "hermes_sdk_lab_10_graph_evidence_src_graph_port_knowledgegraph"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_build_server",
+        "hermes_sdk_lab_10_graph_evidence_src_record_fixtures"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_build_server",
+        "hermes_sdk_lab_10_graph_evidence_src_server"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_build_server",
+        "hermes_sdk_lab_10_graph_evidence_tests_fixtures_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_build_server",
+        "hermes_sdk_lab_10_graph_evidence_tests_server_in_memory_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_build_server",
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_loop_grounded_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_build_server",
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_mcp_evidence_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_build_server_buildserver",
+        "hermes_sdk_lab_10_graph_evidence_src_record_fixtures"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_build_server_buildserver",
+        "hermes_sdk_lab_10_graph_evidence_src_server"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_build_server_buildserver",
+        "hermes_sdk_lab_10_graph_evidence_tests_fixtures_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_build_server_buildserver",
+        "hermes_sdk_lab_10_graph_evidence_tests_fixtures_test_replay"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_build_server_buildserver",
+        "hermes_sdk_lab_10_graph_evidence_tests_server_in_memory_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_build_server_buildserver",
+        "hermes_sdk_lab_10_graph_evidence_tests_server_in_memory_test_connect"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_build_server_buildserver",
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_loop_grounded_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_build_server_buildserver",
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_loop_grounded_test_packovermcp"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_build_server_buildserver",
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_mcp_evidence_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_build_server_buildserver",
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_mcp_evidence_test_sourceover"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_client",
+        "hermes_sdk_lab_10_graph_evidence_src_evidence"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_client",
+        "hermes_sdk_lab_10_graph_evidence_src_evidence_evidencebundleschema"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence",
+        "hermes_sdk_lab_10_graph_evidence_src_evidence_evidencebundleschema"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence",
+        "hermes_sdk_lab_10_graph_evidence_src_evidence_evidenceitem"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence",
+        "hermes_sdk_lab_10_graph_evidence_src_export_adapter"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence",
+        "hermes_sdk_lab_10_graph_evidence_src_fake_graph"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence",
+        "hermes_sdk_lab_10_graph_evidence_src_fixtures"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence",
+        "hermes_sdk_lab_10_graph_evidence_src_graph_port"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence",
+        "hermes_sdk_lab_10_graph_evidence_src_record_fixtures"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence",
+        "hermes_sdk_lab_10_graph_evidence_tests_client_stdio_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence",
+        "hermes_sdk_lab_10_graph_evidence_tests_evidence_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence",
+        "hermes_sdk_lab_10_graph_evidence_tests_export_adapter_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence",
+        "hermes_sdk_lab_10_graph_evidence_tests_fake_graph_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence",
+        "hermes_sdk_lab_10_graph_evidence_tests_fixtures_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence",
+        "hermes_sdk_lab_10_graph_evidence_tests_helpers"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence",
+        "hermes_sdk_lab_10_graph_evidence_tests_server_in_memory_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence",
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence",
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_mcp_evidence"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence",
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_context_pack_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence_evidencebundleschema",
+        "hermes_sdk_lab_10_graph_evidence_src_fixtures"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence_evidencebundleschema",
+        "hermes_sdk_lab_10_graph_evidence_src_record_fixtures"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence_evidencebundleschema",
+        "hermes_sdk_lab_10_graph_evidence_tests_client_stdio_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence_evidencebundleschema",
+        "hermes_sdk_lab_10_graph_evidence_tests_evidence_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence_evidencebundleschema",
+        "hermes_sdk_lab_10_graph_evidence_tests_export_adapter_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence_evidencebundleschema",
+        "hermes_sdk_lab_10_graph_evidence_tests_fake_graph_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence_evidencebundleschema",
+        "hermes_sdk_lab_10_graph_evidence_tests_fixtures_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence_evidencebundleschema",
+        "hermes_sdk_lab_10_graph_evidence_tests_server_in_memory_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence_evidencebundleschema",
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_mcp_evidence"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence_evidencebundleschema",
+        "lessons_0014_evidence_with_provenance_provenance"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence_evidenceitem",
+        "hermes_sdk_lab_10_graph_evidence_src_export_adapter"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence_evidenceitem",
+        "hermes_sdk_lab_10_graph_evidence_src_export_adapter_entry"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence_evidenceitem",
+        "hermes_sdk_lab_10_graph_evidence_src_export_adapter_jsonexportadapter_all"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence_evidenceitem",
+        "hermes_sdk_lab_10_graph_evidence_src_export_adapter_jsonexportadapter_node"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence_evidenceitem",
+        "hermes_sdk_lab_10_graph_evidence_src_fake_graph"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence_evidenceitem",
+        "hermes_sdk_lab_10_graph_evidence_src_fake_graph_fakeknowledgegraph_all"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence_evidenceitem",
+        "hermes_sdk_lab_10_graph_evidence_src_fake_graph_fakeknowledgegraph_constructor"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence_evidenceitem",
+        "hermes_sdk_lab_10_graph_evidence_src_fake_graph_fakeknowledgegraph_node"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence_evidenceitem",
+        "hermes_sdk_lab_10_graph_evidence_src_graph_port"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence_evidenceitem",
+        "hermes_sdk_lab_10_graph_evidence_src_graph_port_knowledgegraph_all"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence_evidenceitem",
+        "hermes_sdk_lab_10_graph_evidence_src_graph_port_knowledgegraph_node"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence_evidenceitem",
+        "hermes_sdk_lab_10_graph_evidence_tests_evidence_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence_evidenceitem",
+        "hermes_sdk_lab_10_graph_evidence_tests_helpers"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence_evidenceitem",
+        "hermes_sdk_lab_10_graph_evidence_tests_server_in_memory_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_evidence_evidenceitem",
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_export_adapter",
+        "hermes_sdk_lab_10_graph_evidence_src_export_adapter_entry"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_export_adapter",
+        "hermes_sdk_lab_10_graph_evidence_src_export_adapter_jsonexportadapter"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_export_adapter",
+        "hermes_sdk_lab_10_graph_evidence_src_export_adapter_parseoutcome"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_export_adapter",
+        "hermes_sdk_lab_10_graph_evidence_src_fixtures"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_export_adapter",
+        "hermes_sdk_lab_10_graph_evidence_src_graph_port"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_export_adapter",
+        "hermes_sdk_lab_10_graph_evidence_src_graph_port_knowledgegraph"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_export_adapter",
+        "hermes_sdk_lab_10_graph_evidence_src_record_fixtures"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_export_adapter",
+        "hermes_sdk_lab_10_graph_evidence_src_server"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_export_adapter",
+        "hermes_sdk_lab_10_graph_evidence_tests_export_adapter_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_export_adapter_jsonexportadapter",
+        "hermes_sdk_lab_10_graph_evidence_src_export_adapter_jsonexportadapter_all"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_export_adapter_jsonexportadapter",
+        "hermes_sdk_lab_10_graph_evidence_src_export_adapter_jsonexportadapter_constructor"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_export_adapter_jsonexportadapter",
+        "hermes_sdk_lab_10_graph_evidence_src_export_adapter_jsonexportadapter_node"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_export_adapter_jsonexportadapter",
+        "hermes_sdk_lab_10_graph_evidence_src_export_adapter_jsonexportadapter_search"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_export_adapter_jsonexportadapter",
+        "hermes_sdk_lab_10_graph_evidence_src_graph_port_knowledgegraph"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_export_adapter_jsonexportadapter",
+        "hermes_sdk_lab_10_graph_evidence_src_record_fixtures"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_export_adapter_jsonexportadapter",
+        "hermes_sdk_lab_10_graph_evidence_src_server"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_export_adapter_jsonexportadapter",
+        "hermes_sdk_lab_10_graph_evidence_tests_export_adapter_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_export_adapter_jsonexportadapter",
+        "hermes_sdk_lab_10_graph_evidence_tests_export_adapter_test_adapter"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_export_adapter_parseoutcome",
+        "hermes_sdk_lab_10_graph_evidence_src_fixtures"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_fake_graph",
+        "hermes_sdk_lab_10_graph_evidence_src_fake_graph_fakeknowledgegraph"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_fake_graph",
+        "hermes_sdk_lab_10_graph_evidence_src_graph_port"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_fake_graph",
+        "hermes_sdk_lab_10_graph_evidence_src_graph_port_knowledgegraph"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_fake_graph",
+        "hermes_sdk_lab_10_graph_evidence_tests_fake_graph_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_fake_graph",
+        "hermes_sdk_lab_10_graph_evidence_tests_fixtures_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_fake_graph",
+        "hermes_sdk_lab_10_graph_evidence_tests_server_in_memory_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_fake_graph",
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_loop_grounded_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_fake_graph",
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_mcp_evidence_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_fake_graph_fakeknowledgegraph",
+        "hermes_sdk_lab_10_graph_evidence_src_fake_graph_fakeknowledgegraph_all"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_fake_graph_fakeknowledgegraph",
+        "hermes_sdk_lab_10_graph_evidence_src_fake_graph_fakeknowledgegraph_constructor"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_fake_graph_fakeknowledgegraph",
+        "hermes_sdk_lab_10_graph_evidence_src_fake_graph_fakeknowledgegraph_node"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_fake_graph_fakeknowledgegraph",
+        "hermes_sdk_lab_10_graph_evidence_src_fake_graph_fakeknowledgegraph_search"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_fake_graph_fakeknowledgegraph",
+        "hermes_sdk_lab_10_graph_evidence_src_graph_port_knowledgegraph"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_fake_graph_fakeknowledgegraph",
+        "hermes_sdk_lab_10_graph_evidence_tests_fake_graph_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_fake_graph_fakeknowledgegraph",
+        "hermes_sdk_lab_10_graph_evidence_tests_fixtures_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_fake_graph_fakeknowledgegraph",
+        "hermes_sdk_lab_10_graph_evidence_tests_fixtures_test_replay"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_fake_graph_fakeknowledgegraph",
+        "hermes_sdk_lab_10_graph_evidence_tests_server_in_memory_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_fake_graph_fakeknowledgegraph",
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_loop_grounded_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_fake_graph_fakeknowledgegraph",
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_loop_grounded_test_packovermcp"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_fake_graph_fakeknowledgegraph",
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_mcp_evidence_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_fake_graph_fakeknowledgegraph",
+        "lessons_0015_test_it_without_an_llm_recorded_bundle"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_fixtures",
+        "hermes_sdk_lab_10_graph_evidence_src_fixtures_loadfixture"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_fixtures",
+        "hermes_sdk_lab_10_graph_evidence_src_fixtures_parsefixture"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_fixtures",
+        "hermes_sdk_lab_10_graph_evidence_src_fixtures_recordedcall"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_fixtures",
+        "hermes_sdk_lab_10_graph_evidence_src_fixtures_recordedcallschema"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_fixtures",
+        "hermes_sdk_lab_10_graph_evidence_src_record_fixtures"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_fixtures",
+        "hermes_sdk_lab_10_graph_evidence_tests_fixtures_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_fixtures_loadfixture",
+        "hermes_sdk_lab_10_graph_evidence_src_fixtures_parsefixture"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_fixtures_loadfixture",
+        "hermes_sdk_lab_10_graph_evidence_tests_fixtures_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_fixtures_parsefixture",
+        "hermes_sdk_lab_10_graph_evidence_tests_fixtures_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_fixtures_recordedcall",
+        "hermes_sdk_lab_10_graph_evidence_src_record_fixtures"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_fixtures_recordedcall",
+        "hermes_sdk_lab_10_graph_evidence_tests_fixtures_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_graph_port",
+        "hermes_sdk_lab_10_graph_evidence_src_graph_port_knowledgegraph"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_graph_port",
+        "hermes_sdk_lab_10_graph_evidence_src_server"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_graph_port",
+        "hermes_sdk_lab_10_graph_evidence_tests_server_in_memory_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_graph_port_knowledgegraph",
+        "hermes_sdk_lab_10_graph_evidence_src_graph_port_knowledgegraph_all"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_graph_port_knowledgegraph",
+        "hermes_sdk_lab_10_graph_evidence_src_graph_port_knowledgegraph_node"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_graph_port_knowledgegraph",
+        "hermes_sdk_lab_10_graph_evidence_src_graph_port_knowledgegraph_search"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_graph_port_knowledgegraph",
+        "hermes_sdk_lab_10_graph_evidence_src_server"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_graph_port_knowledgegraph",
+        "hermes_sdk_lab_10_graph_evidence_tests_server_in_memory_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_src_graph_port_knowledgegraph",
+        "lessons_0014_evidence_with_provenance_knowledge_graph_boundary"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_tests_export_adapter_test",
+        "hermes_sdk_lab_10_graph_evidence_tests_export_adapter_test_adapter"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_tests_fake_graph_test",
+        "hermes_sdk_lab_10_graph_evidence_tests_helpers"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_tests_fixtures_test",
+        "hermes_sdk_lab_10_graph_evidence_tests_fixtures_test_replay"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_tests_helpers",
+        "hermes_sdk_lab_10_graph_evidence_tests_server_in_memory_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_tests_helpers",
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_context_pack_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_tests_helpers",
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_loop_grounded_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_tests_helpers",
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_mcp_evidence_test"
+      ],
+      [
+        "hermes_sdk_lab_10_graph_evidence_tests_server_in_memory_test",
+        "hermes_sdk_lab_10_graph_evidence_tests_server_in_memory_test_connect"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack",
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_admitcontextpack"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack",
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_assemblecontextpack"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack",
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_evidenceport"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack",
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_packfordispatch"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack",
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_packheader"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack",
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_renderpack"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack",
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_main"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack",
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_mcp_evidence"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack",
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_context_pack_test"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack",
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_loop_grounded_test"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack",
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_mcp_evidence_test"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_admitcontextpack",
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_assemblecontextpack"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_admitcontextpack",
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_main"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_admitcontextpack",
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_main_partd_thefourrules"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_admitcontextpack",
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_context_pack_test"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_assemblecontextpack",
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_main"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_assemblecontextpack",
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_main_assembleoverstdio"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_assemblecontextpack",
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_context_pack_test"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_assemblecontextpack",
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_loop_grounded_test"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_assemblecontextpack",
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_loop_grounded_test_packovermcp"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_assemblecontextpack",
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_mcp_evidence_test"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_evidenceport",
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_evidenceport_search"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_evidenceport",
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_mcp_evidence"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_evidenceport",
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_mcp_evidence_mcpevidenceadapter"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_evidenceport",
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_context_pack_test"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_evidenceport",
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_context_pack_test_scriptedgraph"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_evidenceport",
+        "lessons_0016_evidence_enters_the_loop_evidence_port"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_packfordispatch",
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_packheader"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_packfordispatch",
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_renderpack"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_packfordispatch",
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_main"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_packfordispatch",
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_main_assembleoverstdio"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_packfordispatch",
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_context_pack_test"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_packfordispatch",
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_loop_grounded_test"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_packfordispatch",
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_loop_grounded_test_packovermcp"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_packfordispatch",
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_mcp_evidence_test"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_packheader",
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_renderpack"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_renderpack",
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_main"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_renderpack",
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_main_partd_thefourrules"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_context_pack_renderpack",
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_context_pack_test"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_main",
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_main_assembleoverstdio"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_main",
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_main_partd_thefourrules"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_main",
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_mcp_evidence"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_main",
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_mcp_evidence_mcpevidenceadapter"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_main_assembleoverstdio",
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_mcp_evidence_mcpevidenceadapter_overstdio"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_mcp_evidence",
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_mcp_evidence_mcpevidenceadapter"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_mcp_evidence",
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_loop_grounded_test"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_mcp_evidence",
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_mcp_evidence_test"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_mcp_evidence_mcpevidenceadapter",
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_mcp_evidence_mcpevidenceadapter_close"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_mcp_evidence_mcpevidenceadapter",
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_mcp_evidence_mcpevidenceadapter_constructor"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_mcp_evidence_mcpevidenceadapter",
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_mcp_evidence_mcpevidenceadapter_overstdio"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_mcp_evidence_mcpevidenceadapter",
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_mcp_evidence_mcpevidenceadapter_search"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_mcp_evidence_mcpevidenceadapter",
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_loop_grounded_test"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_mcp_evidence_mcpevidenceadapter",
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_loop_grounded_test_packovermcp"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_mcp_evidence_mcpevidenceadapter",
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_mcp_evidence_test"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_src_mcp_evidence_mcpevidenceadapter",
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_mcp_evidence_test_sourceover"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_context_pack_test",
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_context_pack_test_scriptedgraph"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_loop_grounded_test",
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_loop_grounded_test_packovermcp"
+      ],
+      [
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_mcp_evidence_test",
+        "hermes_sdk_lab_11_evidence_in_the_loop_tests_mcp_evidence_test_sourceover"
+      ],
+      [
+        "lessons_0013_mcp_anatomy_lesson",
+        "lessons_0013_mcp_anatomy_mcp"
+      ],
+      [
+        "lessons_0013_mcp_anatomy_mcp",
+        "lessons_0013_mcp_anatomy_resources"
+      ],
+      [
+        "lessons_0013_mcp_anatomy_mcp",
+        "lessons_0013_mcp_anatomy_stdio_json_rpc"
+      ],
+      [
+        "lessons_0014_evidence_with_provenance_confidence_lifecycle",
+        "lessons_0014_evidence_with_provenance_lesson"
+      ],
+      [
+        "lessons_0014_evidence_with_provenance_confidence_lifecycle",
+        "lessons_0015_test_it_without_an_llm_three_guards"
+      ],
+      [
+        "lessons_0014_evidence_with_provenance_knowledge_graph_boundary",
+        "lessons_0014_evidence_with_provenance_provenance"
+      ],
+      [
+        "lessons_0014_evidence_with_provenance_lesson",
+        "lessons_0014_evidence_with_provenance_provenance"
+      ],
+      [
+        "lessons_0014_evidence_with_provenance_provenance",
+        "lessons_0016_evidence_enters_the_loop_context_pack"
+      ],
+      [
+        "lessons_0015_test_it_without_an_llm_in_memory_transport",
+        "lessons_0015_test_it_without_an_llm_lesson"
+      ],
+      [
+        "lessons_0015_test_it_without_an_llm_in_memory_transport",
+        "lessons_0015_test_it_without_an_llm_recorded_bundle"
+      ],
+      [
+        "lessons_0015_test_it_without_an_llm_lesson",
+        "lessons_0015_test_it_without_an_llm_three_guards"
+      ],
+      [
+        "lessons_0016_evidence_enters_the_loop_context_pack",
+        "lessons_0016_evidence_enters_the_loop_evidence_port"
+      ],
+      [
+        "lessons_0016_evidence_enters_the_loop_context_pack",
+        "lessons_0016_evidence_enters_the_loop_evidence_used"
+      ],
+      [
+        "lessons_0016_evidence_enters_the_loop_evidence_port",
+        "lessons_0016_evidence_enters_the_loop_lesson"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "A failed trial runs again from its seed",
+    "output": "rerun.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "lane-0",
+      "label": "A failed trial runs again from its seed · 1"
+    },
+    {
+      "id": "lane-1",
+      "label": "A failed trial runs again from its seed · 2"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "trials",
+      "label": "Twenty trials",
+      "type": "backend",
+      "width": 124,
+      "col": 0,
+      "lane": "lane-0"
+    },
+    {
+      "id": "fail",
+      "label": "Seed 4 fails",
+      "type": "external",
+      "width": 118,
+      "col": 1,
+      "lane": "lane-0"
+    },
+    {
+      "id": "rerun",
+      "label": "Rerun seed 4",
+      "type": "backend",
+      "width": 118,
+      "col": 2,
+      "lane": "lane-0"
+    },
+    {
+      "id": "same",
+      "label": "Same recording",
+      "type": "backend",
+      "width": 131,
+      "col": 3,
+      "lane": "lane-0"
+    },
+    {
+      "id": "grade",
+      "label": "Same failed grade",
+      "type": "backend",
+      "width": 151,
+      "col": 4,
+      "lane": "lane-0"
+    },
+    {
+      "id": "trace",
+      "label": "Same trace, clock removed",
+      "type": "database",
+      "width": 203,
+      "col": 4,
+      "lane": "lane-1"
+    }
+  ],
+  "edges": [
+    {
+      "id": "trials-to-fail-1",
+      "from": "trials",
+      "to": "fail"
+    },
+    {
+      "id": "fail-to-rerun-1",
+      "from": "fail",
+      "to": "rerun",
+      "label": "seed in the row"
+    },
+    {
+      "id": "rerun-to-same-1",
+      "from": "rerun",
+      "to": "same"
+    },
+    {
+      "id": "same-to-grade-1",
+      "from": "same",
+      "to": "grade"
+    },
+    {
+      "id": "grade-to-trace-1",
+      "from": "grade",
+      "to": "trace"
+    }
+  ]
+}

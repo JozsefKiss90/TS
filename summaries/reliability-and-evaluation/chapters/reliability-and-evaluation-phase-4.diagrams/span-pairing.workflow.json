@@ -1,0 +1,112 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Which line closes which span",
+    "output": "span-pairing.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "lane-0",
+      "label": "Which line closes which span"
+    },
+    {
+      "id": "lane-1",
+      "label": "Branch 1"
+    },
+    {
+      "id": "lane-2",
+      "label": "Branch 2"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "label": "Call started",
+      "type": "backend",
+      "width": 118,
+      "col": 0,
+      "lane": "lane-0"
+    },
+    {
+      "id": "reply",
+      "label": "Reply line written?",
+      "type": "security",
+      "width": 164,
+      "icon": "decision",
+      "col": 1,
+      "lane": "lane-0"
+    },
+    {
+      "id": "model",
+      "label": "Span with provider counts",
+      "type": "backend",
+      "width": 203,
+      "col": 2,
+      "lane": "lane-0"
+    },
+    {
+      "id": "cut",
+      "label": "Span with the remainder",
+      "type": "external",
+      "width": 190,
+      "col": 2,
+      "lane": "lane-1"
+    },
+    {
+      "id": "gate",
+      "label": "Gate decision",
+      "type": "backend",
+      "width": 124,
+      "col": 0,
+      "lane": "lane-1"
+    },
+    {
+      "id": "result",
+      "label": "Tool result",
+      "type": "backend",
+      "width": 111,
+      "col": 1,
+      "lane": "lane-1"
+    },
+    {
+      "id": "tool",
+      "label": "Tool span",
+      "type": "backend",
+      "width": 98,
+      "col": 2,
+      "lane": "lane-2"
+    }
+  ],
+  "edges": [
+    {
+      "id": "start-to-reply-1",
+      "from": "start",
+      "to": "reply"
+    },
+    {
+      "id": "reply-to-model-1",
+      "from": "reply",
+      "to": "model",
+      "label": "yes"
+    },
+    {
+      "id": "reply-to-cut-1",
+      "from": "reply",
+      "to": "cut",
+      "label": "no"
+    },
+    {
+      "id": "gate-to-result-1",
+      "from": "gate",
+      "to": "result",
+      "label": "oldest open gate"
+    },
+    {
+      "id": "result-to-tool-1",
+      "from": "result",
+      "to": "tool"
+    }
+  ]
+}

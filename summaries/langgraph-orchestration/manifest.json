@@ -7,7 +7,7 @@
   ],
   "graph": {
     "builtAtCommit": "47a044493becde71515dc0c3546c085a0bdedd80",
-    "currentCommit": "2c7dc1db1819b53017ebab38d10d9257ae20b74b",
+    "currentCommit": "4be40abfcb68b4d7ea249fa2e60fa7fef263868e",
     "sha256": "acbaf9dac4870a7e7d13a7a8aa52e599189897075e62cf5eea96b858f1fe1309",
     "queries": [
       "graphify query \"langgraph workflow graph interpreter checkpoint resume\" --budget 900",
@@ -35,12 +35,6 @@
           "panel": "langgraph-orchestration-phase-3-0a3dd1c4",
           "light": "chapters/langgraph-orchestration-phase-3.diagrams/parked-processes-light.svg",
           "dark": "chapters/langgraph-orchestration-phase-3.diagrams/parked-processes-dark.svg"
-        },
-        {
-          "id": "answer-parked",
-          "panel": "langgraph-orchestration-phase-3-09a0fd16",
-          "light": "chapters/langgraph-orchestration-phase-3.diagrams/answer-parked-light.svg",
-          "dark": "chapters/langgraph-orchestration-phase-3.diagrams/answer-parked-dark.svg"
         }
       ],
       "panels": [
@@ -158,7 +152,36 @@
             "langgraph-orchestration-phase-3-ca69bcc4",
             "langgraph-orchestration-phase-3-abac8198"
           ]
+        }
+      ]
+    },
+    {
+      "id": "langgraph-orchestration-phase-3-2",
+      "phase": 3,
+      "title": "Phase 3: LangGraph and graph orchestration (part 2)",
+      "file": "chapters/langgraph-orchestration-phase-3-2.html",
+      "receipt": "chapters/langgraph-orchestration-phase-3-2.finalize-summary.json",
+      "diagrams": [
+        {
+          "id": "answer-parked",
+          "panel": "langgraph-orchestration-phase-3-09a0fd16",
+          "light": "chapters/langgraph-orchestration-phase-3-2.diagrams/answer-parked-light.svg",
+          "dark": "chapters/langgraph-orchestration-phase-3-2.diagrams/answer-parked-dark.svg"
         },
+        {
+          "id": "graph-admission",
+          "panel": "langgraph-orchestration-phase-3-b5b0a61f",
+          "light": "chapters/langgraph-orchestration-phase-3-2.diagrams/graph-admission-light.svg",
+          "dark": "chapters/langgraph-orchestration-phase-3-2.diagrams/graph-admission-dark.svg"
+        },
+        {
+          "id": "job-lifecycle",
+          "panel": "langgraph-orchestration-phase-3-7f988ff6",
+          "light": "chapters/langgraph-orchestration-phase-3-2.diagrams/job-lifecycle-light.svg",
+          "dark": "chapters/langgraph-orchestration-phase-3-2.diagrams/job-lifecycle-dark.svg"
+        }
+      ],
+      "panels": [
         {
           "id": "langgraph-orchestration-phase-3-09a0fd16",
           "title": "What is the approval queue?",
@@ -183,36 +206,7 @@
             "langgraph-orchestration-phase-3-0a3dd1c4",
             "langgraph-orchestration-phase-3-abac8198"
           ]
-        }
-      ]
-    },
-    {
-      "id": "langgraph-orchestration-phase-3-2",
-      "phase": 3,
-      "title": "Phase 3: LangGraph and graph orchestration (part 2)",
-      "file": "chapters/langgraph-orchestration-phase-3-2.html",
-      "receipt": "chapters/langgraph-orchestration-phase-3-2.finalize-summary.json",
-      "diagrams": [
-        {
-          "id": "graph-admission",
-          "panel": "langgraph-orchestration-phase-3-b5b0a61f",
-          "light": "chapters/langgraph-orchestration-phase-3-2.diagrams/graph-admission-light.svg",
-          "dark": "chapters/langgraph-orchestration-phase-3-2.diagrams/graph-admission-dark.svg"
         },
-        {
-          "id": "job-lifecycle",
-          "panel": "langgraph-orchestration-phase-3-7f988ff6",
-          "light": "chapters/langgraph-orchestration-phase-3-2.diagrams/job-lifecycle-light.svg",
-          "dark": "chapters/langgraph-orchestration-phase-3-2.diagrams/job-lifecycle-dark.svg"
-        },
-        {
-          "id": "engine-port",
-          "panel": "langgraph-orchestration-phase-3-9169d994",
-          "light": "chapters/langgraph-orchestration-phase-3-2.diagrams/engine-port-light.svg",
-          "dark": "chapters/langgraph-orchestration-phase-3-2.diagrams/engine-port-dark.svg"
-        }
-      ],
-      "panels": [
         {
           "id": "langgraph-orchestration-phase-3-b5b0a61f",
           "title": "How is a workflow graph admitted?",
@@ -288,7 +282,30 @@
           "prev": "langgraph-orchestration-phase-3-b5b0a61f",
           "next": "langgraph-orchestration-phase-3-ca69bcc4",
           "related": []
+        }
+      ]
+    },
+    {
+      "id": "langgraph-orchestration-phase-3-3",
+      "phase": 3,
+      "title": "Phase 3: LangGraph and graph orchestration (part 3)",
+      "file": "chapters/langgraph-orchestration-phase-3-3.html",
+      "receipt": "chapters/langgraph-orchestration-phase-3-3.finalize-summary.json",
+      "diagrams": [
+        {
+          "id": "engine-port",
+          "panel": "langgraph-orchestration-phase-3-9169d994",
+          "light": "chapters/langgraph-orchestration-phase-3-3.diagrams/engine-port-light.svg",
+          "dark": "chapters/langgraph-orchestration-phase-3-3.diagrams/engine-port-dark.svg"
         },
+        {
+          "id": "spec-to-run",
+          "panel": "langgraph-orchestration-phase-3-f1662c93",
+          "light": "chapters/langgraph-orchestration-phase-3-3.diagrams/spec-to-run-light.svg",
+          "dark": "chapters/langgraph-orchestration-phase-3-3.diagrams/spec-to-run-dark.svg"
+        }
+      ],
+      "panels": [
         {
           "id": "langgraph-orchestration-phase-3-ca69bcc4",
           "title": "Which nodes and edges does a TaskSpec remove?",
@@ -412,24 +429,7 @@
           "related": [
             "langgraph-orchestration-phase-3-f1662c93"
           ]
-        }
-      ]
-    },
-    {
-      "id": "langgraph-orchestration-phase-3-3",
-      "phase": 3,
-      "title": "Phase 3: LangGraph and graph orchestration (part 3)",
-      "file": "chapters/langgraph-orchestration-phase-3-3.html",
-      "receipt": "chapters/langgraph-orchestration-phase-3-3.finalize-summary.json",
-      "diagrams": [
-        {
-          "id": "spec-to-run",
-          "panel": "langgraph-orchestration-phase-3-f1662c93",
-          "light": "chapters/langgraph-orchestration-phase-3-3.diagrams/spec-to-run-light.svg",
-          "dark": "chapters/langgraph-orchestration-phase-3-3.diagrams/spec-to-run-dark.svg"
-        }
-      ],
-      "panels": [
+        },
         {
           "id": "langgraph-orchestration-phase-3-f1662c93",
           "title": "What did ADR 0001 decide about the engine and the job graph?",

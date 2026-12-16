@@ -1,0 +1,1776 @@
+{
+  "schema": 1,
+  "slug": "manual-bounded-loop",
+  "topic": "The manual bounded loop",
+  "phases": [
+    1
+  ],
+  "graph": {
+    "builtAtCommit": "47a044493becde71515dc0c3546c085a0bdedd80",
+    "currentCommit": "4be40abfcb68b4d7ea249fa2e60fa7fef263868e",
+    "sha256": "acbaf9dac4870a7e7d13a7a8aa52e599189897075e62cf5eea96b858f1fe1309",
+    "queries": [
+      "graphify query \"model gateway port taskspec tool loop bounds approval trace fixtures\" --budget 900",
+      "graphify query \"phase 1\" --seed lessons_0006_the_model_gateway_model_gateway --depth 1 --budget 600",
+      "graphify query \"phase 1\" --seed lessons_0008_tool_use_the_loops_heartbeat_tool_loop --depth 1 --budget 600",
+      "graphify query \"phase 1\" --seed lessons_0011_the_trace_is_what_happened_trace_resume --depth 1 --budget 600",
+      "graphify query \"phase 1\" --seed lessons_0012_offline_by_construction_recorded_fixtures --depth 1 --budget 600",
+      "lesson concept node ids for 0006-0012 and lab 05-08 symbols read from graphify-out/graph.json; lab symbols ranked by extracted-edge degree"
+    ]
+  },
+  "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+  "chapters": [
+    {
+      "id": "manual-bounded-loop-phase-1",
+      "phase": 1,
+      "title": "Phase 1: The manual bounded loop",
+      "file": "chapters/manual-bounded-loop-phase-1.html",
+      "receipt": "chapters/manual-bounded-loop-phase-1.finalize-summary.json",
+      "diagrams": [
+        {
+          "id": "gateway-imports",
+          "panel": "manual-bounded-loop-phase-1-90902968",
+          "light": "chapters/manual-bounded-loop-phase-1.diagrams/gateway-imports-light.svg",
+          "dark": "chapters/manual-bounded-loop-phase-1.diagrams/gateway-imports-dark.svg"
+        },
+        {
+          "id": "spec-admission",
+          "panel": "manual-bounded-loop-phase-1-2d032c11",
+          "light": "chapters/manual-bounded-loop-phase-1.diagrams/spec-admission-light.svg",
+          "dark": "chapters/manual-bounded-loop-phase-1.diagrams/spec-admission-dark.svg"
+        },
+        {
+          "id": "gate-decision",
+          "panel": "manual-bounded-loop-phase-1-09642fdc",
+          "light": "chapters/manual-bounded-loop-phase-1.diagrams/gate-decision-light.svg",
+          "dark": "chapters/manual-bounded-loop-phase-1.diagrams/gate-decision-dark.svg"
+        }
+      ],
+      "panels": [
+        {
+          "id": "manual-bounded-loop-phase-1-90902968",
+          "title": "What sits between the supervisor and the model?",
+          "nodes": [
+            "hermes_sdk_lab_05_model_gateway_src_anthropic_gateway",
+            "hermes_sdk_lab_05_model_gateway_src_anthropic_gateway_anthropicmodelgateway",
+            "hermes_sdk_lab_05_model_gateway_src_fake_gateway",
+            "hermes_sdk_lab_05_model_gateway_src_fake_gateway_fakemodelgateway",
+            "hermes_sdk_lab_05_model_gateway_src_fake_gateway_fakemodelgateway_complete",
+            "hermes_sdk_lab_05_model_gateway_src_fake_gateway_fakemodelgateway_constructor",
+            "hermes_sdk_lab_05_model_gateway_src_gateway",
+            "hermes_sdk_lab_05_model_gateway_src_gateway_gatewayresult",
+            "hermes_sdk_lab_05_model_gateway_src_gateway_modelcall",
+            "hermes_sdk_lab_05_model_gateway_src_gateway_modelgateway",
+            "hermes_sdk_lab_05_model_gateway_src_gateway_modelgateway_complete",
+            "hermes_sdk_lab_05_model_gateway_src_main",
+            "hermes_sdk_lab_05_model_gateway_src_main_partc_thefakeneedsnowire",
+            "hermes_sdk_lab_05_model_gateway_src_supervisor",
+            "lessons_0006_the_model_gateway_dependency_inversion",
+            "lessons_0006_the_model_gateway_fake_gateway",
+            "lessons_0006_the_model_gateway_lesson",
+            "lessons_0006_the_model_gateway_model_gateway",
+            "lessons_0012_offline_by_construction_lesson",
+            "lessons_0012_offline_by_construction_offline_capstone",
+            "lessons_0012_offline_by_construction_recorded_fixtures",
+            "lessons_0012_offline_by_construction_test_double_depth"
+          ],
+          "sources": [
+            "hermes-sdk-lab/05-model-gateway/src/anthropic-gateway.ts",
+            "hermes-sdk-lab/05-model-gateway/src/fake-gateway.ts",
+            "hermes-sdk-lab/05-model-gateway/src/gateway.ts",
+            "hermes-sdk-lab/05-model-gateway/src/main.ts",
+            "hermes-sdk-lab/05-model-gateway/src/supervisor.ts",
+            "lessons/0006-the-model-gateway.html",
+            "lessons/0012-offline-by-construction.html"
+          ],
+          "terms": [
+            "adapter",
+            "composition-root",
+            "dependency-inversion",
+            "fake",
+            "job-supervisor",
+            "json-boundary",
+            "port",
+            "sdk",
+            "test-double"
+          ],
+          "prev": null,
+          "next": "manual-bounded-loop-phase-1-2d032c11",
+          "related": []
+        },
+        {
+          "id": "manual-bounded-loop-phase-1-2d032c11",
+          "title": "How does a TaskSpec refuse work before a token is spent?",
+          "nodes": [
+            "hermes_sdk_lab_06_taskspec_src_main",
+            "hermes_sdk_lab_06_taskspec_src_main_parta_anadmittedspecruns",
+            "hermes_sdk_lab_06_taskspec_src_main_partb_badspecsspendnothing",
+            "hermes_sdk_lab_06_taskspec_src_main_partc_therulenosinglefieldcancarry",
+            "hermes_sdk_lab_06_taskspec_src_task_spec",
+            "hermes_sdk_lab_06_taskspec_src_task_spec_admittaskspec",
+            "hermes_sdk_lab_06_taskspec_src_task_spec_taskspecschema",
+            "lessons_0007_the_taskspec_is_a_contract_lesson",
+            "lessons_0007_the_taskspec_is_a_contract_refinement",
+            "lessons_0007_the_taskspec_is_a_contract_schema_defaults",
+            "lessons_0007_the_taskspec_is_a_contract_taskspec"
+          ],
+          "sources": [
+            "hermes-sdk-lab/06-taskspec/src/main.ts",
+            "hermes-sdk-lab/06-taskspec/src/task-spec.ts",
+            "lessons/0007-the-taskspec-is-a-contract.html"
+          ],
+          "terms": [
+            "admissibility-check",
+            "fake",
+            "hermes-job",
+            "schema-refinement",
+            "task-spec",
+            "test-double"
+          ],
+          "prev": "manual-bounded-loop-phase-1-90902968",
+          "next": "manual-bounded-loop-phase-1-09642fdc",
+          "related": []
+        },
+        {
+          "id": "manual-bounded-loop-phase-1-09642fdc",
+          "title": "How does the supervisor decide each tool call?",
+          "nodes": [
+            "hermes_sdk_lab_07_tool_loop_src_approval",
+            "hermes_sdk_lab_07_tool_loop_src_approval_gatetoolcall",
+            "hermes_sdk_lab_07_tool_loop_src_supervisor",
+            "hermes_sdk_lab_07_tool_loop_src_supervisor_racebounds"
+          ],
+          "sources": [
+            "hermes-sdk-lab/07-tool-loop/src/approval.ts",
+            "hermes-sdk-lab/07-tool-loop/src/supervisor.ts"
+          ],
+          "terms": [
+            "approval-gate",
+            "composition-root",
+            "default-deny",
+            "hermes-job",
+            "hermes-policy",
+            "job-supervisor",
+            "port",
+            "spec-to-evidence-loop",
+            "tool-use-block"
+          ],
+          "prev": "manual-bounded-loop-phase-1-2d032c11",
+          "next": "manual-bounded-loop-phase-1-e1fcdde6",
+          "related": [
+            "manual-bounded-loop-phase-1-e1fcdde6",
+            "manual-bounded-loop-phase-1-ad107530",
+            "manual-bounded-loop-phase-1-ca62ca3b",
+            "manual-bounded-loop-phase-1-2d092bb7",
+            "manual-bounded-loop-phase-1-d11fa5cb"
+          ]
+        },
+        {
+          "id": "manual-bounded-loop-phase-1-e1fcdde6",
+          "title": "How does `runTask` keep a job bounded?",
+          "nodes": [
+            "hermes_sdk_lab_07_tool_loop_src_main",
+            "hermes_sdk_lab_07_tool_loop_src_main_partl_resumefromthetrace",
+            "hermes_sdk_lab_07_tool_loop_src_supervisor_runtask"
+          ],
+          "sources": [
+            "hermes-sdk-lab/07-tool-loop/src/main.ts",
+            "hermes-sdk-lab/07-tool-loop/src/supervisor.ts"
+          ],
+          "terms": [
+            "hermes-job",
+            "job-supervisor",
+            "spec-to-evidence-loop",
+            "trace"
+          ],
+          "prev": "manual-bounded-loop-phase-1-09642fdc",
+          "next": "manual-bounded-loop-phase-1-ad107530",
+          "related": [
+            "manual-bounded-loop-phase-1-09642fdc",
+            "manual-bounded-loop-phase-1-ad107530",
+            "manual-bounded-loop-phase-1-ca62ca3b",
+            "manual-bounded-loop-phase-1-2d092bb7",
+            "manual-bounded-loop-phase-1-d11fa5cb"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "manual-bounded-loop-phase-1-2",
+      "phase": 1,
+      "title": "Phase 1: The manual bounded loop (part 2)",
+      "file": "chapters/manual-bounded-loop-phase-1-2.html",
+      "receipt": "chapters/manual-bounded-loop-phase-1-2.finalize-summary.json",
+      "diagrams": [
+        {
+          "id": "resume-fold",
+          "panel": "manual-bounded-loop-phase-1-ca62ca3b",
+          "light": "chapters/manual-bounded-loop-phase-1-2.diagrams/resume-fold-light.svg",
+          "dark": "chapters/manual-bounded-loop-phase-1-2.diagrams/resume-fold-dark.svg"
+        },
+        {
+          "id": "one-tool-call",
+          "panel": "manual-bounded-loop-phase-1-2dc1fecd",
+          "light": "chapters/manual-bounded-loop-phase-1-2.diagrams/one-tool-call-light.svg",
+          "dark": "chapters/manual-bounded-loop-phase-1-2.diagrams/one-tool-call-dark.svg"
+        },
+        {
+          "id": "budget-abort",
+          "panel": "manual-bounded-loop-phase-1-62188b20",
+          "light": "chapters/manual-bounded-loop-phase-1-2.diagrams/budget-abort-light.svg",
+          "dark": "chapters/manual-bounded-loop-phase-1-2.diagrams/budget-abort-dark.svg"
+        }
+      ],
+      "panels": [
+        {
+          "id": "manual-bounded-loop-phase-1-ad107530",
+          "title": "What does a trace line hold, and how is it read back?",
+          "nodes": [
+            "hermes_sdk_lab_07_tool_loop_src_trace",
+            "hermes_sdk_lab_08_tested_adapters_tests_trace_test"
+          ],
+          "sources": [
+            "hermes-sdk-lab/07-tool-loop/src/trace.ts",
+            "hermes-sdk-lab/08-tested-adapters/tests/trace.test.ts"
+          ],
+          "terms": [
+            "approval-gate",
+            "hermes-job",
+            "tool-use-block",
+            "trace",
+            "zod-schema"
+          ],
+          "prev": "manual-bounded-loop-phase-1-e1fcdde6",
+          "next": "manual-bounded-loop-phase-1-ca62ca3b",
+          "related": [
+            "manual-bounded-loop-phase-1-09642fdc",
+            "manual-bounded-loop-phase-1-e1fcdde6",
+            "manual-bounded-loop-phase-1-ca62ca3b",
+            "manual-bounded-loop-phase-1-2d092bb7",
+            "manual-bounded-loop-phase-1-d11fa5cb"
+          ]
+        },
+        {
+          "id": "manual-bounded-loop-phase-1-ca62ca3b",
+          "title": "How is a run rebuilt from its trace?",
+          "nodes": [
+            "hermes_sdk_lab_07_tool_loop_src_trace_rebuildresumepoint",
+            "hermes_sdk_lab_07_tool_loop_src_trace_rebuildresumepoint_flush_673bd9d1297d",
+            "hermes_sdk_lab_08_tested_adapters_tests_supervisor_test"
+          ],
+          "sources": [
+            "hermes-sdk-lab/07-tool-loop/src/trace.ts",
+            "hermes-sdk-lab/08-tested-adapters/tests/supervisor.test.ts"
+          ],
+          "terms": [
+            "fake",
+            "hermes-job",
+            "job-supervisor",
+            "test-double",
+            "tool-use-block",
+            "trace"
+          ],
+          "prev": "manual-bounded-loop-phase-1-ad107530",
+          "next": "manual-bounded-loop-phase-1-2d092bb7",
+          "related": [
+            "manual-bounded-loop-phase-1-09642fdc",
+            "manual-bounded-loop-phase-1-e1fcdde6",
+            "manual-bounded-loop-phase-1-ad107530",
+            "manual-bounded-loop-phase-1-2d092bb7"
+          ]
+        },
+        {
+          "id": "manual-bounded-loop-phase-1-2d092bb7",
+          "title": "Why does the supervisor append through a port?",
+          "nodes": [
+            "hermes_sdk_lab_07_tool_loop_src_trace_traceport"
+          ],
+          "sources": [
+            "hermes-sdk-lab/07-tool-loop/src/trace.ts"
+          ],
+          "terms": [
+            "composition-root",
+            "hermes-job",
+            "job-supervisor",
+            "port",
+            "trace"
+          ],
+          "prev": "manual-bounded-loop-phase-1-ca62ca3b",
+          "next": "manual-bounded-loop-phase-1-2dc1fecd",
+          "related": [
+            "manual-bounded-loop-phase-1-09642fdc",
+            "manual-bounded-loop-phase-1-e1fcdde6",
+            "manual-bounded-loop-phase-1-ad107530",
+            "manual-bounded-loop-phase-1-ca62ca3b",
+            "manual-bounded-loop-phase-1-62188b20",
+            "manual-bounded-loop-phase-1-d11fa5cb"
+          ]
+        },
+        {
+          "id": "manual-bounded-loop-phase-1-2dc1fecd",
+          "title": "What happens when a reply asks for a tool?",
+          "nodes": [
+            "lessons_0008_tool_use_the_loops_heartbeat_lesson",
+            "lessons_0008_tool_use_the_loops_heartbeat_tool_loop",
+            "lessons_0008_tool_use_the_loops_heartbeat_tool_permission",
+            "lessons_0008_tool_use_the_loops_heartbeat_transcript"
+          ],
+          "sources": [
+            "lessons/0008-tool-use-the-loops-heartbeat.html"
+          ],
+          "terms": [
+            "api",
+            "hermes-job",
+            "tool-loop",
+            "tool-result-block",
+            "tool-use-block"
+          ],
+          "prev": "manual-bounded-loop-phase-1-2d092bb7",
+          "next": "manual-bounded-loop-phase-1-62188b20",
+          "related": []
+        },
+        {
+          "id": "manual-bounded-loop-phase-1-62188b20",
+          "title": "What did lessons 0009 to 0011 measure?",
+          "nodes": [
+            "lessons_0009_bounds_and_termination_budget_estimate",
+            "lessons_0009_bounds_and_termination_lesson",
+            "lessons_0009_bounds_and_termination_partial_artifact",
+            "lessons_0009_bounds_and_termination_termination",
+            "lessons_0010_approval_gates_and_permissions_approval_gate",
+            "lessons_0010_approval_gates_and_permissions_approval_port",
+            "lessons_0010_approval_gates_and_permissions_bounded_approval_wait",
+            "lessons_0010_approval_gates_and_permissions_lesson",
+            "lessons_0011_the_trace_is_what_happened_lesson",
+            "lessons_0011_the_trace_is_what_happened_trace",
+            "lessons_0011_the_trace_is_what_happened_trace_boundary",
+            "lessons_0011_the_trace_is_what_happened_trace_resume"
+          ],
+          "sources": [
+            "lessons/0009-bounds-and-termination.html",
+            "lessons/0010-approval-gates-and-permissions.html",
+            "lessons/0011-the-trace-is-what-happened.html"
+          ],
+          "terms": [
+            "approval-gate",
+            "artifact",
+            "hermes-job",
+            "json-lines",
+            "json-rpc",
+            "partial-artifact",
+            "termination",
+            "trace"
+          ],
+          "prev": "manual-bounded-loop-phase-1-2dc1fecd",
+          "next": "manual-bounded-loop-phase-1-d11fa5cb",
+          "related": [
+            "manual-bounded-loop-phase-1-2d092bb7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "manual-bounded-loop-phase-1-3",
+      "phase": 1,
+      "title": "Phase 1: The manual bounded loop (part 3)",
+      "file": "chapters/manual-bounded-loop-phase-1-3.html",
+      "receipt": "chapters/manual-bounded-loop-phase-1-3.finalize-summary.json",
+      "diagrams": [
+        {
+          "id": "offline-stack",
+          "panel": "manual-bounded-loop-phase-1-d11fa5cb",
+          "light": "chapters/manual-bounded-loop-phase-1-3.diagrams/offline-stack-light.svg",
+          "dark": "chapters/manual-bounded-loop-phase-1-3.diagrams/offline-stack-dark.svg"
+        }
+      ],
+      "panels": [
+        {
+          "id": "manual-bounded-loop-phase-1-d11fa5cb",
+          "title": "How does lab 08 run the loop with no network?",
+          "nodes": [
+            "hermes_sdk_lab_08_tested_adapters_src_replay",
+            "hermes_sdk_lab_08_tested_adapters_src_replay_replayfetch",
+            "hermes_sdk_lab_08_tested_adapters_src_replay_replayfetch_fetch_2922f6f06ddb",
+            "hermes_sdk_lab_08_tested_adapters_tests_adapter_test",
+            "hermes_sdk_lab_08_tested_adapters_tests_adapter_test_offlinegateway",
+            "hermes_sdk_lab_08_tested_adapters_tests_loop_offline_test",
+            "hermes_sdk_lab_08_tested_adapters_tests_replay_test"
+          ],
+          "sources": [
+            "hermes-sdk-lab/08-tested-adapters/src/replay.ts",
+            "hermes-sdk-lab/08-tested-adapters/tests/adapter.test.ts",
+            "hermes-sdk-lab/08-tested-adapters/tests/loop-offline.test.ts",
+            "hermes-sdk-lab/08-tested-adapters/tests/replay.test.ts"
+          ],
+          "terms": [
+            "adapter",
+            "artifact",
+            "budget-alert",
+            "composition-root",
+            "fake",
+            "fixture",
+            "hermes-job",
+            "job-supervisor",
+            "partial-artifact",
+            "port",
+            "schema-refinement",
+            "sdk",
+            "spec-to-evidence-loop",
+            "test-double",
+            "tool-use-block",
+            "trace"
+          ],
+          "prev": "manual-bounded-loop-phase-1-62188b20",
+          "next": null,
+          "related": [
+            "manual-bounded-loop-phase-1-09642fdc",
+            "manual-bounded-loop-phase-1-e1fcdde6",
+            "manual-bounded-loop-phase-1-ad107530",
+            "manual-bounded-loop-phase-1-2d092bb7"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "slug": "adapter",
+      "term": "Adapter",
+      "lesson": "0006",
+      "definition": "A class that `implements` a port by translating between the domain's vocabulary and one concrete dependency's.",
+      "panels": [
+        "manual-bounded-loop-phase-1-90902968",
+        "manual-bounded-loop-phase-1-d11fa5cb"
+      ]
+    },
+    {
+      "slug": "admissibility-check",
+      "term": "Admissibility check",
+      "lesson": "0007",
+      "definition": "The parse that decides whether Hermes may dispatch a job.",
+      "panels": [
+        "manual-bounded-loop-phase-1-2d032c11"
+      ]
+    },
+    {
+      "slug": "api",
+      "term": "API",
+      "lesson": "0001",
+      "definition": "The set of rules a server enforces on the wire.",
+      "panels": [
+        "manual-bounded-loop-phase-1-2dc1fecd"
+      ]
+    },
+    {
+      "slug": "approval-gate",
+      "term": "approval gate",
+      "lesson": "0010",
+      "definition": "A check that holds a permitted tool call until an operator decides.",
+      "panels": [
+        "manual-bounded-loop-phase-1-09642fdc",
+        "manual-bounded-loop-phase-1-ad107530",
+        "manual-bounded-loop-phase-1-62188b20"
+      ]
+    },
+    {
+      "slug": "artifact",
+      "term": "artifact",
+      "lesson": "0024",
+      "definition": "The folder one run leaves under `artifacts/<run>/`: its output, its status, and links to its trace and cost report.",
+      "panels": [
+        "manual-bounded-loop-phase-1-62188b20",
+        "manual-bounded-loop-phase-1-d11fa5cb"
+      ]
+    },
+    {
+      "slug": "base-url",
+      "term": "Base URL",
+      "lesson": "0002",
+      "definition": "The host and scheme half of an endpoint, treated as configuration.",
+      "panels": []
+    },
+    {
+      "slug": "budget-alert",
+      "term": "budget alert",
+      "lesson": "",
+      "definition": "A note that a job's spend has reached 80% of its ceiling, before the ceiling stops it.",
+      "panels": [
+        "manual-bounded-loop-phase-1-d11fa5cb"
+      ]
+    },
+    {
+      "slug": "composition-root",
+      "term": "Composition root",
+      "lesson": "0006a",
+      "definition": "The one place in a program that knows concrete classes exist and bolts them together — constructing clients and adapters, choosing their configuration, and handing the finished objects to the code that uses them through a port.",
+      "panels": [
+        "manual-bounded-loop-phase-1-90902968",
+        "manual-bounded-loop-phase-1-09642fdc",
+        "manual-bounded-loop-phase-1-2d092bb7",
+        "manual-bounded-loop-phase-1-d11fa5cb"
+      ]
+    },
+    {
+      "slug": "default-deny",
+      "term": "default deny",
+      "lesson": "0010",
+      "definition": "The rule that refuses whatever a policy does not permit.",
+      "panels": [
+        "manual-bounded-loop-phase-1-09642fdc"
+      ]
+    },
+    {
+      "slug": "dependency-inversion",
+      "term": "Dependency inversion",
+      "lesson": "0006",
+      "definition": "The build-time dependency arrow turns around at a boundary.",
+      "panels": [
+        "manual-bounded-loop-phase-1-90902968"
+      ]
+    },
+    {
+      "slug": "fake",
+      "term": "Fake",
+      "lesson": "0006",
+      "definition": "A test-double that is a real, working implementation of a port, and a trivial one.",
+      "panels": [
+        "manual-bounded-loop-phase-1-90902968",
+        "manual-bounded-loop-phase-1-2d032c11",
+        "manual-bounded-loop-phase-1-ca62ca3b",
+        "manual-bounded-loop-phase-1-d11fa5cb"
+      ]
+    },
+    {
+      "slug": "fixture",
+      "term": "fixture",
+      "lesson": "0012",
+      "definition": "Recorded data that a test replays in place of the live exchange that produced it.",
+      "panels": [
+        "manual-bounded-loop-phase-1-d11fa5cb"
+      ]
+    },
+    {
+      "slug": "hermes-job",
+      "term": "Hermes job",
+      "lesson": "0006b",
+      "definition": "The unit of work in the Claude-Assisted Hermes OS: a governed unit of work created to achieve a specified outcome, carrying a Job Envelope (the contract), a Context Pack (the admitted evidence), state, budget, accruing evidence, and a terminal outcome.",
+      "panels": [
+        "manual-bounded-loop-phase-1-2d032c11",
+        "manual-bounded-loop-phase-1-09642fdc",
+        "manual-bounded-loop-phase-1-e1fcdde6",
+        "manual-bounded-loop-phase-1-ad107530",
+        "manual-bounded-loop-phase-1-ca62ca3b",
+        "manual-bounded-loop-phase-1-2d092bb7",
+        "manual-bounded-loop-phase-1-2dc1fecd",
+        "manual-bounded-loop-phase-1-62188b20",
+        "manual-bounded-loop-phase-1-d11fa5cb"
+      ]
+    },
+    {
+      "slug": "hermes-policy",
+      "term": "Hermes policy",
+      "lesson": "0006a",
+      "definition": "A deterministic rule that converts validated facts — about a task, the loop's state, or an external result — into a permitted next action or a terminal outcome.",
+      "panels": [
+        "manual-bounded-loop-phase-1-09642fdc"
+      ]
+    },
+    {
+      "slug": "job-supervisor",
+      "term": "Job Supervisor",
+      "lesson": "0006b",
+      "definition": "The control-plane component that owns the job lifecycle: state transitions, the next permitted action, and — alone — whole-job completion judged against the envelope's completion condition, consuming harness verdicts and (on mutating paths) operator approval as inputs.",
+      "panels": [
+        "manual-bounded-loop-phase-1-90902968",
+        "manual-bounded-loop-phase-1-09642fdc",
+        "manual-bounded-loop-phase-1-e1fcdde6",
+        "manual-bounded-loop-phase-1-ca62ca3b",
+        "manual-bounded-loop-phase-1-2d092bb7",
+        "manual-bounded-loop-phase-1-d11fa5cb"
+      ]
+    },
+    {
+      "slug": "json-boundary",
+      "term": "JSON boundary",
+      "lesson": "0005",
+      "definition": "The seam where serialized bytes enter or leave your typed code.",
+      "panels": [
+        "manual-bounded-loop-phase-1-90902968"
+      ]
+    },
+    {
+      "slug": "json-lines",
+      "term": "JSON Lines",
+      "lesson": "0011",
+      "definition": "A file format that holds one complete JSON value per line.",
+      "panels": [
+        "manual-bounded-loop-phase-1-62188b20"
+      ]
+    },
+    {
+      "slug": "json-rpc",
+      "term": "JSON-RPC",
+      "lesson": "0013",
+      "definition": "The message format MCP borrows: one JSON object per message, named by method, matched to its answer by id.",
+      "panels": [
+        "manual-bounded-loop-phase-1-62188b20"
+      ]
+    },
+    {
+      "slug": "mcp-client",
+      "term": "MCP client",
+      "lesson": "0015",
+      "definition": "A program that connects to one MCP server over a transport and calls what the server serves.",
+      "panels": []
+    },
+    {
+      "slug": "partial-artifact",
+      "term": "partial artifact",
+      "lesson": "0009",
+      "definition": "The output kept from a generation that was stopped before it finished.",
+      "panels": [
+        "manual-bounded-loop-phase-1-62188b20",
+        "manual-bounded-loop-phase-1-d11fa5cb"
+      ]
+    },
+    {
+      "slug": "port",
+      "term": "Port",
+      "lesson": "0006",
+      "definition": "An interface the caller owns, written in the caller's own words.",
+      "panels": [
+        "manual-bounded-loop-phase-1-90902968",
+        "manual-bounded-loop-phase-1-09642fdc",
+        "manual-bounded-loop-phase-1-2d092bb7",
+        "manual-bounded-loop-phase-1-d11fa5cb"
+      ]
+    },
+    {
+      "slug": "schema-refinement",
+      "term": "Refinement",
+      "lesson": "0007",
+      "definition": "A schema rule that runs after every field's type passes.",
+      "panels": [
+        "manual-bounded-loop-phase-1-2d032c11",
+        "manual-bounded-loop-phase-1-d11fa5cb"
+      ]
+    },
+    {
+      "slug": "sdk",
+      "term": "SDK",
+      "lesson": "0001",
+      "definition": "A language-specific library that performs an api's chores for you.",
+      "panels": [
+        "manual-bounded-loop-phase-1-90902968",
+        "manual-bounded-loop-phase-1-d11fa5cb"
+      ]
+    },
+    {
+      "slug": "spec-to-evidence-loop",
+      "term": "Spec-to-Evidence Loop",
+      "lesson": "0006b",
+      "definition": "> The governed lifecycle through which Hermes transforms an admitted job specification into a verified terminal outcome supported by persistent evidence.",
+      "panels": [
+        "manual-bounded-loop-phase-1-09642fdc",
+        "manual-bounded-loop-phase-1-e1fcdde6",
+        "manual-bounded-loop-phase-1-d11fa5cb"
+      ]
+    },
+    {
+      "slug": "task-spec",
+      "term": "TaskSpec",
+      "lesson": "0007",
+      "definition": "Hermes's schema for one unit of work, written before any model call.",
+      "panels": [
+        "manual-bounded-loop-phase-1-2d032c11"
+      ]
+    },
+    {
+      "slug": "termination",
+      "term": "termination",
+      "lesson": "0009",
+      "definition": "The guarantee that a job ends after finitely many model calls, with a classified outcome.",
+      "panels": [
+        "manual-bounded-loop-phase-1-62188b20"
+      ]
+    },
+    {
+      "slug": "test-double",
+      "term": "Test double",
+      "lesson": "0002",
+      "definition": "A stand-in that answers the same calls as a real dependency, so the code under test cannot tell the difference.",
+      "panels": [
+        "manual-bounded-loop-phase-1-90902968",
+        "manual-bounded-loop-phase-1-2d032c11",
+        "manual-bounded-loop-phase-1-ca62ca3b",
+        "manual-bounded-loop-phase-1-d11fa5cb"
+      ]
+    },
+    {
+      "slug": "tool-loop",
+      "term": "tool loop",
+      "lesson": "0008",
+      "definition": "The repeated exchange between Hermes and a model.",
+      "panels": [
+        "manual-bounded-loop-phase-1-2dc1fecd"
+      ]
+    },
+    {
+      "slug": "tool-result-block",
+      "term": "tool_result",
+      "lesson": "0008",
+      "definition": "What Hermes sends back after running a tool.",
+      "panels": [
+        "manual-bounded-loop-phase-1-2dc1fecd"
+      ]
+    },
+    {
+      "slug": "tool-use-block",
+      "term": "tool_use",
+      "lesson": "0008",
+      "definition": "The model's request to run one named tool, with arguments.",
+      "panels": [
+        "manual-bounded-loop-phase-1-09642fdc",
+        "manual-bounded-loop-phase-1-ad107530",
+        "manual-bounded-loop-phase-1-ca62ca3b",
+        "manual-bounded-loop-phase-1-2dc1fecd",
+        "manual-bounded-loop-phase-1-d11fa5cb"
+      ]
+    },
+    {
+      "slug": "trace",
+      "term": "trace",
+      "lesson": "0011",
+      "definition": "The durable, append-only record of one job's events, written as each event happens.",
+      "panels": [
+        "manual-bounded-loop-phase-1-e1fcdde6",
+        "manual-bounded-loop-phase-1-ad107530",
+        "manual-bounded-loop-phase-1-ca62ca3b",
+        "manual-bounded-loop-phase-1-2d092bb7",
+        "manual-bounded-loop-phase-1-62188b20",
+        "manual-bounded-loop-phase-1-d11fa5cb"
+      ]
+    },
+    {
+      "slug": "zod-schema",
+      "term": "Zod schema",
+      "lesson": "0005",
+      "definition": "A runtime value that encodes a shape.",
+      "panels": [
+        "manual-bounded-loop-phase-1-ad107530"
+      ]
+    }
+  ],
+  "navigator": {
+    "nodes": [
+      {
+        "id": "hermes_sdk_lab_05_model_gateway_src_anthropic_gateway",
+        "label": "05-model-gateway/src/anthropic-gateway.ts",
+        "source": "hermes-sdk-lab/05-model-gateway/src/anthropic-gateway.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-90902968"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_05_model_gateway_src_anthropic_gateway_anthropicmodelgateway",
+        "label": "AnthropicModelGateway",
+        "source": "hermes-sdk-lab/05-model-gateway/src/anthropic-gateway.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-90902968"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_05_model_gateway_src_fake_gateway",
+        "label": "05-model-gateway/src/fake-gateway.ts",
+        "source": "hermes-sdk-lab/05-model-gateway/src/fake-gateway.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-90902968"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_05_model_gateway_src_fake_gateway_fakemodelgateway",
+        "label": "FakeModelGateway",
+        "source": "hermes-sdk-lab/05-model-gateway/src/fake-gateway.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-90902968"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_05_model_gateway_src_fake_gateway_fakemodelgateway_complete",
+        "label": ".complete()",
+        "source": "hermes-sdk-lab/05-model-gateway/src/fake-gateway.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-90902968"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_05_model_gateway_src_fake_gateway_fakemodelgateway_constructor",
+        "label": ".constructor()",
+        "source": "hermes-sdk-lab/05-model-gateway/src/fake-gateway.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-90902968"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_05_model_gateway_src_gateway",
+        "label": "05-model-gateway/src/gateway.ts",
+        "source": "hermes-sdk-lab/05-model-gateway/src/gateway.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-90902968"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_05_model_gateway_src_gateway_gatewayresult",
+        "label": "GatewayResult",
+        "source": "hermes-sdk-lab/05-model-gateway/src/gateway.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-90902968"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_05_model_gateway_src_gateway_modelcall",
+        "label": "ModelCall",
+        "source": "hermes-sdk-lab/05-model-gateway/src/gateway.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-90902968"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_05_model_gateway_src_gateway_modelgateway",
+        "label": "ModelGateway",
+        "source": "hermes-sdk-lab/05-model-gateway/src/gateway.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-90902968"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_05_model_gateway_src_gateway_modelgateway_complete",
+        "label": ".complete()",
+        "source": "hermes-sdk-lab/05-model-gateway/src/gateway.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-90902968"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_05_model_gateway_src_main",
+        "label": "05-model-gateway/src/main.ts",
+        "source": "hermes-sdk-lab/05-model-gateway/src/main.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-90902968"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_05_model_gateway_src_main_partc_thefakeneedsnowire",
+        "label": "partC_theFakeNeedsNoWire()",
+        "source": "hermes-sdk-lab/05-model-gateway/src/main.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-90902968"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_05_model_gateway_src_supervisor",
+        "label": "05-model-gateway/src/supervisor.ts",
+        "source": "hermes-sdk-lab/05-model-gateway/src/supervisor.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-90902968"
+        ]
+      },
+      {
+        "id": "lessons_0006_the_model_gateway_dependency_inversion",
+        "label": "Dependency inversion",
+        "source": "lessons/0006-the-model-gateway.html",
+        "panels": [
+          "manual-bounded-loop-phase-1-90902968"
+        ]
+      },
+      {
+        "id": "lessons_0006_the_model_gateway_fake_gateway",
+        "label": "Fake gateway at the port",
+        "source": "lessons/0006-the-model-gateway.html",
+        "panels": [
+          "manual-bounded-loop-phase-1-90902968"
+        ]
+      },
+      {
+        "id": "lessons_0006_the_model_gateway_lesson",
+        "label": "The Model Gateway",
+        "source": "lessons/0006-the-model-gateway.html",
+        "panels": [
+          "manual-bounded-loop-phase-1-90902968"
+        ]
+      },
+      {
+        "id": "lessons_0006_the_model_gateway_model_gateway",
+        "label": "Model Gateway port",
+        "source": "lessons/0006-the-model-gateway.html",
+        "panels": [
+          "manual-bounded-loop-phase-1-90902968"
+        ]
+      },
+      {
+        "id": "lessons_0012_offline_by_construction_lesson",
+        "label": "Offline by Construction",
+        "source": "lessons/0012-offline-by-construction.html",
+        "panels": [
+          "manual-bounded-loop-phase-1-90902968"
+        ]
+      },
+      {
+        "id": "lessons_0012_offline_by_construction_offline_capstone",
+        "label": "Whole-job offline capstone",
+        "source": "lessons/0012-offline-by-construction.html",
+        "panels": [
+          "manual-bounded-loop-phase-1-90902968"
+        ]
+      },
+      {
+        "id": "lessons_0012_offline_by_construction_recorded_fixtures",
+        "label": "Recorded exchanges under the SDK",
+        "source": "lessons/0012-offline-by-construction.html",
+        "panels": [
+          "manual-bounded-loop-phase-1-90902968"
+        ]
+      },
+      {
+        "id": "lessons_0012_offline_by_construction_test_double_depth",
+        "label": "Stand-in proof depends on replacement depth",
+        "source": "lessons/0012-offline-by-construction.html",
+        "panels": [
+          "manual-bounded-loop-phase-1-90902968"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_06_taskspec_src_main",
+        "label": "06-taskspec/src/main.ts",
+        "source": "hermes-sdk-lab/06-taskspec/src/main.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-2d032c11"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_06_taskspec_src_main_parta_anadmittedspecruns",
+        "label": "partA_anAdmittedSpecRuns()",
+        "source": "hermes-sdk-lab/06-taskspec/src/main.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-2d032c11"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_06_taskspec_src_main_partb_badspecsspendnothing",
+        "label": "partB_badSpecsSpendNothing()",
+        "source": "hermes-sdk-lab/06-taskspec/src/main.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-2d032c11"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_06_taskspec_src_main_partc_therulenosinglefieldcancarry",
+        "label": "partC_theRuleNoSingleFieldCanCarry()",
+        "source": "hermes-sdk-lab/06-taskspec/src/main.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-2d032c11"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_06_taskspec_src_task_spec",
+        "label": "06-taskspec/src/task-spec.ts",
+        "source": "hermes-sdk-lab/06-taskspec/src/task-spec.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-2d032c11"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_06_taskspec_src_task_spec_admittaskspec",
+        "label": "admitTaskSpec()",
+        "source": "hermes-sdk-lab/06-taskspec/src/task-spec.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-2d032c11"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_06_taskspec_src_task_spec_taskspecschema",
+        "label": "TaskSpecSchema",
+        "source": "hermes-sdk-lab/06-taskspec/src/task-spec.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-2d032c11"
+        ]
+      },
+      {
+        "id": "lessons_0007_the_taskspec_is_a_contract_lesson",
+        "label": "The TaskSpec Is a Contract",
+        "source": "lessons/0007-the-taskspec-is-a-contract.html",
+        "panels": [
+          "manual-bounded-loop-phase-1-2d032c11"
+        ]
+      },
+      {
+        "id": "lessons_0007_the_taskspec_is_a_contract_refinement",
+        "label": "Cross-field refinement",
+        "source": "lessons/0007-the-taskspec-is-a-contract.html",
+        "panels": [
+          "manual-bounded-loop-phase-1-2d032c11"
+        ]
+      },
+      {
+        "id": "lessons_0007_the_taskspec_is_a_contract_schema_defaults",
+        "label": "Schema defaults split input and output types",
+        "source": "lessons/0007-the-taskspec-is-a-contract.html",
+        "panels": [
+          "manual-bounded-loop-phase-1-2d032c11"
+        ]
+      },
+      {
+        "id": "lessons_0007_the_taskspec_is_a_contract_taskspec",
+        "label": "TaskSpec admission contract",
+        "source": "lessons/0007-the-taskspec-is-a-contract.html",
+        "panels": [
+          "manual-bounded-loop-phase-1-2d032c11"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_07_tool_loop_src_approval",
+        "label": "approval.ts",
+        "source": "hermes-sdk-lab/07-tool-loop/src/approval.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-09642fdc"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_07_tool_loop_src_approval_gatetoolcall",
+        "label": "gateToolCall()",
+        "source": "hermes-sdk-lab/07-tool-loop/src/approval.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-09642fdc"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_07_tool_loop_src_supervisor",
+        "label": "07-tool-loop/src/supervisor.ts",
+        "source": "hermes-sdk-lab/07-tool-loop/src/supervisor.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-09642fdc"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_07_tool_loop_src_supervisor_racebounds",
+        "label": "raceBounds()",
+        "source": "hermes-sdk-lab/07-tool-loop/src/supervisor.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-09642fdc"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_07_tool_loop_src_main",
+        "label": "07-tool-loop/src/main.ts",
+        "source": "hermes-sdk-lab/07-tool-loop/src/main.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-e1fcdde6"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_07_tool_loop_src_main_partl_resumefromthetrace",
+        "label": "partL_resumeFromTheTrace()",
+        "source": "hermes-sdk-lab/07-tool-loop/src/main.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-e1fcdde6"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_07_tool_loop_src_supervisor_runtask",
+        "label": "runTask()",
+        "source": "hermes-sdk-lab/07-tool-loop/src/supervisor.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-e1fcdde6"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_07_tool_loop_src_trace",
+        "label": "trace.ts",
+        "source": "hermes-sdk-lab/07-tool-loop/src/trace.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-ad107530"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_08_tested_adapters_tests_trace_test",
+        "label": "trace.test.ts",
+        "source": "hermes-sdk-lab/08-tested-adapters/tests/trace.test.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-ad107530"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_07_tool_loop_src_trace_rebuildresumepoint",
+        "label": "rebuildResumePoint()",
+        "source": "hermes-sdk-lab/07-tool-loop/src/trace.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-ca62ca3b"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_07_tool_loop_src_trace_rebuildresumepoint_flush_673bd9d1297d",
+        "label": "flush()",
+        "source": "hermes-sdk-lab/07-tool-loop/src/trace.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-ca62ca3b"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_08_tested_adapters_tests_supervisor_test",
+        "label": "supervisor.test.ts",
+        "source": "hermes-sdk-lab/08-tested-adapters/tests/supervisor.test.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-ca62ca3b"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_07_tool_loop_src_trace_traceport",
+        "label": "TracePort",
+        "source": "hermes-sdk-lab/07-tool-loop/src/trace.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-2d092bb7"
+        ]
+      },
+      {
+        "id": "lessons_0008_tool_use_the_loops_heartbeat_lesson",
+        "label": "Tool Use, the Loop's Heartbeat",
+        "source": "lessons/0008-tool-use-the-loops-heartbeat.html",
+        "panels": [
+          "manual-bounded-loop-phase-1-2dc1fecd"
+        ]
+      },
+      {
+        "id": "lessons_0008_tool_use_the_loops_heartbeat_tool_loop",
+        "label": "Tool loop",
+        "source": "lessons/0008-tool-use-the-loops-heartbeat.html",
+        "panels": [
+          "manual-bounded-loop-phase-1-2dc1fecd"
+        ]
+      },
+      {
+        "id": "lessons_0008_tool_use_the_loops_heartbeat_tool_permission",
+        "label": "Tool offer is not enforcement",
+        "source": "lessons/0008-tool-use-the-loops-heartbeat.html",
+        "panels": [
+          "manual-bounded-loop-phase-1-2dc1fecd"
+        ]
+      },
+      {
+        "id": "lessons_0008_tool_use_the_loops_heartbeat_transcript",
+        "label": "Hermes-owned stateless transcript",
+        "source": "lessons/0008-tool-use-the-loops-heartbeat.html",
+        "panels": [
+          "manual-bounded-loop-phase-1-2dc1fecd"
+        ]
+      },
+      {
+        "id": "lessons_0009_bounds_and_termination_budget_estimate",
+        "label": "Three-moment budget enforcement",
+        "source": "lessons/0009-bounds-and-termination.html",
+        "panels": [
+          "manual-bounded-loop-phase-1-62188b20"
+        ]
+      },
+      {
+        "id": "lessons_0009_bounds_and_termination_lesson",
+        "label": "Bounds and Termination",
+        "source": "lessons/0009-bounds-and-termination.html",
+        "panels": [
+          "manual-bounded-loop-phase-1-62188b20"
+        ]
+      },
+      {
+        "id": "lessons_0009_bounds_and_termination_partial_artifact",
+        "label": "Cancellation enforcement with partial artifact",
+        "source": "lessons/0009-bounds-and-termination.html",
+        "panels": [
+          "manual-bounded-loop-phase-1-62188b20"
+        ]
+      },
+      {
+        "id": "lessons_0009_bounds_and_termination_termination",
+        "label": "Spec-declared termination bounds",
+        "source": "lessons/0009-bounds-and-termination.html",
+        "panels": [
+          "manual-bounded-loop-phase-1-62188b20"
+        ]
+      },
+      {
+        "id": "lessons_0010_approval_gates_and_permissions_approval_gate",
+        "label": "Three-level approval gate",
+        "source": "lessons/0010-approval-gates-and-permissions.html",
+        "panels": [
+          "manual-bounded-loop-phase-1-62188b20"
+        ]
+      },
+      {
+        "id": "lessons_0010_approval_gates_and_permissions_approval_port",
+        "label": "ApprovalPort and default deny",
+        "source": "lessons/0010-approval-gates-and-permissions.html",
+        "panels": [
+          "manual-bounded-loop-phase-1-62188b20"
+        ]
+      },
+      {
+        "id": "lessons_0010_approval_gates_and_permissions_bounded_approval_wait",
+        "label": "Approval wait races job bounds",
+        "source": "lessons/0010-approval-gates-and-permissions.html",
+        "panels": [
+          "manual-bounded-loop-phase-1-62188b20"
+        ]
+      },
+      {
+        "id": "lessons_0010_approval_gates_and_permissions_lesson",
+        "label": "Approval Gates and Permissions",
+        "source": "lessons/0010-approval-gates-and-permissions.html",
+        "panels": [
+          "manual-bounded-loop-phase-1-62188b20"
+        ]
+      },
+      {
+        "id": "lessons_0011_the_trace_is_what_happened_lesson",
+        "label": "The Trace Is What Happened",
+        "source": "lessons/0011-the-trace-is-what-happened.html",
+        "panels": [
+          "manual-bounded-loop-phase-1-62188b20"
+        ]
+      },
+      {
+        "id": "lessons_0011_the_trace_is_what_happened_trace",
+        "label": "Append-only trace through TracePort",
+        "source": "lessons/0011-the-trace-is-what-happened.html",
+        "panels": [
+          "manual-bounded-loop-phase-1-62188b20"
+        ]
+      },
+      {
+        "id": "lessons_0011_the_trace_is_what_happened_trace_boundary",
+        "label": "Trace replay is an untrusted boundary",
+        "source": "lessons/0011-the-trace-is-what-happened.html",
+        "panels": [
+          "manual-bounded-loop-phase-1-62188b20"
+        ]
+      },
+      {
+        "id": "lessons_0011_the_trace_is_what_happened_trace_resume",
+        "label": "Resume by folding trace events",
+        "source": "lessons/0011-the-trace-is-what-happened.html",
+        "panels": [
+          "manual-bounded-loop-phase-1-62188b20"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_08_tested_adapters_src_replay",
+        "label": "replay.ts",
+        "source": "hermes-sdk-lab/08-tested-adapters/src/replay.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-d11fa5cb"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_08_tested_adapters_src_replay_replayfetch",
+        "label": "replayFetch()",
+        "source": "hermes-sdk-lab/08-tested-adapters/src/replay.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-d11fa5cb"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_08_tested_adapters_src_replay_replayfetch_fetch_2922f6f06ddb",
+        "label": ".fetch()",
+        "source": "hermes-sdk-lab/08-tested-adapters/src/replay.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-d11fa5cb"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_08_tested_adapters_tests_adapter_test",
+        "label": "adapter.test.ts",
+        "source": "hermes-sdk-lab/08-tested-adapters/tests/adapter.test.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-d11fa5cb"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_08_tested_adapters_tests_adapter_test_offlinegateway",
+        "label": "offlineGateway()",
+        "source": "hermes-sdk-lab/08-tested-adapters/tests/adapter.test.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-d11fa5cb"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_08_tested_adapters_tests_loop_offline_test",
+        "label": "loop-offline.test.ts",
+        "source": "hermes-sdk-lab/08-tested-adapters/tests/loop-offline.test.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-d11fa5cb"
+        ]
+      },
+      {
+        "id": "hermes_sdk_lab_08_tested_adapters_tests_replay_test",
+        "label": "replay.test.ts",
+        "source": "hermes-sdk-lab/08-tested-adapters/tests/replay.test.ts",
+        "panels": [
+          "manual-bounded-loop-phase-1-d11fa5cb"
+        ]
+      }
+    ],
+    "edges": [
+      [
+        "hermes_sdk_lab_05_model_gateway_src_anthropic_gateway",
+        "hermes_sdk_lab_05_model_gateway_src_anthropic_gateway_anthropicmodelgateway"
+      ],
+      [
+        "hermes_sdk_lab_05_model_gateway_src_anthropic_gateway",
+        "hermes_sdk_lab_05_model_gateway_src_gateway"
+      ],
+      [
+        "hermes_sdk_lab_05_model_gateway_src_anthropic_gateway",
+        "hermes_sdk_lab_05_model_gateway_src_gateway_gatewayresult"
+      ],
+      [
+        "hermes_sdk_lab_05_model_gateway_src_anthropic_gateway",
+        "hermes_sdk_lab_05_model_gateway_src_gateway_modelcall"
+      ],
+      [
+        "hermes_sdk_lab_05_model_gateway_src_anthropic_gateway",
+        "hermes_sdk_lab_05_model_gateway_src_gateway_modelgateway"
+      ],
+      [
+        "hermes_sdk_lab_05_model_gateway_src_anthropic_gateway",
+        "hermes_sdk_lab_05_model_gateway_src_main"
+      ],
+      [
+        "hermes_sdk_lab_05_model_gateway_src_anthropic_gateway_anthropicmodelgateway",
+        "hermes_sdk_lab_05_model_gateway_src_gateway_modelgateway"
+      ],
+      [
+        "hermes_sdk_lab_05_model_gateway_src_anthropic_gateway_anthropicmodelgateway",
+        "hermes_sdk_lab_05_model_gateway_src_main"
+      ],
+      [
+        "hermes_sdk_lab_05_model_gateway_src_fake_gateway",
+        "hermes_sdk_lab_05_model_gateway_src_fake_gateway_fakemodelgateway"
+      ],
+      [
+        "hermes_sdk_lab_05_model_gateway_src_fake_gateway",
+        "hermes_sdk_lab_05_model_gateway_src_gateway"
+      ],
+      [
+        "hermes_sdk_lab_05_model_gateway_src_fake_gateway",
+        "hermes_sdk_lab_05_model_gateway_src_gateway_gatewayresult"
+      ],
+      [
+        "hermes_sdk_lab_05_model_gateway_src_fake_gateway",
+        "hermes_sdk_lab_05_model_gateway_src_gateway_modelcall"
+      ],
+      [
+        "hermes_sdk_lab_05_model_gateway_src_fake_gateway",
+        "hermes_sdk_lab_05_model_gateway_src_gateway_modelgateway"
+      ],
+      [
+        "hermes_sdk_lab_05_model_gateway_src_fake_gateway",
+        "hermes_sdk_lab_05_model_gateway_src_main"
+      ],
+      [
+        "hermes_sdk_lab_05_model_gateway_src_fake_gateway_fakemodelgateway",
+        "hermes_sdk_lab_05_model_gateway_src_fake_gateway_fakemodelgateway_complete"
+      ],
+      [
+        "hermes_sdk_lab_05_model_gateway_src_fake_gateway_fakemodelgateway",
+        "hermes_sdk_lab_05_model_gateway_src_fake_gateway_fakemodelgateway_constructor"
+      ],
+      [
+        "hermes_sdk_lab_05_model_gateway_src_fake_gateway_fakemodelgateway",
+        "hermes_sdk_lab_05_model_gateway_src_gateway_gatewayresult"
+      ],
+      [
+        "hermes_sdk_lab_05_model_gateway_src_fake_gateway_fakemodelgateway",
+        "hermes_sdk_lab_05_model_gateway_src_gateway_modelcall"
+      ],
+      [
+        "hermes_sdk_lab_05_model_gateway_src_fake_gateway_fakemodelgateway",
+        "hermes_sdk_lab_05_model_gateway_src_gateway_modelgateway"
+      ],
+      [
+        "hermes_sdk_lab_05_model_gateway_src_fake_gateway_fakemodelgateway",
+        "hermes_sdk_lab_05_model_gateway_src_main"
+      ],
+      [
+        "hermes_sdk_lab_05_model_gateway_src_fake_gateway_fakemodelgateway",
+        "hermes_sdk_lab_05_model_gateway_src_main_partc_thefakeneedsnowire"
+      ],
+      [
+        "hermes_sdk_lab_05_model_gateway_src_fake_gateway_fakemodelgateway_complete",
+        "hermes_sdk_lab_05_model_gateway_src_gateway_gatewayresult"
+      ],
+      [
+        "hermes_sdk_lab_05_model_gateway_src_fake_gateway_fakemodelgateway_complete",
+        "hermes_sdk_lab_05_model_gateway_src_gateway_modelcall"
+      ],
+      [
+        "hermes_sdk_lab_05_model_gateway_src_fake_gateway_fakemodelgateway_constructor",
+        "hermes_sdk_lab_05_model_gateway_src_gateway_gatewayresult"
+      ],
+      [
+        "hermes_sdk_lab_05_model_gateway_src_gateway",
+        "hermes_sdk_lab_05_model_gateway_src_gateway_gatewayresult"
+      ],
+      [
+        "hermes_sdk_lab_05_model_gateway_src_gateway",
+        "hermes_sdk_lab_05_model_gateway_src_gateway_modelcall"
+      ],
+      [
+        "hermes_sdk_lab_05_model_gateway_src_gateway",
+        "hermes_sdk_lab_05_model_gateway_src_gateway_modelgateway"
+      ],
+      [
+        "hermes_sdk_lab_05_model_gateway_src_gateway",
+        "hermes_sdk_lab_05_model_gateway_src_supervisor"
+      ],
+      [
+        "hermes_sdk_lab_05_model_gateway_src_gateway_modelgateway",
+        "hermes_sdk_lab_05_model_gateway_src_gateway_modelgateway_complete"
+      ],
+      [
+        "hermes_sdk_lab_05_model_gateway_src_gateway_modelgateway",
+        "hermes_sdk_lab_05_model_gateway_src_supervisor"
+      ],
+      [
+        "hermes_sdk_lab_05_model_gateway_src_gateway_modelgateway",
+        "lessons_0006_the_model_gateway_model_gateway"
+      ],
+      [
+        "hermes_sdk_lab_05_model_gateway_src_main",
+        "hermes_sdk_lab_05_model_gateway_src_main_partc_thefakeneedsnowire"
+      ],
+      [
+        "hermes_sdk_lab_05_model_gateway_src_main",
+        "hermes_sdk_lab_05_model_gateway_src_supervisor"
+      ],
+      [
+        "hermes_sdk_lab_06_taskspec_src_main",
+        "hermes_sdk_lab_06_taskspec_src_main_parta_anadmittedspecruns"
+      ],
+      [
+        "hermes_sdk_lab_06_taskspec_src_main",
+        "hermes_sdk_lab_06_taskspec_src_main_partb_badspecsspendnothing"
+      ],
+      [
+        "hermes_sdk_lab_06_taskspec_src_main",
+        "hermes_sdk_lab_06_taskspec_src_main_partc_therulenosinglefieldcancarry"
+      ],
+      [
+        "hermes_sdk_lab_06_taskspec_src_main",
+        "hermes_sdk_lab_06_taskspec_src_task_spec"
+      ],
+      [
+        "hermes_sdk_lab_06_taskspec_src_main",
+        "hermes_sdk_lab_06_taskspec_src_task_spec_admittaskspec"
+      ],
+      [
+        "hermes_sdk_lab_06_taskspec_src_main_parta_anadmittedspecruns",
+        "hermes_sdk_lab_06_taskspec_src_task_spec_admittaskspec"
+      ],
+      [
+        "hermes_sdk_lab_06_taskspec_src_main_partb_badspecsspendnothing",
+        "hermes_sdk_lab_06_taskspec_src_task_spec_admittaskspec"
+      ],
+      [
+        "hermes_sdk_lab_06_taskspec_src_main_partc_therulenosinglefieldcancarry",
+        "hermes_sdk_lab_06_taskspec_src_task_spec_admittaskspec"
+      ],
+      [
+        "hermes_sdk_lab_06_taskspec_src_task_spec",
+        "hermes_sdk_lab_06_taskspec_src_task_spec_admittaskspec"
+      ],
+      [
+        "hermes_sdk_lab_06_taskspec_src_task_spec",
+        "hermes_sdk_lab_06_taskspec_src_task_spec_taskspecschema"
+      ],
+      [
+        "hermes_sdk_lab_06_taskspec_src_task_spec_taskspecschema",
+        "lessons_0007_the_taskspec_is_a_contract_taskspec"
+      ],
+      [
+        "hermes_sdk_lab_07_tool_loop_src_approval",
+        "hermes_sdk_lab_07_tool_loop_src_approval_gatetoolcall"
+      ],
+      [
+        "hermes_sdk_lab_07_tool_loop_src_approval",
+        "hermes_sdk_lab_07_tool_loop_src_main"
+      ],
+      [
+        "hermes_sdk_lab_07_tool_loop_src_approval",
+        "hermes_sdk_lab_07_tool_loop_src_supervisor"
+      ],
+      [
+        "hermes_sdk_lab_07_tool_loop_src_approval",
+        "hermes_sdk_lab_08_tested_adapters_tests_supervisor_test"
+      ],
+      [
+        "hermes_sdk_lab_07_tool_loop_src_approval_gatetoolcall",
+        "hermes_sdk_lab_07_tool_loop_src_supervisor"
+      ],
+      [
+        "hermes_sdk_lab_07_tool_loop_src_approval_gatetoolcall",
+        "hermes_sdk_lab_07_tool_loop_src_supervisor_runtask"
+      ],
+      [
+        "hermes_sdk_lab_07_tool_loop_src_main",
+        "hermes_sdk_lab_07_tool_loop_src_main_partl_resumefromthetrace"
+      ],
+      [
+        "hermes_sdk_lab_07_tool_loop_src_main",
+        "hermes_sdk_lab_07_tool_loop_src_supervisor"
+      ],
+      [
+        "hermes_sdk_lab_07_tool_loop_src_main",
+        "hermes_sdk_lab_07_tool_loop_src_supervisor_runtask"
+      ],
+      [
+        "hermes_sdk_lab_07_tool_loop_src_main",
+        "hermes_sdk_lab_07_tool_loop_src_trace"
+      ],
+      [
+        "hermes_sdk_lab_07_tool_loop_src_main",
+        "hermes_sdk_lab_07_tool_loop_src_trace_rebuildresumepoint"
+      ],
+      [
+        "hermes_sdk_lab_07_tool_loop_src_main",
+        "hermes_sdk_lab_07_tool_loop_src_trace_traceport"
+      ],
+      [
+        "hermes_sdk_lab_07_tool_loop_src_main_partl_resumefromthetrace",
+        "hermes_sdk_lab_07_tool_loop_src_supervisor_runtask"
+      ],
+      [
+        "hermes_sdk_lab_07_tool_loop_src_main_partl_resumefromthetrace",
+        "hermes_sdk_lab_07_tool_loop_src_trace_rebuildresumepoint"
+      ],
+      [
+        "hermes_sdk_lab_07_tool_loop_src_supervisor",
+        "hermes_sdk_lab_07_tool_loop_src_supervisor_racebounds"
+      ],
+      [
+        "hermes_sdk_lab_07_tool_loop_src_supervisor",
+        "hermes_sdk_lab_07_tool_loop_src_supervisor_runtask"
+      ],
+      [
+        "hermes_sdk_lab_07_tool_loop_src_supervisor",
+        "hermes_sdk_lab_07_tool_loop_src_trace"
+      ],
+      [
+        "hermes_sdk_lab_07_tool_loop_src_supervisor",
+        "hermes_sdk_lab_07_tool_loop_src_trace_traceport"
+      ],
+      [
+        "hermes_sdk_lab_07_tool_loop_src_supervisor",
+        "hermes_sdk_lab_08_tested_adapters_tests_loop_offline_test"
+      ],
+      [
+        "hermes_sdk_lab_07_tool_loop_src_supervisor",
+        "hermes_sdk_lab_08_tested_adapters_tests_supervisor_test"
+      ],
+      [
+        "hermes_sdk_lab_07_tool_loop_src_supervisor_racebounds",
+        "hermes_sdk_lab_07_tool_loop_src_supervisor_runtask"
+      ],
+      [
+        "hermes_sdk_lab_07_tool_loop_src_supervisor_runtask",
+        "hermes_sdk_lab_08_tested_adapters_tests_loop_offline_test"
+      ],
+      [
+        "hermes_sdk_lab_07_tool_loop_src_supervisor_runtask",
+        "hermes_sdk_lab_08_tested_adapters_tests_supervisor_test"
+      ],
+      [
+        "hermes_sdk_lab_07_tool_loop_src_trace",
+        "hermes_sdk_lab_07_tool_loop_src_trace_rebuildresumepoint"
+      ],
+      [
+        "hermes_sdk_lab_07_tool_loop_src_trace",
+        "hermes_sdk_lab_07_tool_loop_src_trace_traceport"
+      ],
+      [
+        "hermes_sdk_lab_07_tool_loop_src_trace",
+        "hermes_sdk_lab_08_tested_adapters_tests_loop_offline_test"
+      ],
+      [
+        "hermes_sdk_lab_07_tool_loop_src_trace",
+        "hermes_sdk_lab_08_tested_adapters_tests_supervisor_test"
+      ],
+      [
+        "hermes_sdk_lab_07_tool_loop_src_trace",
+        "hermes_sdk_lab_08_tested_adapters_tests_trace_test"
+      ],
+      [
+        "hermes_sdk_lab_07_tool_loop_src_trace_rebuildresumepoint",
+        "hermes_sdk_lab_07_tool_loop_src_trace_rebuildresumepoint_flush_673bd9d1297d"
+      ],
+      [
+        "hermes_sdk_lab_07_tool_loop_src_trace_rebuildresumepoint",
+        "hermes_sdk_lab_08_tested_adapters_tests_supervisor_test"
+      ],
+      [
+        "hermes_sdk_lab_07_tool_loop_src_trace_rebuildresumepoint",
+        "hermes_sdk_lab_08_tested_adapters_tests_trace_test"
+      ],
+      [
+        "hermes_sdk_lab_07_tool_loop_src_trace_traceport",
+        "hermes_sdk_lab_08_tested_adapters_tests_loop_offline_test"
+      ],
+      [
+        "hermes_sdk_lab_07_tool_loop_src_trace_traceport",
+        "hermes_sdk_lab_08_tested_adapters_tests_supervisor_test"
+      ],
+      [
+        "hermes_sdk_lab_07_tool_loop_src_trace_traceport",
+        "lessons_0011_the_trace_is_what_happened_trace"
+      ],
+      [
+        "hermes_sdk_lab_08_tested_adapters_src_replay",
+        "hermes_sdk_lab_08_tested_adapters_src_replay_replayfetch"
+      ],
+      [
+        "hermes_sdk_lab_08_tested_adapters_src_replay",
+        "hermes_sdk_lab_08_tested_adapters_tests_adapter_test"
+      ],
+      [
+        "hermes_sdk_lab_08_tested_adapters_src_replay",
+        "hermes_sdk_lab_08_tested_adapters_tests_loop_offline_test"
+      ],
+      [
+        "hermes_sdk_lab_08_tested_adapters_src_replay",
+        "hermes_sdk_lab_08_tested_adapters_tests_replay_test"
+      ],
+      [
+        "hermes_sdk_lab_08_tested_adapters_src_replay_replayfetch",
+        "hermes_sdk_lab_08_tested_adapters_src_replay_replayfetch_fetch_2922f6f06ddb"
+      ],
+      [
+        "hermes_sdk_lab_08_tested_adapters_src_replay_replayfetch",
+        "hermes_sdk_lab_08_tested_adapters_tests_adapter_test"
+      ],
+      [
+        "hermes_sdk_lab_08_tested_adapters_src_replay_replayfetch",
+        "hermes_sdk_lab_08_tested_adapters_tests_adapter_test_offlinegateway"
+      ],
+      [
+        "hermes_sdk_lab_08_tested_adapters_src_replay_replayfetch",
+        "hermes_sdk_lab_08_tested_adapters_tests_loop_offline_test"
+      ],
+      [
+        "hermes_sdk_lab_08_tested_adapters_src_replay_replayfetch",
+        "hermes_sdk_lab_08_tested_adapters_tests_replay_test"
+      ],
+      [
+        "hermes_sdk_lab_08_tested_adapters_tests_adapter_test",
+        "hermes_sdk_lab_08_tested_adapters_tests_adapter_test_offlinegateway"
+      ],
+      [
+        "lessons_0006_the_model_gateway_dependency_inversion",
+        "lessons_0006_the_model_gateway_model_gateway"
+      ],
+      [
+        "lessons_0006_the_model_gateway_fake_gateway",
+        "lessons_0006_the_model_gateway_model_gateway"
+      ],
+      [
+        "lessons_0006_the_model_gateway_fake_gateway",
+        "lessons_0012_offline_by_construction_test_double_depth"
+      ],
+      [
+        "lessons_0006_the_model_gateway_lesson",
+        "lessons_0006_the_model_gateway_model_gateway"
+      ],
+      [
+        "lessons_0007_the_taskspec_is_a_contract_lesson",
+        "lessons_0007_the_taskspec_is_a_contract_taskspec"
+      ],
+      [
+        "lessons_0007_the_taskspec_is_a_contract_refinement",
+        "lessons_0007_the_taskspec_is_a_contract_taskspec"
+      ],
+      [
+        "lessons_0007_the_taskspec_is_a_contract_schema_defaults",
+        "lessons_0007_the_taskspec_is_a_contract_taskspec"
+      ],
+      [
+        "lessons_0008_tool_use_the_loops_heartbeat_lesson",
+        "lessons_0008_tool_use_the_loops_heartbeat_tool_loop"
+      ],
+      [
+        "lessons_0008_tool_use_the_loops_heartbeat_tool_loop",
+        "lessons_0008_tool_use_the_loops_heartbeat_tool_permission"
+      ],
+      [
+        "lessons_0008_tool_use_the_loops_heartbeat_tool_loop",
+        "lessons_0008_tool_use_the_loops_heartbeat_transcript"
+      ],
+      [
+        "lessons_0009_bounds_and_termination_budget_estimate",
+        "lessons_0009_bounds_and_termination_partial_artifact"
+      ],
+      [
+        "lessons_0009_bounds_and_termination_budget_estimate",
+        "lessons_0009_bounds_and_termination_termination"
+      ],
+      [
+        "lessons_0009_bounds_and_termination_lesson",
+        "lessons_0009_bounds_and_termination_termination"
+      ],
+      [
+        "lessons_0009_bounds_and_termination_partial_artifact",
+        "lessons_0010_approval_gates_and_permissions_bounded_approval_wait"
+      ],
+      [
+        "lessons_0010_approval_gates_and_permissions_approval_gate",
+        "lessons_0010_approval_gates_and_permissions_approval_port"
+      ],
+      [
+        "lessons_0010_approval_gates_and_permissions_approval_gate",
+        "lessons_0010_approval_gates_and_permissions_lesson"
+      ],
+      [
+        "lessons_0010_approval_gates_and_permissions_approval_port",
+        "lessons_0010_approval_gates_and_permissions_bounded_approval_wait"
+      ],
+      [
+        "lessons_0011_the_trace_is_what_happened_lesson",
+        "lessons_0011_the_trace_is_what_happened_trace"
+      ],
+      [
+        "lessons_0011_the_trace_is_what_happened_trace",
+        "lessons_0011_the_trace_is_what_happened_trace_boundary"
+      ],
+      [
+        "lessons_0011_the_trace_is_what_happened_trace",
+        "lessons_0011_the_trace_is_what_happened_trace_resume"
+      ],
+      [
+        "lessons_0012_offline_by_construction_lesson",
+        "lessons_0012_offline_by_construction_recorded_fixtures"
+      ],
+      [
+        "lessons_0012_offline_by_construction_lesson",
+        "lessons_0012_offline_by_construction_test_double_depth"
+      ],
+      [
+        "lessons_0012_offline_by_construction_offline_capstone",
+        "lessons_0012_offline_by_construction_recorded_fixtures"
+      ]
+    ]
+  },
+  "lessonsCovered": [
+    "0006",
+    "0007",
+    "0008",
+    "0009",
+    "0010",
+    "0011",
+    "0012"
+  ],
+  "range": null
+}
