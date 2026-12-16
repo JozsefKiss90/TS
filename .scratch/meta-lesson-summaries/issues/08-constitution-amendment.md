@@ -21,3 +21,16 @@ Parent: `.scratch/meta-lesson-summaries/spec.md`
 - Judgement in the wording, beyond the spec: Archify's four diagrams per chapter replace the one-to-three diagram budget, and the sentence and em-dash limits apply per chapter. A summary is no evidence for learning records or glossary promotions.
 - `NOTES.md`: dated update "2026-12-16 — constitution amended: Article IX". Only that block is committed; the user's uncommitted 2026-12-10 update in the same file was left unstaged.
 - No shipped lesson edited: no commit on this branch touches `lessons/`, and the working tree has no change there.
+
+## Review (2026-12-16)
+
+Fixed:
+- "Nothing is added to lessons" was false: the `stale` run after a status flip is an addition. Article I.5 now names it, and Article IX states it with the reason it cannot be cut; the NOTES update says the same. Article IX also records that cutting was considered first.
+- "Archify's four diagrams per chapter" now reads "at most four".
+- The `stale` description now includes a rebuilt graph, not only a newly shipped lesson.
+- Enforcement no longer claims the tool checks every rule: it lists what `check` covers, says it fails on the linter's error-level findings (Article VIII.6), and says unchecked rules such as VIII.4's 100-word rule are judged and reported as judged. The skill is said to hold the pinned Archify version.
+- Article IX defines its own words: panel, chapter, hub, Graphify, Archify, extracted and inferred edges, the finalize receipt.
+
+Left for the user:
+- Rules beyond the spec's text: the diagram limit, per-chapter sentence and em-dash limits, "no roadmap row" and "no evidence for learning records or promotions".
+- `docs/style/ste-profile.md` still states the 1-3 diagram budget for lessons without the summary exception; CLAUDE.md wins the conflict.

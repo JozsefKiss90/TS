@@ -2590,7 +2590,8 @@ meta-lesson summaries (spec `.scratch/meta-lesson-summaries/spec.md`, tickets 01
 - **What it displaces (Article VII):** summaries are exempt from Article II and from the 2,000-word
   budget. The panel range replaces the word budget, and Archify's four diagrams per chapter replace the
   one-to-three diagram budget. Article III.7, Article III.9 and the rest of Article VIII still bind.
-  Nothing is added to lessons, and no shipped lesson was edited.
+  One step is added to lesson bookkeeping (Article I.5): run `stale` after each status flip. No shipped
+  lesson was edited.
 - **Built:** `tools/meta-summary.mjs` (`plan`, `check`, `hub`, `stale`), the `meta-summary` skill, and the
   first summary at `summaries/langgraph-orchestration/` (3 chapters, 11 panels, all phase 3). The
   `lesson-authoring` skill now runs `stale` after each status flip.
