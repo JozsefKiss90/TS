@@ -9,6 +9,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import type { ModelCall } from "../../07-tool-loop/src/gateway.js";
+import { abortAfterChars } from "../src/abort-after.js";
 import { OpenAICompatGateway } from "../src/openai-compat-gateway.js";
 import { RecordingSchema, ReplayGateway } from "../src/recording-gateway.js";
 import { recordingFetch, type WireExchange } from "../src/wire-recorder.js";
@@ -29,22 +30,17 @@ function serve(wire: WireExchange): typeof fetch {
   }), { status: wire.status, headers: wire.contentType ? { "content-type": wire.contentType } : {} }));
 }
 
-function replayThroughAdapter(name: string, abortAfterChars?: number) {
+function replayThroughAdapter(name: string, abortAt?: number) {
   const recording = recordingOf(name);
   const http = serve(wireOf(name));
   const gateway = new OpenAICompatGateway({
     baseUrl: "http://127.0.0.1:8081/v1", apiKey: "offline", profile: recording.profile,
   }, http);
   const controller = new AbortController();
-  let seen = 0;
   const call = recording.calls[0]!.call as ModelCall;
   const result = gateway.complete(call, {
     signal: controller.signal,
-    onProgress: (p) => {
-      if (p.kind !== "text" || abortAfterChars === undefined) return;
-      seen += p.chars;
-      if (seen >= abortAfterChars) controller.abort();
-    },
+    ...(abortAt !== undefined ? { onProgress: abortAfterChars(controller, abortAt) } : {}),
   });
   return { result, expected: recording.calls[0]!.result, http };
 }

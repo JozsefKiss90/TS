@@ -14,7 +14,7 @@
 <header class="lesson-head">
   <p class="kicker">Hermes · Phase 5 · Lesson 0028 · lab exercise 17-local-gateway · ~45–60 min</p>
   <h1>The Local Gateway</h1>
-  <p class="lede">Lab 07's port was written against Anthropic's API. What must a second adapter do
+  <p class="lede">Lab 07's port has one adapter, for Anthropic's API. What must a second adapter do
   to run the same loop on a local model, with no change above the port?</p>
 </header>
 
@@ -51,7 +51,8 @@ const result = await gateway.complete(call, { signal, onProgress }); // 3 method
 </table>
 
 <p>There is one signature and no overload. A signature tells TypeScript what may be called. The
-implementation does the runtime work.</p>
+implementation does the runtime work. No SDK sits under this adapter, so every chore it does is in
+<code>openai-compat-gateway.ts</code>.</p>
 
 <p>A <dfn>model profile</dfn> is the pinned record of which model, server build, template, context
 size and sampling settings produced a live number.</p>
@@ -78,6 +79,7 @@ server's defaults. The server's own default temperature is 1.0.</p>
   <tr><td>tool arguments</td><td>a JSON object</td><td>a JSON string, sent in pieces</td><td>yes</td></tr>
   <tr><td>tool results</td><td>a block in a user message</td><td>one <code>role: "tool"</code> message each</td><td>yes</td></tr>
   <tr><td>input tokens</td><td>in the first event</td><td>in the last frame</td><td>yes, and S6 sees it</td></tr>
+  <tr><td>errors and retries</td><td>the SDK's error classes, and the SDK retries</td><td>the HTTP status, read directly, and no retry</td><td>yes</td></tr>
   <tr><td>cancellation</td><td>abort the request</td><td>abort the request</td><td>no</td></tr>
   <tr><td>the port</td><td><code>ModelGateway</code></td><td><code>ModelGateway</code></td><td>no</td></tr>
 </table>
@@ -110,10 +112,10 @@ content-type: application/json
   "tools": [{ "type": "function", "function": { "name": "graph_health", … } }] }</code></pre>
 
 <p>The reply is 49 frames. The first 39 after the role frame carry the model's reasoning. Then the
-tool call arrives in pieces. These frames are captured, with fields that repeat on every frame
-removed.</p>
+tool call arrives in pieces. These frames are captured. The fields that repeat on every frame and
+two usage totals are removed.</p>
 
-<pre><code>data: {"choices":[{"delta":{"reasoning_content":"We"},"finish_reason":null}]}
+<pre><code>data: {"choices":[{"delta":{"reasoning_content":"The"},"finish_reason":null}]}
 …
 data: {"choices":[{"delta":{"tool_calls":[{"index":0,"id":"tDxJZBEr…","type":"function",
        "function":{"name":"graph_health","arguments":"{"}}]}}]}
@@ -124,7 +126,7 @@ data: {"choices":[{"delta":{},"finish_reason":"tool_calls"}]}
 data: {"choices":[],"usage":{"prompt_tokens":354,"completion_tokens":70},"timings":{…}}
 data: [DONE]</code></pre>
 
-<p>The word "model" now names four things, so each use needs its level.</p>
+<p>Four fields and types in this exchange carry the name <code>model</code>.</p>
 
 <table>
   <tr><th>Where</th><th>What "model" means there</th></tr>
@@ -135,8 +137,8 @@ data: [DONE]</code></pre>
 </table>
 
 <p>The adapter parses every frame with Zod before it reads a field. It joins the argument pieces
-by <code>index</code>, then parses the joined string as JSON. It fails closed in each of these
-cases.</p>
+by <code>index</code>, then parses the joined string as JSON. It returns a failure, never a
+guessed reply, in each of these cases.</p>
 
 <table>
   <tr><th>What arrives</th><th>Result</th></tr>
@@ -147,7 +149,7 @@ cases.</p>
   <tr><td>HTTP 401</td><td><code>rejected</code>, status 401, in 1 ms</td></tr>
 </table>
 
-<p>Two fields pass the parse and are dropped. The <code>timings</code> object is the server's
+<p>The parse accepts two more fields, and the adapter drops both. The <code>timings</code> object is the server's
 own speed report, and no port field holds it. The adapter counts <code>reasoning_content</code>
 as progress, so a deadline can see it. It never enters the reply text.</p>
 
@@ -200,7 +202,11 @@ result. <code>ReplayGateway</code> reads that list back.</p>
 
 <pre><code>const recorder = new RecordingGateway(new OpenAICompatGateway(config, recordingFetch(save)));
 await recorder.complete(call);           // live: one request, one wire file
-recorder.calls[0];                       // { call, result, wallMs, gpuSeconds: null }
+recorder.calls[0];                       // RecordedCall, the value:
+// type RecordedCall = {                    { call: { transcript, maxTokens: 2048, tools },
+//   call: ModelCall; result: GatewayResult;  result: { ok: true, reply: { stop: "wants_tool", … } },
+//   wallMs: number; gpuSeconds: number | null;  wallMs: 2777.2, gpuSeconds: null }
+// };
 
 const replay = ReplayGateway.fromRecording(JSON.parse(file));
 await replay.complete(call);             // the recorded result, no network
@@ -365,7 +371,10 @@ README</a>. Find what it says about <code>reasoning_content</code>. Then find th
   <code>sha256:e3ce54c6…</code>. Code verified against <code>zod</code> 4.4.3, <code>vitest</code>
   3.2.7, <code>tsx</code> 4.23.1 and <code>typescript</code> 5.9.3 on Node 22.23.5, Linux.</p>
   <p><strong>Disclosed.</strong> The capture replaced the absolute weights path in each frame's
-  <code>model</code> field with the file name. Nothing else in the bytes changed. The slot timing is
+  <code>model</code> field with the file name. Nothing else in the bytes changed.</p>
+  <p>Three wire files say
+<code>"complete": false</code> though they end in <code>[DONE]</code>. They predate a recorder fix
+and were kept as captured. The slot timing is
   one sample. The llama.cpp docs were read from the master branch, not from build b13070. No GPU
   time was measured.</p>
   <p><strong>Next.</strong> Lesson 0029 runs <code>benchmark-v1</code> on this adapter, once the

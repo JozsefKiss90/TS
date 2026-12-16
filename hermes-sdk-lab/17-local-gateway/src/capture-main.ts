@@ -30,6 +30,7 @@ import { z } from "zod";
 import type { GatewayResult, ModelCall } from "../../07-tool-loop/src/gateway.js";
 import { ModelProfileSchema } from "../../07-tool-loop/src/model-profile.js";
 import { offerTools, runTool } from "../../07-tool-loop/src/tools.js";
+import { abortAfterChars } from "./abort-after.js";
 import { OpenAICompatGateway } from "./openai-compat-gateway.js";
 import { profileHash } from "./profile.js";
 import { RecordingGateway } from "./recording-gateway.js";
@@ -65,24 +66,21 @@ const write = (path: string, value: unknown): void => {
 
 const summaries: Record<string, unknown>[] = [];
 
+/** `key` defaults to the real key; `abortAt` aborts after that many progress chars. */
 async function capture(
-  name: string, call: ModelCall, key = apiKey, abortAfterChars?: number,
+  name: string, call: ModelCall, options: { key?: string; abortAt?: number } = {},
 ): Promise<GatewayResult> {
+  const { key = apiKey, abortAt } = options;
   let wire: WireExchange | undefined;
   const http = recordingFetch((exchange) => { wire = exchange; });
   const recorder = new RecordingGateway(new OpenAICompatGateway({ baseUrl: BASE, apiKey: key, profile }, http));
   const controller = new AbortController();
-  let seen = 0;
   const result = await recorder.complete(call, {
     signal: controller.signal,
-    onProgress: (p) => {
-      if (p.kind !== "text" || abortAfterChars === undefined) return;
-      seen += p.chars;
-      if (seen >= abortAfterChars) controller.abort();
-    },
+    ...(abortAt !== undefined ? { onProgress: abortAfterChars(controller, abortAt) } : {}),
   });
   const extra: Record<string, unknown> = {};
-  if (abortAfterChars !== undefined) {
+  if (abortAt !== undefined) {
     // Poll until the server reports the slot idle. This is the evidence that
     // closing the stream stopped generation, not only the client's reading.
     const began = performance.now();
@@ -100,7 +98,8 @@ async function capture(
     ...recorded, requestBody: redact(recorded.requestBody), responseBody: redact(recorded.responseBody),
   });
   write(resolve(fixtures, "replay", `${name}.json`), {
-    measurement: "model measurement", hash: profileHash(profile), profileHash: profileHash(profile),
+    // No `hash`: that field names a benchmark, and a capture runs none.
+    measurement: "model measurement", profileHash: profileHash(profile),
     profile, calls: recorder.calls,
   });
   const summary = {
@@ -140,11 +139,11 @@ await capture("tool-answer", {
 await capture("cancelled", {
   transcript: [{ from: "operator", text: "Count from 1 to 300, one number per line." }],
   maxTokens: 4096, tools: [],
-}, apiKey, 200);
+}, { abortAt: 200 });
 
 await capture("unauthorized", {
   transcript: [{ from: "operator", text: "Reply with one word: ready." }], maxTokens: 64, tools: [],
-}, "not-the-key");
+}, { key: "not-the-key" });
 
 write(resolve(fixtures, "capture-summary.json"), {
   capturedOn: new Date().toISOString().slice(0, 10), profileHash: profileHash(profile), summaries,

@@ -2707,6 +2707,34 @@ meta-lesson summaries (spec `.scratch/meta-lesson-summaries/spec.md`, tickets 01
 - **Recall debt:** say-it answers for lessons 0016 to 0027 are still not in
   the repo. No glossary promotions.
 
+### What the two-axis review caught, and what I did about it
+
+- **Standards, a wrong value:** the replay fixtures' `hash` held the profile
+  hash, but in a recording `hash` names the benchmark. A capture runs no
+  benchmark, so `RecordingSchema.hash` is now optional and the five replay files
+  lost the field. No captured byte changed.
+- **Standards, duplication:** the abort-after-N-characters listener existed in
+  the capture and the test; now one `src/abort-after.ts`. `capture` takes an
+  options object instead of positional `apiKey, 200`.
+- **Spec, wrong excerpt:** the tool-ask frames showed `"We"` as the first
+  reasoning delta; the file has `"The"`. The usage frame also dropped two
+  non-repeating totals; the sentence now says so.
+- **Both, III.2 / III.3 / III.4:** the layer table gains an errors-and-retries
+  row; the no-SDK sentence is added; `RecordedCall` gets its declaration beside
+  the value (wall time 2777.2, from the file).
+- **Spec, IV.3:** the footer now discloses the three `"complete": false` wire
+  files.
+- **Standards, prose:** the "model" lead-in no longer talks about the word;
+  two passives and "fails closed" rewritten; two passives in term notes.
+- **Judged and kept:** the status table stays at the end of section 3, the
+  same place as lesson 0027. Committing the 2026-12-10 route work (lab 16 live
+  gate, ADR 0005, `PLAN.md`) is broader than the 0028 row; it was uncommitted
+  and the lesson rests on parts of it, so the commit message says so. Unpinned
+  `^` ranges for `tsx` and `typescript` in the workspace root predate this
+  lesson. The `127.0.0.1:8081` literal repeats in three files; left.
+- After the fixes: lab 17 46 tests, `tsc` clean; lesson 0 errors, 0 warnings
+  at 1,932 words; map and term notes 0/0.
+
 ## Workspace conventions
 
 *(Kept for history and detail; where anything below conflicts with CLAUDE.md — the constitution since 2026-07-25 — CLAUDE.md wins.)*

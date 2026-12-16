@@ -51,7 +51,8 @@ export type RecordedCall = z.infer<typeof RecordedCallSchema>;
 /** JSON read from disk crosses a new boundary even if we wrote it originally. */
 export const RecordingSchema = z.strictObject({
   measurement: z.literal("model measurement"),
-  hash: Sha256Schema,
+  /** The benchmark's hash. Present only when the calls are a benchmark trial. */
+  hash: Sha256Schema.optional(),
   profileHash: Sha256Schema,
   profile: ModelProfileSchema,
   calls: z.array(RecordedCallSchema),

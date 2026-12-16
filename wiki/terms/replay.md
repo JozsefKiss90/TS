@@ -22,6 +22,6 @@ A replay answers a model call from a recording, and refuses any call that differ
 
 **In [[lesson-0028-the-local-gateway|lesson 0028]]:** five live exchanges with `llama-server` left a wire file and a replay file each. A test serves each wire file to the adapter, and the adapter returns the recorded result.
 
-**Why it matters for Hermes:** S7 (the run's trace). A recorded live call can be checked again offline, with no GPU and no network.
+**Why it matters for Hermes:** S7 (the run's trace). Hermes can check a recorded live call again offline, with no GPU and no network.
 
 **Related:** [[fixture]] · [[seeded-fake]] · [[test-double]] · [[model-profile]]

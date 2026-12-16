@@ -1,6 +1,5 @@
 {
   "measurement": "model measurement",
-  "hash": "sha256:e3ce54c69e3941282e714d4855551b5e4ee44ef411d25190eb6053bf6c76bd5c",
   "profileHash": "sha256:e3ce54c69e3941282e714d4855551b5e4ee44ef411d25190eb6053bf6c76bd5c",
   "profile": {
     "id": "local-qwen38",
