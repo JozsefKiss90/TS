@@ -32,5 +32,5 @@ Fixed:
 - Article IX defines its own words: panel, chapter, hub, Graphify, Archify, extracted and inferred edges, the finalize receipt.
 
 Left for the user:
-- Rules beyond the spec's text: the diagram limit, per-chapter sentence and em-dash limits, "no roadmap row" and "no evidence for learning records or promotions".
+- Rules beyond the spec's text: the diagram limit, per-chapter sentence and em-dash limits, "no roadmap row" and "no evidence for learning records or promotions". Ratified by the user 2026-12-16: all five stay in Article IX.
 - `docs/style/ste-profile.md` still states the 1-3 diagram budget for lessons without the summary exception; CLAUDE.md wins the conflict.
