@@ -6,11 +6,18 @@ Parent: `.scratch/meta-lesson-summaries/spec.md`
 
 **Blocked by:** 07
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] The new Article names both tools and their roles
-- [ ] The new Article states the scope, phase, panel-range and glossary rules
-- [ ] The Article states what it displaces and what still binds summaries
-- [ ] The governing-documents table has a row for summaries
-- [ ] A dated notes update records the amendment and why it was made
-- [ ] No shipped lesson is edited
+- [x] The new Article names both tools and their roles
+- [x] The new Article states the scope, phase, panel-range and glossary rules
+- [x] The Article states what it displaces and what still binds summaries
+- [x] The governing-documents table has a row for summaries
+- [x] A dated notes update records the amendment and why it was made
+- [x] No shipped lesson is edited
+
+## Implementation (2026-12-16)
+
+- `CLAUDE.md`: new Article IX (definition, the two tools and their roles, scope, phase, size and glossary rules, lessons as the primary unit, what it displaces, what still binds, enforcement). Governing-documents table gains a `summaries/` row. Article VIII.7 names summary drafts and hubs as course material.
+- Judgement in the wording, beyond the spec: Archify's four diagrams per chapter replace the one-to-three diagram budget, and the sentence and em-dash limits apply per chapter. A summary is no evidence for learning records or glossary promotions.
+- `NOTES.md`: dated update "2026-12-16 — constitution amended: Article IX". Only that block is committed; the user's uncommitted 2026-12-10 update in the same file was left unstaged.
+- No shipped lesson edited: no commit on this branch touches `lessons/`, and the working tree has no change there.

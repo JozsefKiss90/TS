@@ -20,6 +20,7 @@ The course builds the **Hermes Spec-to-Evidence Loop** — the control plane of 
 | `wiki/GLOSSARY.md` | Glossary frontmatter schema and indexes | Yes |
 | `docs/style/ste-profile.md` | Prose rules: vocabulary, sentences, budgets | Yes — enforced by Article VIII |
 | `docs/style/vendor/no-ai-slop.md` | Banned prose patterns, vendored (MIT) | Yes, through the profile |
+| `summaries/` | Meta-lesson summaries: one topic across shipped lessons, built by the `meta-summary` skill | Bound by Article IX; never a source of new teaching |
 
 **Before authoring a lesson, read:** `docs/style/ste-profile.md`, the latest `NOTES.md` updates, `wiki/course/course-spine.md`, `wiki/course/hermes-integration.md`, and the lesson's `ROADMAP.md` row. The `lesson-authoring` skill loads these automatically; read them anyway if it did not fire.
 
@@ -98,9 +99,29 @@ A supplement is still a defect signal. Two supplements for one lesson — 0006a 
 4. **Teaching starts within 100 words** of the `<h1>`. Provenance, version pins, claim-labelling schemes and reading-order advice belong in the footer.
 5. **Delete writing about the writing.** Any sentence whose subject is the lesson, the section, or the word being used.
 6. **Verification is stated, not implied.** Run `tools/lesson-lint.mjs` and report the result. Where a rule was judged rather than measured, say which. Never claim a lesson passed a check that did not run.
-7. **This Article governs course material only** — `lessons/*.html`, `wiki/**/*.md`, and teaching explanations in chat. It does not govern tool use, code, commit messages, `NOTES.md`, or learning records.
+7. **This Article governs course material only** — `lessons/*.html`, `wiki/**/*.md`, summary chapter drafts and hubs under `summaries/` (Article IX), and teaching explanations in chat. It does not govern tool use, code, commit messages, `NOTES.md`, or learning records.
 
 Enforcement surfaces, in order of reliability: `tools/lesson-lint.mjs` (mechanical), the `lesson-authoring` skill (loads the profile on any lesson task), and the `Lesson prose` output style (session-wide, opt-in). The linter is the only one that cannot be forgotten.
+
+## Article IX — Meta-lesson summaries
+
+*(Added 2026-12-16 at user request. Spec: `.scratch/meta-lesson-summaries/spec.md`. The hand-made LangGraph explainer of 2026-12-11 showed that a topic spread over five lessons could be collected on one page, and that nothing checked its scope, phases or terms.)*
+
+A **meta-lesson summary** collects what shipped lessons already teach about one topic into Archify chapter pages and one hub page. It lives at `summaries/<slug>/` and is built by the `meta-summary` skill.
+
+1. **Lessons remain the primary teaching unit.** A summary teaches nothing new. It is not a lesson: it takes no `ROADMAP.md` row, flips no status, and is not evidence for a learning record or a glossary promotion. Lessons keep being authored one at a time under Articles I–VIII. After a lesson ships, `node tools/meta-summary.mjs stale` lists any summary it makes stale; a summary is rebuilt only when the user asks.
+2. **Graphify is the authority for structure.** The planner reads the existing graph (`graphify-out/graph.json`) and never rebuilds it. Only edges Graphify marks as extracted select nodes or link panels; an inferred edge is never evidence.
+3. **Archify is the authority for rendering and delivery checks.** Each chapter is an Archify explainer, delivered through `finalize explainer`. A chapter whose receipt does not pass ships no hub. Archify's version is pinned in the skill.
+4. **Scope rule.** A summary draws only on shipped (✅) lessons, the labs those lessons list, and ADRs they cite. Provisional roadmap rows are out of scope.
+5. **Phase rule.** Every chapter belongs to exactly one phase and cites sources from that phase only. Inside a phase, the graph decides the grouping; lesson boundaries do not.
+6. **Size rule.** A summary has 5 to 30 panels. The request names a target and the planner picks the graph grouping closest to it.
+7. **Glossary rule.** `wiki/terms/` is the only source of glossary entries, with each term's own definition and introducing lesson. A summary never registers a new Technical Name: an unregistered term is a check failure, fixed by rewording or by normal lesson bookkeeping.
+
+**What this displaces (Article VII).** Summaries are exempt from Article II (lesson anatomy: kicker, mission callout, numbered sections, quiz, *Say it in your own words*) and from the 2,000-word lesson budget of Article VIII.3. The 5-to-30 panel range replaces the word budget, and Archify's four diagrams per chapter replace the one-to-three diagram budget. Nothing is added to lessons.
+
+**What still binds summaries.** Article III.7 (do not coin), Article III.9 (status labels once, in one table, at the end of the last chapter), and the rest of Article VIII: the term gate, zero new Technical Names, the sentence and em-dash limits per chapter, and stated verification.
+
+**Enforcement.** `tools/meta-summary.mjs` holds every rule above that a machine can check (`plan`, `check`, `hub`, `stale`); the `meta-summary` skill holds only the order of work. Report which checks ran and whether anyone looked at the pages; never claim a check that did not run.
 
 ## Agent skills
 

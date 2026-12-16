@@ -2572,6 +2572,35 @@ in the note's status. The user then chose four smaller gaps, all done:
   DataView queries not rendered in Obsidian this session; `choice()` and truthiness of `""` are per
   DataView's documented semantics.
 
+## Update 2026-12-16 — constitution amended: Article IX, meta-lesson summaries
+
+The user asked to promote Graphify and Archify to lesson governance tools through a skill that builds
+meta-lesson summaries (spec `.scratch/meta-lesson-summaries/spec.md`, tickets 01–08, branch
+`meta-lesson-summaries`). This update records the amendment and why.
+
+- **Why:** a hand-made LangGraph explainer (2026-12-11, `graphify-out/explainers/`) showed a topic spread
+  over lessons 0017–0021 could be collected on one page. Nothing checked its scope, phases, terms or
+  status labels, it could not be rebuilt on request, and neither tool had standing in the constitution.
+- **What changed in CLAUDE.md:** a new Article IX defines a summary. Graphify is the authority for
+  structure, and Archify for rendering and delivery checks. It states the scope rule (shipped lessons,
+  their labs, cited ADRs), the phase rule (one phase per chapter), the 5–30 panel range and the glossary
+  rule (registry only, no new Technical Names). Lessons stay the primary teaching unit: a summary takes
+  no roadmap row and is no evidence for learning records or promotions. The governing-documents table
+  gains a `summaries/` row, and Article VIII.7 now names summary drafts and hubs as course material.
+- **What it displaces (Article VII):** summaries are exempt from Article II and from the 2,000-word
+  budget. The panel range replaces the word budget, and Archify's four diagrams per chapter replace the
+  one-to-three diagram budget. Article III.7, Article III.9 and the rest of Article VIII still bind.
+  Nothing is added to lessons, and no shipped lesson was edited.
+- **Built:** `tools/meta-summary.mjs` (`plan`, `check`, `hub`, `stale`), the `meta-summary` skill, and the
+  first summary at `summaries/langgraph-orchestration/` (3 chapters, 11 panels, all phase 3). The
+  `lesson-authoring` skill now runs `stale` after each status flip.
+- **User decisions on the way:** panels are whole graph units with stable ids, and the panel count is a
+  target. "accepted" stays a status label. Long term-note first sentences are left as they are. Links
+  between panels live in the hub only, because Archify 3.3.5 refuses relative links in drafts.
+- **Open:** the registry alias "strict" (TypeScript strict mode) collides with "a strict Zod parse" in
+  the summary. No browser or visual review of the summary pages has been done. The pre-system label
+  on the hand-made explainer is in untracked `graphify-out/`, so it exists on this machine only.
+
 ## Workspace conventions
 
 *(Kept for history and detail; where anything below conflicts with CLAUDE.md — the constitution since 2026-07-25 — CLAUDE.md wins.)*
