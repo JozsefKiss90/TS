@@ -1,0 +1,7 @@
+{"kind":"job_started","at":1788136280352,"title":"Audit the atlas graph under a tight budget","owner":"themis","instruction":"Summarize the atlas graph health check in three bullet points.","costCeilingTokens":190}
+{"kind":"call_started","at":1788136280353,"call":1}
+{"kind":"reply","at":1788136282014,"call":1,"stop":"wants_tool","text":"I need the graph health report first.","calls":[{"id":"toolu_mock_0005","name":"graph_health","input":{"graph":"atlas"}}],"inputTokens":23,"outputTokens":42,"requestId":"req_mock_0005"}
+{"kind":"gate","at":1788136282015,"call":1,"tool":"graph_health","decision":"auto"}
+{"kind":"tool_result","at":1788136282034,"id":"toolu_mock_0005","tool":"graph_health","failed":false,"output":"graph=atlas nodes=1284 orphans=3 stale_edges=2"}
+{"kind":"call_started","at":1788136282035,"call":2}
+{"kind":"job_ended","at":1788136282812,"outcome":"over_budget","modelCalls":2,"tokensSpent":191,"notes":["budget alert: estimated spend passed 80% of 190","ceiling 190 reached mid-generation; spend is estimated — the true count never arrived","partial artifact kept (46 chars): Audit complete. The tool reported: graph=atlas"],"partialText":"Audit complete. The tool reported: graph=atlas"}

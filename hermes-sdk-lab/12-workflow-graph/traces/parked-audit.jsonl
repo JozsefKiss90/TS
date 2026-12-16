@@ -1,0 +1,9 @@
+{"kind":"job_started","at":1791923856527,"title":"Audit the atlas graph","owner":"themis","instruction":"Summarize the atlas graph health check in three bullet points.","costCeilingTokens":2000}
+{"kind":"call_started","at":1791923856529,"call":1}
+{"kind":"reply","at":1791923856530,"call":1,"stop":"wants_tool","text":"I need the graph health report first.","calls":[{"id":"toolu_1","name":"graph_health","input":{"graph":"atlas"}}],"inputTokens":20,"outputTokens":10,"requestId":"req_fake_1"}
+{"kind":"gate","at":1791923856530,"call":1,"tool":"graph_health","decision":"hold"}
+{"kind":"approval","at":1791923863332,"tool":"graph_health","verdict":"approved"}
+{"kind":"tool_result","at":1791923863333,"id":"toolu_1","tool":"graph_health","failed":false,"output":"graph=atlas nodes=1284 orphans=3 stale_edges=2"}
+{"kind":"call_started","at":1791923863334,"call":2}
+{"kind":"reply","at":1791923863335,"call":2,"stop":"completed","text":"Audit complete.","calls":[],"inputTokens":40,"outputTokens":10,"requestId":"req_fake_2"}
+{"kind":"job_ended","at":1791923863336,"outcome":"landed","modelCalls":2,"tokensSpent":80,"notes":["stop: completed","request: req_fake_2","answer: Audit complete."]}

@@ -1,0 +1,7 @@
+{"kind":"job_started","at":1788136445980,"title":"Audit the atlas graph before the clock runs out","owner":"themis","instruction":"Summarize the atlas graph health check in three bullet points.","costCeilingTokens":2000}
+{"kind":"call_started","at":1788136445981,"call":1}
+{"kind":"reply","at":1788136447644,"call":1,"stop":"wants_tool","text":"I need the graph health report first.","calls":[{"id":"toolu_mock_0007","name":"graph_health","input":{"graph":"atlas"}}],"inputTokens":23,"outputTokens":42,"requestId":"req_mock_0007"}
+{"kind":"gate","at":1788136447645,"call":1,"tool":"graph_health","decision":"auto"}
+{"kind":"tool_result","at":1788136447646,"id":"toolu_mock_0007","tool":"graph_health","failed":false,"output":"graph=atlas nodes=1284 orphans=3 stale_edges=2"}
+{"kind":"call_started","at":1788136447647,"call":2}
+{"kind":"job_ended","at":1788136448388,"outcome":"out_of_time","modelCalls":2,"tokensSpent":183,"notes":["deadline of 2400 ms passed","partial artifact kept (24 chars): Audit complete. The tool"],"partialText":"Audit complete. The tool"}
