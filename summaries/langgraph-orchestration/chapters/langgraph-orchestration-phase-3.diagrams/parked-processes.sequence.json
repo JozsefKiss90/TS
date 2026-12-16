@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Parts G to J of lab 12, each in its own process",
+    "output": "parked-processes.html",
+    "quality_profile": "showcase",
+    "translations": {
+      "viewer.kind.frontend": "Shell process",
+      "viewer.kind.database": "File on disk"
+    }
+  },
+  "participants": [
+    {
+      "id": "part-g",
+      "label": "Part G",
+      "type": "frontend"
+    },
+    {
+      "id": "part-h",
+      "label": "Part H",
+      "type": "frontend"
+    },
+    {
+      "id": "part-i",
+      "label": "Part I",
+      "type": "frontend"
+    },
+    {
+      "id": "part-j",
+      "label": "Part J",
+      "type": "frontend"
+    },
+    {
+      "id": "files",
+      "label": "Checkpoint and trace",
+      "type": "database"
+    }
+  ],
+  "messages": [
+    {
+      "id": "part-g-to-files-1",
+      "from": "part-g",
+      "to": "files",
+      "label": "append trace lines 1 to 4",
+      "y": 160
+    },
+    {
+      "id": "part-g-to-files-2",
+      "from": "part-g",
+      "to": "files",
+      "label": "save checkpoint, step 4, verdict null",
+      "y": 208
+    },
+    {
+      "id": "part-h-to-files-1",
+      "from": "part-h",
+      "to": "files",
+      "label": "read every checkpoint file",
+      "y": 256
+    },
+    {
+      "id": "files-to-part-h-1",
+      "from": "files",
+      "to": "part-h",
+      "label": "one job waits",
+      "y": 304,
+      "variant": "return"
+    },
+    {
+      "id": "part-i-to-files-1",
+      "from": "part-i",
+      "to": "files",
+      "label": "write approved into the checkpoint",
+      "y": 352
+    },
+    {
+      "id": "files-to-part-j-1",
+      "from": "files",
+      "to": "part-j",
+      "label": "parsed checkpoint at step 4",
+      "y": 400,
+      "variant": "return"
+    },
+    {
+      "id": "part-j-to-files-1",
+      "from": "part-j",
+      "to": "files",
+      "label": "append approval, tool result, call 2, end",
+      "y": 448
+    }
+  ],
+  "segments": [
+    {
+      "from": 138,
+      "to": 224,
+      "label": "The run parks"
+    },
+    {
+      "from": 234,
+      "to": 368,
+      "label": "Another process lists and answers"
+    },
+    {
+      "from": 378,
+      "to": 464,
+      "label": "A fresh process resumes"
+    }
+  ]
+}

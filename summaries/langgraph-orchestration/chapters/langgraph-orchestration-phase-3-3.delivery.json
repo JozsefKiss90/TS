@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "64d2ada5-b2c7-4225-98f4-20d0a68d024e",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "/home/jozsef/Code/TS/summaries/langgraph-orchestration/chapters/langgraph-orchestration-phase-3-3.archify.md",
+  "output": "/home/jozsef/Code/TS/summaries/langgraph-orchestration/chapters/langgraph-orchestration-phase-3-3.html",
+  "specification": {
+    "sha256": "98c5b5af8220c026e61fd0a6636f8ab3f61647056c2f73331b946492e5f79095",
+    "bytes": 5332
+  },
+  "artifact": {
+    "sha256": "0f14abf1f3a7ffa16d00ecab858b9642ccb46841f4128276a2b029befdb9737b",
+    "bytes": 699447
+  },
+  "explainer": {
+    "preparedSha256": "56c4964e9475af567a6ff7de90b423f6d6547554a9107a8d4d508f318655e1e1",
+    "dependencies": [
+      {
+        "kind": "repository",
+        "id": "adr-head",
+        "path": "docs/adr/0001-skip-langgraph-js-keep-the-port.md",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "932807170414e640945eda686bb252f663600acd4efb4303f40c9b6b59cf1895",
+        "bytes": 5099
+      },
+      {
+        "kind": "repository",
+        "id": "adr-options",
+        "path": "docs/adr/0001-skip-langgraph-js-keep-the-port.md",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "932807170414e640945eda686bb252f663600acd4efb4303f40c9b6b59cf1895",
+        "bytes": 5099
+      },
+      {
+        "kind": "repository",
+        "id": "adr-evidence",
+        "path": "docs/adr/0001-skip-langgraph-js-keep-the-port.md",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "932807170414e640945eda686bb252f663600acd4efb4303f40c9b6b59cf1895",
+        "bytes": 5099
+      },
+      {
+        "kind": "repository",
+        "id": "adr-decision",
+        "path": "docs/adr/0001-skip-langgraph-js-keep-the-port.md",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "932807170414e640945eda686bb252f663600acd4efb4303f40c9b6b59cf1895",
+        "bytes": 5099
+      },
+      {
+        "kind": "repository",
+        "id": "adr-revisit",
+        "path": "docs/adr/0001-skip-langgraph-js-keep-the-port.md",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "932807170414e640945eda686bb252f663600acd4efb4303f40c9b6b59cf1895",
+        "bytes": 5099
+      },
+      {
+        "kind": "repository",
+        "id": "l21-dispatch",
+        "path": "lessons/0021-the-spec-decides-the-graph.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "0fab7205dbcd8c299ab7abf3637f5553d60cb70883f199f91e936825a02bd161",
+        "bytes": 18660
+      },
+      {
+        "kind": "repository",
+        "id": "l21-adr",
+        "path": "lessons/0021-the-spec-decides-the-graph.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "0fab7205dbcd8c299ab7abf3637f5553d60cb70883f199f91e936825a02bd161",
+        "bytes": 18660
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "spec-to-run",
+        "inline": true,
+        "sha256": "d46fd2902101c670642bc7d4728347ffcd7a56896ea4e4558d2abb6b7c1b27c5",
+        "bytes": 1643
+      }
+    ]
+  }
+}

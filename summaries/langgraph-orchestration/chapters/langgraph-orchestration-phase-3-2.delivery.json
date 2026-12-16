@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "53df96e4-a2c1-4fdb-b128-b89731a5d541",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "/home/jozsef/Code/TS/summaries/langgraph-orchestration/chapters/langgraph-orchestration-phase-3-2.archify.md",
+  "output": "/home/jozsef/Code/TS/summaries/langgraph-orchestration/chapters/langgraph-orchestration-phase-3-2.html",
+  "specification": {
+    "sha256": "6a122001a271ff7a771bd7c3f9134c3bb1a78f24cedea18047d418de2ee7e1b4",
+    "bytes": 14531
+  },
+  "artifact": {
+    "sha256": "2b01ed707d204bf6fe8f76176cb69f91a0acc6f0adcbebf6a9109dc7073b04de",
+    "bytes": 1886992
+  },
+  "explainer": {
+    "preparedSha256": "d9b1e207c9f1ed82f78217a3e2bc9d1a1266cde59357eb154c90f59352100ef3",
+    "dependencies": [
+      {
+        "kind": "repository",
+        "id": "wg-shape",
+        "path": "hermes-sdk-lab/12-workflow-graph/src/workflow-graph.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "519361562854a46bb96a183eca4b1183db75e35daa52e1cb14489515fa5bbdf8",
+        "bytes": 4861
+      },
+      {
+        "kind": "repository",
+        "id": "wg-rules",
+        "path": "hermes-sdk-lab/12-workflow-graph/src/workflow-graph.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "519361562854a46bb96a183eca4b1183db75e35daa52e1cb14489515fa5bbdf8",
+        "bytes": 4861
+      },
+      {
+        "kind": "repository",
+        "id": "wg-rule-tests",
+        "path": "hermes-sdk-lab/12-workflow-graph/tests/workflow-graph.test.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "d78ff0073e39375ec7c196aa9fa50197921a519e54df931edbadec4eeba3dd8f",
+        "bytes": 4858
+      },
+      {
+        "kind": "repository",
+        "id": "wg-strict-tests",
+        "path": "hermes-sdk-lab/12-workflow-graph/tests/workflow-graph.test.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "d78ff0073e39375ec7c196aa9fa50197921a519e54df931edbadec4eeba3dd8f",
+        "bytes": 4858
+      },
+      {
+        "kind": "repository",
+        "id": "wg-disk-tests",
+        "path": "hermes-sdk-lab/12-workflow-graph/tests/workflow-graph.test.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "d78ff0073e39375ec7c196aa9fa50197921a519e54df931edbadec4eeba3dd8f",
+        "bytes": 4858
+      },
+      {
+        "kind": "repository",
+        "id": "interp-tests",
+        "path": "hermes-sdk-lab/12-workflow-graph/tests/interpreter.test.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "be50bff1c2b6fb504b8e7e881d872308ededd1be3675c7396a081bbd22b31afa",
+        "bytes": 5102
+      },
+      {
+        "kind": "repository",
+        "id": "park-tests",
+        "path": "hermes-sdk-lab/12-workflow-graph/tests/park.test.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "223c744b715f3f98c98f2b2b7006732e94458b594d3fa55bd6baf310c44e846e",
+        "bytes": 3703
+      },
+      {
+        "kind": "repository",
+        "id": "l17-states",
+        "path": "lessons/0017-thinking-in-state-graphs.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "1151327d4606ea564a2c83de4b462e3ab261e1946d932c185eff9c2c9064b3e7",
+        "bytes": 20238
+      },
+      {
+        "kind": "repository",
+        "id": "l17-strict",
+        "path": "lessons/0017-thinking-in-state-graphs.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "1151327d4606ea564a2c83de4b462e3ab261e1946d932c185eff9c2c9064b3e7",
+        "bytes": 20238
+      },
+      {
+        "kind": "repository",
+        "id": "l18-records",
+        "path": "lessons/0018-the-loop-walks-the-graph.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "26d8cab167dff45d98fdac375befa1a04c1ecc64b64030251258c7dbee2e03ee",
+        "bytes": 19223
+      },
+      {
+        "kind": "repository",
+        "id": "l19-queue",
+        "path": "lessons/0019-interruption-is-a-state.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "8f971055aa990cbe3778fbb7fea8a97ebbbdf0ceebb88f8e0a5cf6d96286b61a",
+        "bytes": 18628
+      },
+      {
+        "kind": "repository",
+        "id": "gfs-rules",
+        "path": "hermes-sdk-lab/13-graph-orchestration/src/graph-for-spec.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "413a0ae7238dd5063e31f7c0cff376c57f1ee18fa70a0e87216e305875879238",
+        "bytes": 5613
+      },
+      {
+        "kind": "repository",
+        "id": "gfs-tests",
+        "path": "hermes-sdk-lab/13-graph-orchestration/tests/graph-for-spec.test.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "332cd57da8dde2b58ff397e3b1e9dfa390b940cde6d25f35367f75b51018a524",
+        "bytes": 7146
+      },
+      {
+        "kind": "repository",
+        "id": "gfs-walk",
+        "path": "hermes-sdk-lab/13-graph-orchestration/tests/graph-for-spec.test.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "332cd57da8dde2b58ff397e3b1e9dfa390b940cde6d25f35367f75b51018a524",
+        "bytes": 7146
+      },
+      {
+        "kind": "repository",
+        "id": "orch-channels",
+        "path": "hermes-sdk-lab/13-graph-orchestration/src/langgraph-runner.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "a5e4a481b5b102f9ba408598d768359f9176abd30ff9e2ab81c6c56cbda9b862",
+        "bytes": 9907
+      },
+      {
+        "kind": "repository",
+        "id": "orch-nodes",
+        "path": "hermes-sdk-lab/13-graph-orchestration/src/langgraph-runner.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "a5e4a481b5b102f9ba408598d768359f9176abd30ff9e2ab81c6c56cbda9b862",
+        "bytes": 9907
+      },
+      {
+        "kind": "repository",
+        "id": "orch-outcome",
+        "path": "hermes-sdk-lab/13-graph-orchestration/src/langgraph-runner.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "a5e4a481b5b102f9ba408598d768359f9176abd30ff9e2ab81c6c56cbda9b862",
+        "bytes": 9907
+      },
+      {
+        "kind": "repository",
+        "id": "lab13-head",
+        "path": "hermes-sdk-lab/13-graph-orchestration/src/main.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "281e404e2556718056ad934c0c5eed4cdfa9c9edd6c53f40f0c81653b8a70c23",
+        "bytes": 11716
+      },
+      {
+        "kind": "repository",
+        "id": "lab13-abc",
+        "path": "hermes-sdk-lab/13-graph-orchestration/src/main.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "281e404e2556718056ad934c0c5eed4cdfa9c9edd6c53f40f0c81653b8a70c23",
+        "bytes": 11716
+      },
+      {
+        "kind": "repository",
+        "id": "lab13-de",
+        "path": "hermes-sdk-lab/13-graph-orchestration/src/main.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "281e404e2556718056ad934c0c5eed4cdfa9c9edd6c53f40f0c81653b8a70c23",
+        "bytes": 11716
+      },
+      {
+        "kind": "repository",
+        "id": "adr-evidence",
+        "path": "docs/adr/0001-skip-langgraph-js-keep-the-port.md",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "932807170414e640945eda686bb252f663600acd4efb4303f40c9b6b59cf1895",
+        "bytes": 5099
+      },
+      {
+        "kind": "repository",
+        "id": "adr-port",
+        "path": "docs/adr/0001-skip-langgraph-js-keep-the-port.md",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "932807170414e640945eda686bb252f663600acd4efb4303f40c9b6b59cf1895",
+        "bytes": 5099
+      },
+      {
+        "kind": "repository",
+        "id": "l20-port",
+        "path": "lessons/0020-langgraph-js-evaluated.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "84a46e40c662a10502b1ca40532da7580162016ef6152dbff40805a895510124",
+        "bytes": 20043
+      },
+      {
+        "kind": "repository",
+        "id": "l20-layers",
+        "path": "lessons/0020-langgraph-js-evaluated.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "84a46e40c662a10502b1ca40532da7580162016ef6152dbff40805a895510124",
+        "bytes": 20043
+      },
+      {
+        "kind": "repository",
+        "id": "l20-resume",
+        "path": "lessons/0020-langgraph-js-evaluated.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "84a46e40c662a10502b1ca40532da7580162016ef6152dbff40805a895510124",
+        "bytes": 20043
+      },
+      {
+        "kind": "repository",
+        "id": "l21-port",
+        "path": "lessons/0021-the-spec-decides-the-graph.html",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "0fab7205dbcd8c299ab7abf3637f5553d60cb70883f199f91e936825a02bd161",
+        "bytes": 18660
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "graph-admission",
+        "inline": true,
+        "sha256": "f9ab999d1da498a661049c33a201a4cc7261d7d27e69080c6e56f949a1b80e8e",
+        "bytes": 1127
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "job-lifecycle",
+        "inline": true,
+        "sha256": "3faccdbe7755d5c0ea3ebb37d19146306ab447a4390b5ca16e8373e938341a46",
+        "bytes": 2662
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "engine-port",
+        "inline": true,
+        "sha256": "89e32da77b79e0e46e9e20f8640bee2427a2ba3009b833b35b8116a25e5cc164",
+        "bytes": 1798
+      }
+    ]
+  }
+}

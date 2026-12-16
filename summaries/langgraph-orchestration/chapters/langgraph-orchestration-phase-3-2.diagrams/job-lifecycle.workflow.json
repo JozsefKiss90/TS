@@ -1,0 +1,214 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "The job lifecycle graph of lesson 0017, failure exits drawn once",
+    "output": "job-lifecycle.html",
+    "quality_profile": "showcase",
+    "translations": {
+      "viewer.kind.backend": "State a run passes through",
+      "viewer.kind.database": "Terminal node"
+    },
+    "legend": {
+      "entries": {
+        "backend": {
+          "label": "State a run passes through"
+        },
+        "database": {
+          "label": "Terminal node"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "lane-0",
+      "label": "The job lifecycle graph of lesson 0017, failure exits drawn once"
+    },
+    {
+      "id": "lane-1",
+      "label": "Branch 1"
+    },
+    {
+      "id": "lane-2",
+      "label": "Branch 2"
+    },
+    {
+      "id": "lane-3",
+      "label": "Branch 3"
+    },
+    {
+      "id": "lane-4",
+      "label": "Branch 4"
+    },
+    {
+      "id": "lane-5",
+      "label": "Branch 5"
+    },
+    {
+      "id": "lane-6",
+      "label": "Branch 6"
+    },
+    {
+      "id": "lane-7",
+      "label": "Branch 7"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "started",
+      "label": "started",
+      "type": "backend",
+      "icon": "none",
+      "col": 0,
+      "lane": "lane-0"
+    },
+    {
+      "id": "noevidence",
+      "label": "no_evidence",
+      "type": "database",
+      "width": 111,
+      "icon": "none",
+      "col": 1,
+      "lane": "lane-0"
+    },
+    {
+      "id": "grounded",
+      "label": "grounded",
+      "type": "backend",
+      "icon": "none",
+      "col": 1,
+      "lane": "lane-1"
+    },
+    {
+      "id": "calling",
+      "label": "calling",
+      "type": "backend",
+      "icon": "none",
+      "col": 0,
+      "lane": "lane-1"
+    },
+    {
+      "id": "exits",
+      "label": "Four failure outcomes",
+      "type": "database",
+      "width": 177,
+      "icon": "none",
+      "col": 0,
+      "lane": "lane-2"
+    },
+    {
+      "id": "replied",
+      "label": "replied",
+      "type": "backend",
+      "icon": "none",
+      "col": 0,
+      "lane": "lane-3"
+    },
+    {
+      "id": "landed",
+      "label": "landed",
+      "type": "database",
+      "icon": "none",
+      "col": 0,
+      "lane": "lane-4"
+    },
+    {
+      "id": "gating",
+      "label": "gating",
+      "type": "backend",
+      "icon": "none",
+      "col": 0,
+      "lane": "lane-5"
+    },
+    {
+      "id": "toolran",
+      "label": "tool_ran",
+      "type": "backend",
+      "icon": "none",
+      "col": 0,
+      "lane": "lane-6"
+    },
+    {
+      "id": "waiting",
+      "label": "awaiting_approval",
+      "type": "backend",
+      "width": 151,
+      "icon": "none",
+      "col": 0,
+      "lane": "lane-7"
+    }
+  ],
+  "edges": [
+    {
+      "id": "started-to-grounded-1",
+      "from": "started",
+      "to": "grounded"
+    },
+    {
+      "id": "started-to-calling-1",
+      "from": "started",
+      "to": "calling"
+    },
+    {
+      "id": "started-to-noevidence-1",
+      "from": "started",
+      "to": "noevidence"
+    },
+    {
+      "id": "grounded-to-calling-1",
+      "from": "grounded",
+      "to": "calling"
+    },
+    {
+      "id": "calling-to-replied-1",
+      "from": "calling",
+      "to": "replied"
+    },
+    {
+      "id": "calling-to-exits-1",
+      "from": "calling",
+      "to": "exits"
+    },
+    {
+      "id": "replied-to-landed-1",
+      "from": "replied",
+      "to": "landed",
+      "label": "reply_finished"
+    },
+    {
+      "id": "replied-to-gating-1",
+      "from": "replied",
+      "to": "gating",
+      "label": "reply_wants_tool"
+    },
+    {
+      "id": "gating-to-toolran-1",
+      "from": "gating",
+      "to": "toolran",
+      "label": "gate_decided"
+    },
+    {
+      "id": "gating-to-waiting-1",
+      "from": "gating",
+      "to": "waiting",
+      "label": "gate_held"
+    },
+    {
+      "id": "waiting-to-toolran-1",
+      "from": "waiting",
+      "to": "toolran",
+      "label": "verdict_answered"
+    },
+    {
+      "id": "toolran-to-gating-1",
+      "from": "toolran",
+      "to": "gating"
+    },
+    {
+      "id": "toolran-to-calling-1",
+      "from": "toolran",
+      "to": "calling"
+    }
+  ]
+}

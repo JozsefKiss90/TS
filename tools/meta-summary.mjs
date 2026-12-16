@@ -414,7 +414,7 @@ function readDraft(src) {
     revision: "",
     sources: new Map(), // source id -> { path, url, lines, line }
     cited: [], // { panel, id, line }
-    hubLinks: [], // { panel, path, target, line }: links to a panel's entry in the hub
+    diagrams: [], // { id, panel, line }: native diagrams, each needing static exports
   };
   const conclusion = [];
   let stage = "before-title"; // -> "conclusion" -> "body"
@@ -452,8 +452,12 @@ function readDraft(src) {
       draft.cited.push({ panel, id: m[1] || m[2], line });
     if (/^\s*@code\b/.test(l) && directiveArg(l, "source"))
       draft.cited.push({ panel, id: directiveArg(l, "source"), line });
-    for (const m of l.matchAll(/\]\(([^)\s#]*index\.html)#panel-([^)\s]+)\)/g))
-      draft.hubLinks.push({ panel, path: m[1], target: m[2], line });
+    const diagram = /^\s*@(architecture|workflow|sequence|dataflow|lifecycle|erd|tree|class|timeline|waterfall|diagram)\b/.exec(l);
+    if (diagram) {
+      const source = directiveArg(l, "source");
+      const id = directiveArg(l, "id") || (source ? source.split("/").pop().split(".")[0] : "");
+      draft.diagrams.push({ id, panel, line });
+    }
   });
   draft.conclusion = clean(conclusion.join(" "));
   return draft;
@@ -482,12 +486,6 @@ function checkChapter(chapter, draft, scope) {
     for (const p of missing) add("PANEL-missing", p.id, 0, `no heading anchored {#${p.id}} for plan panel "${p.title}"`);
     for (const [id, h] of unknown) add("PANEL-unknown", id, h.line, `heading {#${id}} is not a panel in the plan`);
   }
-
-  // Every panel links to its own entry in the hub, where its nodes, related
-  // panels and previous and next panels are. The hub checks the path resolves.
-  for (const p of chapter.panels)
-    if (headings.has(p.id) && !draft.hubLinks.some((l) => l.panel === p.id && l.target === p.id))
-      add("LINK-hub", p.id, headings.get(p.id).line, `panel has no link to its hub entry; add [...](<hub>/index.html#panel-${p.id})`);
 
   // Every declared source must be one the plan allows somewhere in the chapter,
   // and a source from another phase is named as such.
@@ -563,7 +561,8 @@ function checkPlan(planDoc, dir, repo) {
       if (!draft.terms.has(panel)) draft.terms.set(panel, new Set());
       for (const slug of used(b.raw)) draft.terms.get(panel).add(slug);
       for (const t of gate(b.raw)) findings.push(finding("TERM-1", chapter.id, panel, b.line, t.msg));
-      if (STATUS_LABEL.test(b.text)) labels.push({ chapter, panel, line: b.line, table: b.table });
+      // A label inside a code span is an identifier, so only the prose around it counts.
+      if (STATUS_LABEL.test(b.raw.replace(/`[^`]*`/g, " "))) labels.push({ chapter, panel, line: b.line, table: b.table });
     }
     for (const f of lint(draftPath, []).findings)
       if (f.sev === "ERROR") findings.push(finding(f.rule, chapter.id, panelAt(f.line), f.line, f.msg));
@@ -647,11 +646,11 @@ function hub(args) {
     const problem = receiptProblem(chapter.id, join(dir, receipt), join(dir, html), join(dir, chapter.draft));
     if (problem) findings.push(problem);
     else chapters.push({ chapter, html, receipt, text: drafts.get(chapter.id) });
-    // A hub link that resolves elsewhere would leave the chapter pointing at no hub.
-    const page = resolve(out, "index.html");
-    for (const l of drafts.get(chapter.id).hubLinks)
-      if (resolve(dir, l.path) !== page)
-        findings.push(finding("LINK-hub", chapter.id, l.panel, l.line, `link to ${l.path} does not reach this hub at ${slashed(relative(dir, page))}`));
+    // Every native diagram has static light and dark exports beside the chapter, for print.
+    for (const d of drafts.get(chapter.id).diagrams)
+      for (const theme of ["light", "dark"])
+        if (!existsSync(join(dir, exportOf(chapter.id, d.id, theme))))
+          findings.push(finding("EXPORT-missing", chapter.id, d.panel, d.line, `diagram "${d.id}" has no ${theme} export at ${exportOf(chapter.id, d.id, theme)}`));
   }
   if (findings.length) fail(findings.map(formatFinding).join("\n"), 1);
 
@@ -665,6 +664,12 @@ function hub(args) {
     title: text.title || chapter.title,
     file: rel(html),
     receipt: rel(receipt),
+    diagrams: text.diagrams.map((d) => ({
+      id: d.id,
+      panel: d.panel,
+      light: rel(exportOf(chapter.id, d.id, "light")),
+      dark: rel(exportOf(chapter.id, d.id, "dark")),
+    })),
     panels: chapter.panels.map((p) => ({
       id: p.id,
       title: text.headings.get(p.id).title,
@@ -721,6 +726,9 @@ function hub(args) {
   writeFileSync(join(out, "index.html"), hubPage(manifest, conclusions, panelById, lessonLink(repo, out)));
   writeJson(join(out, "manifest.json"), manifest);
 }
+
+/** Where the skill's export step writes a chapter diagram's static SVG, relative to the chapter folder. */
+const exportOf = (chapterId, diagramId, theme) => `${chapterId}.diagrams/${diagramId}-${theme}.svg`;
 
 /** A link from the hub to the lesson page that introduced a term, or null when it does not exist. */
 function lessonLink(repo, out) {

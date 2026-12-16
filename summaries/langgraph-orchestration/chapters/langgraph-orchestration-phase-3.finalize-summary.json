@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "explainer",
+  "quality": "showcase",
+  "specification": {
+    "path": "/home/jozsef/Code/TS/summaries/langgraph-orchestration/chapters/langgraph-orchestration-phase-3.archify.md",
+    "sha256": "cf4061255bda925c144e765aa73340e929acfa56fc8ad24eb24af5c7514577cc",
+    "bytes": 10569
+  },
+  "artifact": {
+    "path": "/home/jozsef/Code/TS/summaries/langgraph-orchestration/chapters/langgraph-orchestration-phase-3.html",
+    "sha256": "90961526621ff8881ba5cbf4ecda05f70e61e20eed4ba758614da60024babfb2",
+    "bytes": 1727658
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "not-run"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/home/jozsef/Code/TS/summaries/langgraph-orchestration/chapters/langgraph-orchestration-phase-3.finalize.json",
+    "summaryReceipt": "/home/jozsef/Code/TS/summaries/langgraph-orchestration/chapters/langgraph-orchestration-phase-3.finalize-summary.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-15T23:58:23.826Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 1315,
+  "browserCheck": {
+    "requested": false,
+    "ran": false
+  }
+}

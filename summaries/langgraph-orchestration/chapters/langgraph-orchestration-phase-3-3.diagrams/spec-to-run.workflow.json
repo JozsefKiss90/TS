@@ -1,0 +1,135 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "One TaskSpec feeds the job graph and the run",
+    "output": "spec-to-run.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "lane-0",
+      "label": "One TaskSpec feeds the job graph and the run · 1"
+    },
+    {
+      "id": "lane-1",
+      "label": "One TaskSpec feeds the job graph and the run · 2"
+    },
+    {
+      "id": "lane-2",
+      "label": "One TaskSpec feeds the job graph and the run · 3"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "spec",
+      "label": "Admitted TaskSpec",
+      "type": "external",
+      "width": 151,
+      "col": 0,
+      "lane": "lane-0"
+    },
+    {
+      "id": "full",
+      "label": "Full graph",
+      "type": "database",
+      "width": 104,
+      "col": 0,
+      "lane": "lane-1"
+    },
+    {
+      "id": "derive",
+      "label": "graphForSpec",
+      "type": "backend",
+      "width": 118,
+      "col": 1,
+      "lane": "lane-0"
+    },
+    {
+      "id": "admit",
+      "label": "admitWorkflowGraph",
+      "type": "backend",
+      "width": 157,
+      "col": 2,
+      "lane": "lane-0"
+    },
+    {
+      "id": "jobgraph",
+      "label": "Job graph",
+      "type": "database",
+      "width": 98,
+      "col": 3,
+      "lane": "lane-0"
+    },
+    {
+      "id": "run",
+      "label": "startJob, either engine",
+      "type": "backend",
+      "width": 190,
+      "col": 4,
+      "lane": "lane-0"
+    },
+    {
+      "id": "trace",
+      "label": "Trace",
+      "type": "database",
+      "col": 4,
+      "lane": "lane-2"
+    },
+    {
+      "id": "walk",
+      "label": "Walk the trace",
+      "type": "backend",
+      "width": 131,
+      "col": 5,
+      "lane": "lane-2"
+    }
+  ],
+  "edges": [
+    {
+      "id": "spec-to-derive-1",
+      "from": "spec",
+      "to": "derive"
+    },
+    {
+      "id": "full-to-derive-1",
+      "from": "full",
+      "to": "derive"
+    },
+    {
+      "id": "derive-to-admit-1",
+      "from": "derive",
+      "to": "admit"
+    },
+    {
+      "id": "admit-to-jobgraph-1",
+      "from": "admit",
+      "to": "jobgraph"
+    },
+    {
+      "id": "spec-to-run-1",
+      "from": "spec",
+      "to": "run"
+    },
+    {
+      "id": "jobgraph-to-run-1",
+      "from": "jobgraph",
+      "to": "run"
+    },
+    {
+      "id": "run-to-trace-1",
+      "from": "run",
+      "to": "trace"
+    },
+    {
+      "id": "trace-to-walk-1",
+      "from": "trace",
+      "to": "walk"
+    },
+    {
+      "id": "jobgraph-to-walk-1",
+      "from": "jobgraph",
+      "to": "walk"
+    }
+  ]
+}

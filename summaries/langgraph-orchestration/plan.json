@@ -1,0 +1,1076 @@
+{
+  "schema": 1,
+  "slug": "langgraph-orchestration",
+  "topic": "LangGraph and graph orchestration",
+  "phases": [
+    3
+  ],
+  "graph": {
+    "builtAtCommit": "47a044493becde71515dc0c3546c085a0bdedd80",
+    "currentCommit": "2c7dc1db1819b53017ebab38d10d9257ae20b74b",
+    "sha256": "acbaf9dac4870a7e7d13a7a8aa52e599189897075e62cf5eea96b858f1fe1309",
+    "queries": [
+      "graphify query \"langgraph workflow graph interpreter checkpoint resume\" --budget 900",
+      "graphify query \"engine port\" --seed lessons_0021_the_spec_decides_the_graph_adr_0001 --depth 1 --budget 900",
+      "seed ids read from graphify-out/graph.json node labels for lessons 0017-0021 and labs 12-13"
+    ]
+  },
+  "scope": {
+    "lessons": {
+      "0017": 3,
+      "0018": 3,
+      "0019": 3,
+      "0020": 3,
+      "0021": 3
+    },
+    "labs": {
+      "12-workflow-graph": 3,
+      "13-graph-orchestration": 3
+    },
+    "range": null
+  },
+  "grouping": "community",
+  "chapters": [
+    {
+      "id": "langgraph-orchestration-phase-3",
+      "phase": 3,
+      "title": "Phase 3: LangGraph and graph orchestration",
+      "draft": "langgraph-orchestration-phase-3.archify.md",
+      "panels": [
+        {
+          "id": "langgraph-orchestration-phase-3-58816adf",
+          "title": "interpreter.ts",
+          "nodes": [
+            "hermes_sdk_lab_12_workflow_graph_src_handlers",
+            "hermes_sdk_lab_12_workflow_graph_src_handlers_drive",
+            "hermes_sdk_lab_12_workflow_graph_src_interpreter",
+            "hermes_sdk_lab_12_workflow_graph_src_interpreter_rungraph",
+            "hermes_sdk_lab_12_workflow_graph_src_walker_findopenedge",
+            "hermes_sdk_lab_13_graph_orchestration_src_langgraph_runner",
+            "hermes_sdk_lab_13_graph_orchestration_src_langgraph_runner_rungraph",
+            "hermes_sdk_lab_13_graph_orchestration_tests_bound_test",
+            "hermes_sdk_lab_13_graph_orchestration_tests_bound_test_loopgraph"
+          ],
+          "sources": [
+            "hermes-sdk-lab/12-workflow-graph/src/handlers.ts",
+            "hermes-sdk-lab/12-workflow-graph/src/interpreter.ts",
+            "hermes-sdk-lab/12-workflow-graph/src/walker.ts",
+            "hermes-sdk-lab/13-graph-orchestration/src/langgraph-runner.ts",
+            "hermes-sdk-lab/13-graph-orchestration/tests/bound.test.ts"
+          ],
+          "diagram": true,
+          "related": [
+            "langgraph-orchestration-phase-3-5ab2a6c0",
+            "langgraph-orchestration-phase-3-0a3dd1c4",
+            "langgraph-orchestration-phase-3-b5b0a61f",
+            "langgraph-orchestration-phase-3-5dd5d3ce",
+            "langgraph-orchestration-phase-3-abac8198"
+          ]
+        },
+        {
+          "id": "langgraph-orchestration-phase-3-5ab2a6c0",
+          "title": "load-graph.ts",
+          "nodes": [
+            "hermes_sdk_lab_12_workflow_graph_src_load_graph",
+            "hermes_sdk_lab_12_workflow_graph_tests_graph_run_test",
+            "hermes_sdk_lab_12_workflow_graph_tests_parked_run_test"
+          ],
+          "sources": [
+            "hermes-sdk-lab/12-workflow-graph/src/load-graph.ts",
+            "hermes-sdk-lab/12-workflow-graph/tests/graph-run.test.ts",
+            "hermes-sdk-lab/12-workflow-graph/tests/parked-run.test.ts"
+          ],
+          "diagram": true,
+          "related": [
+            "langgraph-orchestration-phase-3-58816adf",
+            "langgraph-orchestration-phase-3-0a3dd1c4",
+            "langgraph-orchestration-phase-3-09a0fd16",
+            "langgraph-orchestration-phase-3-b5b0a61f",
+            "langgraph-orchestration-phase-3-ca69bcc4",
+            "langgraph-orchestration-phase-3-abac8198"
+          ]
+        },
+        {
+          "id": "langgraph-orchestration-phase-3-0a3dd1c4",
+          "title": "12-workflow-graph/src/main.ts",
+          "nodes": [
+            "hermes_sdk_lab_12_workflow_graph_src_load_graph_loadgraph",
+            "hermes_sdk_lab_12_workflow_graph_src_main",
+            "hermes_sdk_lab_12_workflow_graph_src_main_partc_therulesbroken",
+            "hermes_sdk_lab_12_workflow_graph_src_main_parte_anedgethegraphdoesnothold",
+            "hermes_sdk_lab_12_workflow_graph_src_main_parti_theverdict"
+          ],
+          "sources": [
+            "hermes-sdk-lab/12-workflow-graph/src/load-graph.ts",
+            "hermes-sdk-lab/12-workflow-graph/src/main.ts"
+          ],
+          "diagram": true,
+          "related": [
+            "langgraph-orchestration-phase-3-58816adf",
+            "langgraph-orchestration-phase-3-5ab2a6c0",
+            "langgraph-orchestration-phase-3-09a0fd16",
+            "langgraph-orchestration-phase-3-b5b0a61f",
+            "langgraph-orchestration-phase-3-ca69bcc4",
+            "langgraph-orchestration-phase-3-abac8198"
+          ]
+        },
+        {
+          "id": "langgraph-orchestration-phase-3-09a0fd16",
+          "title": "queue.ts",
+          "nodes": [
+            "hermes_sdk_lab_12_workflow_graph_src_queue",
+            "hermes_sdk_lab_12_workflow_graph_src_queue_answerparked",
+            "hermes_sdk_lab_12_workflow_graph_tests_queue_test"
+          ],
+          "sources": [
+            "hermes-sdk-lab/12-workflow-graph/src/queue.ts",
+            "hermes-sdk-lab/12-workflow-graph/tests/queue.test.ts"
+          ],
+          "diagram": true,
+          "related": [
+            "langgraph-orchestration-phase-3-5ab2a6c0",
+            "langgraph-orchestration-phase-3-0a3dd1c4",
+            "langgraph-orchestration-phase-3-abac8198"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "langgraph-orchestration-phase-3-2",
+      "phase": 3,
+      "title": "Phase 3: LangGraph and graph orchestration (part 2)",
+      "draft": "langgraph-orchestration-phase-3-2.archify.md",
+      "panels": [
+        {
+          "id": "langgraph-orchestration-phase-3-b5b0a61f",
+          "title": "`admitWorkflowGraph()`",
+          "nodes": [
+            "hermes_sdk_lab_12_workflow_graph_src_workflow_graph",
+            "hermes_sdk_lab_12_workflow_graph_src_workflow_graph_admitworkflowgraph",
+            "hermes_sdk_lab_12_workflow_graph_tests_interpreter_test",
+            "hermes_sdk_lab_12_workflow_graph_tests_interpreter_test_graph",
+            "hermes_sdk_lab_12_workflow_graph_tests_park_test",
+            "hermes_sdk_lab_12_workflow_graph_tests_park_test_graph",
+            "hermes_sdk_lab_12_workflow_graph_tests_walker_test",
+            "hermes_sdk_lab_12_workflow_graph_tests_walker_test_graph",
+            "hermes_sdk_lab_12_workflow_graph_tests_workflow_graph_test"
+          ],
+          "sources": [
+            "hermes-sdk-lab/12-workflow-graph/src/workflow-graph.ts",
+            "hermes-sdk-lab/12-workflow-graph/tests/interpreter.test.ts",
+            "hermes-sdk-lab/12-workflow-graph/tests/park.test.ts",
+            "hermes-sdk-lab/12-workflow-graph/tests/walker.test.ts",
+            "hermes-sdk-lab/12-workflow-graph/tests/workflow-graph.test.ts"
+          ],
+          "diagram": true,
+          "related": [
+            "langgraph-orchestration-phase-3-58816adf",
+            "langgraph-orchestration-phase-3-5ab2a6c0",
+            "langgraph-orchestration-phase-3-0a3dd1c4",
+            "langgraph-orchestration-phase-3-ca69bcc4",
+            "langgraph-orchestration-phase-3-abac8198"
+          ]
+        },
+        {
+          "id": "langgraph-orchestration-phase-3-7f988ff6",
+          "title": "Workflow graph as admitted data",
+          "nodes": [
+            "lessons_0017_thinking_in_state_graphs_guard",
+            "lessons_0017_thinking_in_state_graphs_lesson",
+            "lessons_0017_thinking_in_state_graphs_trace_walker",
+            "lessons_0017_thinking_in_state_graphs_workflow_graph",
+            "lessons_0018_the_loop_walks_the_graph_checkpoint",
+            "lessons_0018_the_loop_walks_the_graph_graph_interpreter",
+            "lessons_0018_the_loop_walks_the_graph_lesson",
+            "lessons_0019_interruption_is_a_state_approval_queue",
+            "lessons_0019_interruption_is_a_state_lesson",
+            "lessons_0019_interruption_is_a_state_parked_run"
+          ],
+          "sources": [
+            "lessons/0017-thinking-in-state-graphs.html",
+            "lessons/0018-the-loop-walks-the-graph.html",
+            "lessons/0019-interruption-is-a-state.html"
+          ],
+          "diagram": true,
+          "related": []
+        },
+        {
+          "id": "langgraph-orchestration-phase-3-ca69bcc4",
+          "title": "graph-for-spec.ts",
+          "nodes": [
+            "hermes_sdk_lab_13_graph_orchestration_src_graph_for_spec",
+            "hermes_sdk_lab_13_graph_orchestration_src_graph_for_spec_graphforspec",
+            "hermes_sdk_lab_13_graph_orchestration_src_graph_for_spec_requirejobgraph",
+            "hermes_sdk_lab_13_graph_orchestration_tests_graph_for_spec_test"
+          ],
+          "sources": [
+            "hermes-sdk-lab/13-graph-orchestration/src/graph-for-spec.ts",
+            "hermes-sdk-lab/13-graph-orchestration/tests/graph-for-spec.test.ts"
+          ],
+          "diagram": true,
+          "related": [
+            "langgraph-orchestration-phase-3-5ab2a6c0",
+            "langgraph-orchestration-phase-3-0a3dd1c4",
+            "langgraph-orchestration-phase-3-b5b0a61f",
+            "langgraph-orchestration-phase-3-abac8198"
+          ]
+        },
+        {
+          "id": "langgraph-orchestration-phase-3-5dd5d3ce",
+          "title": "`orchestrate()`",
+          "nodes": [
+            "hermes_sdk_lab_13_graph_orchestration_src_langgraph_runner_orchestrate"
+          ],
+          "sources": [
+            "hermes-sdk-lab/13-graph-orchestration/src/langgraph-runner.ts"
+          ],
+          "diagram": false,
+          "related": [
+            "langgraph-orchestration-phase-3-58816adf"
+          ]
+        },
+        {
+          "id": "langgraph-orchestration-phase-3-abac8198",
+          "title": "13-graph-orchestration/src/main.ts",
+          "nodes": [
+            "hermes_sdk_lab_13_graph_orchestration_src_main",
+            "hermes_sdk_lab_13_graph_orchestration_src_main_partd_threespecsthreegraphs"
+          ],
+          "sources": [
+            "hermes-sdk-lab/13-graph-orchestration/src/main.ts"
+          ],
+          "diagram": false,
+          "related": [
+            "langgraph-orchestration-phase-3-58816adf",
+            "langgraph-orchestration-phase-3-5ab2a6c0",
+            "langgraph-orchestration-phase-3-0a3dd1c4",
+            "langgraph-orchestration-phase-3-09a0fd16",
+            "langgraph-orchestration-phase-3-b5b0a61f",
+            "langgraph-orchestration-phase-3-ca69bcc4"
+          ]
+        },
+        {
+          "id": "langgraph-orchestration-phase-3-9169d994",
+          "title": "runGraph engine port",
+          "nodes": [
+            "lessons_0020_langgraph_js_evaluated_checkpointer",
+            "lessons_0020_langgraph_js_evaluated_hermes_checkpoint_resume",
+            "lessons_0020_langgraph_js_evaluated_langgraph_js",
+            "lessons_0020_langgraph_js_evaluated_native_interrupt_resume",
+            "lessons_0020_langgraph_js_evaluated_rungraph_port",
+            "lessons_0021_the_spec_decides_the_graph_adr_0001",
+            "lessons_0021_the_spec_decides_the_graph_lesson"
+          ],
+          "sources": [
+            "docs/adr/0001-skip-langgraph-js-keep-the-port.md",
+            "lessons/0020-langgraph-js-evaluated.html",
+            "lessons/0021-the-spec-decides-the-graph.html"
+          ],
+          "diagram": true,
+          "related": [
+            "langgraph-orchestration-phase-3-f1662c93"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "langgraph-orchestration-phase-3-3",
+      "phase": 3,
+      "title": "Phase 3: LangGraph and graph orchestration (part 3)",
+      "draft": "langgraph-orchestration-phase-3-3.archify.md",
+      "panels": [
+        {
+          "id": "langgraph-orchestration-phase-3-f1662c93",
+          "title": "TaskSpec-derived job graph",
+          "nodes": [
+            "lessons_0021_the_spec_decides_the_graph_approvalrequired",
+            "lessons_0021_the_spec_decides_the_graph_cut",
+            "lessons_0021_the_spec_decides_the_graph_evidencequeries",
+            "lessons_0021_the_spec_decides_the_graph_job_graph",
+            "lessons_0021_the_spec_decides_the_graph_trace_walker"
+          ],
+          "sources": [
+            "docs/adr/0001-skip-langgraph-js-keep-the-port.md",
+            "lessons/0021-the-spec-decides-the-graph.html"
+          ],
+          "diagram": true,
+          "related": [
+            "langgraph-orchestration-phase-3-9169d994"
+          ]
+        }
+      ]
+    }
+  ],
+  "navigator": {
+    "nodes": [
+      {
+        "id": "hermes_sdk_lab_12_workflow_graph_src_handlers",
+        "label": "handlers.ts",
+        "source": "hermes-sdk-lab/12-workflow-graph/src/handlers.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_12_workflow_graph_src_handlers_drive",
+        "label": "drive()",
+        "source": "hermes-sdk-lab/12-workflow-graph/src/handlers.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_12_workflow_graph_src_interpreter",
+        "label": "interpreter.ts",
+        "source": "hermes-sdk-lab/12-workflow-graph/src/interpreter.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_12_workflow_graph_src_interpreter_rungraph",
+        "label": "runGraph()",
+        "source": "hermes-sdk-lab/12-workflow-graph/src/interpreter.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_12_workflow_graph_src_walker_findopenedge",
+        "label": "findOpenEdge()",
+        "source": "hermes-sdk-lab/12-workflow-graph/src/walker.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_13_graph_orchestration_src_langgraph_runner",
+        "label": "langgraph-runner.ts",
+        "source": "hermes-sdk-lab/13-graph-orchestration/src/langgraph-runner.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_13_graph_orchestration_src_langgraph_runner_rungraph",
+        "label": "runGraph()",
+        "source": "hermes-sdk-lab/13-graph-orchestration/src/langgraph-runner.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_13_graph_orchestration_tests_bound_test",
+        "label": "bound.test.ts",
+        "source": "hermes-sdk-lab/13-graph-orchestration/tests/bound.test.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_13_graph_orchestration_tests_bound_test_loopgraph",
+        "label": "loopGraph()",
+        "source": "hermes-sdk-lab/13-graph-orchestration/tests/bound.test.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_12_workflow_graph_src_load_graph",
+        "label": "load-graph.ts",
+        "source": "hermes-sdk-lab/12-workflow-graph/src/load-graph.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_12_workflow_graph_tests_graph_run_test",
+        "label": "graph-run.test.ts",
+        "source": "hermes-sdk-lab/12-workflow-graph/tests/graph-run.test.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_12_workflow_graph_tests_parked_run_test",
+        "label": "parked-run.test.ts",
+        "source": "hermes-sdk-lab/12-workflow-graph/tests/parked-run.test.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_12_workflow_graph_src_load_graph_loadgraph",
+        "label": "loadGraph()",
+        "source": "hermes-sdk-lab/12-workflow-graph/src/load-graph.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_12_workflow_graph_src_main",
+        "label": "12-workflow-graph/src/main.ts",
+        "source": "hermes-sdk-lab/12-workflow-graph/src/main.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_12_workflow_graph_src_main_partc_therulesbroken",
+        "label": "partC_theRulesBroken()",
+        "source": "hermes-sdk-lab/12-workflow-graph/src/main.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_12_workflow_graph_src_main_parte_anedgethegraphdoesnothold",
+        "label": "partE_anEdgeTheGraphDoesNotHold()",
+        "source": "hermes-sdk-lab/12-workflow-graph/src/main.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_12_workflow_graph_src_main_parti_theverdict",
+        "label": "partI_theVerdict()",
+        "source": "hermes-sdk-lab/12-workflow-graph/src/main.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_12_workflow_graph_src_queue",
+        "label": "queue.ts",
+        "source": "hermes-sdk-lab/12-workflow-graph/src/queue.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_12_workflow_graph_src_queue_answerparked",
+        "label": "answerParked()",
+        "source": "hermes-sdk-lab/12-workflow-graph/src/queue.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_12_workflow_graph_tests_queue_test",
+        "label": "queue.test.ts",
+        "source": "hermes-sdk-lab/12-workflow-graph/tests/queue.test.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_12_workflow_graph_src_workflow_graph",
+        "label": "workflow-graph.ts",
+        "source": "hermes-sdk-lab/12-workflow-graph/src/workflow-graph.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_12_workflow_graph_src_workflow_graph_admitworkflowgraph",
+        "label": "admitWorkflowGraph()",
+        "source": "hermes-sdk-lab/12-workflow-graph/src/workflow-graph.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_12_workflow_graph_tests_interpreter_test",
+        "label": "interpreter.test.ts",
+        "source": "hermes-sdk-lab/12-workflow-graph/tests/interpreter.test.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_12_workflow_graph_tests_interpreter_test_graph",
+        "label": "graph()",
+        "source": "hermes-sdk-lab/12-workflow-graph/tests/interpreter.test.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_12_workflow_graph_tests_park_test",
+        "label": "park.test.ts",
+        "source": "hermes-sdk-lab/12-workflow-graph/tests/park.test.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_12_workflow_graph_tests_park_test_graph",
+        "label": "graph()",
+        "source": "hermes-sdk-lab/12-workflow-graph/tests/park.test.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_12_workflow_graph_tests_walker_test",
+        "label": "walker.test.ts",
+        "source": "hermes-sdk-lab/12-workflow-graph/tests/walker.test.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_12_workflow_graph_tests_walker_test_graph",
+        "label": "graph()",
+        "source": "hermes-sdk-lab/12-workflow-graph/tests/walker.test.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_12_workflow_graph_tests_workflow_graph_test",
+        "label": "workflow-graph.test.ts",
+        "source": "hermes-sdk-lab/12-workflow-graph/tests/workflow-graph.test.ts"
+      },
+      {
+        "id": "lessons_0017_thinking_in_state_graphs_guard",
+        "label": "Named edge guard",
+        "source": "lessons/0017-thinking-in-state-graphs.html"
+      },
+      {
+        "id": "lessons_0017_thinking_in_state_graphs_lesson",
+        "label": "Thinking in State Graphs",
+        "source": "lessons/0017-thinking-in-state-graphs.html"
+      },
+      {
+        "id": "lessons_0017_thinking_in_state_graphs_trace_walker",
+        "label": "Trace walker",
+        "source": "lessons/0017-thinking-in-state-graphs.html"
+      },
+      {
+        "id": "lessons_0017_thinking_in_state_graphs_workflow_graph",
+        "label": "Workflow graph as admitted data",
+        "source": "lessons/0017-thinking-in-state-graphs.html"
+      },
+      {
+        "id": "lessons_0018_the_loop_walks_the_graph_checkpoint",
+        "label": "Per-step checkpoint",
+        "source": "lessons/0018-the-loop-walks-the-graph.html"
+      },
+      {
+        "id": "lessons_0018_the_loop_walks_the_graph_graph_interpreter",
+        "label": "Graph interpreter and node handlers",
+        "source": "lessons/0018-the-loop-walks-the-graph.html"
+      },
+      {
+        "id": "lessons_0018_the_loop_walks_the_graph_lesson",
+        "label": "The Loop Walks the Graph",
+        "source": "lessons/0018-the-loop-walks-the-graph.html"
+      },
+      {
+        "id": "lessons_0019_interruption_is_a_state_approval_queue",
+        "label": "Approval queue derived from checkpoints",
+        "source": "lessons/0019-interruption-is-a-state.html"
+      },
+      {
+        "id": "lessons_0019_interruption_is_a_state_lesson",
+        "label": "Interruption Is a State",
+        "source": "lessons/0019-interruption-is-a-state.html"
+      },
+      {
+        "id": "lessons_0019_interruption_is_a_state_parked_run",
+        "label": "Parked run",
+        "source": "lessons/0019-interruption-is-a-state.html"
+      },
+      {
+        "id": "hermes_sdk_lab_13_graph_orchestration_src_graph_for_spec",
+        "label": "graph-for-spec.ts",
+        "source": "hermes-sdk-lab/13-graph-orchestration/src/graph-for-spec.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_13_graph_orchestration_src_graph_for_spec_graphforspec",
+        "label": "graphForSpec()",
+        "source": "hermes-sdk-lab/13-graph-orchestration/src/graph-for-spec.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_13_graph_orchestration_src_graph_for_spec_requirejobgraph",
+        "label": "requireJobGraph()",
+        "source": "hermes-sdk-lab/13-graph-orchestration/src/graph-for-spec.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_13_graph_orchestration_tests_graph_for_spec_test",
+        "label": "graph-for-spec.test.ts",
+        "source": "hermes-sdk-lab/13-graph-orchestration/tests/graph-for-spec.test.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_13_graph_orchestration_src_langgraph_runner_orchestrate",
+        "label": "orchestrate()",
+        "source": "hermes-sdk-lab/13-graph-orchestration/src/langgraph-runner.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_13_graph_orchestration_src_main",
+        "label": "13-graph-orchestration/src/main.ts",
+        "source": "hermes-sdk-lab/13-graph-orchestration/src/main.ts"
+      },
+      {
+        "id": "hermes_sdk_lab_13_graph_orchestration_src_main_partd_threespecsthreegraphs",
+        "label": "partD_threeSpecsThreeGraphs()",
+        "source": "hermes-sdk-lab/13-graph-orchestration/src/main.ts"
+      },
+      {
+        "id": "lessons_0020_langgraph_js_evaluated_checkpointer",
+        "label": "LangGraph checkpointer and thread",
+        "source": "lessons/0020-langgraph-js-evaluated.html"
+      },
+      {
+        "id": "lessons_0020_langgraph_js_evaluated_hermes_checkpoint_resume",
+        "label": "Hermes checkpoint resume",
+        "source": "lessons/0020-langgraph-js-evaluated.html"
+      },
+      {
+        "id": "lessons_0020_langgraph_js_evaluated_langgraph_js",
+        "label": "LangGraph.js",
+        "source": "lessons/0020-langgraph-js-evaluated.html"
+      },
+      {
+        "id": "lessons_0020_langgraph_js_evaluated_native_interrupt_resume",
+        "label": "Native interrupt and Command resume",
+        "source": "lessons/0020-langgraph-js-evaluated.html"
+      },
+      {
+        "id": "lessons_0020_langgraph_js_evaluated_rungraph_port",
+        "label": "runGraph engine port",
+        "source": "lessons/0020-langgraph-js-evaluated.html"
+      },
+      {
+        "id": "lessons_0021_the_spec_decides_the_graph_adr_0001",
+        "label": "ADR 0001 — Skip LangGraph.js, keep the port",
+        "source": "lessons/0021-the-spec-decides-the-graph.html"
+      },
+      {
+        "id": "lessons_0021_the_spec_decides_the_graph_lesson",
+        "label": "Lesson 0021 — The Spec Decides the Graph",
+        "source": "lessons/0021-the-spec-decides-the-graph.html"
+      },
+      {
+        "id": "lessons_0021_the_spec_decides_the_graph_approvalrequired",
+        "label": "approvalRequired graph pruning",
+        "source": "lessons/0021-the-spec-decides-the-graph.html"
+      },
+      {
+        "id": "lessons_0021_the_spec_decides_the_graph_cut",
+        "label": "TaskSpec Cut",
+        "source": "lessons/0021-the-spec-decides-the-graph.html"
+      },
+      {
+        "id": "lessons_0021_the_spec_decides_the_graph_evidencequeries",
+        "label": "evidenceQueries graph pruning",
+        "source": "lessons/0021-the-spec-decides-the-graph.html"
+      },
+      {
+        "id": "lessons_0021_the_spec_decides_the_graph_job_graph",
+        "label": "TaskSpec-derived job graph",
+        "source": "lessons/0021-the-spec-decides-the-graph.html"
+      },
+      {
+        "id": "lessons_0021_the_spec_decides_the_graph_trace_walker",
+        "label": "Trace walk against the spec's job graph",
+        "source": "lessons/0021-the-spec-decides-the-graph.html"
+      }
+    ],
+    "edges": [
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_handlers",
+        "hermes_sdk_lab_12_workflow_graph_src_handlers_drive"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_handlers",
+        "hermes_sdk_lab_12_workflow_graph_src_interpreter"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_handlers",
+        "hermes_sdk_lab_12_workflow_graph_src_interpreter_rungraph"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_handlers",
+        "hermes_sdk_lab_12_workflow_graph_src_main"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_handlers",
+        "hermes_sdk_lab_12_workflow_graph_src_workflow_graph"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_handlers",
+        "hermes_sdk_lab_12_workflow_graph_tests_graph_run_test"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_handlers",
+        "hermes_sdk_lab_12_workflow_graph_tests_parked_run_test"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_handlers",
+        "hermes_sdk_lab_13_graph_orchestration_src_main"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_handlers_drive",
+        "hermes_sdk_lab_12_workflow_graph_src_interpreter_rungraph"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_interpreter",
+        "hermes_sdk_lab_12_workflow_graph_src_interpreter_rungraph"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_interpreter",
+        "hermes_sdk_lab_12_workflow_graph_src_main"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_interpreter",
+        "hermes_sdk_lab_12_workflow_graph_src_walker_findopenedge"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_interpreter",
+        "hermes_sdk_lab_12_workflow_graph_src_workflow_graph"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_interpreter",
+        "hermes_sdk_lab_12_workflow_graph_tests_interpreter_test"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_interpreter",
+        "hermes_sdk_lab_12_workflow_graph_tests_park_test"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_interpreter",
+        "hermes_sdk_lab_13_graph_orchestration_src_langgraph_runner"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_interpreter",
+        "hermes_sdk_lab_13_graph_orchestration_src_main"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_interpreter",
+        "hermes_sdk_lab_13_graph_orchestration_tests_bound_test"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_interpreter_rungraph",
+        "hermes_sdk_lab_12_workflow_graph_src_walker_findopenedge"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_interpreter_rungraph",
+        "hermes_sdk_lab_12_workflow_graph_tests_interpreter_test"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_interpreter_rungraph",
+        "hermes_sdk_lab_12_workflow_graph_tests_park_test"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_load_graph",
+        "hermes_sdk_lab_12_workflow_graph_src_load_graph_loadgraph"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_load_graph",
+        "hermes_sdk_lab_12_workflow_graph_src_main"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_load_graph",
+        "hermes_sdk_lab_12_workflow_graph_src_workflow_graph"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_load_graph",
+        "hermes_sdk_lab_12_workflow_graph_src_workflow_graph_admitworkflowgraph"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_load_graph",
+        "hermes_sdk_lab_12_workflow_graph_tests_graph_run_test"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_load_graph",
+        "hermes_sdk_lab_12_workflow_graph_tests_parked_run_test"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_load_graph",
+        "hermes_sdk_lab_13_graph_orchestration_src_main"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_load_graph",
+        "hermes_sdk_lab_13_graph_orchestration_tests_graph_for_spec_test"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_load_graph_loadgraph",
+        "hermes_sdk_lab_12_workflow_graph_src_main"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_load_graph_loadgraph",
+        "hermes_sdk_lab_12_workflow_graph_src_main_partc_therulesbroken"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_load_graph_loadgraph",
+        "hermes_sdk_lab_12_workflow_graph_src_workflow_graph_admitworkflowgraph"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_load_graph_loadgraph",
+        "hermes_sdk_lab_12_workflow_graph_tests_graph_run_test"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_load_graph_loadgraph",
+        "hermes_sdk_lab_12_workflow_graph_tests_parked_run_test"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_load_graph_loadgraph",
+        "hermes_sdk_lab_13_graph_orchestration_src_main"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_load_graph_loadgraph",
+        "hermes_sdk_lab_13_graph_orchestration_tests_graph_for_spec_test"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_main",
+        "hermes_sdk_lab_12_workflow_graph_src_main_partc_therulesbroken"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_main",
+        "hermes_sdk_lab_12_workflow_graph_src_main_parte_anedgethegraphdoesnothold"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_main",
+        "hermes_sdk_lab_12_workflow_graph_src_main_parti_theverdict"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_main",
+        "hermes_sdk_lab_12_workflow_graph_src_queue"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_main",
+        "hermes_sdk_lab_12_workflow_graph_src_queue_answerparked"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_main",
+        "hermes_sdk_lab_12_workflow_graph_src_workflow_graph"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_main",
+        "hermes_sdk_lab_12_workflow_graph_src_workflow_graph_admitworkflowgraph"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_main_partc_therulesbroken",
+        "hermes_sdk_lab_12_workflow_graph_src_workflow_graph_admitworkflowgraph"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_main_parte_anedgethegraphdoesnothold",
+        "hermes_sdk_lab_12_workflow_graph_src_workflow_graph_admitworkflowgraph"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_main_parti_theverdict",
+        "hermes_sdk_lab_12_workflow_graph_src_queue_answerparked"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_queue",
+        "hermes_sdk_lab_12_workflow_graph_src_queue_answerparked"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_queue",
+        "hermes_sdk_lab_12_workflow_graph_tests_parked_run_test"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_queue",
+        "hermes_sdk_lab_12_workflow_graph_tests_queue_test"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_queue",
+        "hermes_sdk_lab_13_graph_orchestration_src_main"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_queue_answerparked",
+        "hermes_sdk_lab_12_workflow_graph_tests_parked_run_test"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_queue_answerparked",
+        "hermes_sdk_lab_12_workflow_graph_tests_queue_test"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_walker_findopenedge",
+        "hermes_sdk_lab_13_graph_orchestration_src_langgraph_runner"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_walker_findopenedge",
+        "hermes_sdk_lab_13_graph_orchestration_src_langgraph_runner_orchestrate"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_workflow_graph",
+        "hermes_sdk_lab_12_workflow_graph_src_workflow_graph_admitworkflowgraph"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_workflow_graph",
+        "hermes_sdk_lab_12_workflow_graph_tests_graph_run_test"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_workflow_graph",
+        "hermes_sdk_lab_12_workflow_graph_tests_interpreter_test"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_workflow_graph",
+        "hermes_sdk_lab_12_workflow_graph_tests_park_test"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_workflow_graph",
+        "hermes_sdk_lab_12_workflow_graph_tests_walker_test"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_workflow_graph",
+        "hermes_sdk_lab_12_workflow_graph_tests_workflow_graph_test"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_workflow_graph",
+        "hermes_sdk_lab_13_graph_orchestration_src_graph_for_spec"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_workflow_graph",
+        "hermes_sdk_lab_13_graph_orchestration_src_langgraph_runner"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_workflow_graph",
+        "hermes_sdk_lab_13_graph_orchestration_src_main"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_workflow_graph",
+        "hermes_sdk_lab_13_graph_orchestration_tests_bound_test"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_workflow_graph",
+        "hermes_sdk_lab_13_graph_orchestration_tests_graph_for_spec_test"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_workflow_graph_admitworkflowgraph",
+        "hermes_sdk_lab_12_workflow_graph_tests_graph_run_test"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_workflow_graph_admitworkflowgraph",
+        "hermes_sdk_lab_12_workflow_graph_tests_interpreter_test"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_workflow_graph_admitworkflowgraph",
+        "hermes_sdk_lab_12_workflow_graph_tests_interpreter_test_graph"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_workflow_graph_admitworkflowgraph",
+        "hermes_sdk_lab_12_workflow_graph_tests_park_test"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_workflow_graph_admitworkflowgraph",
+        "hermes_sdk_lab_12_workflow_graph_tests_park_test_graph"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_workflow_graph_admitworkflowgraph",
+        "hermes_sdk_lab_12_workflow_graph_tests_walker_test"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_workflow_graph_admitworkflowgraph",
+        "hermes_sdk_lab_12_workflow_graph_tests_walker_test_graph"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_workflow_graph_admitworkflowgraph",
+        "hermes_sdk_lab_12_workflow_graph_tests_workflow_graph_test"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_workflow_graph_admitworkflowgraph",
+        "hermes_sdk_lab_13_graph_orchestration_src_graph_for_spec"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_workflow_graph_admitworkflowgraph",
+        "hermes_sdk_lab_13_graph_orchestration_src_graph_for_spec_graphforspec"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_workflow_graph_admitworkflowgraph",
+        "hermes_sdk_lab_13_graph_orchestration_tests_bound_test"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_workflow_graph_admitworkflowgraph",
+        "hermes_sdk_lab_13_graph_orchestration_tests_bound_test_loopgraph"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_src_workflow_graph_admitworkflowgraph",
+        "hermes_sdk_lab_13_graph_orchestration_tests_graph_for_spec_test"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_tests_interpreter_test",
+        "hermes_sdk_lab_12_workflow_graph_tests_interpreter_test_graph"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_tests_park_test",
+        "hermes_sdk_lab_12_workflow_graph_tests_park_test_graph"
+      ],
+      [
+        "hermes_sdk_lab_12_workflow_graph_tests_walker_test",
+        "hermes_sdk_lab_12_workflow_graph_tests_walker_test_graph"
+      ],
+      [
+        "hermes_sdk_lab_13_graph_orchestration_src_graph_for_spec",
+        "hermes_sdk_lab_13_graph_orchestration_src_graph_for_spec_graphforspec"
+      ],
+      [
+        "hermes_sdk_lab_13_graph_orchestration_src_graph_for_spec",
+        "hermes_sdk_lab_13_graph_orchestration_src_graph_for_spec_requirejobgraph"
+      ],
+      [
+        "hermes_sdk_lab_13_graph_orchestration_src_graph_for_spec",
+        "hermes_sdk_lab_13_graph_orchestration_src_main"
+      ],
+      [
+        "hermes_sdk_lab_13_graph_orchestration_src_graph_for_spec",
+        "hermes_sdk_lab_13_graph_orchestration_tests_graph_for_spec_test"
+      ],
+      [
+        "hermes_sdk_lab_13_graph_orchestration_src_graph_for_spec_graphforspec",
+        "hermes_sdk_lab_13_graph_orchestration_src_graph_for_spec_requirejobgraph"
+      ],
+      [
+        "hermes_sdk_lab_13_graph_orchestration_src_graph_for_spec_graphforspec",
+        "hermes_sdk_lab_13_graph_orchestration_src_main"
+      ],
+      [
+        "hermes_sdk_lab_13_graph_orchestration_src_graph_for_spec_graphforspec",
+        "hermes_sdk_lab_13_graph_orchestration_src_main_partd_threespecsthreegraphs"
+      ],
+      [
+        "hermes_sdk_lab_13_graph_orchestration_src_graph_for_spec_graphforspec",
+        "hermes_sdk_lab_13_graph_orchestration_tests_graph_for_spec_test"
+      ],
+      [
+        "hermes_sdk_lab_13_graph_orchestration_src_graph_for_spec_requirejobgraph",
+        "hermes_sdk_lab_13_graph_orchestration_src_main"
+      ],
+      [
+        "hermes_sdk_lab_13_graph_orchestration_src_graph_for_spec_requirejobgraph",
+        "hermes_sdk_lab_13_graph_orchestration_tests_graph_for_spec_test"
+      ],
+      [
+        "hermes_sdk_lab_13_graph_orchestration_src_langgraph_runner",
+        "hermes_sdk_lab_13_graph_orchestration_src_langgraph_runner_orchestrate"
+      ],
+      [
+        "hermes_sdk_lab_13_graph_orchestration_src_langgraph_runner",
+        "hermes_sdk_lab_13_graph_orchestration_src_langgraph_runner_rungraph"
+      ],
+      [
+        "hermes_sdk_lab_13_graph_orchestration_src_langgraph_runner",
+        "hermes_sdk_lab_13_graph_orchestration_tests_bound_test"
+      ],
+      [
+        "hermes_sdk_lab_13_graph_orchestration_src_langgraph_runner_orchestrate",
+        "hermes_sdk_lab_13_graph_orchestration_src_langgraph_runner_rungraph"
+      ],
+      [
+        "hermes_sdk_lab_13_graph_orchestration_src_langgraph_runner_orchestrate",
+        "hermes_sdk_lab_13_graph_orchestration_tests_bound_test"
+      ],
+      [
+        "hermes_sdk_lab_13_graph_orchestration_src_langgraph_runner_rungraph",
+        "hermes_sdk_lab_13_graph_orchestration_tests_bound_test"
+      ],
+      [
+        "hermes_sdk_lab_13_graph_orchestration_tests_bound_test",
+        "hermes_sdk_lab_13_graph_orchestration_tests_bound_test_loopgraph"
+      ],
+      [
+        "lessons_0017_thinking_in_state_graphs_guard",
+        "lessons_0017_thinking_in_state_graphs_trace_walker"
+      ],
+      [
+        "lessons_0017_thinking_in_state_graphs_guard",
+        "lessons_0017_thinking_in_state_graphs_workflow_graph"
+      ],
+      [
+        "lessons_0017_thinking_in_state_graphs_lesson",
+        "lessons_0017_thinking_in_state_graphs_workflow_graph"
+      ],
+      [
+        "lessons_0017_thinking_in_state_graphs_trace_walker",
+        "lessons_0017_thinking_in_state_graphs_workflow_graph"
+      ],
+      [
+        "lessons_0017_thinking_in_state_graphs_workflow_graph",
+        "lessons_0018_the_loop_walks_the_graph_graph_interpreter"
+      ],
+      [
+        "lessons_0018_the_loop_walks_the_graph_checkpoint",
+        "lessons_0018_the_loop_walks_the_graph_graph_interpreter"
+      ],
+      [
+        "lessons_0018_the_loop_walks_the_graph_checkpoint",
+        "lessons_0019_interruption_is_a_state_approval_queue"
+      ],
+      [
+        "lessons_0018_the_loop_walks_the_graph_graph_interpreter",
+        "lessons_0018_the_loop_walks_the_graph_lesson"
+      ],
+      [
+        "lessons_0019_interruption_is_a_state_approval_queue",
+        "lessons_0019_interruption_is_a_state_parked_run"
+      ],
+      [
+        "lessons_0019_interruption_is_a_state_lesson",
+        "lessons_0019_interruption_is_a_state_parked_run"
+      ],
+      [
+        "lessons_0020_langgraph_js_evaluated_checkpointer",
+        "lessons_0020_langgraph_js_evaluated_langgraph_js"
+      ],
+      [
+        "lessons_0020_langgraph_js_evaluated_checkpointer",
+        "lessons_0020_langgraph_js_evaluated_native_interrupt_resume"
+      ],
+      [
+        "lessons_0020_langgraph_js_evaluated_hermes_checkpoint_resume",
+        "lessons_0020_langgraph_js_evaluated_rungraph_port"
+      ],
+      [
+        "lessons_0020_langgraph_js_evaluated_langgraph_js",
+        "lessons_0020_langgraph_js_evaluated_rungraph_port"
+      ],
+      [
+        "lessons_0020_langgraph_js_evaluated_rungraph_port",
+        "lessons_0021_the_spec_decides_the_graph_adr_0001"
+      ],
+      [
+        "lessons_0021_the_spec_decides_the_graph_adr_0001",
+        "lessons_0021_the_spec_decides_the_graph_lesson"
+      ],
+      [
+        "lessons_0021_the_spec_decides_the_graph_approvalrequired",
+        "lessons_0021_the_spec_decides_the_graph_job_graph"
+      ],
+      [
+        "lessons_0021_the_spec_decides_the_graph_cut",
+        "lessons_0021_the_spec_decides_the_graph_job_graph"
+      ],
+      [
+        "lessons_0021_the_spec_decides_the_graph_evidencequeries",
+        "lessons_0021_the_spec_decides_the_graph_job_graph"
+      ],
+      [
+        "lessons_0021_the_spec_decides_the_graph_job_graph",
+        "lessons_0021_the_spec_decides_the_graph_lesson"
+      ],
+      [
+        "lessons_0021_the_spec_decides_the_graph_job_graph",
+        "lessons_0021_the_spec_decides_the_graph_trace_walker"
+      ]
+    ]
+  }
+}

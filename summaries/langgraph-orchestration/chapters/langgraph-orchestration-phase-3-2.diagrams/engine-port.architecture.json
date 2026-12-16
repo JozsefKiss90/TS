@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Two engines behind one runGraph signature",
+    "output": "engine-port.html",
+    "quality_profile": "showcase",
+    "translations": {
+      "viewer.kind.frontend": "Signature lab 12 owns",
+      "viewer.kind.backend": "Lab 12 code",
+      "viewer.kind.external": "Lab 13 only",
+      "viewer.kind.database": "Stored record"
+    },
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "Signature lab 12 owns"
+        },
+        "backend": {
+          "label": "Lab 12 code"
+        },
+        "external": {
+          "label": "Lab 13 only"
+        },
+        "database": {
+          "label": "Stored record"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 3,
+    "cellW": 176,
+    "cellH": 76,
+    "gapX": 100,
+    "gapY": 110
+  },
+  "components": [
+    {
+      "id": "port",
+      "label": "runGraph signature",
+      "type": "frontend",
+      "icon": "none",
+      "row": 1,
+      "col": 0,
+      "size": [
+        135,
+        60
+      ]
+    },
+    {
+      "id": "native",
+      "label": "Lab 12 interpreter",
+      "type": "backend",
+      "icon": "none",
+      "row": 0,
+      "col": 1,
+      "size": [
+        135,
+        60
+      ]
+    },
+    {
+      "id": "runner",
+      "label": "LangGraph.js runner",
+      "type": "external",
+      "icon": "none",
+      "row": 1,
+      "col": 1,
+      "size": [
+        142,
+        60
+      ]
+    },
+    {
+      "id": "shared",
+      "label": "Guards and handlers",
+      "type": "backend",
+      "icon": "none",
+      "row": 0,
+      "col": 2,
+      "size": [
+        142,
+        60
+      ]
+    },
+    {
+      "id": "ckpt",
+      "label": "Lab 12 checkpoint port",
+      "type": "database",
+      "icon": "none",
+      "row": 1,
+      "col": 2,
+      "size": [
+        162,
+        60
+      ]
+    },
+    {
+      "id": "saver",
+      "label": "MemorySaver per call",
+      "type": "external",
+      "icon": "none",
+      "row": 2,
+      "col": 2,
+      "size": [
+        148,
+        60
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "port-to-native-1",
+      "from": "port",
+      "to": "native",
+      "label": "normal runs"
+    },
+    {
+      "id": "port-to-runner-1",
+      "from": "port",
+      "to": "runner",
+      "label": "test swap",
+      "variant": "dashed"
+    },
+    {
+      "id": "native-to-shared-1",
+      "from": "native",
+      "to": "shared"
+    },
+    {
+      "id": "runner-to-shared-1",
+      "from": "runner",
+      "to": "shared"
+    },
+    {
+      "id": "native-to-ckpt-1",
+      "from": "native",
+      "to": "ckpt",
+      "label": "after each move"
+    },
+    {
+      "id": "runner-to-ckpt-1",
+      "from": "runner",
+      "to": "ckpt",
+      "label": "on arrival"
+    },
+    {
+      "id": "runner-to-saver-1",
+      "from": "runner",
+      "to": "saver",
+      "variant": "dashed"
+    }
+  ]
+}

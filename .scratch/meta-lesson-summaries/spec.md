@@ -143,14 +143,14 @@ type SummaryRequest = {
 - Each chapter is one Archify explainer document. Archify allows at most four native diagrams per document, so the planner splits a chapter that needs more.
 - Chapter drafts use Archify's explainer syntax: conclusion first, one panel per heading, `@source` citations with path, line range and pinned revision, and `@steps` for animated walkthroughs.
 - Each chapter goes through Archify's `finalize explainer`, and its receipt is kept beside it. A non-passing receipt stops the build, and no hub is written.
-- Diagrams are also exported as static images for later print use.
+- Diagrams are also exported as static images for later print use: light and dark SVG at `<chapter-id>.diagrams/<diagram-id>-<theme>.svg` beside the chapter. `hub` refuses a chapter diagram without both (`EXPORT-missing`). *(Amended 2026-12-16, ticket 07.)*
 
 ### The hub page
 
 - One standalone HTML page per summary, offline, with light and dark themes.
 - It holds the conclusion, the table of contents (chapters, then panels), the glossary, the phase markers, and a navigator over the in-scope subgraph.
 - Clicking a graph node lists and links the panels that cover it. Each glossary entry links to its panels and to the lesson that introduced the term.
-- Every chapter panel links to its own entry in the hub, and that entry holds the panel's nodes, its related panels, and its previous and next panels. Panel-to-panel traversal links come from the plan. *(Amended 2026-12-16 by user decision: finalize receipts pin the chapter pages' bytes, so links between panels live in the hub, and drafts carry the link back.)*
+- The hub holds all traversal: each panel's entry links into its chapter page and lists the panel's nodes, its related panels, and its previous and next panels. Panel-to-panel traversal links come from the plan. Chapter pages carry no links back to the hub. *(Amended 2026-12-16 by user decision, twice: finalize receipts pin the chapter pages' bytes, and Archify 3.3.5 refuses relative links in a draft, so traversal lives in the hub only.)*
 - The hub's own prose is bound by the style profile and checked like the chapters.
 
 ### Glossary and nomenclature
@@ -167,7 +167,6 @@ type SummaryRequest = {
 - No chapter cites sources from more than one phase.
 - No term outside the registry, and no banned word or coinage from the style profile.
 - Panel count is within 5 to 30, and matches the plan.
-- Every panel links to its hub entry (`index.html#panel-<id>`). `hub` also checks that the link reaches the hub it writes.
 - The status of any planned or unbuilt capability appears once, in one table near the end of the last chapter, using the constitution's existing labels.
 
 ### The manifest
@@ -181,6 +180,7 @@ type SummaryManifest = {
   revision: string; // commit all sources are pinned to
   chapters: {
     id: string; phase: number; title: string; file: string; receipt: string;
+    diagrams: { id: string; panel: string; light: string; dark: string }[]; // static SVG exports
     panels: {
       id: string; title: string; nodes: string[]; sources: string[]; terms: string[];
       prev: string | null; next: string | null; related: string[]; // panel ids, reading order

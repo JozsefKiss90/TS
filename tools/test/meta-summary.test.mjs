@@ -138,7 +138,7 @@ test("plan refuses a topic with fewer in-scope nodes than the 5-panel minimum", 
 // Write a chapter draft the way the skill will: one panel per plan panel,
 // anchored with the plan's id. `cites(panel, i)` picks the paths a panel cites.
 function writeDraft(planDoc, dir, cites = (panel) => panel.sources,
-  { chapter = planDoc.chapters[0], extra = [], lines: range = "1:2", body = () => "This part shows one step.", tail = [], hub = "summary" } = {}) {
+  { chapter = planDoc.chapters[0], extra = [], lines: range = "1:2", body = () => "This part shows one step.", tail = [] } = {}) {
   const all = [...new Set([...chapter.panels.flatMap((panel) => panel.sources), ...extra])];
   const id = (path) => `s${all.indexOf(path)}`;
   const lines = [
@@ -153,8 +153,6 @@ function writeDraft(planDoc, dir, cites = (panel) => panel.sources,
   chapter.panels.forEach((panel, i) => {
     const refs = cites(panel, i).map((path) => `[](source:${id(path)})`).join("");
     lines.push("", `## ${panel.title} {#${panel.id}}`, "", `${body(panel, i)}${refs}`);
-    // Each panel links to its hub entry; `hub` is the hub's folder relative to the drafts, or null for none.
-    if (hub !== null) lines.push("", `[Explore this panel](${hub}/index.html#panel-${panel.id})`);
   });
   lines.push(...tail);
   writeFileSync(join(dir, chapter.draft), lines.join("\n") + "\n");
@@ -625,7 +623,7 @@ function finishedSummary(request = "request-admission.json", { graph = GRAPH } =
   const p = plan(request, { graph });
   const doc = readJson(p.out);
   for (const chapter of doc.chapters) {
-    writeDraft(doc, p.dir, undefined, { chapter, hub: `summaries/${doc.slug}` });
+    writeDraft(doc, p.dir, undefined, { chapter });
     finalise(chapter, p.dir);
   }
   const root = join(p.dir, "summaries");
@@ -893,22 +891,46 @@ test("the hub opens offline and has light and dark themes", () => {
   assert.match(page, /@media \(prefers-color-scheme: dark\)/);
 });
 
-test("check refuses a panel with no link to its hub entry", () => {
-  const p = plan("request-admission.json");
-  const chapter = writeDraft(readJson(p.out), p.dir, undefined, { hub: null });
-  const { status, report } = check(p);
-  assert.equal(status, 1);
-  assert.deepEqual(report.findings.map((f) => [f.rule, f.panel]), chapter.panels.map((panel) => ["LINK-hub", panel.id]));
-});
+// ---------------------------------------------------------------- static diagram exports
 
-test("hub refuses panel links that reach another folder, and writes nothing", async () => {
+const withDiagram = (panel, i) =>
+  i === 0 ? 'This part shows one step.\n\n@sequence id=admit-flow title="Admission"\n| actor a | Author | frontend |\n| actor b | Parser | backend |\n| a | b | graph |' : "This part shows one step.";
+
+/** Stand in for the skill's export step: light and dark SVG files beside the chapter. */
+function exportDiagram(chapter, dir, id) {
+  mkdirSync(join(dir, `${chapter.id}.diagrams`), { recursive: true });
+  for (const theme of ["light", "dark"]) writeFileSync(join(dir, `${chapter.id}.diagrams`, `${id}-${theme}.svg`), "<svg/>");
+}
+
+test("hub refuses a chapter diagram with no static export, and writes nothing", async () => {
   const { existsSync } = await import("node:fs");
   const p = plan("request-admission.json");
-  const chapter = writeDraft(readJson(p.out), p.dir, undefined, { hub: "elsewhere" });
+  const chapter = writeDraft(readJson(p.out), p.dir, undefined, { body: withDiagram });
   finalise(chapter, p.dir);
-  assert.equal(check(p).status, 0, "check cannot know the hub folder, so it passes");
   const h = hub(p);
   assert.equal(h.status, 1);
-  assert.equal(h.stderr.match(/LINK-hub/g).length, chapter.panels.length);
+  assert.match(h.stderr, /EXPORT-missing .*admit-flow/);
   assert.equal(existsSync(h.out), false);
+});
+
+test("the manifest lists each chapter diagram's light and dark exports", () => {
+  const p = plan("request-admission.json");
+  const chapter = writeDraft(readJson(p.out), p.dir, undefined, { body: withDiagram });
+  finalise(chapter, p.dir);
+  exportDiagram(chapter, p.dir, "admit-flow");
+  const h = hub(p);
+  assert.equal(h.status, 0, h.stderr);
+  const [mc] = readJson(join(h.out, "manifest.json")).chapters;
+  assert.deepEqual(mc.diagrams, [{
+    id: "admit-flow",
+    panel: chapter.panels[0].id,
+    light: `../${chapter.id}.diagrams/admit-flow-light.svg`,
+    dark: `../${chapter.id}.diagrams/admit-flow-dark.svg`,
+  }]);
+});
+
+test("a status word inside a code span is an identifier, not a status label", () => {
+  const { status, report } = checkDraft(firstPanelSays("The field `planned` holds the steps not taken yet."));
+  assert.deepEqual(report.findings, []);
+  assert.equal(status, 0);
 });

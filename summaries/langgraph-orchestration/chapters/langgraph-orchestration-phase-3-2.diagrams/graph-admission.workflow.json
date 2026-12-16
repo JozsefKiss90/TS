@@ -1,0 +1,94 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "How admitWorkflowGraph answers",
+    "output": "graph-admission.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "lane-0",
+      "label": "How admitWorkflowGraph answers"
+    },
+    {
+      "id": "lane-1",
+      "label": "Branch 1"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "raw",
+      "label": "Bytes parsed as JSON",
+      "type": "external",
+      "width": 170,
+      "col": 0,
+      "lane": "lane-0"
+    },
+    {
+      "id": "shape",
+      "label": "Strict shape holds?",
+      "type": "backend",
+      "width": 164,
+      "icon": "decision",
+      "col": 1,
+      "lane": "lane-0"
+    },
+    {
+      "id": "rules",
+      "label": "Four rules hold?",
+      "type": "backend",
+      "width": 144,
+      "icon": "decision",
+      "col": 2,
+      "lane": "lane-0"
+    },
+    {
+      "id": "graph",
+      "label": "Admitted graph",
+      "type": "database",
+      "width": 131,
+      "col": 3,
+      "lane": "lane-0"
+    },
+    {
+      "id": "reasons",
+      "label": "Rejections listed",
+      "type": "external",
+      "width": 151,
+      "col": 3,
+      "lane": "lane-1"
+    }
+  ],
+  "edges": [
+    {
+      "id": "raw-to-shape-1",
+      "from": "raw",
+      "to": "shape"
+    },
+    {
+      "id": "shape-to-rules-1",
+      "from": "shape",
+      "to": "rules",
+      "label": "yes"
+    },
+    {
+      "id": "shape-to-reasons-1",
+      "from": "shape",
+      "to": "reasons",
+      "label": "no"
+    },
+    {
+      "id": "rules-to-graph-1",
+      "from": "rules",
+      "to": "graph",
+      "label": "yes"
+    },
+    {
+      "id": "rules-to-reasons-1",
+      "from": "rules",
+      "to": "reasons",
+      "label": "no"
+    }
+  ]
+}

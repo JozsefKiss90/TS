@@ -38,3 +38,5 @@ User decisions (2026-12-16):
 - The 13 long first sentences in term notes are left as they are.
 
 Still open: spec "The hub's own prose is bound by the style profile and checked like the chapters": the hub's fixed labels and copied definitions are not linted yet.
+
+Reversed 2026-12-16 (ticket 07): Archify 3.3.5 refuses relative links in drafts, so `LINK-hub` could not pass finalize. User decision: hub-only traversal; the rule is removed.

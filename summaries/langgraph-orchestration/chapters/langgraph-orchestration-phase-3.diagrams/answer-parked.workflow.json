@@ -1,0 +1,115 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "The checks in answerParked, in order",
+    "output": "answer-parked.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "lane-0",
+      "label": "The checks in answerParked, in order"
+    },
+    {
+      "id": "lane-1",
+      "label": "Branch 1"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "cp",
+      "label": "Parked checkpoint",
+      "type": "database",
+      "width": 151,
+      "col": 0,
+      "lane": "lane-0"
+    },
+    {
+      "id": "at-node",
+      "label": "At the waiting node?",
+      "type": "backend",
+      "width": 170,
+      "icon": "decision",
+      "col": 1,
+      "lane": "lane-0"
+    },
+    {
+      "id": "unanswered",
+      "label": "No verdict yet?",
+      "type": "backend",
+      "width": 137,
+      "icon": "decision",
+      "col": 2,
+      "lane": "lane-0"
+    },
+    {
+      "id": "pending",
+      "label": "Call pending?",
+      "type": "backend",
+      "width": 124,
+      "icon": "decision",
+      "col": 3,
+      "lane": "lane-0"
+    },
+    {
+      "id": "answered",
+      "label": "Verdict in state",
+      "type": "database",
+      "width": 144,
+      "col": 4,
+      "lane": "lane-0"
+    },
+    {
+      "id": "refused",
+      "label": "Reason returned",
+      "type": "external",
+      "width": 137,
+      "col": 4,
+      "lane": "lane-1"
+    }
+  ],
+  "edges": [
+    {
+      "id": "cp-to-at-node-1",
+      "from": "cp",
+      "to": "at-node"
+    },
+    {
+      "id": "at-node-to-unanswered-1",
+      "from": "at-node",
+      "to": "unanswered",
+      "label": "yes"
+    },
+    {
+      "id": "at-node-to-refused-1",
+      "from": "at-node",
+      "to": "refused",
+      "label": "no"
+    },
+    {
+      "id": "unanswered-to-pending-1",
+      "from": "unanswered",
+      "to": "pending",
+      "label": "yes"
+    },
+    {
+      "id": "unanswered-to-refused-1",
+      "from": "unanswered",
+      "to": "refused",
+      "label": "no"
+    },
+    {
+      "id": "pending-to-answered-1",
+      "from": "pending",
+      "to": "answered",
+      "label": "yes"
+    },
+    {
+      "id": "pending-to-refused-1",
+      "from": "pending",
+      "to": "refused",
+      "label": "no"
+    }
+  ]
+}

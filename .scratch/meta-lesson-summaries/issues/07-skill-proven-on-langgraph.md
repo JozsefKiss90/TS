@@ -17,13 +17,26 @@ Parent: `.scratch/meta-lesson-summaries/spec.md`
 
 **Blocked by:** 03, 04, 05
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] The skill's description triggers on requests for a summary across lessons
-- [ ] The skill holds procedure only; every enforceable rule lives in the summary tool
-- [ ] The LangGraph summary builds with `check` clean and every chapter's finalize receipt passing
-- [ ] The LangGraph summary has a table of contents, glossary, navigator and between 5 and 30 panels
-- [ ] Every chapter stays in one phase and cites only shipped lessons, their labs and cited ADRs
-- [ ] Static diagram exports exist beside each chapter
-- [ ] The hand-made explainer is labelled as an example from before the new system, and still exists
-- [ ] The report states which checks ran and that no visual review was done, unless one was
+- [x] The skill's description triggers on requests for a summary across lessons
+- [x] The skill holds procedure only; every enforceable rule lives in the summary tool
+- [x] The LangGraph summary builds with `check` clean and every chapter's finalize receipt passing
+- [x] The LangGraph summary has a table of contents, glossary, navigator and between 5 and 30 panels
+- [x] Every chapter stays in one phase and cites only shipped lessons, their labs and cited ADRs
+- [x] Static diagram exports exist beside each chapter
+- [x] The hand-made explainer is labelled as an example from before the new system, and still exists
+- [x] The report states which checks ran and that no visual review was done, unless one was
+
+## Implementation (2026-12-16)
+
+- Skill: `.claude/skills/meta-summary/SKILL.md` (procedure only) and `export-diagrams.mjs`, which parses a draft with Archify's own explainer parser and runs `archify export-svg` per diagram. Pinned to Archify 3.3.5; the helper refuses any other version. The skill loader lists the skill by its description.
+- Tool: `hub` refuses a chapter diagram with no light and dark export (`EXPORT-missing`) and lists exports per chapter in the manifest. The status-label check ignores code spans. Spec amended for both.
+- Proof: `summaries/langgraph-orchestration/`: 3 chapters, 11 panels, 7 diagrams with light and dark SVG, all phase 3, lessons 0017-0021, labs 12-13, ADR 0001, pinned to 47a0444. `check` 0 errors; all three finalize receipts pass (browser gate not run); `hub` exit 0; hub has 29 glossary terms and a navigator of 58 nodes and 119 extracted edges; `stale` reports 0 of 1. A fresh agent wrote the drafts by following the skill; its report drove the skill fixes. Three numbers in chapter 3 were spot-checked against the pinned sources.
+- Pre-system label: `graphify-out/explainers/PRE-SYSTEM-EXAMPLE.md` (graphify-out is untracked, so the label is local only). The hand-made files are unchanged and their receipt still matches.
+
+Found in the build:
+- Archify 3.3.5 refuses relative links in a draft, so the `LINK-hub` rule from ticket 05 could never pass finalize. User decision: traversal lives in the hub only; the rule and its tests are removed and the spec amended.
+- `@meta repo_revision` needs `repo_url`; `export-svg` can refuse a layout `finalize` accepts. Both are now in the skill.
+- Registry aliases that are ordinary words (strict, job, gate, pack, wiring, fake, mock) put their terms in the glossary wherever the word appears. "Strict" in the drafts means a strict Zod parse, while the registry aliases it to TypeScript strict mode. Registry question for the user, not fixed here.
+- No visual or browser review was done.

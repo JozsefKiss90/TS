@@ -1,0 +1,27 @@
+{
+  "slug": "langgraph-orchestration",
+  "topic": "LangGraph and graph orchestration",
+  "phases": [
+    3
+  ],
+  "panels": 12,
+  "seeds": [
+    "hermes_sdk_lab_12_workflow_graph_src_interpreter_rungraph",
+    "hermes_sdk_lab_13_graph_orchestration_src_langgraph_runner_rungraph",
+    "hermes_sdk_lab_12_workflow_graph_src_workflow_graph_admitworkflowgraph",
+    "hermes_sdk_lab_13_graph_orchestration_src_graph_for_spec_graphforspec",
+    "hermes_sdk_lab_12_workflow_graph_src_queue_answerparked",
+    "lessons_0020_langgraph_js_evaluated_native_interrupt_resume",
+    "lessons_0021_the_spec_decides_the_graph_adr_0001",
+    "lessons_0017_thinking_in_state_graphs_workflow_graph",
+    "lessons_0018_the_loop_walks_the_graph_graph_interpreter",
+    "lessons_0019_interruption_is_a_state_parked_run",
+    "lessons_0020_langgraph_js_evaluated_rungraph_port",
+    "lessons_0021_the_spec_decides_the_graph_job_graph"
+  ],
+  "queries": [
+    "graphify query \"langgraph workflow graph interpreter checkpoint resume\" --budget 900",
+    "graphify query \"engine port\" --seed lessons_0021_the_spec_decides_the_graph_adr_0001 --depth 1 --budget 900",
+    "seed ids read from graphify-out/graph.json node labels for lessons 0017-0021 and labs 12-13"
+  ]
+}

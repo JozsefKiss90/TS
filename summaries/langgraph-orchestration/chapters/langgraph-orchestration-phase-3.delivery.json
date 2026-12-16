@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "08790606-963f-4fa0-bd94-42e96033de51",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "/home/jozsef/Code/TS/summaries/langgraph-orchestration/chapters/langgraph-orchestration-phase-3.archify.md",
+  "output": "/home/jozsef/Code/TS/summaries/langgraph-orchestration/chapters/langgraph-orchestration-phase-3.html",
+  "specification": {
+    "sha256": "cf4061255bda925c144e765aa73340e929acfa56fc8ad24eb24af5c7514577cc",
+    "bytes": 10569
+  },
+  "artifact": {
+    "sha256": "90961526621ff8881ba5cbf4ecda05f70e61e20eed4ba758614da60024babfb2",
+    "bytes": 1727658
+  },
+  "explainer": {
+    "preparedSha256": "1717a1ae7a38f2c8c7ec77bba2f177dbc181dc579e1da88a6de4ffed654c5eb3",
+    "dependencies": [
+      {
+        "kind": "repository",
+        "id": "interp-types",
+        "path": "hermes-sdk-lab/12-workflow-graph/src/interpreter.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "4b61eb6c78455f9178f9601a64475d2e7e0d5d6b028e2c2d4b7fd303352f483b",
+        "bytes": 5315
+      },
+      {
+        "kind": "repository",
+        "id": "interp-loop",
+        "path": "hermes-sdk-lab/12-workflow-graph/src/interpreter.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "4b61eb6c78455f9178f9601a64475d2e7e0d5d6b028e2c2d4b7fd303352f483b",
+        "bytes": 5315
+      },
+      {
+        "kind": "repository",
+        "id": "edge-check",
+        "path": "hermes-sdk-lab/12-workflow-graph/src/walker.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "22a4a5cfe96b919a97859e627774c47d8887f17c2439e134b5583206d7ffd490",
+        "bytes": 5220
+      },
+      {
+        "kind": "repository",
+        "id": "gate-handlers",
+        "path": "hermes-sdk-lab/12-workflow-graph/src/handlers.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "06717b284831e6a5c830bf010bb6a192a0a20ddc52f6263851db8c5813a71bc6",
+        "bytes": 21435
+      },
+      {
+        "kind": "repository",
+        "id": "drive",
+        "path": "hermes-sdk-lab/12-workflow-graph/src/handlers.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "06717b284831e6a5c830bf010bb6a192a0a20ddc52f6263851db8c5813a71bc6",
+        "bytes": 21435
+      },
+      {
+        "kind": "repository",
+        "id": "runner-limit",
+        "path": "hermes-sdk-lab/13-graph-orchestration/src/langgraph-runner.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "a5e4a481b5b102f9ba408598d768359f9176abd30ff9e2ab81c6c56cbda9b862",
+        "bytes": 9907
+      },
+      {
+        "kind": "repository",
+        "id": "runner-port",
+        "path": "hermes-sdk-lab/13-graph-orchestration/src/langgraph-runner.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "a5e4a481b5b102f9ba408598d768359f9176abd30ff9e2ab81c6c56cbda9b862",
+        "bytes": 9907
+      },
+      {
+        "kind": "repository",
+        "id": "bound",
+        "path": "hermes-sdk-lab/13-graph-orchestration/tests/bound.test.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "326a2cc32922c354c564be512b4bfbbf4ec2f35b689065359c71cb32c9e7656d",
+        "bytes": 2197
+      },
+      {
+        "kind": "repository",
+        "id": "load",
+        "path": "hermes-sdk-lab/12-workflow-graph/src/load-graph.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "e415ee5d70747aa8c103e0b81a88b917b7fcc1bb9810ecb35aa425ce68afaaa1",
+        "bytes": 662
+      },
+      {
+        "kind": "repository",
+        "id": "same-job",
+        "path": "hermes-sdk-lab/12-workflow-graph/tests/graph-run.test.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "f6f01e293fd07d305b7b51e606a09a252b8971a245a3a236b075d49eb965376c",
+        "bytes": 11835
+      },
+      {
+        "kind": "repository",
+        "id": "refusals",
+        "path": "hermes-sdk-lab/12-workflow-graph/tests/graph-run.test.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "f6f01e293fd07d305b7b51e606a09a252b8971a245a3a236b075d49eb965376c",
+        "bytes": 11835
+      },
+      {
+        "kind": "repository",
+        "id": "killed",
+        "path": "hermes-sdk-lab/12-workflow-graph/tests/graph-run.test.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "f6f01e293fd07d305b7b51e606a09a252b8971a245a3a236b075d49eb965376c",
+        "bytes": 11835
+      },
+      {
+        "kind": "repository",
+        "id": "parked-tests",
+        "path": "hermes-sdk-lab/12-workflow-graph/tests/parked-run.test.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "b4a2a0ddbc25dbedfe87750f00b2f47db554c272a018c0c4cf2fbf5e14e1544f",
+        "bytes": 7698
+      },
+      {
+        "kind": "repository",
+        "id": "main-files",
+        "path": "hermes-sdk-lab/12-workflow-graph/src/main.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "e6f71a284940b50ddee2b52e784ead26c8af22b44d9948f692fbf8fb81f90ad3",
+        "bytes": 22273
+      },
+      {
+        "kind": "repository",
+        "id": "main-trace",
+        "path": "hermes-sdk-lab/12-workflow-graph/src/main.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "e6f71a284940b50ddee2b52e784ead26c8af22b44d9948f692fbf8fb81f90ad3",
+        "bytes": 22273
+      },
+      {
+        "kind": "repository",
+        "id": "main-parts",
+        "path": "hermes-sdk-lab/12-workflow-graph/src/main.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "e6f71a284940b50ddee2b52e784ead26c8af22b44d9948f692fbf8fb81f90ad3",
+        "bytes": 22273
+      },
+      {
+        "kind": "repository",
+        "id": "queue",
+        "path": "hermes-sdk-lab/12-workflow-graph/src/queue.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "99d59dec35103b3135611ab64b794c6dbd6cd8e0fdbb3eb50eb12a7ec3f80280",
+        "bytes": 2274
+      },
+      {
+        "kind": "repository",
+        "id": "queue-tests",
+        "path": "hermes-sdk-lab/12-workflow-graph/tests/queue.test.ts",
+        "revision": "47a044493becde71515dc0c3546c085a0bdedd80",
+        "sha256": "92cdda73269bb72716e420a10704d5f82be59d72e71b01cc0dc5bb806951a893",
+        "bytes": 3613
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "interpreter-step",
+        "inline": true,
+        "sha256": "cecb998d6a7b0a411accb16a07616da6473b3fc12752edbcefeac8a1247818a3",
+        "bytes": 2004
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "parked-processes",
+        "inline": true,
+        "sha256": "98be9b674168b37358e3167ee13efa75f794456b1986e60d073f931b6c7ef6b3",
+        "bytes": 1514
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "answer-parked",
+        "inline": true,
+        "sha256": "6ce1cc3829a8c7872ce0af0d001858d55f41978d3fb5ded4400ede845953e5a5",
+        "bytes": 1452
+      }
+    ]
+  }
+}

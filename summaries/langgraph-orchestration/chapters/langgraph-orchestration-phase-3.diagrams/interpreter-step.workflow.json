@@ -1,0 +1,175 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "One pass of the runGraph loop in lab 12",
+    "output": "interpreter-step.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "lane-0",
+      "label": "One pass of the runGraph loop in lab 12"
+    },
+    {
+      "id": "lane-1",
+      "label": "Branch 1"
+    },
+    {
+      "id": "lane-2",
+      "label": "Branch 2"
+    },
+    {
+      "id": "lane-3",
+      "label": "Branch 3"
+    },
+    {
+      "id": "lane-4",
+      "label": "Branch 4"
+    },
+    {
+      "id": "lane-5",
+      "label": "Branch 5"
+    },
+    {
+      "id": "lane-6",
+      "label": "Branch 6"
+    },
+    {
+      "id": "lane-7",
+      "label": "Branch 7"
+    },
+    {
+      "id": "lane-8",
+      "label": "Branch 8"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "from",
+      "label": "Position",
+      "type": "backend",
+      "col": 0,
+      "lane": "lane-0"
+    },
+    {
+      "id": "terminal",
+      "label": "Terminal node?",
+      "type": "backend",
+      "width": 131,
+      "icon": "decision",
+      "col": 0,
+      "lane": "lane-1"
+    },
+    {
+      "id": "handler",
+      "label": "Run the handler",
+      "type": "backend",
+      "width": 137,
+      "col": 0,
+      "lane": "lane-2"
+    },
+    {
+      "id": "parked",
+      "label": "Handler parked?",
+      "type": "backend",
+      "width": 137,
+      "icon": "decision",
+      "col": 0,
+      "lane": "lane-3"
+    },
+    {
+      "id": "edge",
+      "label": "Open edge?",
+      "type": "backend",
+      "width": 104,
+      "icon": "decision",
+      "col": 0,
+      "lane": "lane-4"
+    },
+    {
+      "id": "refuse",
+      "label": "Typed refusal",
+      "type": "external",
+      "width": 124,
+      "col": 0,
+      "lane": "lane-5"
+    },
+    {
+      "id": "save",
+      "label": "Save checkpoint",
+      "type": "database",
+      "width": 137,
+      "col": 0,
+      "lane": "lane-6"
+    },
+    {
+      "id": "park-out",
+      "label": "Parked result",
+      "type": "external",
+      "width": 124,
+      "col": 0,
+      "lane": "lane-7"
+    },
+    {
+      "id": "done",
+      "label": "Run ends",
+      "type": "external",
+      "col": 0,
+      "lane": "lane-8"
+    }
+  ],
+  "edges": [
+    {
+      "id": "from-to-terminal-1",
+      "from": "from",
+      "to": "terminal"
+    },
+    {
+      "id": "terminal-to-done-1",
+      "from": "terminal",
+      "to": "done",
+      "label": "yes"
+    },
+    {
+      "id": "terminal-to-handler-1",
+      "from": "terminal",
+      "to": "handler",
+      "label": "no"
+    },
+    {
+      "id": "handler-to-parked-1",
+      "from": "handler",
+      "to": "parked"
+    },
+    {
+      "id": "parked-to-park-out-1",
+      "from": "parked",
+      "to": "park-out",
+      "label": "yes"
+    },
+    {
+      "id": "parked-to-edge-1",
+      "from": "parked",
+      "to": "edge",
+      "label": "no"
+    },
+    {
+      "id": "edge-to-refuse-1",
+      "from": "edge",
+      "to": "refuse",
+      "label": "no"
+    },
+    {
+      "id": "edge-to-save-1",
+      "from": "edge",
+      "to": "save",
+      "label": "yes"
+    },
+    {
+      "id": "save-to-terminal-1",
+      "from": "save",
+      "to": "terminal"
+    }
+  ]
+}
