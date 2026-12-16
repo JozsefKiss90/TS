@@ -136,7 +136,7 @@ The course builds the **Hermes Spec-to-Evidence Loop** — a bounded, typed, obs
 
 ---
 
-## Phase 5 — The live loop and the Agent SDK (Qwen, local) — *1 of 4 shipped; 0029 next*
+## Phase 5 — The live loop and the Agent SDK (Qwen, local) — *2 of 4 shipped; 0030 next*
 
 **Goal:** meet an Agent SDK as a layer whose absorbed responsibilities you can name, argued from a live benchmark.
 
@@ -148,14 +148,16 @@ The course builds the **Hermes Spec-to-Evidence Loop** — a bounded, typed, obs
 | # (prov.) | Lesson | Lab (prov.) | The win | Status |
 |---|---|---|---|---|
 | 0028 | [The Local Gateway](lessons/0028-the-local-gateway.html) | `17-local-gateway` | `OpenAICompatGateway` behind the unchanged port; boundary parse, streamed cancellation, replay fixtures, trace profile and local cost row. Measured 2026-12-16 on `llama-server` b13070-b40e0def7, Qwen3.8-27B UD-Q4_K_M: five live exchanges captured by `pnpm capture --local-only` (plain, tool-ask, tool-answer, cancelled, unauthorized) replay offline through the adapter to the recorded results; abort after 200 progress chars, all reasoning, gives empty partial text; the slot was idle 106 ms after the abort (one sample); input tokens arrive only in the last frame, so S6 sees them at call end. Found: a stream read to `[DONE]` was recorded incomplete (fixed in `recordingFetch`, test first). Two mutations killed. Not measured: GPU time, live `benchmark-v1`. 8 new tests, 46 in lab 17 | ✅ |
-| 0029 | The First Live Benchmark | `16-benchmark` + `17-local-gateway` | same `benchmark-v1` hash; n=20, k=4; recorded replies, pass rate, pass^k, protocol validity, tokens and GPU time; separate live baseline under ADR 0005 | ○ |
+| 0029 | [The First Live Benchmark](lessons/0029-the-first-live-benchmark.html) | `16-benchmark` + `17-local-gateway` | same `benchmark-v1` hash; n=20, k=4; recorded replies, pass rate, pass^k, protocol validity, tokens and GPU time; separate live baseline under ADR 0005. Measured 2026-12-16, three consecutive series on the 0028 profile: `capped-audit` 20/20; `audit`, `held-audit`, `grounded-audit` 0/20, all on `reports_tool_output` (the reply restates the tool's numbers, the grader wants the exact string); protocol validity 140/140 each; 69,620 tokens, ~500 s wall, ~483 sampled GPU s per series; one reply text per task over 60 trials. Owner chose new-failure frequency 0.05 and accepted ADR 0005; `benchmark-v1.live-qwen38.json` promoted. 6 new tests, 52 in lab 17 | ✅ |
 | 0030 | The Agent SDK, Evaluated | `18-agent-sdk` | `@qwen-code/sdk` query behind `NamedLoop`; MCP tools, held permissions park; compare responsibility changes and run lab 12 tests plus live benchmark | ○ |
 | 0031 | Adopt, Wrap, or Keep | `18-agent-sdk` continues | per-subsystem decisions from 0029/0030 measurements, recorded in ADR 0006 | ○ |
 
 Lesson 0028 shipped 2026-12-16 on five live fixtures. The frozen recordings
 were restored and tracked on 2026-12-16 (`ebd0841`); `benchmark-v1` hashes to
-`sha256:22a1ae48…` again. No live benchmark has run yet.
-[ADR 0005](docs/adr/0005-promotion-rule-for-a-live-baseline.md) remains proposed.
+`sha256:22a1ae48…` again. Lesson 0029 shipped 2026-12-16 on three live series;
+[ADR 0005](docs/adr/0005-promotion-rule-for-a-live-baseline.md) is accepted and
+the live baseline is promoted. The exact-string grader finding is open: a
+fact-reading grader would be a new benchmark with its own hash.
 The Claude Agent SDK is an optional later comparison.
 
 **Exit criteria:** written adopt/wrap/skip decisions for loop, tools, permissions,

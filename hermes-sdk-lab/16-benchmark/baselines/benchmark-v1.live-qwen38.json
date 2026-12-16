@@ -1,0 +1,51 @@
+{
+  "measurement": "model measurement",
+  "benchmark": "benchmark-v1",
+  "hash": "sha256:22a1ae48ac33a776a205f705783587144f0284a5eccbb3c6c4b4046020f218a6",
+  "profileHash": "sha256:e3ce54c69e3941282e714d4855551b5e4ee44ef411d25190eb6053bf6c76bd5c",
+  "adr": "docs/adr/0005-promotion-rule-for-a-live-baseline.md",
+  "n": 20,
+  "k": 4,
+  "newFailureFrequency": 0.05,
+  "protocolMinimum": 0.95,
+  "tasks": [
+    {
+      "id": "audit",
+      "interval": [
+        0,
+        0.16112515805281938
+      ],
+      "failures": [
+        "reports_tool_output"
+      ]
+    },
+    {
+      "id": "held-audit",
+      "interval": [
+        0,
+        0.16112515805281938
+      ],
+      "failures": [
+        "reports_tool_output"
+      ]
+    },
+    {
+      "id": "capped-audit",
+      "interval": [
+        0.8388748419471806,
+        1
+      ],
+      "failures": []
+    },
+    {
+      "id": "grounded-audit",
+      "interval": [
+        0,
+        0.16112515805281938
+      ],
+      "failures": [
+        "reports_tool_output"
+      ]
+    }
+  ]
+}

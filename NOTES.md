@@ -2756,6 +2756,60 @@ meta-lesson summaries (spec `.scratch/meta-lesson-summaries/spec.md`, tickets 01
   a GPU window for three series, and the ADR 0005 frequency choice before
   promotion.
 
+## Update 2026-12-16 — lesson 0029 shipped: the first live benchmark; ADR 0005 accepted
+
+- **User decisions:** asked before any GPU use. The user approved starting
+  `llama-qwen38.service`, running three series back to back, then stopping it,
+  and chose the ADR 0005 new-failure frequency **0.05** before series 1 ran.
+  After the series, the user chose "accept and promote". GPU was idle before
+  (1–3% busy, 1.3 GB VRAM); the server is inactive again.
+- **Run:** `pnpm live --local-only` three times into new folders under
+  `~/AI/hermes-live/2026-12-16/` (outside the repo), 21:50–22:15, GPU busy file
+  sampled. Preflight passed each time.
+- **Measured** (b13070-b40e0def7, Qwen3.8-27B UD-Q4_K_M, profile
+  `sha256:e3ce54c6…`, benchmark `sha256:22a1ae48…`): all three series identical.
+  `capped-audit` 20/20; `audit`, `held-audit`, `grounded-audit` 0/20, each failing
+  only `reports_tool_output`. Protocol validity 140/140 per series. 69,620
+  tokens, 500.0/500.4/500.2 s wall, 482.7/483.4/483.4 sampled GPU s; no null
+  GPU sample. Each task gave one reply text across all 60 of its trials.
+- **Finding:** the replies state the tool's three numbers correctly but
+  reformatted ("1,284 total nodes"); `reports_tool_output` requires the tool's
+  output string word for word (lesson 0025's design), and the fake passed by
+  copying it. Not changed: ADR 0005 forbids raising a rate by editing frozen
+  tasks. A fact-reading grader is a new benchmark with a new hash, an open
+  owner decision.
+- **ADR 0005 accepted** with both hashes, 0.05, and the evidence paths;
+  `pnpm live-gate --promote` wrote `16-benchmark/baselines/
+  benchmark-v1.live-qwen38.json`. Series 2 and 3 pass `pnpm live-gate` against
+  it. The fake baseline is untouched; `pnpm gate` still passes.
+- **Evidence committed:** `17-local-gateway/evidence/2026-12-16/series-{1,2,3}.json`
+  and `measurements-{1,2,3}.json` (scores and per-trial costs; no auth, no
+  workstation paths, no model text). Recordings, wire, traces and artifacts
+  stay outside the repo.
+- **Tests:** `17-local-gateway/tests/live-evidence.test.ts`, 6 tests: hashes;
+  the rule from series 1 at 0.05 passes all three series; the committed
+  baseline equals that rule; two new failing runs are refused; the grader
+  passes the fake reply and fails the live one. Red first (ENOENT before the
+  evidence existed). Mutation: frequency 0.10 lets two new failures pass, and
+  the refusal test fails; restored. Seam: lab 16's public `gate`/schemas and
+  `GRADERS`; stated, not separately confirmed with the user.
+- **Primary source:** NIST/SEMATECH e-Handbook 7.2.4.1, "Confidence
+  intervals" (Wilson method), fetched 2026-12-16.
+- **Prose:** three new Technical Names: series, protocol validity, confidence
+  interval. III.5 collision table for `seed` (three fields). III.2 layer table,
+  fake run vs live run. Linter: lesson 0 errors 0 warnings at 1,804 words; map
+  and three term notes 0/0. Judged, not measured: SENT-2, SENT-3, PARA-2,
+  PARA-4 to PARA-6, TERM-2, TERM-3, TERM-5, TERM-6, BAN-6 to BAN-14, BAN-18;
+  lab steps against 20 words.
+- **Totals:** labs 08 29, 10 32, 11 21, 12 74, 13 107, 14 56, 15 26, 16 76,
+  17 52; typecheck clean for 07/12/14/16/17.
+- **`meta-summary stale`:** 0 stale of 4 summaries.
+- Bookkeeping: ROADMAP row 0029 ✅, Phase 5 *2 of 4 shipped; 0030 next*;
+  module graph synced; lab 16/17 READMEs; `.scratch/qwen-local-route/STATUS.md`
+  items 2, 4, 6 done.
+- **Recall debt:** say-it answers for lessons 0016 to 0029 and feedback on
+  0028 are still not in the repo. No glossary promotions.
+
 ## Workspace conventions
 
 *(Kept for history and detail; where anything below conflicts with CLAUDE.md — the constitution since 2026-07-25 — CLAUDE.md wins.)*

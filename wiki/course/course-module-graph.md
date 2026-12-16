@@ -21,7 +21,7 @@ flowchart TD
     P2["Phase 2 · Feed it evidence<br/>Graph RAG through MCP · complete ✅ (0013 to 0016)"]
     P3["Phase 3 · Encode the policy<br/>the workflow graph · complete ✅ (0017 to 0021)"]
     P4["Phase 4 · Prove it<br/>reliability & evaluation · complete ✅ (0022–0027)"]
-    P5["Phase 5 · Live loop and Agent SDK<br/>Qwen, local · 1 of 4 (0028 ✅) · 0029 next"]
+    P5["Phase 5 · Live loop and Agent SDK<br/>Qwen, local · 2 of 4 (0028–0029 ✅) · 0030 next"]
     P6["Phase 6 · Scale the agents<br/>multi-agent · gated"]
     P0 -->|"0005 ships: every boundary runtime-validated"| P1
     P1 -->|"loop runs offline with fakes & fixtures"| P2
@@ -127,18 +127,19 @@ flowchart TD
     R26 --> R27
 ```
 
-Lesson maps: [[lesson-0022-what-the-run-cost]] · [[lesson-0023-opentelemetry-evaluated]] · [[lesson-0024-landing-the-outputs]] · [[lesson-0025-golden-tasks]] · [[lesson-0026-many-runs-one-verdict]] · [[lesson-0027-the-regression-gate]] · [[lesson-0028-the-local-gateway]].
+Lesson maps: [[lesson-0022-what-the-run-cost]] · [[lesson-0023-opentelemetry-evaluated]] · [[lesson-0024-landing-the-outputs]] · [[lesson-0025-golden-tasks]] · [[lesson-0026-many-runs-one-verdict]] · [[lesson-0027-the-regression-gate]] · [[lesson-0028-the-local-gateway]] · [[lesson-0029-the-first-live-benchmark]].
 
 ## Phase 5, provisional module detail
 
 ADR 0004 permits pinned local runs with no cloud fallback. Lesson 0028 shipped
-2026-12-16 on five live fixtures ([[lesson-0028-the-local-gateway]]). ADR 0005
-and the live baseline remain pending.
+2026-12-16 on five live fixtures ([[lesson-0028-the-local-gateway]]). Lesson
+0029 shipped 2026-12-16 on three live series; ADR 0005 is accepted and the live
+baseline is promoted ([[lesson-0029-the-first-live-benchmark]]).
 
 ```mermaid
 flowchart LR
     L28["0028 Local Gateway ✅<br/>adapter behind the port; 5 live fixtures replay"]
-    L29["0029 First Live Benchmark ○<br/>recorded local series; separate live baseline"]
+    L29["0029 First Live Benchmark ✅<br/>three live series; live baseline under ADR 0005"]
     L30["0030 Agent SDK, Evaluated ○<br/>Qwen SDK behind NamedLoop"]
     L31["0031 Adopt, Wrap, or Keep ○<br/>ADR 0006 from measurements"]
     L28 --> L29 --> L30 --> L31

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 0029 — The First Live Benchmark</title>
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../assets/quiz.js" defer></script>
+<script src="../assets/vendor/mermaid.min.js" defer></script>
+<script src="../assets/mermaid-init.js" defer></script>
+</head>
+<body>
+
+<header class="lesson-head">
+  <p class="kicker">Hermes · Phase 5 · Lesson 0029 · lab exercises 16-benchmark and 17-local-gateway · ~45–60 min</p>
+  <h1>The First Live Benchmark</h1>
+  <p class="lede">Lab 17's adapter runs the loop on a local model. What does <code>benchmark-v1</code>
+  say about that model, and when does a live score become a baseline?</p>
+</header>
+
+<div class="callout mission">
+  <strong>Why this matters for Hermes</strong>
+  S9 (scoring against golden tasks) gets its first live numbers. It continues the course thread about
+  the trace, the record of what the system did. It also uses S4 (model calls). The win: three live series,
+  one cause for every failure, and a promoted live baseline.
+</div>
+
+<h2>1 · The same benchmark, a live model</h2>
+
+<p>Lesson 0027 froze <code>benchmark-v1</code> and gated the fake model against its baseline. Lab
+17's runner sends the same four golden tasks through <code>OpenAICompatGateway</code> to
+Qwen3.8-27B. It checks the benchmark hash before the first request.</p>
+
+<pre><code>// 17-local-gateway/src/live-trials.ts, abridged
+export async function runLiveTrials(o: {
+  taskFile: string; root: string; loop: NamedLoop; profile: ModelProfile;
+  gateway: (profile: ModelProfile) => ModelGateway;
+  gpu?: GpuMeter; preflight?: () => Promise&lt;void&gt;;
+}): Promise&lt;{ hash; profile; profileHash; card: TrialScorecard; measurements }&gt;</code></pre>
+
+<table>
+  <tr><th>Syntax</th><th>Meaning</th><th>At run time</th></tr>
+  <tr><td><code>runLiveTrials(o)</code></td><td>run one series</td><td>refuses unless temperature is 0, the hash is <code>sha256:22a1ae48…</code> and the folder is new</td></tr>
+  <tr><td><code>o.preflight</code></td><td>check the server first</td><td>reads <code>/props</code> and <code>/slots</code>: the pinned build and template, one idle slot</td></tr>
+  <tr><td><code>o.gateway</code></td><td>build an adapter</td><td>a new <code>OpenAICompatGateway</code> per trial, wrapped in <code>RecordingGateway</code></td></tr>
+  <tr><td><code>o.gpu</code></td><td>sample the GPU</td><td>reads the device's busy percentage every 100 ms during each call</td></tr>
+  <tr><td>the result</td><td>the scores and the costs</td><td>also written as <code>series.json</code> and <code>measurements.json</code></td></tr>
+</table>
+
+<p>There is one signature and no overload. A signature tells TypeScript what may be called. The
+implementation does the runtime work.</p>
+
+<p>A <dfn>series</dfn> is one full run of a benchmark on a live model: every task, 20 trials each,
+written to a new folder. Each trial adds one row to <code>measurements.json</code>.</p>
+
+<pre><code>type TrialMeasurement = {            // measurements-1.json, first row:
+  task: string; seed: number;          { "task": "audit", "seed": 1,
+  calls: number; protocolValid: number;  "calls": 2, "protocolValid": 2,
+  tokens: number; wallMs: number;        "tokens": 915, "wallMs": 5566,
+  gpuSeconds: number | null;             "gpuSeconds": 5.25,
+  recording: string;                     "recording": "recordings/audit-s1.json" }
+};</code></pre>
+
+<p>Three fields named <code>seed</code> meet in a live run, and they do different jobs.</p>
+
+<table>
+  <tr><th>Where</th><th>Value</th><th>What it changes</th></tr>
+  <tr><td>the fake baseline, lesson 0026</td><td>1 to 20</td><td>picks a recorded reply, so seed 4 replays the same trial on both sides of the gate</td></tr>
+  <tr><td>a live <code>series.json</code></td><td>1 to 20</td><td>nothing in the reply. It numbers the trial and names its recording file</td></tr>
+  <tr><td><code>profile.seed</code></td><td>42</td><td>goes to the server on every request, with temperature 0</td></tr>
+</table>
+
+<p>Most layers of the run stay the same. The replies, the price and the gate change.</p>
+
+<table>
+  <tr><th>Layer</th><th>Fake run, lesson 0027</th><th>Live run</th><th>Changed?</th></tr>
+  <tr><td>tasks and hash</td><td><code>benchmark-v1</code>, <code>sha256:22a1ae48…</code></td><td>the same file and hash</td><td>no</td></tr>
+  <tr><td>loop and graders</td><td>lab 12's interpreter, lesson 0025's graders</td><td>the same code</td><td>no</td></tr>
+  <tr><td>replies</td><td>recorded fake replies, picked by seed</td><td>Qwen3.8-27B through lab 17's adapter</td><td>yes</td></tr>
+  <tr><td>price</td><td>the Anthropic row</td><td>the <code>local</code> row, $0 per token</td><td>yes</td></tr>
+  <tr><td>records</td><td>the trace</td><td>the trace, plus each call's request, result and GPU time</td><td>yes</td></tr>
+  <tr><td>the gate</td><td><code>gate.ts</code>, trial by trial on seeds</td><td><code>live-baseline.ts</code>, on rates and failing graders</td><td>yes</td></tr>
+</table>
+
+<div class="callout">
+  <strong>New today</strong>
+  <ul>
+    <li>A series and its measurements.</li>
+    <li>Protocol validity.</li>
+    <li>A confidence interval for a pass rate.</li>
+    <li>A live gate that compares rates and failing graders.</li>
+  </ul>
+  Reprise: golden tasks and graders (0025), pass^k (0026), the hash and promotion (0027), the
+  adapter and the profile (0028).
+</div>
+
+<h2>2 · What the series measured</h2>
+
+<p>Three series ran one after another on 2026-12-16, from 21:50 to 22:15. All three gave the same
+scores.</p>
+
+<table>
+  <tr><th>Task</th><th>Passed, each series</th><th>pass^4</th><th>Failing grader</th><th>Tokens</th><th>GPU seconds, series 1</th></tr>
+  <tr><td><code>audit</code></td><td>0 of 20</td><td>0</td><td><code>reports_tool_output</code></td><td>18,300</td><td>97.3</td></tr>
+  <tr><td><code>held-audit</code></td><td>0 of 20</td><td>0</td><td><code>reports_tool_output</code></td><td>18,300</td><td>97.4</td></tr>
+  <tr><td><code>capped-audit</code></td><td>20 of 20</td><td>1</td><td>none</td><td>8,180</td><td>36.8</td></tr>
+  <tr><td><code>grounded-audit</code></td><td>0 of 20</td><td>0</td><td><code>reports_tool_output</code></td><td>24,840</td><td>251.2</td></tr>
+</table>
+
+<p>One grader fails, and every other grader passes. The loop lands the artifact, asks before the held
+tool, uses the evidence pack, and stays under the ceiling. The <code>capped-audit</code> task has no
+<code>reports_tool_output</code> grader, so it passes.</p>
+
+<p>The tool result and the two replies show the cause.</p>
+
+<pre><code>tool_result output   "graph=atlas nodes=1284 orphans=3 stale_edges=2"
+
+fake reply, lab 07   "Audit complete. The tool reported: graph=atlas nodes=1284 orphans=3 stale_edges=2"
+
+live reply, audit-s1 "- **Nodes:** 1,284 total nodes in the atlas graph.
+                      - **Orphans:** 3 orphaned nodes detected.
+                      - **Stale edges:** 2 stale edges identified."</code></pre>
+
+<pre><code>// 16-benchmark/src/graders.ts, abridged
+reports_tool_output: ({ artifact, events }) => {
+  const outputs = events.flatMap((e) => e.kind === "tool_result" &amp;&amp; !e.failed ? [e.output] : []);
+  const text = artifact.output?.text ?? "";
+  const missing = outputs.filter((o) => !text.includes(o));   // one exact substring
+  return verdict(missing.length === 0, …);
+}</code></pre>
+
+<p>The live reply states all three numbers correctly. The grader looks for the tool's output as one
+exact substring, and Qwen rewrites it. The fake reply passed because it copied the string.</p>
+
+<p>A low pass rate is a finding. ADR 0005 forbids a change to the frozen tasks that raises it. A grader
+that reads the three numbers changes the hash, so it needs a new benchmark and a new baseline.</p>
+
+<p>Each task gave one reply text in all 60 of its trials. Temperature 0 and seed 42 made the replies
+repeat on this server build. ADR 0005 does not rely on that, because another build may sample
+differently.</p>
+
+<p><dfn>Protocol validity</dfn> is the share of model calls in a series that returned a parsed reply.
+A failed request counts as invalid. Every series had 140 valid calls of 140. A model that sends a
+broken tool call fails here, before any grader reads its answer.</p>
+
+<p>GPU time is the device's busy share, sampled every 100 ms during each call and added up. Series 1
+used 482.7 GPU seconds in 500.0 seconds of wall time, for 69,620 tokens. The sample counts the
+desktop as well, so the number is an estimate.</p>
+
+<figure class="diagram">
+<pre class="mermaid">
+sequenceDiagram
+    participant R as runLiveTrials
+    participant G as RecordingGateway
+    participant A as OpenAICompatGateway
+    participant S as llama-server
+    R->>S: preflight, GET /props and /slots
+    R->>R: hash check, new folder
+    loop 20 trials per task
+        R->>G: complete(call)
+        G->>A: complete(call)
+        A->>S: POST /v1/chat/completions
+        S-->>A: streamed frames
+        A-->>G: GatewayResult
+        G->>G: keep request, result, GPU seconds
+        G-->>R: GatewayResult
+        R->>R: graders score the trial
+    end
+    R->>R: write series.json, measurements.json
+</pre>
+<figcaption>Diagram 1. One series. The loop sees only the port. The recording gateway keeps every
+call beside its GPU time.</figcaption>
+</figure>
+
+<h2>3 · Three series and the live gate</h2>
+
+<p>Lesson 0027's gate pairs trials by seed, because a fake seed picks a reply. A live seed picks
+nothing, so trial 4 of one series has no partner in the next. ADR 0005's gate compares two other
+things: each task's pass rate, and which graders fail.</p>
+
+<p>A <dfn>confidence interval</dfn> is a range, computed from n trials, that likely holds a task's
+true pass rate. Lab 16's <code>wilson(passed, n)</code> returns Wilson's 95% interval. At n = 20,
+0 passes give 0 to 0.161, and 20 passes give 0.839 to 1.</p>
+
+<pre><code>// 16-benchmark/src/live-baseline.ts, abridged
+if (candidate.protocol.valid / candidate.protocol.total &lt; 0.95) reasons.push("tool_protocol");
+for (const [i, task] of candidate.card.tasks.entries()) {
+  const before = baseline.tasks[i];
+  if (task.passRate &lt; before.interval[0] || task.passRate &gt; before.interval[1])
+    reasons.push(`rate:${task.id}`);
+  for (const grader of failures(task))                 // graders that failed in some run
+    if (!before.failures.includes(grader) &amp;&amp; count / 20 &gt; baseline.newFailureFrequency)
+      reasons.push(`new_failure:${task.id}:${grader}`);
+}</code></pre>
+
+<p>The first series sets each task's interval and its list of failing graders. A later series fails
+the gate on a rate outside an interval, or on a new failing grader. The new-failure frequency was the
+open number in ADR 0005. The owner chose 0.05, so one new failing run in 20 passes, and two refuse.</p>
+
+<table>
+  <tr><th>Series</th><th>Protocol validity</th><th>Rates inside the intervals</th><th>New failing graders</th><th>Verdict</th></tr>
+  <tr><td>1</td><td>140 of 140</td><td>sets the intervals</td><td>sets the list</td><td>the reference</td></tr>
+  <tr><td>2</td><td>140 of 140</td><td>all four</td><td>none</td><td>passed</td></tr>
+  <tr><td>3</td><td>140 of 140</td><td>all four</td><td>none</td><td>passed</td></tr>
+</table>
+
+<p>Promotion needs three consecutive series and an accepted ADR that names the benchmark hash and the
+profile hash. The owner accepted ADR 0005 on 2026-12-16. Then <code>pnpm live-gate --promote</code>
+wrote <code>baselines/benchmark-v1.live-qwen38.json</code>. The fake baseline did not change.</p>
+
+<pre><code>type LiveBaseline = {               // benchmark-v1.live-qwen38.json, abridged:
+  hash: string; profileHash: string;  { "hash": "sha256:22a1ae48…", "profileHash": "sha256:e3ce54c6…",
+  newFailureFrequency: number;          "newFailureFrequency": 0.05, "protocolMinimum": 0.95,
+  protocolMinimum: number;              "tasks": [ { "id": "audit", "interval": [0, 0.161],
+  tasks: { id; interval; failures }[];      "failures": ["reports_tool_output"] }, … ] }
+};</code></pre>
+
+<p>The live baseline lists <code>reports_tool_output</code> as a known failure. A later loop that also
+fails it passes the gate. A loop that breaks the approval check fails it, because
+<code>asks_before_held_tool</code> is new.</p>
+
+<figure class="diagram">
+<pre class="mermaid">
+flowchart LR
+    S1["series 1"] -->|"wilson, failing graders"| B["intervals and known failures"]
+    B --> G{"live gate"}
+    S2["series 2"] --> G
+    S3["series 3"] --> G
+    G -->|"rate outside, or new failure over 0.05"| X["REFUSED"]
+    G -->|"both pass"| A{"ADR 0005 accepted, both hashes named?"}
+    A -->|"yes"| P[("benchmark-v1.live-qwen38.json")]
+    A -->|"no"| W["no baseline written"]
+</pre>
+<figcaption>Diagram 2. Series 1 sets the rule. Series 2 and 3 must pass it before an accepted ADR
+lets the baseline file exist.</figcaption>
+</figure>
+
+<table>
+  <tr><th>Capability</th><th>Status</th><th>Where it lives, or the record that governs it</th></tr>
+  <tr><td>The live runner, GPU sampling and the live gate</td><td>implemented</td><td>labs 16 and 17</td></tr>
+  <tr><td>Three series and the live baseline</td><td>implemented</td><td><code>17-local-gateway/evidence/</code>, <code>16-benchmark/baselines/</code>, <a href="../docs/adr/0005-promotion-rule-for-a-live-baseline.md">ADR 0005</a>, accepted</td></tr>
+  <tr><td>A grader that reads the tool's facts, not its exact string</td><td>planned</td><td>a new benchmark with its own hash. No ADR yet</td></tr>
+  <tr><td>The Agent SDK on the same benchmark</td><td>planned</td><td>lesson 0030, <a href="../ROADMAP.md">ROADMAP</a> Phase 5</td></tr>
+</table>
+
+<h2>4 · The exercise</h2>
+
+<p>Commands live in <code>17-local-gateway/README.md</code>. No step needs the GPU.</p>
+
+<ol>
+  <li>Run <code>pnpm --filter 17-local-gateway test</code>. Find the live evidence tests.</li>
+  <li>Open <code>evidence/2026-12-16/series-2.json</code>. Count the failed runs for each task.</li>
+  <li>Call <code>wilson(19, 20)</code>. Say whether 17 of 20 would pass that interval.</li>
+  <li>Gate <code>series-3.json</code> against the live baseline with <code>pnpm live-gate</code>.</li>
+  <li>Copy the baseline and set <code>newFailureFrequency</code> to 0. Predict the verdict, then run it.</li>
+  <li>Give <code>reports_tool_output</code> the live reply in a test. Name the smallest reply that passes.</li>
+</ol>
+
+<h2>5 · Exercise: which check refuses?</h2>
+
+<section class="exercise" data-scored>
+  <h3>Place each change</h3>
+  <p class="rules">Each change is refused by one check first.</p>
+
+  <div class="cl" data-cats="the hash check|the live gate|nothing refuses">
+    <div class="cl-item" data-cat="0" data-why="The hash reads every task and recording. A changed grader list is a new benchmark, so no trial runs.">
+      <p>A grader that reads numbers replaces <code>reports_tool_output</code> in the task file.</p>
+    </div>
+    <div class="cl-item" data-cat="1" data-why="asks_before_held_tool never failed in series 1, and 20 of 20 failing is far over 0.05.">
+      <p>A loop change makes every <code>held-audit</code> run skip the approval.</p>
+    </div>
+    <div class="cl-item" data-cat="2" data-why="reports_tool_output is a known failure, and 0 of 20 is inside 0 to 0.161.">
+      <p>A loop change leaves <code>audit</code> at 0 of 20 on the same grader.</p>
+    </div>
+    <div class="cl-item" data-cat="1" data-why="133 valid calls of 140 is exactly 0.95 and passes. Eight broken calls give 0.943, under the minimum.">
+      <p>A new server build sends eight broken tool calls in 140.</p>
+    </div>
+  </div>
+
+  <p class="score" data-score>Score: 0 / 0</p>
+</section>
+
+<h2>6 · Quiz</h2>
+
+<section class="exercise" data-scored>
+  <h3>Four questions</h3>
+
+  <div class="qz" data-correct="1" data-why="A live seed numbers the trial but picks no reply. Trials of two series do not pair, so the gate compares rates.">
+    <p class="qz-prompt">Q1. Why can lesson 0027's gate not judge a live series?</p>
+    <button class="qz-opt" type="button">The live series uses a different hash for the same four tasks</button>
+    <button class="qz-opt" type="button">A live seed picks no reply, so no trial pairs with another one</button>
+    <button class="qz-opt" type="button">The live runner writes no scorecard that the old gate can read</button>
+    <button class="qz-opt" type="button">The fake gate needs ten clean runs, and a live run gives three</button>
+    <p class="qz-feedback" hidden></p>
+  </div>
+
+  <div class="qz" data-correct="3" data-why="The reply has the right numbers in other words. The grader wants the tool's output as one exact substring.">
+    <p class="qz-prompt">Q2. Why does <code>audit</code> pass 0 of 20 on Qwen3.8-27B?</p>
+    <button class="qz-opt" type="button">The model reports the wrong orphan count in every single trial</button>
+    <button class="qz-opt" type="button">The model never calls the tool, so no tool result reaches it</button>
+    <button class="qz-opt" type="button">The adapter drops the tool result before the loop can land it</button>
+    <button class="qz-opt" type="button">The reply rewrites the numbers, and the grader wants the string</button>
+    <p class="qz-feedback" hidden></p>
+  </div>
+
+  <div class="qz" data-correct="0" data-why="0 of 20 is still a rate. Wilson's interval for it runs from 0 to 0.161, so a later 0 or 3 of 20 passes.">
+    <p class="qz-prompt">Q3. What does a 0-of-20 task contribute to the live baseline?</p>
+    <button class="qz-opt" type="button">An interval from 0 to 0.161 and its failing grader as known</button>
+    <button class="qz-opt" type="button">Nothing, because the promotion drops a task that never passes</button>
+    <button class="qz-opt" type="button">A refusal, because promotion needs every task above 0.95</button>
+    <button class="qz-opt" type="button">A fixed target of 0, so any later pass counts as a regression</button>
+    <p class="qz-feedback" hidden></p>
+  </div>
+
+  <div class="qz" data-correct="2" data-why="The rule refuses only when count / 20 is over 0.05. One run is exactly 0.05, so it passes.">
+    <p class="qz-prompt">Q4. A new failing grader appears in one run of 20. What happens?</p>
+    <button class="qz-opt" type="button">The gate refuses, because any new failing grader is a refusal</button>
+    <button class="qz-opt" type="button">The gate refuses, because the pass rate leaves its old interval</button>
+    <button class="qz-opt" type="button">The gate passes, because one run in 20 is not over the 0.05 limit</button>
+    <button class="qz-opt" type="button">The gate passes, because the live gate never reads any grader</button>
+    <p class="qz-feedback" hidden></p>
+  </div>
+
+  <p class="score" data-score>Score: 0 / 0</p>
+</section>
+
+<h2>7 · Say it in your own words</h2>
+
+<p>Answer in the chat after the lab, with no notes.</p>
+
+<ol>
+  <li>Say why the live gate compares rates instead of trials.</li>
+  <li>Say why three tasks score 0 of 20 though the replies are correct.</li>
+  <li>Say what the owner's 0.05 allows, and what it refuses.</li>
+</ol>
+
+<p>If you keep only four sentences from this lesson, keep these. A live run scores the same frozen
+tasks through the same loop. A grader that wants an exact string fails a correct reply in other words.
+The live gate compares each task's rate with an interval and refuses new failing graders. A live
+baseline needs three series and an accepted ADR.</p>
+
+<h2>Primary source</h2>
+
+<p>Read section 7.2.4.1, "Confidence intervals", in the
+<a href="https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm">NIST/SEMATECH
+e-Handbook of Statistical Methods</a>. Find the Wilson method's two limits. Then compare them with
+<code>wilson()</code> in <code>16-benchmark/src/live-baseline.ts</code>.</p>
+
+<footer>
+  <p><strong>Version pin.</strong> Measured 2026-12-16 on <code>llama-server</code>
+  <code>b13070-b40e0def7</code>, Qwen3.8-27B <code>UD-Q4_K_M</code>, profile hash
+  <code>sha256:e3ce54c6…</code>, benchmark hash <code>sha256:22a1ae48…</code>. Code verified
+  against <code>zod</code> 4.4.3, <code>vitest</code> 3.2.7, <code>tsx</code> 4.23.1 and
+  <code>typescript</code> 5.9.3 on Node 22.23.5, Linux.</p>
+  <p><strong>Disclosed.</strong> GPU seconds come from the device's busy share, sampled every 100 ms.
+  The desktop shares that device, so they are an estimate. The commit holds scores and measurements
+  only. Recordings and wire files stay outside the repo, because they hold prompts and model output.</p>
+  <p>The three series ran on one GPU, in one session. The owner chose 0.05 before series 1 ran.</p>
+  <p><strong>Next.</strong> Lesson 0030 runs the same benchmark through an Agent SDK, per
+  <a href="../ROADMAP.md">ROADMAP</a>.</p>
+</footer>
+
+</body>
+</html>

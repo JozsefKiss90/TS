@@ -25,17 +25,21 @@ Updated 2026-12-10. Source proposal: root `PLAN.md` (left unchanged).
 1. Done 2026-12-16: the seven lab recordings were committed from the Windows
    workspace (`ebd0841`, via `tools/track-lab-recordings.ps1`). `benchmark-v1`
    hashes to its frozen value; all lab suites pass; `pnpm gate` passes.
-2. Obtain an exclusive idle GPU slot. Read-only inspection found the only
-   slot busy, so no inference requests were submitted.
+2. Done 2026-12-16: the GPU was idle (1–3% busy, 1.3 GB VRAM); the owner
+   approved one window; three series ran 21:50–22:15, then the server stopped.
 3. Done 2026-12-16 for lesson 0028: five real fixtures in lab 17
    `fixtures/`, one slot-release sample (106 ms). Malformed args, unknown
    tool and context overflow remain synthetic only.
-4. Validate sampled GPU-seconds during the actual run; account for desktop
-   usage. Failed calls can have unknown token usage, not zero consumption.
+4. Done 2026-12-16: sampled GPU seconds recorded for every call, no null
+   samples; ~483 GPU s per ~500 s series. Still an estimate (desktop shares
+   the device).
 5. Done 2026-12-16: lesson 0028 shipped (HTML, four terms, map, lint 0/0).
    Feedback and say-it answers still to collect.
-6. Lesson 0029: three real n=20, k=4 series; choose the new-failure frequency;
-   accept ADR 0005 with hashes and evidence; promote the separate live baseline.
+6. Done 2026-12-16: lesson 0029 shipped. Three series identical
+   (capped-audit 20/20, the other three 0/20 on `reports_tool_output`, an
+   exact-string grader); protocol 140/140 each. Owner chose 0.05, accepted
+   ADR 0005; `benchmark-v1.live-qwen38.json` promoted. Open: a fact-reading
+   grader would be a new benchmark (owner decision).
 7. Lesson 0030: verify/pin SDK docs and installed interfaces; implement lab 18
    through NamedLoop, measure MCP/permissions/bounds and run regression tests.
 8. Lesson 0031: ADR 0006 from the comparison, not from assumptions.

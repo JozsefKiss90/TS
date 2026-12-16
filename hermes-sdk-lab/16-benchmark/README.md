@@ -20,11 +20,12 @@ real loop from a defect. Lab 12 is unchanged.
 
 Phase 5 additions are opt-in. The original commands below still run on fakes.
 The local live recorder is [lab 17](../17-local-gateway/README.md).
-`src/live-baseline.ts` implements ADR 0005's proposed rate/failure-mode policy;
-it never reads the fake baseline. ADR 0005 is not accepted and no live baseline
-has been promoted.
+`src/live-baseline.ts` implements ADR 0005's rate/failure-mode policy; it never
+reads the fake baseline. ADR 0005 was accepted 2026-12-16 with new-failure
+frequency 0.05, and `baselines/benchmark-v1.live-qwen38.json` was promoted from
+three live series (lesson 0029; evidence in lab 17's `evidence/2026-12-16/`).
 
-From `hermes-sdk-lab/`, after actual series and owner acceptance:
+From `hermes-sdk-lab/` (promotion refuses to overwrite an existing file):
 
 ```sh
 pnpm --filter 16-benchmark live-gate \

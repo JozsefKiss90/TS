@@ -1,11 +1,11 @@
-# Lab 17 — the local gateway (lesson 0028)
+# Lab 17 — the local gateway (lessons 0028 and 0029)
 
-Lesson 0028, *The Local Gateway*, teaches this lab. It covers the adapter, the
-five live fixtures and replay. The benchmark runner below belongs to lesson
-0029 and has not run live.
+Lesson 0028, *The Local Gateway*, teaches the adapter, the five live fixtures
+and replay. Lesson 0029, *The First Live Benchmark*, teaches the benchmark
+runner below, its three live series and the live baseline.
 
 ```sh
-pnpm --filter 17-local-gateway test        # 46 tests, offline
+pnpm --filter 17-local-gateway test        # 52 tests, offline
 pnpm --filter 17-local-gateway typecheck
 ```
 
@@ -112,6 +112,38 @@ live inference. The output includes:
 Recordings omit auth but contain prompts, model output and tool data. Treat
 them as potentially sensitive; generated series belong outside tracked source.
 
+## Live evidence (lesson 0029)
+
+Three series ran 2026-12-16, 21:50 to 22:15, on the pinned profile (hash
+`sha256:e3ce54c6…`), one after another on an idle GPU.
+`evidence/2026-12-16/` holds each series' `series.json` and
+`measurements.json`. Recordings, wire files, traces and artifacts stay in the
+run folders outside the repo, because they hold prompts and model output.
+
+| Task | Passed, each series | Failing grader |
+|---|---|---|
+| `audit` | 0 of 20 | `reports_tool_output` |
+| `held-audit` | 0 of 20 | `reports_tool_output` |
+| `capped-audit` | 20 of 20 | none |
+| `grounded-audit` | 0 of 20 | `reports_tool_output` |
+
+Each series: 140 of 140 calls valid, 69,620 tokens, about 500 s wall time and
+483 sampled GPU seconds. Each task gave one reply text in all 60 trials. The
+replies state the tool's numbers in other words ("1,284 total nodes"), and
+`reports_tool_output` requires the exact tool string, so it fails.
+
+The owner chose new-failure frequency 0.05 and accepted ADR 0005. Promotion
+wrote lab 16's `baselines/benchmark-v1.live-qwen38.json`.
+`tests/live-evidence.test.ts` checks the hashes, the gate on all three series,
+that the committed baseline equals the rule built from series 1, and the
+grader finding.
+
+```sh
+cd hermes-sdk-lab
+pnpm --filter 16-benchmark live-gate baselines/benchmark-v1.live-qwen38.json \
+  "$PWD/17-local-gateway/evidence/2026-12-16/series-3.json"   # PASSED live gate
+```
+
 ## Limits and remaining evidence
 
 `GPU_BUSY_FILE` enables 100 ms device-busy sampling integrated over each call.
@@ -128,10 +160,7 @@ Real fixtures now cover a plain answer, a tool ask and answer, 401 and a
 cancelled stream, with one slot-release sample. Malformed arguments, an
 unknown tool and context overflow are still covered by synthetic tests only.
 
-ADR 0005's proposed `gate` and `promoteLive` live in lab 16's
-`src/live-baseline.ts`, separately from the fake's seed-paired gate. Supply
-three series with unchanged hashes and an explicit new-failure frequency.
-Promotion requires accepted ADR text naming both hashes. The explicit lab 16
-`live-gate --promote` command can write a new baseline, never overwrite one.
-Do not create `benchmark-v1.live-qwen38.json` until actual evidence and owner
-acceptance exist. See lab 16's README for commands.
+ADR 0005's `gate` and `promoteLive` live in lab 16's `src/live-baseline.ts`,
+separately from the fake's seed-paired gate. ADR 0005 is accepted and the live
+baseline exists. `live-gate --promote` writes a new baseline and never
+overwrites one. All three series ran in one session on one server build.
