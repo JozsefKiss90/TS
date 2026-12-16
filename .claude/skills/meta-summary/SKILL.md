@@ -11,9 +11,9 @@ Spec: `.scratch/meta-lesson-summaries/spec.md`.
 
 ## Pinned versions
 
-- **Archify 3.3.5.** Find it at `~/.claude/skills/archify`. Its `package.json` must say `3.3.5`. The
-  export helper refuses any other version. On a different version, re-run this procedure on one chapter,
-  then update the pin here and in `export-diagrams.mjs`.
+- **Archify:** the version in `PINNED_ARCHIFY` in `export-diagrams.mjs` (3.3.5 when this was written), at
+  `~/.claude/skills/archify`. The helper refuses any other version with `ARCHIFY-version`. On a new
+  version, re-run this procedure on one chapter, then update `PINNED_ARCHIFY`.
 - **Graphify:** whatever built `graphify-out/graph.json` (its `graph.graphify_version`). This skill never
   rebuilds or updates the graph.
 
@@ -75,7 +75,7 @@ For each plan chapter, write `summaries/<slug>/chapters/<chapter.id>.archify.md`
   chapter's sources.
 - **Links.** Link only to `source:`, `#<id>` in the same page, `node:` or `route:` targets. Archify refuses
   relative links, and the hub holds every link between panels.
-- **Diagrams.** Use at most four native diagrams per chapter. `diagram: true` marks a panel whose nodes
+- **Diagrams.** Give every diagram an `id=`. Use at most four native diagrams per chapter. `diagram: true` marks a panel whose nodes
   share an edge; draw one there when the cited source shows that structure, and skip it otherwise.
   Draw what the source shows, never what a graph edge only suggests.
 - **Prose.** Bold only terms registered in `wiki/terms/`. Put every code identifier in backticks. Coin
@@ -104,7 +104,8 @@ node .claude/skills/meta-summary/export-diagrams.mjs ~/.claude/skills/archify su
 node tools/meta-summary.mjs hub summaries/<slug>/plan.json summaries/<slug>/chapters --out summaries/<slug>
 ```
 
-`hub` checks everything again, plus receipts and exports. It writes nothing on a failure.
+`hub` checks everything again, plus receipts and exports. It writes nothing on a failure. All chapters
+must pin the same `repo_revision`.
 
 `export-svg` can refuse a layout that `finalize` accepted, with routes outside the frame or overlapping
 edges. Reorder the diagram's nodes or simplify it, then finalize that chapter again before exporting.

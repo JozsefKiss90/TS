@@ -62,10 +62,11 @@ ADR 0001 records these limits in its consequences and its revisit list.[](source
 
 | Claim | Label, and the record that governs it |
 | --- | --- |
+| Graph admission with named guards, and the trace walk | Implemented in lab 12, per lesson 0017. |
+| The interpreter, node handlers and the file checkpoint | Implemented in lab 12, per lesson 0018. |
+| A parked run, the approval queue and verdict resume | Implemented in lab 12, per lesson 0019. |
+| LangGraph.js behind `runGraph`, with in-memory saves only | Implemented in lab 13, per lesson 0020. |
 | A job graph built from the spec, and `dispatch` | Implemented in lab 13, per lesson 0021. |
-| The no-writeback audit as an empty `approvalRequired` | Implemented as the audit spec, part d, per lesson 0021. |
-| LangGraph.js behind the port, for measurement only | Implemented in lab 13, per lesson 0021 and ADR 0001. |
-| Skip LangGraph.js and keep the port | Accepted, per the status line of ADR 0001, a course decision. |
+| Skip LangGraph.js and keep the port | Implemented in labs 12 and 13; ADR 0001 records the decision. |
 | Hermes OS keeps job truth in its own files | Accepted as Hermes OS ADR-0018, as cited by ADR 0001. |
 | A Hermes `--no-writeback` job skips `awaiting_approval` | Proposed clarification in the Hermes OS job control plane note, per lesson 0021. |
-| A durable checkpointer, or a store shared by workers | Not evaluated. ADR 0001 lists both under its revisit conditions. |

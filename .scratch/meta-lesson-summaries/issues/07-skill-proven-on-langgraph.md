@@ -40,3 +40,17 @@ Found in the build:
 - `@meta repo_revision` needs `repo_url`; `export-svg` can refuse a layout `finalize` accepts. Both are now in the skill.
 - Registry aliases that are ordinary words (strict, job, gate, pack, wiring, fake, mock) put their terms in the glossary wherever the word appears. "Strict" in the drafts means a strict Zod parse, while the registry aliases it to TypeScript strict mode. Registry question for the user, not fixed here.
 - No visual or browser review was done.
+
+## Review (2026-12-16)
+
+Fixed:
+- Diagram ids: the tool and the export helper could name an id-less diagram differently. `check` now requires an id on every diagram (`DIAGRAM-id`), and the helper refuses one without.
+- `check` enforces at most four diagrams per chapter (`DIAGRAM-count`) and one pinned revision across chapters (`REVISION-mixed`), so the manifest's `revision` means every source.
+- Code-span stripping is one exported helper, `withoutCode`, shared by the term gate and the status-label check. Lesson and wiki lint output unchanged.
+- Export helper findings carry rule ids (`ARCHIFY-version`, `EXPORT-spec`, `DIAGRAM-id`, `EXPORT-failed`) and exit 1; the Archify pin lives only in `PINNED_ARCHIFY`, and the skill points there.
+- Chapter 3's status table: the "Not evaluated" row (not an Article III.9 label) is gone; the ADR decision is graded on the lab scale; rows now cover lessons 0017-0021, not only 0021. Re-checked, re-finalized (pass), re-exported, hub rebuilt.
+
+Not changed:
+- Reading order follows the plan's grouping: chapter 1 is lab code, lesson 0017 first appears in chapter 2, and chapter 3 has one panel. A plan-ordering question for later, not a broken rule.
+- The diagram-type list is written in the tool and also comes from Archify's parser in the helper. A new Archify type would need adding to the tool.
+- Whether a status table covers the whole summary is judged, not checked by the tool.

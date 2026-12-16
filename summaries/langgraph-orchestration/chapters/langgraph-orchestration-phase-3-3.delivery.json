@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "receiptId": "64d2ada5-b2c7-4225-98f4-20d0a68d024e",
+  "receiptId": "eede4c57-ebaa-4ac2-ab16-b36fb7054645",
   "status": "current",
   "command": "deliver",
   "type": "explainer",
   "input": "/home/jozsef/Code/TS/summaries/langgraph-orchestration/chapters/langgraph-orchestration-phase-3-3.archify.md",
   "output": "/home/jozsef/Code/TS/summaries/langgraph-orchestration/chapters/langgraph-orchestration-phase-3-3.html",
   "specification": {
-    "sha256": "98c5b5af8220c026e61fd0a6636f8ab3f61647056c2f73331b946492e5f79095",
-    "bytes": 5332
+    "sha256": "9ac5234f0d95a0c4618a97c22baf5c381e85756cb624ecb893e4dea39fe97779",
+    "bytes": 5385
   },
   "artifact": {
-    "sha256": "0f14abf1f3a7ffa16d00ecab858b9642ccb46841f4128276a2b029befdb9737b",
-    "bytes": 699447
+    "sha256": "bac8bb78898012fa0f5a09b24c57205c77584d4381e18a7f6b7deb7bbd6b41de",
+    "bytes": 700228
   },
   "explainer": {
-    "preparedSha256": "56c4964e9475af567a6ff7de90b423f6d6547554a9107a8d4d508f318655e1e1",
+    "preparedSha256": "5203c17cc9bf6a919ddfd054453c46701fbf65d2f457aa0743f02be61f9a497f",
     "dependencies": [
       {
         "kind": "repository",

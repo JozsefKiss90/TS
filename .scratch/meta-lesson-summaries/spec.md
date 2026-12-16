@@ -167,6 +167,7 @@ type SummaryRequest = {
 - No chapter cites sources from more than one phase.
 - No term outside the registry, and no banned word or coinage from the style profile.
 - Panel count is within 5 to 30, and matches the plan.
+- Every diagram has an `id=`, which names its exports, and a chapter has at most four. All chapters pin one `repo_revision`. *(Added 2026-12-16, ticket 07 review.)*
 - The status of any planned or unbuilt capability appears once, in one table near the end of the last chapter, using the constitution's existing labels.
 
 ### The manifest

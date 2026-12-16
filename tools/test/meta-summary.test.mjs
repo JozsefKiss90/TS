@@ -267,7 +267,7 @@ test("a diagram spec file and a source= inside a code fence are not citations", 
   const chapter = writeDraft(readJson(p.out), p.dir);
   const path = join(p.dir, chapter.draft);
   writeFileSync(path, readFileSync(path, "utf8") + [
-    "", "@diagram dataflow source=events.dataflow.json", "",
+    "", "@diagram dataflow id=events source=events.dataflow.json", "",
     "```md", "| node | Label | backend | source:nowhere |", "@code id=x source=nowhere", "```", "",
   ].join("\n"));
   const { status, report } = check(p);
@@ -933,4 +933,32 @@ test("a status word inside a code span is an identifier, not a status label", ()
   const { status, report } = checkDraft(firstPanelSays("The field `planned` holds the steps not taken yet."));
   assert.deepEqual(report.findings, []);
   assert.equal(status, 0);
+});
+
+test("check refuses a chapter diagram with no id, since its exports are named by it", () => {
+  const noId = (panel, i) => (i === 0 ? withDiagram(panel, i).replace(" id=admit-flow", "") : "This part shows one step.");
+  const { status, report } = checkDraft({ body: noId });
+  assert.equal(status, 1);
+  assert.deepEqual(report.findings.map((f) => f.rule), ["DIAGRAM-id"]);
+});
+
+test("check refuses a chapter with more than four diagrams", () => {
+  const many = (panel, i) => withDiagram(panel, 0).replace("admit-flow", `flow-${i}`);
+  const { status, report } = checkDraft({ body: many });
+  assert.equal(status, 1);
+  assert.deepEqual(report.findings.map((f) => f.rule), ["DIAGRAM-count"]);
+});
+
+test("check refuses chapters pinned to different revisions", () => {
+  const p = plan({ ...admission, seeds: ["lab12_interpreter_rungraph", "admitWorkflowGraph"], phases: [2, 3] });
+  const doc = readJson(p.out);
+  writeDraft(doc, p.dir, undefined, { chapter: doc.chapters[0] });
+  writeDraft(doc, p.dir, undefined, { chapter: doc.chapters[1] });
+  // A second real commit with the same files, made without moving HEAD, which other tests read.
+  const second = git(REPO, "commit-tree", "HEAD^{tree}", "-p", "HEAD", "-m", "second").trim();
+  const path = join(p.dir, doc.chapters[1].draft);
+  writeFileSync(path, readFileSync(path, "utf8").replace(`repo_revision=${REV}`, `repo_revision=${second}`));
+  const { status, report } = check(p);
+  assert.equal(status, 1);
+  assert.deepEqual(report.findings.map((f) => [f.rule, f.chapter]), [["REVISION-mixed", doc.chapters[1].id]]);
 });

@@ -368,13 +368,17 @@ export function termGate(registry) {
   };
 }
 
+/** Markdown with its code spans blanked: a code span is a literal identifier, never prose. */
+export const withoutCode = (raw) => raw.replace(/`[^`]*`/g, " ");
+
 /** Prose as the term gate reads it: link and citation text kept, anchors, heading marks and code spans gone. */
 const gateText = (raw) =>
-  raw
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1") // links and citations keep their text
-    .replace(/\{#[^}]*\}/g, " ")
-    .replace(/^#+\s*/, "")
-    .replace(/`[^`]*`/g, " "); // code spans are literal identifiers, bold inside them too
+  withoutCode(
+    raw
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1") // links and citations keep their text
+      .replace(/\{#[^}]*\}/g, " ")
+      .replace(/^#+\s*/, "")
+  ); // bold inside a code span goes with it
 
 /**
  * Regexes for a list of names: plain names in any case, code-shaped names in

@@ -445,18 +445,22 @@
             "lessons/0021-the-spec-decides-the-graph.html"
           ],
           "terms": [
+            "approval-queue",
             "architecture-decision-record",
             "checkpoint",
             "checkpointer",
             "context-pack",
             "graph-interpreter",
+            "guard",
             "hermes-job",
             "job-graph",
             "langgraph-js",
             "lockfile",
             "mcp-client",
             "node-handler",
-            "port"
+            "parked-run",
+            "port",
+            "trace"
           ],
           "prev": "langgraph-orchestration-phase-3-9169d994",
           "next": null,
@@ -486,7 +490,8 @@
       "definition": "The set of checkpoints standing at `awaiting_approval` with no verdict yet.",
       "panels": [
         "langgraph-orchestration-phase-3-09a0fd16",
-        "langgraph-orchestration-phase-3-7f988ff6"
+        "langgraph-orchestration-phase-3-7f988ff6",
+        "langgraph-orchestration-phase-3-f1662c93"
       ]
     },
     {
@@ -590,7 +595,8 @@
         "langgraph-orchestration-phase-3-b5b0a61f",
         "langgraph-orchestration-phase-3-7f988ff6",
         "langgraph-orchestration-phase-3-ca69bcc4",
-        "langgraph-orchestration-phase-3-9169d994"
+        "langgraph-orchestration-phase-3-9169d994",
+        "langgraph-orchestration-phase-3-f1662c93"
       ]
     },
     {
@@ -688,7 +694,8 @@
         "langgraph-orchestration-phase-3-ca69bcc4",
         "langgraph-orchestration-phase-3-5dd5d3ce",
         "langgraph-orchestration-phase-3-abac8198",
-        "langgraph-orchestration-phase-3-9169d994"
+        "langgraph-orchestration-phase-3-9169d994",
+        "langgraph-orchestration-phase-3-f1662c93"
       ]
     },
     {
@@ -781,7 +788,8 @@
         "langgraph-orchestration-phase-3-0a3dd1c4",
         "langgraph-orchestration-phase-3-7f988ff6",
         "langgraph-orchestration-phase-3-ca69bcc4",
-        "langgraph-orchestration-phase-3-abac8198"
+        "langgraph-orchestration-phase-3-abac8198",
+        "langgraph-orchestration-phase-3-f1662c93"
       ]
     },
     {

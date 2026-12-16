@@ -5,16 +5,16 @@
   "status": "pass",
   "type": "explainer",
   "quality": "showcase",
-  "startedAt": "2026-12-16T00:36:01.317Z",
+  "startedAt": "2026-12-16T00:39:35.900Z",
   "specification": {
     "path": "/home/jozsef/Code/TS/summaries/langgraph-orchestration/chapters/langgraph-orchestration-phase-3-3.archify.md",
-    "sha256": "98c5b5af8220c026e61fd0a6636f8ab3f61647056c2f73331b946492e5f79095",
-    "bytes": 5332
+    "sha256": "9ac5234f0d95a0c4618a97c22baf5c381e85756cb624ecb893e4dea39fe97779",
+    "bytes": 5385
   },
   "artifact": {
     "path": "/home/jozsef/Code/TS/summaries/langgraph-orchestration/chapters/langgraph-orchestration-phase-3-3.html",
-    "sha256": "0f14abf1f3a7ffa16d00ecab858b9642ccb46841f4128276a2b029befdb9737b",
-    "bytes": 699447
+    "sha256": "bac8bb78898012fa0f5a09b24c57205c77584d4381e18a7f6b7deb7bbd6b41de",
+    "bytes": 700228
   },
   "stages": {
     "browser-check": {
@@ -44,8 +44,8 @@
         "ok": true,
         "command": "validate",
         "specification": {
-          "sha256": "98c5b5af8220c026e61fd0a6636f8ab3f61647056c2f73331b946492e5f79095",
-          "bytes": 5332
+          "sha256": "9ac5234f0d95a0c4618a97c22baf5c381e85756cb624ecb893e4dea39fe97779",
+          "bytes": 5385
         },
         "validation": {
           "checksPassed": 5,
@@ -60,7 +60,7 @@
     "deliver": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 334,
+      "durationMs": 337,
       "command": [
         "/home/jozsef/.local/share/fnm/node-versions/v22.23.5/installation/bin/node",
         "/home/jozsef/.agents/skills/archify/bin/archify.mjs",
@@ -76,14 +76,14 @@
       ],
       "receipt": {
         "schemaVersion": 1,
-        "receiptId": "64d2ada5-b2c7-4225-98f4-20d0a68d024e",
+        "receiptId": "eede4c57-ebaa-4ac2-ab16-b36fb7054645",
         "ok": true,
         "command": "deliver",
         "type": "explainer",
         "input": "/home/jozsef/Code/TS/summaries/langgraph-orchestration/chapters/langgraph-orchestration-phase-3-3.archify.md",
         "output": "/home/jozsef/Code/TS/summaries/langgraph-orchestration/chapters/langgraph-orchestration-phase-3-3.html",
         "explainer": {
-          "preparedSha256": "56c4964e9475af567a6ff7de90b423f6d6547554a9107a8d4d508f318655e1e1",
+          "preparedSha256": "5203c17cc9bf6a919ddfd054453c46701fbf65d2f457aa0743f02be61f9a497f",
           "dependencies": [
             {
               "kind": "repository",
@@ -151,12 +151,12 @@
           ]
         },
         "specification": {
-          "sha256": "98c5b5af8220c026e61fd0a6636f8ab3f61647056c2f73331b946492e5f79095",
-          "bytes": 5332
+          "sha256": "9ac5234f0d95a0c4618a97c22baf5c381e85756cb624ecb893e4dea39fe97779",
+          "bytes": 5385
         },
         "artifact": {
-          "sha256": "0f14abf1f3a7ffa16d00ecab858b9642ccb46841f4128276a2b029befdb9737b",
-          "bytes": 699447
+          "sha256": "bac8bb78898012fa0f5a09b24c57205c77584d4381e18a7f6b7deb7bbd6b41de",
+          "bytes": 700228
         },
         "validation": {
           "checksPassed": 5,
@@ -182,7 +182,7 @@
     "check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 144,
+      "durationMs": 142,
       "command": [
         "/home/jozsef/.local/share/fnm/node-versions/v22.23.5/installation/bin/node",
         "/home/jozsef/.agents/skills/archify/bin/archify.mjs",
@@ -195,15 +195,15 @@
         "file": "/home/jozsef/Code/TS/summaries/langgraph-orchestration/chapters/langgraph-orchestration-phase-3-3.html",
         "family": "explainer",
         "artifact": {
-          "sha256": "0f14abf1f3a7ffa16d00ecab858b9642ccb46841f4128276a2b029befdb9737b",
-          "bytes": 699447
+          "sha256": "bac8bb78898012fa0f5a09b24c57205c77584d4381e18a7f6b7deb7bbd6b41de",
+          "bytes": 700228
         },
         "checks": [
           {
             "name": "explainer_structure",
             "ok": true,
             "details": [
-              "56 unique DOM IDs"
+              "57 unique DOM IDs"
             ]
           },
           {
@@ -370,7 +370,7 @@
           ]
         },
         "provenance": "current",
-        "deliveryReceiptId": "64d2ada5-b2c7-4225-98f4-20d0a68d024e"
+        "deliveryReceiptId": "eede4c57-ebaa-4ac2-ab16-b36fb7054645"
       }
     }
   },
@@ -384,8 +384,8 @@
     "summaryReceipt": "/home/jozsef/Code/TS/summaries/langgraph-orchestration/chapters/langgraph-orchestration-phase-3-3.finalize-summary.json"
   },
   "visualReview": "not-requested",
-  "finishedAt": "2026-12-16T00:36:02.134Z",
-  "durationMs": 816,
+  "finishedAt": "2026-12-16T00:39:36.752Z",
+  "durationMs": 852,
   "update": {
     "status": "current",
     "installedVersion": "3.3.5",

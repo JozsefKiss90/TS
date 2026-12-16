@@ -32,7 +32,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { join, relative, resolve } from "node:path";
-import { STATUS_LABEL, directiveArg, draftBlocks, escapeRe, lint, loadTermRegistry, termGate, termsUsed } from "./lib/prose-lint.mjs";
+import { STATUS_LABEL, directiveArg, draftBlocks, escapeRe, lint, loadTermRegistry, termGate, termsUsed, withoutCode } from "./lib/prose-lint.mjs";
 
 const ROOT = resolve(process.argv[1], "..", "..");
 
@@ -454,9 +454,7 @@ function readDraft(src) {
       draft.cited.push({ panel, id: directiveArg(l, "source"), line });
     const diagram = /^\s*@(architecture|workflow|sequence|dataflow|lifecycle|erd|tree|class|timeline|waterfall|diagram)\b/.exec(l);
     if (diagram) {
-      const source = directiveArg(l, "source");
-      const id = directiveArg(l, "id") || (source ? source.split("/").pop().split(".")[0] : "");
-      draft.diagrams.push({ id, panel, line });
+      draft.diagrams.push({ id: directiveArg(l, "id") || "", panel, line });
     }
   });
   draft.conclusion = clean(conclusion.join(" "));
@@ -486,6 +484,12 @@ function checkChapter(chapter, draft, scope) {
     for (const p of missing) add("PANEL-missing", p.id, 0, `no heading anchored {#${p.id}} for plan panel "${p.title}"`);
     for (const [id, h] of unknown) add("PANEL-unknown", id, h.line, `heading {#${id}} is not a panel in the plan`);
   }
+
+  // Exports are named by diagram id, and Archify draws at most MAX_DIAGRAMS per page.
+  for (const d of draft.diagrams)
+    if (!d.id) add("DIAGRAM-id", d.panel, d.line, "diagram has no id=; its static exports are named by it");
+  if (draft.diagrams.length > MAX_DIAGRAMS)
+    add("DIAGRAM-count", null, draft.diagrams[MAX_DIAGRAMS].line, `${draft.diagrams.length} diagrams; a chapter page holds at most ${MAX_DIAGRAMS}`);
 
   // Every declared source must be one the plan allows somewhere in the chapter,
   // and a source from another phase is named as such.
@@ -562,12 +566,18 @@ function checkPlan(planDoc, dir, repo) {
       for (const slug of used(b.raw)) draft.terms.get(panel).add(slug);
       for (const t of gate(b.raw)) findings.push(finding("TERM-1", chapter.id, panel, b.line, t.msg));
       // A label inside a code span is an identifier, so only the prose around it counts.
-      if (STATUS_LABEL.test(b.raw.replace(/`[^`]*`/g, " "))) labels.push({ chapter, panel, line: b.line, table: b.table });
+      if (STATUS_LABEL.test(withoutCode(b.raw))) labels.push({ chapter, panel, line: b.line, table: b.table });
     }
     for (const f of lint(draftPath, []).findings)
       if (f.sev === "ERROR") findings.push(finding(f.rule, chapter.id, panelAt(f.line), f.line, f.msg));
   }
   findings.push(...statusLabels(planDoc, labels));
+
+  // One summary, one pinned commit: the manifest's revision then means every source.
+  const pinned = [...drafts.values()][0]?.revision;
+  for (const [id, draft] of drafts)
+    if (draft.revision && draft.revision !== pinned)
+      findings.push(finding("REVISION-mixed", id, null, 0, `repo_revision ${draft.revision.slice(0, 12)} differs from the first chapter's ${pinned.slice(0, 12)}`));
   return { findings, drafts, registry };
 }
 
