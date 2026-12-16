@@ -89,6 +89,9 @@ export interface CostReport {
   alertNoted: boolean;
   /** job_started to job_ended. Spans do not cover it all: the gaps are the loop's own bookkeeping. */
   wallMs: number | null;
+  /** Instrumented GPU time; null when absent. Sampled device time includes other GPU users. */
+  gpuSeconds?: number | null;
+  gpuMeasurement?: "sampled_device_busy";
 }
 
 export type CostReportResult = { ok: true; report: CostReport } | { ok: false; reason: string };
@@ -276,6 +279,16 @@ export function costReport(events: TraceEvent[], price: ModelPrice): CostReportR
       alert,
       alertNoted: ended?.notes.some((n) => n.startsWith(ALERT_NOTE)) ?? false,
       wallMs: ended === undefined ? null : ended.at - started.at,
+      ...(price.model === "local" ? {
+        ...(events.some((e) => e.kind === "model_timing" && e.gpuMeasurement === "sampled_device_busy")
+          ? { gpuMeasurement: "sampled_device_busy" as const } : {}),
+        gpuSeconds: (() => {
+          const timings = events.filter((e) => e.kind === "model_timing");
+          return timings.length === modelSpans.length && timings.length > 0 &&
+            timings.every((e) => e.gpuSeconds !== null)
+            ? timings.reduce((sum, e) => sum + (e.gpuSeconds ?? 0), 0) : null;
+        })(),
+      } : {}),
     },
   };
 }

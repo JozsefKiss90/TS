@@ -11,6 +11,10 @@ import { parseTrace, type TraceEvent } from "./trace.js";
 
 function describe(event: TraceEvent): string {
   switch (event.kind) {
+    case "model_profile":
+      return `model profile: ${event.profile.id}, ${event.profile.ggufSha256}, ${event.profile.runtimeBuild}`;
+    case "model_timing":
+      return `call ${event.call}: ${event.wallMs} ms, GPU seconds ${event.gpuSeconds ?? "(not measured)"}`;
     case "job_started": {
       const carried =
         event.carriedCalls !== undefined

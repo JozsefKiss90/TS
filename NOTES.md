@@ -2572,6 +2572,59 @@ in the note's status. The user then chose four smaller gaps, all done:
   DataView queries not rendered in Obsidian this session; `choice()` and truthiness of `""` are per
   DataView's documented semantics.
 
+## Update 2026-12-10 — pinned local Qwen route, infrastructure and evidence blockers
+
+The owner asked to implement `PLAN.md`, then resume from the existing changes.
+The root proposal remains unchanged; local tracking is
+`.scratch/qwen-local-route/PLAN.md` and `STATUS.md`.
+
+- **Governance:** ADR 0004 accepts local-only live runs from Phase 5, Qwen Code
+  SDK as the candidate, Qwen3.8-27B as the baseline profile, and Qwen-Agent as
+  reference only. ADR 0005 remains proposed: the owner-selected new-failure
+  frequency and real series are still required. ROADMAP and module graph
+  agree on the new sequence. Phase 4 is not reopened; Phase 6 stays gated,
+  with the larger-profile rerun rule.
+- **Lab 17:** `OpenAICompatGateway` implements the unchanged lab 07 port.
+  Streaming SSE, JSON-string tool arguments, tool-result prefix, boundary
+  parsing, cancellation, strict recording/replay, and credential-free wire
+  capture are covered offline. Trace profile/timing lines are optional for old
+  recordings; the walker skips metadata without losing original line numbers.
+  Local API spend is $0. GPU-busy sampling is opt-in and labeled as a sampled,
+  device-wide estimate; absent/failed instrumentation yields null.
+- **Live benchmark infrastructure:** lab 16 `runTrials` gains an opt-in trial
+  runner; its default seeded-fake behavior and frozen files are untouched.
+  Lab 17 records each trial and writes `series.json`, profile provenance,
+  protocol counts, token counts, unknown-usage counts, wall time and GPU time.
+  A separate live gate uses Wilson intervals and grader failure modes, never
+  seed pairing. `live-gate --promote` requires three distinct files, an
+  explicit frequency, accepted ADR text with both hashes, and a new output
+  file. The owner must still verify consecutive execution.
+- **Read-only workstation verification:** `/props` confirmed
+  `b13070-b40e0def7`, 131072 context, the Qwen3.8 filename, one slot and template
+  SHA256 `12827f24b742ea4e80cdc12dbcf9622227056b9f797252a3149263d4f9aaadce`.
+  The checked-in profile chooses temperature 0, top-p 1, top-k 0, min-p 0,
+  seed 42, sent on each request. The GGUF checksum and qualification figures
+  come from `~/AI/profiles/local-qwen38.env`, not a repeated full qualification.
+  The CLI preflight verifies the public runtime metadata and refuses a busy
+  slot. No server was started, stopped or reconfigured.
+- **Blockers:** the frozen benchmark references original trace files absent
+  from this checkout; their exact bytes are hashed, so they were not
+  regenerated. The local server's sole slot was busy during inspection, so
+  no inference was submitted. Real wire fixtures, slot-release verification,
+  live series/promotion, SDK evaluation and ADR 0006 remain pending.
+- **Verification:** 38 lab 17 tests and 9 new lab 16 tests pass. Typechecks for
+  labs 08/11/12/14/16/17 pass. Frozen-lockfile installation passes. The original
+  regression suites were run both here and from a separate untouched `HEAD`
+  snapshot: labs 08 and 11 pass 29 and 21 tests; lab 12 has 66 passes/8
+  failures; lab 14 has 9 passes/47 failures; lab 16 has 10 original passes/9
+  failures plus two fixture-dependent collection errors. Original failure
+  signatures match exactly; no new regression signature. Logs:
+  `/tmp/opencode/qwen-before-tests.log` and `/tmp/opencode/qwen-final-tests.log`.
+- **Lesson cadence:** no new lesson HTML or glossary promotions were authored.
+  Lesson 0028 is still next, not shipped. The lesson linter was not run because
+  no lesson was authored. SDK interfaces and adoption were not claimed
+  verified without the prerequisite live evaluation.
+
 ## Update 2026-12-16 — constitution amended: Article IX, meta-lesson summaries
 
 The user asked to promote Graphify and Archify to lesson governance tools through a skill that builds
@@ -2601,6 +2654,58 @@ meta-lesson summaries (spec `.scratch/meta-lesson-summaries/spec.md`, tickets 01
 - **Open:** the registry alias "strict" (TypeScript strict mode) collides with "a strict Zod parse" in
   the summary. No browser or visual review of the summary pages has been done. The pre-system label
   on the hand-made explainer is in untracked `graphify-out/`, so it exists on this machine only.
+
+## Update 2026-12-16 — lesson 0028 shipped: the local gateway; Phase 5 opens
+
+- **User decision:** asked before any live call. The user approved starting
+  `llama-qwen38.service`, capturing fixtures, then stopping it. The GPU was idle
+  and neither llama service was running. Both were inactive again afterwards.
+- **Capture:** new `17-local-gateway/src/capture-main.ts` (`pnpm capture
+  --local-only`) runs the read-only preflight, then five exchanges: `plain`,
+  `tool-ask` (lab 07's `graph_health`), `tool-answer`, `cancelled` (abort after
+  200 progress chars, then poll `GET /slots`), `unauthorized`. Each writes
+  `fixtures/wire/<name>.json` and `fixtures/replay/<name>.json`; refuses to
+  overwrite. The absolute GGUF path in each frame's `model` field is replaced
+  with the file name, using the exact path from `/props`.
+- **Measured** (b13070-b40e0def7, Qwen3.8-27B UD-Q4_K_M, profile hash
+  `sha256:e3ce54c6…`): plain 59/27 tokens, 912 ms; tool-ask `wants_tool`,
+  354/70, 2,777 ms, 39 of 49 frames reasoning; tool-answer 417/50, "The atlas
+  graph currently has 3 orphan nodes."; cancelled at 1,928 ms, partial text
+  empty (all reasoning), slot idle 106 ms later after two busy polls (one
+  sample); 401 in 1 ms. The last usage frame also carries llama.cpp `timings`,
+  which the parse drops.
+- **Found, fixed test-first:** `recordingFetch` marked a stream that the adapter
+  read to `[DONE]` as incomplete, because the adapter cancels after `[DONE]`.
+  Red seen, then fixed. The three wire files captured before the fix keep
+  `"complete": false`; the lab README says so. Not re-captured.
+- **Tests:** `tests/fixtures.test.ts`, 8 tests: each wire file served to the
+  adapter in 512-byte pieces gives the recorded result; the request body equals
+  the captured one; `ReplayGateway` refuses a changed call; the recorder fix.
+  Seams were the lab's existing public ones (`complete()` with injected fetch,
+  `ReplayGateway.complete()`); stated, not separately confirmed with the user.
+  Mutations: reasoning removed from progress → cancelled replay fails;
+  `tool_calls` → `completed` → tool-ask replay and one synthetic test fail.
+  Both restored.
+- **Primary source:** llama.cpp server README and source via Context7, master
+  branch, 2026-12-16 (not b13070): chunk shapes, empty-`choices` usage chunk,
+  `reasoning_content`, a closed connection cancels the running task.
+- **Prose:** four new Technical Names: OpenAI-compatible API, model profile,
+  slot, replay. III.5 collision table for "model" (four levels). III.2 layer
+  table, Anthropic adapter vs local. Linter: lesson 0 errors 0 warnings at
+  1,865 words; map and four term notes 0/0. Judged, not measured: SENT-2,
+  SENT-3, PARA-2, PARA-4 to PARA-6, TERM-2, TERM-3, TERM-5, TERM-6, BAN-6 to
+  BAN-14, BAN-18; lab steps against 20 words. The lesson's Anthropic column
+  restates lessons 0004 and 0009; it was not re-verified live.
+- **Totals:** lab 17 46 tests, typecheck clean. Workspace: labs 08/10/11 green;
+  labs 12/13/14/15/16 fail only with ENOENT on the missing frozen traces (12:
+  8, 14: 47, 16: 9, same as 2026-12-10; 13: 17 and 15: 26, not counted then,
+  all ENOENT). The `node_modules/.bin` shims pointed at a deleted
+  `/tmp/opencode` snapshot; `pnpm install --frozen-lockfile --force` fixed them.
+- **`meta-summary stale`:** 0 stale of 4 summaries.
+- Bookkeeping: ROADMAP row 0028 ✅, Phase 5 *1 of 4 shipped; 0029 next*;
+  module graph synced; `.scratch/qwen-local-route/STATUS.md` item 5 done.
+- **Recall debt:** say-it answers for lessons 0016 to 0027 are still not in
+  the repo. No glossary promotions.
 
 ## Workspace conventions
 

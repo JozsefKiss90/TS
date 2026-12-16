@@ -21,6 +21,7 @@ export interface ModelPrice {
 }
 
 export const PRICES = {
+  local: { model: "local", inputMicroUsd: 0, outputMicroUsd: 0 },
   "claude-opus-4-8": { model: "claude-opus-4-8", inputMicroUsd: 5, outputMicroUsd: 25 },
   "claude-opus-5-5": { model: "claude-opus-5-5", inputMicroUsd: 4, outputMicroUsd: 20 },
 } as const satisfies Record<string, ModelPrice>;

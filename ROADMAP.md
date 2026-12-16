@@ -117,6 +117,8 @@ The course builds the **Hermes Spec-to-Evidence Loop** — a bounded, typed, obs
 - *Before 0025 (met 2026-10-30):* vet a primary source for agent-harness evaluation (golden tasks, repeated trials, replayable fixtures). RESOURCES gap, flagged since session 1. Vetted: Anthropic's [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) (2026-01-09; task, trial, grader, pass@k, pass^k), the τ-bench paper (arXiv 2406.12045; pass^k) and Anthropic's success-criteria docs page; see RESOURCES. Candidates listed at the time: the τ-bench paper (pass^k over repeated trials), Anthropic's published guidance on agent evals, and the Hermes OS harness record (`docs/harness-wiring.md` in the `hermes-os` repo; the ≥30-golden-question threshold in [hermes-job-control-plane.md](docs/hermes_os/architecture/hermes-job-control-plane.md), component 10).
 - *Run source, decided 2026-10-30 (user): no budget; a seeded fake model.* The fake draws its replies from a fixed set of recorded variants with a seed, so a trial's variation is chosen, and any trial is reproducible from its seed. Every number in 0026 and 0027 is labelled a harness measurement. Live runs stay out of Phase 4.
 
+*Amended by [ADR 0004](docs/adr/0004-live-runs-on-a-pinned-local-model.md): from Phase 5, live runs against a pinned local model are allowed. Phase 4's numbers stay harness measurements.*
+
 | # (prov.) | Lesson | Lab (prov.) | The win | Status |
 |---|---|---|---|---|
 | 0022 | [What the Run Cost](lessons/0022-what-the-run-cost.html) | `14-reliability` | `--cost-report` exists: `costReport(events, price)` is pure and pairs `call_started` with `reply` (or with `job_ended` for a cut-off call) and `gate` with `tool_result`, each span carrying ms, tokens and integer micro-dollars from a pinned table (claude-opus-4-8 $5/$25, claude-opus-5-5 $4/$20, cached 2026-10-06); the sums equal `job_ended`'s totals on all seven recordings, and `agrees` turns false on a changed reply count or a remainder below zero; on the two cut-off runs the totals match by construction, so that floor is their only token check. Measured: the trace holds no model id and no pack tokens, and a cut-off call has no reply, so two runs book a remainder (126, 118), labelled estimated and priced at the output rate as an upper bound. The pack is estimated at 128 tokens per call from 509 chars, within 1 of 0016's paired 129. The tight budget's alert is placed at call 2 (191 ≥ 152), and on all seven runs a placed alert matches a noted one; the tight budget's placement is labelled estimated, because it rests on the remainder. 27 tests | ✅ |
@@ -134,21 +136,41 @@ The course builds the **Hermes Spec-to-Evidence Loop** — a bounded, typed, obs
 
 ---
 
-## Phase 5 — The Claude Agent SDK — *gated on Phase 4 exit; deliberately held back until now*
+## Phase 5 — The live loop and the Agent SDK (Qwen, local) — *1 of 4 shipped; 0029 next*
 
-**Goal:** meet the Agent SDK the way lesson 0003 met the client SDK — as a layer whose absorbed responsibilities you can already name, because you built each one by hand.
+**Goal:** meet an Agent SDK as a layer whose absorbed responsibilities you can name, argued from a live benchmark.
 
-- **The Agent SDK Absorbs the Loop** — map every Phase 1 concept (loop, tools, permissions, budgets, trace) onto what the Agent SDK provides; find what it does *not* do.
-- **Adopt, Wrap, or Keep** — the decision lesson: which parts of Hermes move onto the harness, which stay behind Hermes's own ports — argued from the Phase 4 benchmark.
+**Entry:** Phase 4 exit met; [ADR 0004](docs/adr/0004-live-runs-on-a-pinned-local-model.md) accepted.
+**Sequence:** the hand-written live gateway and benchmark come before the SDK.
 
-**Exit criteria:** a rational, written adopt/wrap/skip decision per subsystem — "the SDK is not magic" passed at the agent level.
+**Prerequisites:** workstation qualification and a complete pinned profile: exact llama.cpp build, GGUF and chat-template hashes, context limit, sampling, seed, peak VRAM and tool-call checks. Before 0030, pin `@qwen-code/sdk` and verify current docs and installed declarations. No SDK pin or adoption decision exists yet.
+
+| # (prov.) | Lesson | Lab (prov.) | The win | Status |
+|---|---|---|---|---|
+| 0028 | [The Local Gateway](lessons/0028-the-local-gateway.html) | `17-local-gateway` | `OpenAICompatGateway` behind the unchanged port; boundary parse, streamed cancellation, replay fixtures, trace profile and local cost row. Measured 2026-12-16 on `llama-server` b13070-b40e0def7, Qwen3.8-27B UD-Q4_K_M: five live exchanges captured by `pnpm capture --local-only` (plain, tool-ask, tool-answer, cancelled, unauthorized) replay offline through the adapter to the recorded results; abort after 200 progress chars, all reasoning, gives empty partial text; the slot was idle 106 ms after the abort (one sample); input tokens arrive only in the last frame, so S6 sees them at call end. Found: a stream read to `[DONE]` was recorded incomplete (fixed in `recordingFetch`, test first). Two mutations killed. Not measured: GPU time, live `benchmark-v1`. 8 new tests, 46 in lab 17 | ✅ |
+| 0029 | The First Live Benchmark | `16-benchmark` + `17-local-gateway` | same `benchmark-v1` hash; n=20, k=4; recorded replies, pass rate, pass^k, protocol validity, tokens and GPU time; separate live baseline under ADR 0005 | ○ |
+| 0030 | The Agent SDK, Evaluated | `18-agent-sdk` | `@qwen-code/sdk` query behind `NamedLoop`; MCP tools, held permissions park; compare responsibility changes and run lab 12 tests plus live benchmark | ○ |
+| 0031 | Adopt, Wrap, or Keep | `18-agent-sdk` continues | per-subsystem decisions from 0029/0030 measurements, recorded in ADR 0006 | ○ |
+
+Lesson 0028 shipped 2026-12-16 on five live fixtures. The original frozen
+recordings are missing from this checkout, so no live benchmark has run.
+[ADR 0005](docs/adr/0005-promotion-rule-for-a-live-baseline.md) remains proposed.
+The Claude Agent SDK is an optional later comparison.
+
+**Exit criteria:** written adopt/wrap/skip decisions for loop, tools, permissions,
+budgets, deadline, trace and evidence, supported by live measurements.
+The adopted route passes the live benchmark's own gate, never the fake baseline.
 
 ---
 
 ## Phase 6 — Multi-agent — *⛔ gated on benchmark evidence*
 
 **Entry criterion (hard):** a Phase 4 benchmark showing a mission-relevant task where the single-agent loop's ceiling — not its tuning — is the blocker. No evidence, no phase. MISSION lists premature multi-agent demos as explicitly out of scope.
-**Consequence of the 2026-10-30 run-source decision:** Phase 4 runs on a seeded fake only, and a fake's ceiling is whatever its variants were written to do. The criterion stays unmet until a live benchmark run exists, which needs a budget.
+**Live evidence route (ADR 0004):** local runs can open this gate. Before a failure counts as the single-agent ceiling, rerun the same task on a larger profile: the 70B offload lane or one explicitly approved Claude spot run. Qwen3-Coder-30B-A3B has only 3B active parameters and is not a ceiling check. If the larger model passes, model size is the blocker, and the gate stays shut.
+
+**Hardware constraints:** one GPU at concurrency one runs agents sequentially.
+Account for coordination in wall time and GPU-seconds. Two roles on the same
+weights are not independent graders (Hermes ADR-0009).
 
 - **When Two Agents Beat One** — coordination cost accounted honestly against the measured single-agent baseline.
 - **Orchestration, As Much As the Evidence Buys** — only the patterns the benchmark justifies; the loop remains the unit of control.
@@ -159,6 +181,8 @@ The course builds the **Hermes Spec-to-Evidence Loop** — a bounded, typed, obs
 
 ## Standing threads across all phases
 
-- **Mock-first cost route:** every lab runs offline by default. Before the first live-call exercise (likely Phase 1), confirm the auth/billing route — a Claude subscription does not supply API credentials, and the user currently holds no API key.
+- **Mock-first cost route:** offline by default; live runs use the pinned local profile (ADR 0004). No cloud fallback.
+- **Model profiles:** every live number carries its profile. A profile change requires a new baseline; fail closed, never silently swap.
+- **Qwen-Agent:** a Python reference for Qwen tool-call debugging, not a dependency.
 - **Glossary discipline:** terms enter at `status: introduced`, promote to `demonstrated` only on demonstrated use — the wiki's *Awaiting promotion* view is the retrieval-practice queue for every session.
 - **Python's territory is respected:** embeddings, data science, Graph RAG internals stay Python-side behind typed ports — the course never rebuilds them in TypeScript.

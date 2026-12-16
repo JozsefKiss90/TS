@@ -1,0 +1,61 @@
+{
+  "capturedOn": "2026-12-16",
+  "profileHash": "sha256:e3ce54c69e3941282e714d4855551b5e4ee44ef411d25190eb6053bf6c76bd5c",
+  "summaries": [
+    {
+      "name": "plain",
+      "wallMs": 912,
+      "responseBytes": 8576,
+      "frames": 27,
+      "stop": "completed",
+      "toolCalls": 0,
+      "usage": {
+        "inputTokens": 59,
+        "outputTokens": 27
+      },
+      "textChars": 5
+    },
+    {
+      "name": "tool-ask",
+      "wallMs": 2777,
+      "responseBytes": 15909,
+      "frames": 49,
+      "stop": "wants_tool",
+      "toolCalls": 1,
+      "usage": {
+        "inputTokens": 354,
+        "outputTokens": 70
+      },
+      "textChars": 0
+    },
+    {
+      "name": "tool-answer",
+      "wallMs": 1775,
+      "responseBytes": 15869,
+      "frames": 50,
+      "stop": "completed",
+      "toolCalls": 0,
+      "usage": {
+        "inputTokens": 417,
+        "outputTokens": 50
+      },
+      "textChars": 45
+    },
+    {
+      "name": "cancelled",
+      "wallMs": 1928,
+      "responseBytes": 17224,
+      "frames": 54,
+      "failure": "aborted",
+      "slotFreeAfterMs": 106,
+      "busyPolls": 2
+    },
+    {
+      "name": "unauthorized",
+      "wallMs": 1,
+      "responseBytes": 80,
+      "frames": 0,
+      "failure": "rejected"
+    }
+  ]
+}

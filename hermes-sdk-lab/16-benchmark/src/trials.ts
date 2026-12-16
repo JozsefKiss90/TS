@@ -177,7 +177,11 @@ export async function runTrials(
   root: string,
   loop: NamedLoop,
   price: ModelPrice,
-  { n, k }: { n: number; k: number },
+  { n, k, trialRunner }: {
+    n: number; k: number;
+    /** Live route supplies a recorder; omitted means the original seeded fake. */
+    trialRunner?: (task: GoldenTask, seed: number, root: string) => Promise<TrialRun>;
+  },
 ): Promise<TrialScorecard> {
   if (!Number.isInteger(n) || n < 1) throw new Error(`n must be a whole number of 1 or more, got ${n}`);
   if (!Number.isInteger(k) || k < 1 || k > n) throw new Error(`k must be between 1 and n (${n}), got ${k}`);
@@ -185,9 +189,11 @@ export async function runTrials(
   const scored: TrialScorecard["tasks"] = [];
   for (const task of tasks) {
     // Read once per task, not once per trial: --settle runs 4,000 trials.
-    const variants = variantsFor(task, dirname(taskFile));
+    const variants = trialRunner ? [] : variantsFor(task, dirname(taskFile));
     const runs: TrialRun[] = [];
-    for (let seed = 1; seed <= n; seed++) runs.push(await trial(task, variants, root, loop, price, seed));
+    for (let seed = 1; seed <= n; seed++) {
+      runs.push(await (trialRunner ? trialRunner(task, seed, root) : trial(task, variants, root, loop, price, seed)));
+    }
     const passed = runs.filter((r) => r.pass).length;
     scored.push({ id: task.id, passed, passRate: passed / n, passHatK: passHatK(n, passed, k), runs });
   }

@@ -1,0 +1,44 @@
+{
+  "measurement": "model measurement",
+  "hash": "sha256:e3ce54c69e3941282e714d4855551b5e4ee44ef411d25190eb6053bf6c76bd5c",
+  "profileHash": "sha256:e3ce54c69e3941282e714d4855551b5e4ee44ef411d25190eb6053bf6c76bd5c",
+  "profile": {
+    "id": "local-qwen38",
+    "model": "Qwen3.8-27B",
+    "ggufSha256": "sha256:1bce504dfecd84153666928a41d8a66706f0158d3a317bc5196b72819d7dc529",
+    "quant": "UD-Q4_K_M",
+    "runtimeBuild": "b13070-b40e0def7",
+    "chatTemplateSha256": "sha256:12827f24b742ea4e80cdc12dbcf9622227056b9f797252a3149263d4f9aaadce",
+    "contextTokens": 131072,
+    "sampling": {
+      "temperature": 0,
+      "topP": 1,
+      "topK": 0,
+      "minP": 0
+    },
+    "seed": 42
+  },
+  "calls": [
+    {
+      "call": {
+        "transcript": [
+          {
+            "from": "operator",
+            "text": "Count from 1 to 300, one number per line."
+          }
+        ],
+        "maxTokens": 4096,
+        "tools": []
+      },
+      "result": {
+        "ok": false,
+        "failure": {
+          "kind": "aborted",
+          "partialText": ""
+        }
+      },
+      "wallMs": 1928.3879589999997,
+      "gpuSeconds": null
+    }
+  ]
+}

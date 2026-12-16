@@ -8,7 +8,8 @@
     "test:watch": "vitest",
     "typecheck": "tsc -p .",
     "trials": "tsx src/trials-main.ts",
-    "gate": "tsx src/gate-main.ts"
+    "gate": "tsx src/gate-main.ts",
+    "live-gate": "tsx src/live-gate-main.ts"
   },
   "dependencies": {
     "zod": "4.4.3"

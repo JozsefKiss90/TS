@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 0028 — The Local Gateway</title>
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../assets/quiz.js" defer></script>
+<script src="../assets/vendor/mermaid.min.js" defer></script>
+<script src="../assets/mermaid-init.js" defer></script>
+</head>
+<body>
+
+<header class="lesson-head">
+  <p class="kicker">Hermes · Phase 5 · Lesson 0028 · lab exercise 17-local-gateway · ~45–60 min</p>
+  <h1>The Local Gateway</h1>
+  <p class="lede">Lab 07's port was written against Anthropic's API. What must a second adapter do
+  to run the same loop on a local model, with no change above the port?</p>
+</header>
+
+<div class="callout mission">
+  <strong>Why this matters for Hermes</strong>
+  S4 (model calls) gets a local adapter. It continues two course threads: the boundary rule, and the
+  list of what each layer owns from lesson 0001. It also touches S6 (budget enforcement) and
+  S7 (the run's trace). The win: five real exchanges with a local server replay offline and give the recorded
+  results.
+</div>
+
+<h2>1 · The same port, a new wire</h2>
+
+<p>The port has not changed since lesson 0009. A loop calls <code>complete(call, options)</code>
+and gets a <code>GatewayResult</code>. Lab 07's Anthropic adapter is one implementation. Lab 17 adds
+a second one for a local server.</p>
+
+<p>An <dfn>OpenAI-compatible API</dfn> is a server that accepts OpenAI's chat request shape at
+<code>POST /v1/chat/completions</code>. The llama.cpp server, <code>llama-server</code>, offers
+one. It runs Qwen3.8-27B on this workstation's GPU.</p>
+
+<pre><code>import { OpenAICompatGateway } from "./openai-compat-gateway.js";   // 1 import
+const gateway = new OpenAICompatGateway(                            // 2 construct
+  { baseUrl: "http://127.0.0.1:8081/v1", apiKey, profile },        //   config
+  http);                                                           //   optional fetch
+const result = await gateway.complete(call, { signal, onProgress }); // 3 method, 4 invoke</code></pre>
+
+<table>
+  <tr><th>Syntax</th><th>Meaning</th><th>At run time</th></tr>
+  <tr><td><code>new OpenAICompatGateway(config, http?)</code></td><td>build the adapter</td><td>checks the URL and parses the profile. No network yet</td></tr>
+  <tr><td><code>baseUrl</code></td><td>where the server listens</td><td>refused unless it is <code>http://127.0.0.1</code> or <code>[::1]</code>, so no cloud fallback exists</td></tr>
+  <tr><td><code>http</code></td><td>the <code>fetch</code> to send with</td><td>the global <code>fetch</code>, or a test's stand-in that serves recorded bytes</td></tr>
+  <tr><td><code>complete(call, options?)</code></td><td>the port's one method</td><td>one HTTP request with a streamed reply, read to the end or aborted</td></tr>
+</table>
+
+<p>There is one signature and no overload. A signature tells TypeScript what may be called. The
+implementation does the runtime work.</p>
+
+<p>A <dfn>model profile</dfn> is the pinned record of which model, server build, template, context
+size and sampling settings produced a live number.</p>
+
+<pre><code>type ModelProfile = {                 // profiles/local-qwen38.json, abridged:
+  id: string; model: string;          { "id": "local-qwen38", "model": "Qwen3.8-27B",
+  ggufSha256: string; quant: string;    "ggufSha256": "sha256:1bce504d…", "quant": "UD-Q4_K_M",
+  runtimeBuild: string;                 "runtimeBuild": "b13070-b40e0def7",
+  chatTemplateSha256: string;           "chatTemplateSha256": "sha256:12827f24…",
+  contextTokens: number;                "contextTokens": 131072,
+  sampling: { temperature; topP;        "sampling": { "temperature": 0, "topP": 1,
+    topK; minP }; seed: number;           "topK": 0, "minP": 0 }, "seed": 42 }
+};</code></pre>
+
+<p>The adapter sends the sampling settings and the seed on every request. It never relies on the
+server's defaults. The server's own default temperature is 1.0.</p>
+
+<table>
+  <tr><th>Layer</th><th>Lab 07, Anthropic</th><th>Lab 17, <code>llama-server</code></th><th>Changed?</th></tr>
+  <tr><td>endpoint</td><td><code>POST /v1/messages</code>, remote</td><td><code>POST /v1/chat/completions</code>, loopback</td><td>yes</td></tr>
+  <tr><td>auth</td><td><code>x-api-key</code></td><td><code>authorization: Bearer …</code></td><td>yes</td></tr>
+  <tr><td>version header</td><td><code>anthropic-version</code></td><td>none</td><td>yes</td></tr>
+  <tr><td>media type</td><td><code>text/event-stream</code></td><td><code>text/event-stream</code></td><td>no</td></tr>
+  <tr><td>tool arguments</td><td>a JSON object</td><td>a JSON string, sent in pieces</td><td>yes</td></tr>
+  <tr><td>tool results</td><td>a block in a user message</td><td>one <code>role: "tool"</code> message each</td><td>yes</td></tr>
+  <tr><td>input tokens</td><td>in the first event</td><td>in the last frame</td><td>yes, and S6 sees it</td></tr>
+  <tr><td>cancellation</td><td>abort the request</td><td>abort the request</td><td>no</td></tr>
+  <tr><td>the port</td><td><code>ModelGateway</code></td><td><code>ModelGateway</code></td><td>no</td></tr>
+</table>
+
+<div class="callout">
+  <p><strong>New today.</strong> Four ideas are new.</p>
+  <ul>
+    <li>A second adapter can serve the same port from a different wire.</li>
+    <li>A model profile pins what a live number came from.</li>
+    <li>A closed stream frees the server's slot.</li>
+    <li>A recording made at the port replays offline and refuses a changed request.</li>
+  </ul>
+  <p>Reprise: the port and adapter (0006), server-sent events (0004), the boundary parse (0005),
+  abort and partial text (0009), fixtures (0012), the price table (0022).</p>
+</div>
+
+<h2>2 · What the server sent</h2>
+
+<p>The request carries Hermes's transcript in OpenAI's words. This is the captured body of the
+<code>tool-ask</code> exchange, abridged.</p>
+
+<pre><code>POST /v1/chat/completions
+authorization: Bearer ***            (never recorded)
+content-type: application/json
+
+{ "model": "local-qwen38",
+  "messages": [{ "role": "user", "content": "Check the health of the atlas graph, …" }],
+  "max_tokens": 2048, "temperature": 0, "top_p": 1, "top_k": 0, "min_p": 0, "seed": 42,
+  "stream": true, "stream_options": { "include_usage": true },
+  "tools": [{ "type": "function", "function": { "name": "graph_health", … } }] }</code></pre>
+
+<p>The reply is 49 frames. The first 39 after the role frame carry the model's reasoning. Then the
+tool call arrives in pieces. These frames are captured, with fields that repeat on every frame
+removed.</p>
+
+<pre><code>data: {"choices":[{"delta":{"reasoning_content":"We"},"finish_reason":null}]}
+…
+data: {"choices":[{"delta":{"tool_calls":[{"index":0,"id":"tDxJZBEr…","type":"function",
+       "function":{"name":"graph_health","arguments":"{"}}]}}]}
+data: {"choices":[{"delta":{"tool_calls":[{"index":0,"function":{"arguments":"\"graph\":"}}]}}]}
+data: {"choices":[{"delta":{"tool_calls":[{"index":0,"function":{"arguments":"\"at"}}]}}]}
+…
+data: {"choices":[{"delta":{},"finish_reason":"tool_calls"}]}
+data: {"choices":[],"usage":{"prompt_tokens":354,"completion_tokens":70},"timings":{…}}
+data: [DONE]</code></pre>
+
+<p>The word "model" now names four things, so each use needs its level.</p>
+
+<table>
+  <tr><th>Where</th><th>What "model" means there</th></tr>
+  <tr><td>request <code>"model": "local-qwen38"</code></td><td>the profile id that Hermes sends. This server ignores it</td></tr>
+  <tr><td>each frame's <code>"model"</code></td><td>the server's file path for the weights. The capture keeps only the file name</td></tr>
+  <tr><td><code>ModelProfile.model</code></td><td>the model's name, <code>Qwen3.8-27B</code></td></tr>
+  <tr><td><code>Turn</code> with <code>from: "model"</code></td><td>a reply turn in Hermes's transcript</td></tr>
+</table>
+
+<p>The adapter parses every frame with Zod before it reads a field. It joins the argument pieces
+by <code>index</code>, then parses the joined string as JSON. It fails closed in each of these
+cases.</p>
+
+<table>
+  <tr><th>What arrives</th><th>Result</th></tr>
+  <tr><td>a tool name the call did not offer</td><td><code>malformed_reply</code></td></tr>
+  <tr><td>arguments that are not a JSON object</td><td><code>malformed_reply</code></td></tr>
+  <tr><td>a stream with no <code>usage</code>, no finish reason or no <code>[DONE]</code></td><td><code>malformed_reply</code></td></tr>
+  <tr><td><code>finish_reason: "tool_calls"</code> with no tool call</td><td><code>malformed_reply</code></td></tr>
+  <tr><td>HTTP 401</td><td><code>rejected</code>, status 401, in 1 ms</td></tr>
+</table>
+
+<p>Two fields pass the parse and are dropped. The <code>timings</code> object is the server's
+own speed report, and no port field holds it. The adapter counts <code>reasoning_content</code>
+as progress, so a deadline can see it. It never enters the reply text.</p>
+
+<p>Input tokens arrive in the last frame. The Anthropic adapter reports them when a reply starts,
+so S6 can place an early alert. This adapter can report them only when the call ends.</p>
+
+<figure class="diagram">
+<pre class="mermaid">
+sequenceDiagram
+    participant L as Loop
+    participant A as OpenAICompatGateway
+    participant S as llama-server
+    L->>A: complete(call, options)
+    A->>S: POST /v1/chat/completions, stream true
+    S-->>A: reasoning frames
+    A-->>L: onProgress, text chars
+    S-->>A: tool_calls pieces by index
+    S-->>A: finish_reason, then usage
+    S-->>A: [DONE]
+    A->>A: Zod parse, join, JSON.parse
+    A-->>L: GatewayResult, stop wants_tool
+</pre>
+<figcaption>Diagram 1. The loop sees only the port's words. Every wire field ends at the
+adapter.</figcaption>
+</figure>
+
+<h2>3 · Cancel, record, replay</h2>
+
+<p>A <dfn>slot</dfn> is one place in <code>llama-server</code> where one request runs. This server
+has one slot, so one request runs at a time.</p>
+
+<p>An abort must free the slot, not only stop the reading. The capture asked the model to count
+to 300. It aborted after 200 characters of progress, polled <code>GET /slots</code>, and timed the
+slot until it was idle.</p>
+
+<table>
+  <tr><th>Measured, the <code>cancelled</code> exchange</th><th>Result</th></tr>
+  <tr><td>call time to the abort</td><td>1,928 ms, 54 frames read</td></tr>
+  <tr><td>port result</td><td><code>{ kind: "aborted", partialText: "" }</code></td></tr>
+  <tr><td>why the partial text is empty</td><td>all 200 characters were reasoning, and reasoning never enters the reply text</td></tr>
+  <tr><td>slot idle after the abort</td><td>106 ms, after two busy polls</td></tr>
+</table>
+
+<p>That is one sample. The llama.cpp source also states the rule: when the connection closes, the
+server cancels the running task.</p>
+
+<p>A <dfn>replay</dfn> answers a model call from a recording, and refuses any call that differs from
+the recorded one. <code>RecordingGateway</code> wraps any adapter and keeps each call with its
+result. <code>ReplayGateway</code> reads that list back.</p>
+
+<pre><code>const recorder = new RecordingGateway(new OpenAICompatGateway(config, recordingFetch(save)));
+await recorder.complete(call);           // live: one request, one wire file
+recorder.calls[0];                       // { call, result, wallMs, gpuSeconds: null }
+
+const replay = ReplayGateway.fromRecording(JSON.parse(file));
+await replay.complete(call);             // the recorded result, no network
+await replay.complete({ ...call, maxTokens: 2049 });   // throws "recording request mismatch"</code></pre>
+
+<p>Each exchange left two files. The wire file holds the bytes the adapter read. The replay file
+holds the port's call and result. A test serves each wire file to the adapter through a stand-in
+<code>fetch</code>, in 512-byte pieces. The adapter must return the result that the live run
+recorded.</p>
+
+<table>
+  <tr><th>Fixture</th><th>Live result</th><th>Replayed offline</th></tr>
+  <tr><td><code>plain</code></td><td>"ready", 59 in, 27 out, 912 ms</td><td>equal</td></tr>
+  <tr><td><code>tool-ask</code></td><td><code>wants_tool</code>, one <code>graph_health</code> call, 354 in, 70 out</td><td>equal</td></tr>
+  <tr><td><code>tool-answer</code></td><td>"The atlas graph currently has 3 orphan nodes.", 417 in</td><td>equal</td></tr>
+  <tr><td><code>cancelled</code></td><td><code>aborted</code>, empty partial text</td><td>equal, with the abort at 200 characters</td></tr>
+  <tr><td><code>unauthorized</code></td><td><code>rejected</code>, 401</td><td>equal</td></tr>
+</table>
+
+<p>Two mutations checked that the tests can fail. With reasoning removed from progress, the
+cancelled replay never aborts and fails. With <code>tool_calls</code> mapped to
+<code>completed</code>, the tool-ask replay fails.</p>
+
+<p>A live run writes two more trace lines. <code>model_profile</code> carries the profile, and
+<code>model_timing</code> carries each call's wall time. Lab 12's walker skips both, so the
+workflow check is unchanged. The price table gains a <code>local</code> row at $0 per token.</p>
+
+<figure class="diagram">
+<pre class="mermaid">
+flowchart LR
+    S["llama-server"] -->|"bytes"| W["recordingFetch"]
+    W --> A["OpenAICompatGateway"]
+    A --> R["RecordingGateway"]
+    R --> L["loop"]
+    W -.->|"writes"| WF[("fixtures/wire")]
+    R -.->|"writes"| RF[("fixtures/replay")]
+    WF -->|"test: same bytes"| A2["OpenAICompatGateway"]
+    RF -->|"expected result"| T{"equal?"}
+    A2 --> T
+    RF --> P["ReplayGateway"]
+</pre>
+<figcaption>Diagram 2. A live run writes both files. Offline, the wire file tests the adapter and
+the replay file feeds the loop.</figcaption>
+</figure>
+
+<table>
+  <tr><th>Capability</th><th>Status</th><th>Where it lives, or the record that governs it</th></tr>
+  <tr><td>The adapter, the boundary parse, abort, recording and replay</td><td>implemented</td><td><code>17-local-gateway/src/</code></td></tr>
+  <tr><td>Five live fixtures and their replay tests</td><td>implemented</td><td><code>17-local-gateway/fixtures/</code>, <code>tests/fixtures.test.ts</code></td></tr>
+  <tr><td>Profile and timing trace lines, the $0 price row</td><td>implemented</td><td>labs 07, 12 and 14</td></tr>
+  <tr><td>Sampled GPU time per call</td><td>prepared</td><td><code>gpu-meter.ts</code>. Not measured in this lesson</td></tr>
+  <tr><td>A live run of <code>benchmark-v1</code></td><td>planned</td><td>lesson 0029, <a href="../ROADMAP.md">ROADMAP</a> Phase 5. The frozen recordings are missing from this checkout</td></tr>
+  <tr><td>A promotion rule for a live baseline</td><td>planned</td><td><a href="../docs/adr/0005-promotion-rule-for-a-live-baseline.md">ADR 0005</a>, status proposed</td></tr>
+</table>
+
+<h2>4 · The exercise</h2>
+
+<p>Commands and the capture procedure live in <code>17-local-gateway/README.md</code>.</p>
+
+<ol>
+  <li>Run <code>pnpm --filter 17-local-gateway test</code>. Find the five fixture tests.</li>
+  <li>Open <code>fixtures/wire/tool-ask.json</code>. Count the frames that carry argument pieces.</li>
+  <li>Join those pieces by hand. Compare the result with the replay file's <code>input</code>.</li>
+  <li>Change <code>maxTokens</code> in a replayed call. Predict the result, then run the test.</li>
+  <li>Remove <code>reasoning_content</code> from the progress report. Run the tests, then restore it.</li>
+  <li>Find the <code>timings</code> object in the last usage frame. Name the port field that keeps it.</li>
+</ol>
+
+<h2>5 · Exercise: which layer?</h2>
+
+<section class="exercise" data-scored>
+  <h3>Place each fact</h3>
+  <p class="rules">Each fact belongs to one place.</p>
+
+  <div class="cl" data-cats="the wire only|the adapter's result|the replay file">
+    <div class="cl-item" data-cat="0" data-why="The server's speed report passes the parse and is dropped. No port field holds it.">
+      <p>The <code>timings</code> object with the prompt's milliseconds.</p>
+    </div>
+    <div class="cl-item" data-cat="1" data-why="The adapter maps finish_reason tool_calls to the port's stop cause wants_tool.">
+      <p>The stop cause <code>wants_tool</code>.</p>
+    </div>
+    <div class="cl-item" data-cat="2" data-why="RecordingGateway keeps each call's wall time beside its result. The wire has no such field.">
+      <p>The call's wall time, 2,777 ms.</p>
+    </div>
+    <div class="cl-item" data-cat="0" data-why="Each argument piece is a separate frame. The adapter joins them into one input object.">
+      <p>The argument piece <code>"at</code>.</p>
+    </div>
+  </div>
+
+  <p class="score" data-score>Score: 0 / 0</p>
+</section>
+
+<h2>6 · Quiz</h2>
+
+<section class="exercise" data-scored>
+  <h3>Four questions</h3>
+
+  <div class="qz" data-correct="2" data-why="The port's types name no wire field. The adapter translates both ways, so the loop needs no change.">
+    <p class="qz-prompt">Q1. Why does lab 12's loop run on the local model unchanged?</p>
+    <button class="qz-opt" type="button">The local server accepts Anthropic's request shape as well</button>
+    <button class="qz-opt" type="button">The loop reads the frames itself, so any wire shape will do</button>
+    <button class="qz-opt" type="button">The loop calls the port, and only the adapter knows the wire</button>
+    <button class="qz-opt" type="button">The profile converts each request before the loop can send it</button>
+    <p class="qz-feedback" hidden></p>
+  </div>
+
+  <div class="qz" data-correct="0" data-why="All 200 characters were reasoning. The adapter counts it as progress, but it never enters the reply text.">
+    <p class="qz-prompt">Q2. Why is the cancelled call's partial text empty?</p>
+    <button class="qz-opt" type="button">The abort came while the model was still writing its reasoning</button>
+    <button class="qz-opt" type="button">The server deletes the text it sent when a client closes early</button>
+    <button class="qz-opt" type="button">The recorder keeps only the frames that arrive before the abort</button>
+    <button class="qz-opt" type="button">The partial text is kept by the trace, and not by the port result</button>
+    <p class="qz-feedback" hidden></p>
+  </div>
+
+  <div class="qz" data-correct="3" data-why="Input tokens arrive in the last frame. The adapter reports them when the call ends, not when it starts.">
+    <p class="qz-prompt">Q3. What does S6's early alert lose with this server?</p>
+    <button class="qz-opt" type="button">The output tokens, which the server never reports on a stream</button>
+    <button class="qz-opt" type="button">The price, because the local row in the table is zero per token</button>
+    <button class="qz-opt" type="button">The abort, because the local server cannot stop a running reply</button>
+    <button class="qz-opt" type="button">The input tokens, which arrive only in the last frame of a reply</button>
+    <p class="qz-feedback" hidden></p>
+  </div>
+
+  <div class="qz" data-correct="1" data-why="A replay must answer the call that was recorded. A changed call would get an answer to some other question.">
+    <p class="qz-prompt">Q4. Why does a replay refuse a call with a changed <code>maxTokens</code>?</p>
+    <button class="qz-opt" type="button">The profile pins <code>maxTokens</code>, so a new value breaks its hash</button>
+    <button class="qz-opt" type="button">The recorded result answers one call, and not a different call</button>
+    <button class="qz-opt" type="button">The server would stop the reply sooner, and the bytes would change</button>
+    <button class="qz-opt" type="button">The replay file has no <code>maxTokens</code>, so it cannot compare it</button>
+    <p class="qz-feedback" hidden></p>
+  </div>
+
+  <p class="score" data-score>Score: 0 / 0</p>
+</section>
+
+<h2>7 · Say it in your own words</h2>
+
+<p>Answer in the chat after the lab, with no notes.</p>
+
+<ol>
+  <li>Say which layers changed between the two adapters, and which did not.</li>
+  <li>Say why an abort during reasoning keeps no partial text.</li>
+  <li>Say what the wire file tests, and what the replay file feeds.</li>
+</ol>
+
+<p>If you keep only four sentences from this lesson, keep these. A second adapter serves the same
+port from a different wire. The adapter parses every frame and joins the tool arguments before the
+loop sees them. The closed stream freed the server's slot in 106 ms. A replay answers only the call
+it recorded.</p>
+
+<h2>Primary source</h2>
+
+<p>Read the section "POST <code>/v1/chat/completions</code>" in the
+<a href="https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md">llama.cpp server
+README</a>. Find what it says about <code>reasoning_content</code>. Then find the frame in
+<code>fixtures/wire/plain.json</code> where the answer text starts.</p>
+
+<footer>
+  <p><strong>Version pin.</strong> Captured 2026-12-16 from <code>llama-server</code>
+  <code>b13070-b40e0def7</code>, Qwen3.8-27B <code>UD-Q4_K_M</code>, profile hash
+  <code>sha256:e3ce54c6…</code>. Code verified against <code>zod</code> 4.4.3, <code>vitest</code>
+  3.2.7, <code>tsx</code> 4.23.1 and <code>typescript</code> 5.9.3 on Node 22.23.5, Linux.</p>
+  <p><strong>Disclosed.</strong> The capture replaced the absolute weights path in each frame's
+  <code>model</code> field with the file name. Nothing else in the bytes changed. The slot timing is
+  one sample. The llama.cpp docs were read from the master branch, not from build b13070. No GPU
+  time was measured.</p>
+  <p><strong>Next.</strong> Lesson 0029 runs <code>benchmark-v1</code> on this adapter, once the
+  frozen recordings are restored, per <a href="../ROADMAP.md">ROADMAP</a>.</p>
+</footer>
+
+</body>
+</html>

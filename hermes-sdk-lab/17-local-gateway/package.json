@@ -1,0 +1,17 @@
+{
+  "name": "17-local-gateway",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p .",
+    "live": "tsx src/live-main.ts",
+    "capture": "tsx src/capture-main.ts"
+  },
+  "dependencies": {
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "vitest": "3.2.7"
+  }
+}

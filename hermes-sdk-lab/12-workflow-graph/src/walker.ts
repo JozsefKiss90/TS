@@ -34,6 +34,9 @@ export type GuardTable = Record<string, Guard>;
 /** The node one trace event enters. `job_ended` enters its outcome. */
 export function nodeFor(event: TraceEvent): string {
   switch (event.kind) {
+    case "model_profile":
+    case "model_timing":
+      return ""; // Metadata enters no workflow node.
     case "job_started":
       return "started";
     case "evidence_used":
@@ -100,6 +103,9 @@ export type Walk =
     };
 
 export function walk(graph: WorkflowGraph, guards: GuardTable, events: TraceEvent[]): Walk {
+  const numbered = events.map((event, i) => ({ event, line: i + 1 }))
+    .filter(({ event }) => event.kind !== "model_profile" && event.kind !== "model_timing");
+  events = numbered.map(({ event }) => event);
   // A graph may only cite guards this table can run. Checked before any
   // event, so a missing implementation is a wiring fault, not a trace fault.
   for (const name of graph.guards) {
@@ -116,7 +122,7 @@ export function walk(graph: WorkflowGraph, guards: GuardTable, events: TraceEven
   if (entry !== graph.start) {
     return {
       ok: false,
-      line: 1,
+      line: numbered[0]?.line ?? 1,
       from: "",
       to: entry,
       reason: `a run must begin at the start node "${graph.start}"`,
@@ -132,7 +138,7 @@ export function walk(graph: WorkflowGraph, guards: GuardTable, events: TraceEven
     const entering = events[i];
     if (leaving === undefined || entering === undefined) break;
     const next = nodeFor(entering);
-    const line = i + 1;
+    const line = numbered[i]?.line ?? i + 1;
 
     const edge = findOpenEdge(graph, guards, current, next, leaving);
     if (!edge.ok) {

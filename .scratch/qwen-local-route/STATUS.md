@@ -1,0 +1,53 @@
+# Local Qwen route — implementation state
+
+Updated 2026-12-10. Source proposal: root `PLAN.md` (left unchanged).
+
+## Implemented
+
+- ADR 0004 accepts D1, D2, D4 and D5 through the owner's implementation request.
+- ADR 0005 is a draft with explicit open promotion threshold.
+- ROADMAP Phase 5 resequenced; Phase 4 unchanged; Phase 6 remains gated.
+- Module graph synchronized; no lessons marked shipped.
+- Lab 17: local-only streaming OpenAI-compatible adapter using the unchanged
+  port, Zod boundary, failed-tool prefix, abort and progress reporting.
+- Complete checked-in profile, canonical hash, optional trace metadata,
+  read-only server/idle-slot preflight and $0 local cost row.
+- Opt-in sampled GPU-busy integration, explicitly labeled as an estimate.
+  Missing instrumentation or any missing sample gives unknown, never fake zero.
+- Recording/replay at the port and wire capture in the opt-in live CLI.
+- Lab 16 runTrials accepts a trial runner; its default seeded fake is unchanged.
+- Separate live rate/failure-mode gate and three-series promotion evaluation.
+  Explicit `pnpm live-gate` CLI refuses overwrites. Existing fake baseline
+  and its promotion rule are untouched.
+
+## Blocked / pending, in order
+
+1. Restore original frozen trace files from the original workspace/archive.
+   None of the benchmark's three named traces is tracked in this checkout.
+   Do not generate replacements or change the benchmark hash.
+2. Obtain an exclusive idle GPU slot. Read-only inspection found the only
+   slot busy, so no inference requests were submitted.
+3. Done 2026-12-16 for lesson 0028: five real fixtures in lab 17
+   `fixtures/`, one slot-release sample (106 ms). Malformed args, unknown
+   tool and context overflow remain synthetic only.
+4. Validate sampled GPU-seconds during the actual run; account for desktop
+   usage. Failed calls can have unknown token usage, not zero consumption.
+5. Done 2026-12-16: lesson 0028 shipped (HTML, four terms, map, lint 0/0).
+   Feedback and say-it answers still to collect.
+6. Lesson 0029: three real n=20, k=4 series; choose the new-failure frequency;
+   accept ADR 0005 with hashes and evidence; promote the separate live baseline.
+7. Lesson 0030: verify/pin SDK docs and installed interfaces; implement lab 18
+   through NamedLoop, measure MCP/permissions/bounds and run regression tests.
+8. Lesson 0031: ADR 0006 from the comparison, not from assumptions.
+9. Phase 6 check with the larger-profile rerun rule.
+
+## Verification
+
+- 47 new tests pass (38 in lab 17, 9 in lab 16).
+- Typechecks pass for labs 08/11/12/14/16/17; frozen-lockfile install passes.
+- Labs 08 and 11 pass all 50 original tests. Existing failures in labs
+  12/14/16 match a separate untouched `HEAD` snapshot exactly: 64 failures and
+  fixture-dependent collection errors. Missing original traces are the blocker,
+  not a silently changed benchmark.
+- Full detail is in the dated NOTES update. No live inference, promoted live
+  baseline, SDK adoption or Phase 6 opening is claimed.

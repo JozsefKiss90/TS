@@ -28,6 +28,7 @@
 import { z } from "zod";
 import type { ToolOutcome, Turn } from "./gateway.js";
 import { formatIssues } from "./issues.js";
+import { ModelProfileSchema } from "./model-profile.js";
 
 /**
  * Every event carries `at`, epoch milliseconds at the moment it happened.
@@ -143,6 +144,17 @@ const JobEnded = z.object({
  * the reader can check bytes against it.
  */
 export const TraceEventSchema = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("model_profile"), at, profile: ModelProfileSchema }),
+  z.object({
+    kind: z.literal("model_timing"),
+    at,
+    call: z.number().int().positive(),
+    wallMs: z.number().nonnegative(),
+    // Unknown is not zero. Device-busy sampling includes other GPU users.
+    gpuSeconds: z.number().nonnegative().nullable(),
+    gpuMeasurement: z.literal("sampled_device_busy").optional(),
+    gpuSamples: z.number().int().nonnegative().optional(),
+  }),
   JobStarted,
   EvidenceUsed,
   CallStarted,

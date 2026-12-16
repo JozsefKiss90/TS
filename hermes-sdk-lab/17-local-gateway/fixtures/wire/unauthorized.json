@@ -1,0 +1,7 @@
+{
+  "requestBody": "{\"model\":\"local-qwen38\",\"messages\":[{\"role\":\"user\",\"content\":\"Reply with one word: ready.\"}],\"max_tokens\":64,\"temperature\":0,\"top_p\":1,\"top_k\":0,\"min_p\":0,\"seed\":42,\"stream\":true,\"stream_options\":{\"include_usage\":true}}",
+  "status": 401,
+  "contentType": "application/json; charset=utf-8",
+  "responseBody": "{\"error\":{\"message\":\"Invalid API Key\",\"type\":\"authentication_error\",\"code\":401}}",
+  "complete": true
+}

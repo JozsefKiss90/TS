@@ -1,0 +1,5 @@
+{
+  // The adapter imports the existing port, never a copy of the loop.
+  "extends": "../tsconfig.base.json",
+  "include": ["src", "tests"]
+}

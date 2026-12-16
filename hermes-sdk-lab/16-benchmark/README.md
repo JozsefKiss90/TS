@@ -18,6 +18,29 @@ real loop from a defect. Lab 12 is unchanged.
 
 ## What lives here
 
+Phase 5 additions are opt-in. The original commands below still run on fakes.
+The local live recorder is [lab 17](../17-local-gateway/README.md).
+`src/live-baseline.ts` implements ADR 0005's proposed rate/failure-mode policy;
+it never reads the fake baseline. ADR 0005 is not accepted and no live baseline
+has been promoted.
+
+From `hermes-sdk-lab/`, after actual series and owner acceptance:
+
+```sh
+pnpm --filter 16-benchmark live-gate \
+  ./baselines/benchmark-v1.live-qwen38.json /path/to/series/series.json
+pnpm --filter 16-benchmark live-gate --promote \
+  --adr docs/adr/0005-promotion-rule-for-a-live-baseline.md \
+  --new-failure-frequency "$ACCEPTED_FAILURE_FREQUENCY" \
+  --output ./baselines/benchmark-v1.live-qwen38.json \
+  /path/to/series1/series.json /path/to/series2/series.json /path/to/series3/series.json
+```
+
+Paths except the repository-relative ADR resolve in the lab 16 package.
+The output file must not already exist. Three distinct series files are
+required; the owner must verify they were actually measured consecutively.
+Restoring the original frozen recordings is required for benchmark execution.
+
 | File | What it is |
 |---|---|
 | `tasks/golden.json` | four golden tasks: spec, fixture (a recorded trace), operator, pack, expected ending, grader names |
