@@ -22,9 +22,9 @@ Updated 2026-12-10. Source proposal: root `PLAN.md` (left unchanged).
 
 ## Blocked / pending, in order
 
-1. Restore original frozen trace files from the original workspace/archive.
-   None of the benchmark's three named traces is tracked in this checkout.
-   Do not generate replacements or change the benchmark hash.
+1. Done 2026-12-16: the seven lab recordings were committed from the Windows
+   workspace (`ebd0841`, via `tools/track-lab-recordings.ps1`). `benchmark-v1`
+   hashes to its frozen value; all lab suites pass; `pnpm gate` passes.
 2. Obtain an exclusive idle GPU slot. Read-only inspection found the only
    slot busy, so no inference requests were submitted.
 3. Done 2026-12-16 for lesson 0028: five real fixtures in lab 17

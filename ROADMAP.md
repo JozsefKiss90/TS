@@ -152,8 +152,9 @@ The course builds the **Hermes Spec-to-Evidence Loop** — a bounded, typed, obs
 | 0030 | The Agent SDK, Evaluated | `18-agent-sdk` | `@qwen-code/sdk` query behind `NamedLoop`; MCP tools, held permissions park; compare responsibility changes and run lab 12 tests plus live benchmark | ○ |
 | 0031 | Adopt, Wrap, or Keep | `18-agent-sdk` continues | per-subsystem decisions from 0029/0030 measurements, recorded in ADR 0006 | ○ |
 
-Lesson 0028 shipped 2026-12-16 on five live fixtures. The original frozen
-recordings are missing from this checkout, so no live benchmark has run.
+Lesson 0028 shipped 2026-12-16 on five live fixtures. The frozen recordings
+were restored and tracked on 2026-12-16 (`ebd0841`); `benchmark-v1` hashes to
+`sha256:22a1ae48…` again. No live benchmark has run yet.
 [ADR 0005](docs/adr/0005-promotion-rule-for-a-live-baseline.md) remains proposed.
 The Claude Agent SDK is an optional later comparison.
 

@@ -2735,6 +2735,27 @@ meta-lesson summaries (spec `.scratch/meta-lesson-summaries/spec.md`, tickets 01
 - After the fixes: lab 17 46 tests, `tsc` clean; lesson 0 errors, 0 warnings
   at 1,932 words; map and term notes 0/0.
 
+## Update 2026-12-16 — frozen recordings restored and tracked
+
+- **Cause:** `hermes-sdk-lab/.gitignore` ignores `traces/`, so the recordings
+  that `benchmark-v1` hashes existed only on the Windows workspace. This
+  checkout had none, and labs 12–16 failed with ENOENT.
+- **Fix, user decision:** track them. `tools/track-lab-recordings.ps1`
+  force-stages every lab's `traces/` folder after checking the three hashed
+  files exist. The user ran it on Windows and pushed `ebd0841` (seven files:
+  four in lab 07, two in lab 11, one in lab 12).
+- **Measured here (Linux):** `benchmarkHash` gives
+  `sha256:22a1ae48ac33a776…`, equal to `baselines/benchmark-v1.json`, so LF
+  storage did not change the hash. All lab suites pass: 08 29, 10 32, 11 21,
+  12 74, 13 107, 14 56, 15 26, 16 76, 17 46. `pnpm gate` passes (audit 19 of
+  20, the rest 20 of 20).
+- **Lesson 0028 is not edited.** Its status table says the recordings are
+  missing, which was true when it shipped; shipped lessons change only on
+  request (Article VII).
+- **Unblocks** lesson 0029's first step. Still needed: user feedback on 0028,
+  a GPU window for three series, and the ADR 0005 frequency choice before
+  promotion.
+
 ## Workspace conventions
 
 *(Kept for history and detail; where anything below conflicts with CLAUDE.md — the constitution since 2026-07-25 — CLAUDE.md wins.)*
