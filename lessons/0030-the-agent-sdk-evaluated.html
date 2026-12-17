@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 0030 — The Agent SDK, Evaluated</title>
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../assets/quiz.js" defer></script>
+<script src="../assets/vendor/mermaid.min.js" defer></script>
+<script src="../assets/mermaid-init.js" defer></script>
+</head>
+<body>
+
+<header class="lesson-head">
+  <p class="kicker">Hermes · Phase 5 · Lesson 0030 · lab exercise 18-agent-sdk · ~45–60 min</p>
+  <h1>The Agent SDK, Evaluated</h1>
+  <p class="lede">The Qwen Code SDK runs the whole tool loop for you. Which jobs of lab 12's loop does it
+  take over, and which must Hermes still do itself?</p>
+</header>
+
+<div class="callout mission">
+  <strong>Why this matters for Hermes</strong>
+  It builds toward S5 (the loop iterates), S6 (budget enforcement) and S7 (the trace). It continues the
+  course thread about lesson 0001's responsibilities, which move into one more layer. The win: the same
+  <code>benchmark-v1</code> through the SDK, offline and live, with every model call counted.
+</div>
+
+<h2>1 · What <code>query()</code> starts</h2>
+
+<p>An <dfn>agent SDK</dfn> is a library that runs the whole tool loop: it calls the model, runs the
+tools, and reports each step. Lesson 0001's client SDK made one call per method. An
+agent SDK makes many calls and decides when to stop.</p>
+
+<pre><code>// @qwen-code/sdk 0.1.56, dist/index.d.ts, abridged
+export declare function query({ prompt, options }: {
+  prompt: string | AsyncIterable&lt;SDKUserMessage&gt;;
+  options?: QueryOptions;
+}): Query;
+export declare class Query implements AsyncIterable&lt;SDKMessage&gt; { … }</code></pre>
+
+<p>Read the call as a path: <code>import { query }</code>, call it with a prompt and options, then read
+the returned <code>Query</code> with <code>for await</code>. There is no client object to construct.</p>
+
+<table>
+  <tr><th>Syntax</th><th>Meaning</th><th>At run time</th></tr>
+  <tr><td><code>query({ prompt, options })</code></td><td>start one job</td><td>starts the bundled Qwen Code CLI 0.30.5 as a child process</td></tr>
+  <tr><td><code>options.env</code>, <code>options.cwd</code></td><td>the CLI's world</td><td>its home folder, its <code>settings.json</code>, its base URL and key</td></tr>
+  <tr><td><code>for await (const m of q)</code></td><td>read the steps</td><td>one JSON line per step on the CLI's stdout, parsed into an <code>SDKMessage</code></td></tr>
+  <tr><td><code>options.abortController</code></td><td>stop the job</td><td>kills the child process</td></tr>
+</table>
+
+<p>The union on <code>prompt</code> does not change the return type, so there is no overload to read. A
+signature tells TypeScript what may be called. The implementation does the runtime work. Here that work
+happens in another process, which calls the model over HTTP itself.</p>
+
+<p>The word "message" now has three meanings in one run.</p>
+
+<table>
+  <tr><th>Term</th><th>Where</th><th>Meaning</th></tr>
+  <tr><td><code>SDKMessage</code></td><td>the SDK's stream</td><td>one step the CLI reports: init, assistant, user or result</td></tr>
+  <tr><td>a chat message</td><td>the HTTP request body</td><td>one entry of <code>messages</code> that the CLI sends to <code>llama-server</code></td></tr>
+  <tr><td><code>Turn</code></td><td>lab 07's port</td><td>one entry of a transcript that Hermes builds. The SDK never builds one</td></tr>
+</table>
+
+<pre><code>interface SDKAssistantMessage {       // the second message of audit-s1:
+  type: "assistant";                    { "type": "assistant",
+  message: {                              "message": {
+    content: ContentBlock[];                "content": [{ "type": "tool_use",
+                                              "name": "mcp__hermes__graph_health",
+                                              "input": { "graph": "atlas" } }],
+    usage: { input_tokens: number;          "usage": { "input_tokens": 828,
+             output_tokens: number };                  "output_tokens": 68 } },
+  };                                      "parent_tool_use_id": null }
+  parent_tool_use_id: string | null;
+}</code></pre>
+
+<p>One model call is not always one assistant message. When a reply holds text and a tool call, CLI
+0.30.5 sends the text first with zero usage, then the tool call with the usage. Lab 18 joins them
+into one reply line.</p>
+
+<div class="callout">
+  <strong>New today</strong>
+  <ul>
+    <li>An agent SDK, and the CLI process behind <code>query()</code>.</li>
+    <li>A system prompt, and what it costs.</li>
+    <li>A recording proxy, which counts calls on the wire.</li>
+    <li>Settings that turn off what the CLI does unasked.</li>
+  </ul>
+  Reprise: the port (0006), the approval gate (0010), the trace (0011), <code>NamedLoop</code> and the
+  graders (0025), the live gate (0029).
+</div>
+
+<h2>2 · What the CLI sends unless told otherwise</h2>
+
+<p>A scripted local server played the model, and it kept every request. With default options, one
+audit job sent three requests.</p>
+
+<pre><code>POST /v1/chat/completions   36,815 bytes   10 tools   no temperature, no seed
+POST /v1/chat/completions   37,079 bytes   10 tools   the tool result added
+POST /v1/chat/completions   25,326 bytes    5 tools   "managed memory extraction", after the result</code></pre>
+
+<p>A <dfn>system prompt</dfn> is instructions sent before the operator's words on every model call.
+The CLI's default is a 15,047-character coding-agent prompt. Its 10 default tools include
+<code>run_shell_command</code> and <code>write_file</code>. The third call ran after the result
+message, and that message's usage did not count it.</p>
+
+<p>Lab 18 writes one <code>settings.json</code> per job, in a new home folder.</p>
+
+<pre><code>{ "privacy": { "usageStatisticsEnabled": false },
+  "memory":  { "enableManagedAutoMemory": false, "enableManagedAutoDream": false },
+  "modelProviders": { "openai": [{ "id": "local-qwen38", "baseUrl": "http://127.0.0.1:…/v1",
+    "generationConfig": { "samplingParams": { "temperature": 0, "top_p": 1, "top_k": 0,
+                                              "min_p": 0, "seed": 42, "max_tokens": 1024 } } }] },
+  "permissions": { "ask": ["mcp__hermes__graph_health"] } }</code></pre>
+
+<table>
+  <tr><th>CLI default, measured</th><th>The fix</th><th>Result</th></tr>
+  <tr><td>15,047-character prompt</td><td><code>systemPrompt</code>, one line</td><td>first request 2,479 bytes, offline</td></tr>
+  <tr><td>31 built-in tools registered</td><td><code>excludeTools</code>, all 31</td><td>one tool offered. A newer CLI's extra tool stops the job</td></tr>
+  <tr><td>hidden memory call</td><td><code>memory</code> off</td><td>two calls, both in the trace</td></tr>
+  <tr><td>no sampling fields sent</td><td><code>samplingParams</code></td><td>temperature 0 and seed 42 on every request</td></tr>
+  <tr><td>MCP tools run without asking</td><td><code>permissions.ask</code></td><td>a held tool reaches <code>canUseTool</code></td></tr>
+  <tr><td>usage statistics sent out</td><td><code>privacy</code> off</td><td>only <code>127.0.0.1</code> in an <code>strace</code> of the offline run</td></tr>
+</table>
+
+<p>The CLI still adds its own text to every request: an output-language rule, the date and the working
+folder. The folder name is random per job, so live prompts differ by a few tokens.</p>
+
+<h2>3 · Who does each job now</h2>
+
+<p>Lab 18's <code>sdkLoop</code> returns lab 16's <code>NamedLoop</code>, so the runner, the landing and
+the graders do not change. Its <code>gateway</code> argument is never used.</p>
+
+<table>
+  <tr><th>Job</th><th>Lab 12's loop</th><th>Through the SDK</th><th>Moved?</th></tr>
+  <tr><td>the loop</td><td>the interpreter walks the job graph</td><td>the CLI decides each next call</td><td>yes</td></tr>
+  <tr><td>model calls</td><td>the port and lab 17's adapter</td><td>the CLI, over HTTP</td><td>yes</td></tr>
+  <tr><td>tools</td><td>lab 07's catalogue</td><td>the same catalogue, served over an in-process MCP server</td><td>no</td></tr>
+  <tr><td>approval</td><td><code>gateToolCall</code> in the supervisor</td><td><code>gateToolCall</code>, called from <code>canUseTool</code></td><td>no</td></tr>
+  <tr><td>park a held call</td><td>a checkpoint of lab 12's state</td><td>not possible. The job stops and ends <code>retry_later</code></td><td>lost</td></tr>
+  <tr><td>call cap</td><td>the supervisor</td><td><code>maxSessionTurns</code>. The CLI exits with code 53</td><td>yes</td></tr>
+  <tr><td>token ceiling, deadline</td><td>checked before each call</td><td>lab 18 aborts after a call reports usage</td><td>weaker</td></tr>
+  <tr><td>the trace</td><td>written as the loop runs</td><td>lab 18 writes it from the messages, with no call start time</td><td>weaker</td></tr>
+</table>
+
+<p>A <dfn>recording proxy</dfn> is a local HTTP server between a client and the model server that
+forwards every request unchanged and keeps a copy. The CLI's base URL points at lab 18's proxy. The
+proxy feeds each reply to lab 17's parser, so protocol validity and tokens come from the wire.</p>
+
+<figure class="diagram">
+<pre class="mermaid">
+sequenceDiagram
+    participant R as runOnce
+    participant L as sdkLoop
+    participant C as Qwen Code CLI
+    participant P as recording proxy
+    participant S as llama-server
+    R->>L: run(spec, gateway, options)
+    L->>C: query(): settings, prompt, MCP server
+    C->>P: POST /v1/chat/completions
+    P->>S: the same bytes
+    S-->>P: streamed frames
+    P->>P: keep call, lab 17 parse, GPU time
+    P-->>C: the same frames
+    C->>L: assistant message
+    C->>L: canUseTool, if held
+    L->>L: gateToolCall, approver
+    C->>L: MCP tools/call graph_health
+    L-->>C: lab 07 runTool output
+    C->>L: result message
+    L->>R: trace lines, then JobResult
+</pre>
+<figcaption>Diagram 1. One job. The CLI owns the loop. Hermes keeps the tools, the approval, the
+bounds and the trace. The proxy counts every call.</figcaption>
+</figure>
+
+<h2>4 · The same benchmark, offline and live</h2>
+
+<p>Offline, lab 16's seeded fake answered the real CLI through a local server. The SDK loop earned lab
+12's grades on all four tasks. The wire showed 7 calls, and the traces showed 7 reply lines.</p>
+
+<p>Live, one series ran on 2026-12-17 on the pinned profile.</p>
+
+<table>
+  <tr><th>Task</th><th>Lab 12, passed</th><th>SDK loop, passed</th><th>SDK failing graders</th><th>Tokens per trial, lab 12 → SDK</th></tr>
+  <tr><td><code>audit</code></td><td>0 of 20</td><td>0 of 20</td><td><code>reports_tool_output</code></td><td>915 → 1,918 to 1,936</td></tr>
+  <tr><td><code>held-audit</code></td><td>0 of 20</td><td>0 of 20</td><td><code>reports_tool_output</code></td><td>915 → 1,924 to 1,937</td></tr>
+  <tr><td><code>capped-audit</code></td><td>20 of 20</td><td>20 of 20</td><td>none</td><td>409 → 895 to 902</td></tr>
+  <tr><td><code>grounded-audit</code></td><td>0 of 20</td><td>0 of 20</td><td>three, with <code>within_ceiling</code></td><td>1,242 → 2,099 to 2,201</td></tr>
+</table>
+
+<p>Lab 16's live gate refuses the series. Its reasons are two new failing graders on
+<code>grounded-audit</code>: <code>ends_as_expected</code> and <code>within_ceiling</code>. Each
+grounded trial landed a full reply, then went over the 2,000-token ceiling. Lab 18 therefore ended it
+<code>over_budget</code>.</p>
+
+<p>The cost is in the input. The first grounded call took 871 input tokens through the SDK and 390
+through lab 12. The CLI's added text is the difference. The series used 138,826 tokens, against lab
+12's 69,620. Wall time was 580.9 seconds, and sampled GPU time was 493.4 seconds.</p>
+
+<p>Protocol validity was 140 of 140. In every trial, the proxy's call count and token sum equalled the
+trace's. The settings left no hidden call.</p>
+
+<table>
+  <tr><th>Capability</th><th>Status</th><th>Where it lives, or the record that governs it</th></tr>
+  <tr><td>The SDK loop, settings, proxy and offline benchmark</td><td>implemented</td><td>lab 18</td></tr>
+  <tr><td>One live series through the SDK</td><td>implemented</td><td><code>18-agent-sdk/evidence/2026-12-17/</code></td></tr>
+  <tr><td>A held call parked inside an SDK session</td><td>planned</td><td>lesson 0031 decides it, <a href="../ROADMAP.md">ROADMAP</a> Phase 5</td></tr>
+  <tr><td>Adopt, wrap or keep, per job</td><td>planned</td><td>ADR 0006, lesson 0031</td></tr>
+</table>
+
+<h2>5 · The exercise</h2>
+
+<p>Commands live in <code>18-agent-sdk/README.md</code>. No step needs the GPU.</p>
+
+<ol>
+  <li>Run <code>pnpm --filter 18-agent-sdk test</code>. Find the test that runs the real CLI.</li>
+  <li>Delete the <code>memory</code> lines in <code>sdk-settings.ts</code>. Predict which assertion fails, then run it.</li>
+  <li>Remove <code>permissions.ask</code>. Run the held-audit test and read the grade.</li>
+  <li>Open one live recording. Find the working folder in the second chat message.</li>
+  <li>Gate <code>series-1.json</code> with <code>pnpm live-gate</code>. Name the two reasons it gives.</li>
+</ol>
+
+<h2>6 · Exercise: who owns it?</h2>
+
+<section class="exercise" data-scored>
+  <h3>Place each job</h3>
+  <p class="rules">Each job sits with one owner in lab 18.</p>
+
+  <div class="cl" data-cats="the CLI|Hermes code|nobody">
+    <div class="cl-item" data-cat="0" data-why="The CLI sends every POST itself. The port never sees it.">
+      <p>When the next model call happens.</p>
+    </div>
+    <div class="cl-item" data-cat="1" data-why="canUseTool calls lab 07's gateToolCall and the wired approver.">
+      <p>Whether a held <code>graph_health</code> call may run.</p>
+    </div>
+    <div class="cl-item" data-cat="1" data-why="The SDK has no ceiling. Lab 18 adds up usage and aborts the query.">
+      <p>The stop of a job over its token ceiling.</p>
+    </div>
+    <div class="cl-item" data-cat="2" data-why="The CLI session is not Hermes state, so no checkpoint exists to resume.">
+      <p>A held job that waits across a restart.</p>
+    </div>
+  </div>
+
+  <p class="score" data-score>Score: 0 / 0</p>
+</section>
+
+<h2>7 · Quiz</h2>
+
+<section class="exercise" data-scored>
+  <h3>Four questions</h3>
+
+  <div class="qz" data-correct="2" data-why="The CLI calls llama-server over HTTP. The gateway argument is never used.">
+    <p class="qz-prompt">Q1. Why does lab 17's recording gateway see no calls in lab 18?</p>
+    <button class="qz-opt" type="button">The SDK sends every model call through the MCP server first</button>
+    <button class="qz-opt" type="button">The recording gateway works only with the seeded fake model</button>
+    <button class="qz-opt" type="button">The CLI process calls the model over HTTP, not through the port</button>
+    <button class="qz-opt" type="button">The SDK caches each reply, so no call reaches the gateway</button>
+    <p class="qz-feedback" hidden></p>
+  </div>
+
+  <div class="qz" data-correct="0" data-why="In-process MCP tools ran without asking. The ask rule routes the held name to the callback.">
+    <p class="qz-prompt">Q2. What sends a held tool to <code>canUseTool</code>?</p>
+    <button class="qz-opt" type="button">A <code>permissions.ask</code> rule that names the tool</button>
+    <button class="qz-opt" type="button">The <code>permissionMode</code> option set to its default</button>
+    <button class="qz-opt" type="button">The MCP server's own list of tools that need approval</button>
+    <button class="qz-opt" type="button">Nothing, because the CLI asks before every MCP tool call</button>
+    <p class="qz-feedback" hidden></p>
+  </div>
+
+  <div class="qz" data-correct="3" data-why="The memory call ran after the result, and the result's usage left it out. The proxy saw it.">
+    <p class="qz-prompt">Q3. Why does lab 18 count calls at the proxy as well as in the trace?</p>
+    <button class="qz-opt" type="button">The trace cannot store usage numbers for a local model call</button>
+    <button class="qz-opt" type="button">The proxy is faster, so it shortens each trial's wall time</button>
+    <button class="qz-opt" type="button">The live gate reads the proxy file instead of the scorecard</button>
+    <button class="qz-opt" type="button">The CLI can make a call that no SDK message ever reports</button>
+    <p class="qz-feedback" hidden></p>
+  </div>
+
+  <div class="qz" data-correct="1" data-why="Lab 12 checkpoints its own state. The CLI's session is not Hermes state.">
+    <p class="qz-prompt">Q4. Why does a held job end <code>retry_later</code> instead of parked?</p>
+    <button class="qz-opt" type="button">The SDK approves held tools when no operator is wired in</button>
+    <button class="qz-opt" type="button">Hermes cannot checkpoint the state of the CLI's session</button>
+    <button class="qz-opt" type="button">The benchmark task asks for <code>retry_later</code> as the outcome</button>
+    <button class="qz-opt" type="button">The proxy refuses to forward a call while a tool is held</button>
+    <p class="qz-feedback" hidden></p>
+  </div>
+
+  <p class="score" data-score>Score: 0 / 0</p>
+</section>
+
+<h2>8 · Say it in your own words</h2>
+
+<p>Answer in the chat after the lab, with no notes.</p>
+
+<ol>
+  <li>Say which two jobs moved into the CLI, and how Hermes still measures them.</li>
+  <li>Say what the CLI sent unasked, and which setting stopped each item.</li>
+  <li>Say why a held job cannot park inside an SDK session.</li>
+</ol>
+
+<p>If you keep only four sentences from this lesson, keep these. An agent SDK runs the loop and the
+model calls in its own process, and Hermes keeps the tools, approval, bounds and trace. Its defaults
+send a large prompt, extra tools and a hidden call, so each must be turned off and checked. A
+recording proxy counts every call, because the trace sees only what the SDK reports. On the same
+benchmark, the SDK's added text doubled the tokens and broke one ceiling.</p>
+
+<h2>Primary source</h2>
+
+<p>Read the Qwen Code TypeScript SDK reference, <code>docs/developers/sdk-typescript.md</code> in
+<a href="https://github.com/QwenLM/qwen-code">QwenLM/qwen-code</a>. Find the permission priority chain
+under <code>permissionMode</code>. Then find where <code>sdk-settings.ts</code> places the held tool in
+that chain.</p>
+
+<footer>
+  <p><strong>Version pin.</strong> <code>@qwen-code/sdk</code> 0.1.56 with its bundled CLI 0.30.5,
+  verified against the installed <code>dist/index.d.ts</code> and the docs on 2026-12-17. Live on
+  <code>llama-server</code> <code>b13070-b40e0def7</code>, Qwen3.8-27B <code>UD-Q4_K_M</code>, profile
+  hash <code>sha256:e3ce54c6…</code>, benchmark hash <code>sha256:22a1ae48…</code>. Code verified with
+  <code>zod</code> 4.4.3, <code>vitest</code> 3.2.7 and <code>typescript</code> 5.9.3 on Node 22.23.5,
+  Linux.</p>
+  <p><strong>Disclosed.</strong> The default-option requests were measured against a scripted server,
+  not the live model. The usage-statistics endpoint comes from the Qwen Code privacy docs, not a
+  capture. The proxy buffers each reply, so the CLI sees no streaming. GPU seconds are sampled
+  estimates, as in lesson 0029. One series is evidence for a comparison, not a baseline.</p>
+  <p><strong>Next.</strong> Lesson 0031 decides adopt, wrap or keep for each job, in ADR 0006, per
+  <a href="../ROADMAP.md">ROADMAP</a>.</p>
+</footer>
+
+</body>
+</html>

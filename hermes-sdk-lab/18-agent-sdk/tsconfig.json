@@ -1,0 +1,5 @@
+{
+  // The SDK loop sits behind lab 16's NamedLoop; it imports the existing ports, never copies.
+  "extends": "../tsconfig.base.json",
+  "include": ["src", "tests"]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "18-agent-sdk",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p .",
+    "live": "tsx src/live-main.ts"
+  },
+  "dependencies": {
+    "@qwen-code/sdk": "0.1.56",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "vitest": "3.2.7"
+  }
+}

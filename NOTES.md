@@ -2810,6 +2810,62 @@ meta-lesson summaries (spec `.scratch/meta-lesson-summaries/spec.md`, tickets 01
 - **Recall debt:** say-it answers for lessons 0016 to 0029 and feedback on
   0028 are still not in the repo. No glossary promotions.
 
+## Update 2026-12-17 — lesson 0030 shipped: the Agent SDK, evaluated; live gate refused
+
+- **User decisions:** `/implement lesson 0030`. Test seams confirmed before any
+  test: (1) `sdkLoop(...).run` as a NamedLoop with a scripted query function;
+  (2) a recording wire proxy judged by lab 17's parser; (3) `benchmark-v1`
+  offline through the real bundled CLI against a local server serving lab 16's
+  fake. GPU window: one series, approved; GPU idle before (1–3%, 0.63 GB VRAM),
+  `llama-qwen38.service` started, then stopped and verified inactive.
+- **Pin:** `@qwen-code/sdk` 0.1.56, bundled CLI 0.30.5, zod 4.4.3. Verified
+  against installed `dist/index.d.ts`, Context7 docs, and wire captures.
+- **Measured against a scripted server (CLI defaults):** first request 36,815
+  bytes (15,047-char system prompt, 10 tools incl. `run_shell_command`,
+  `write_file`); a hidden third "memory extraction" call after the result,
+  not counted in result usage; no temperature/seed, max_tokens 32000; SDK MCP
+  tools ran WITHOUT `canUseTool` unless a `permissions.ask` rule names them;
+  `maxSessionTurns` exit code 53 with no result message; text + tool_use split
+  into two assistant messages. Configured: 2,479 bytes, two calls, sampling on
+  the wire. `strace` of the offline run: connects to 127.0.0.1 only (plus
+  D-Bus, nscd). Usage-statistics destination is from the docs, not a capture.
+- **Live series** (2026-12-17, ~10 min, same profile and benchmark hashes as
+  0029): pass counts identical to lab 12 (`capped-audit` 20/20, others 0/20).
+  Protocol 140/140; wire calls and tokens equal trace in all 80 trials.
+  138,826 tokens vs lab 12's 69,620; 580.9 s wall; 493.4 sampled GPU s.
+  **`pnpm live-gate` REFUSED**: `new_failure:grounded-audit:ends_as_expected`,
+  `new_failure:grounded-audit:within_ceiling`. Every grounded trial 2,099–2,201
+  tokens over the 2,000 ceiling, so lab 18 ended it `over_budget`. Cause: the
+  CLI's added text (first grounded call 871 vs 390 input tokens). Not tuned
+  away: that would change the comparison, and ADR 0005 forbids editing tasks.
+- **Finding for ADR 0006:** a held call cannot park inside an SDK session; the
+  wrapper ends `retry_later`, never auto-approves. Ceiling and deadline act
+  after a call, by abort. No per-call start time in the trace. The proxy
+  buffers, so the CLI gets no streaming.
+- **Evidence committed:** `18-agent-sdk/evidence/2026-12-17/series-1.json`,
+  `measurements-1.json` (no paths, auth or model text). Recordings, traces,
+  artifacts stay under `~/AI/hermes-live/2026-12-17/`.
+- **Red/green:** seam 1 tests red first (canUseTool unwired; ceiling; extra
+  tool; pack; no_evidence; split reply). The capped-audit (code 53) test
+  passed on first run because the branch was written before the test: a
+  check, not red-first. Seam 3 was red (11 wire vs 7 reply lines), which found
+  the split-message behaviour. `live-evidence.test.ts` written after the data.
+- **Prose:** three new Technical Names: agent SDK, system prompt, recording
+  proxy. III.3 signature table, III.4 `SDKAssistantMessage` beside a live
+  value, III.5 collision table for "message", III.2 defaults-vs-fix table.
+  Linter: lesson 0 errors, 1 warning (SENT-6 "held job cannot park inside",
+  judged a verb phrase) at 1,807 words; map and three term notes 0/0. Judged,
+  not measured: SENT-2, SENT-3, PARA-2, PARA-4 to PARA-6, TERM-2, TERM-3,
+  TERM-5, TERM-6, BAN-6 to BAN-14, BAN-18; lab steps against 20 words.
+- **Totals:** labs 08 29, 10 32, 11 21, 12 74, 13 107, 14 56, 15 26, 16 76,
+  17 52, 18 21; typecheck clean for 07/12/14/16/17/18; frozen install passes.
+- **`meta-summary stale`:** 0 stale of 4 summaries.
+- Bookkeeping: ROADMAP row 0030 ✅, Phase 5 *3 of 4 shipped; 0031 next*, SDK
+  pin recorded; module graph synced; lab 18 README;
+  `.scratch/qwen-local-route/STATUS.md` item 7 done.
+- **Recall debt:** say-it answers for lessons 0016 to 0030 still not in the
+  repo. No glossary promotions.
+
 ## Workspace conventions
 
 *(Kept for history and detail; where anything below conflicts with CLAUDE.md — the constitution since 2026-07-25 — CLAUDE.md wins.)*

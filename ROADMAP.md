@@ -136,20 +136,20 @@ The course builds the **Hermes Spec-to-Evidence Loop** — a bounded, typed, obs
 
 ---
 
-## Phase 5 — The live loop and the Agent SDK (Qwen, local) — *2 of 4 shipped; 0030 next*
+## Phase 5 — The live loop and the Agent SDK (Qwen, local) — *3 of 4 shipped; 0031 next*
 
 **Goal:** meet an Agent SDK as a layer whose absorbed responsibilities you can name, argued from a live benchmark.
 
 **Entry:** Phase 4 exit met; [ADR 0004](docs/adr/0004-live-runs-on-a-pinned-local-model.md) accepted.
 **Sequence:** the hand-written live gateway and benchmark come before the SDK.
 
-**Prerequisites:** workstation qualification and a complete pinned profile: exact llama.cpp build, GGUF and chat-template hashes, context limit, sampling, seed, peak VRAM and tool-call checks. Before 0030, pin `@qwen-code/sdk` and verify current docs and installed declarations. No SDK pin or adoption decision exists yet.
+**Prerequisites:** workstation qualification and a complete pinned profile: exact llama.cpp build, GGUF and chat-template hashes, context limit, sampling, seed, peak VRAM and tool-call checks. Before 0030, pin `@qwen-code/sdk` and verify current docs and installed declarations. Pinned 2026-12-17: `@qwen-code/sdk` 0.1.56, bundled CLI 0.30.5. No adoption decision exists yet (ADR 0006, lesson 0031).
 
 | # (prov.) | Lesson | Lab (prov.) | The win | Status |
 |---|---|---|---|---|
 | 0028 | [The Local Gateway](lessons/0028-the-local-gateway.html) | `17-local-gateway` | `OpenAICompatGateway` behind the unchanged port; boundary parse, streamed cancellation, replay fixtures, trace profile and local cost row. Measured 2026-12-16 on `llama-server` b13070-b40e0def7, Qwen3.8-27B UD-Q4_K_M: five live exchanges captured by `pnpm capture --local-only` (plain, tool-ask, tool-answer, cancelled, unauthorized) replay offline through the adapter to the recorded results; abort after 200 progress chars, all reasoning, gives empty partial text; the slot was idle 106 ms after the abort (one sample); input tokens arrive only in the last frame, so S6 sees them at call end. Found: a stream read to `[DONE]` was recorded incomplete (fixed in `recordingFetch`, test first). Two mutations killed. Not measured: GPU time, live `benchmark-v1`. 8 new tests, 46 in lab 17 | ✅ |
 | 0029 | [The First Live Benchmark](lessons/0029-the-first-live-benchmark.html) | `16-benchmark` + `17-local-gateway` | same `benchmark-v1` hash; n=20, k=4; recorded replies, pass rate, pass^k, protocol validity, tokens and GPU time; separate live baseline under ADR 0005. Measured 2026-12-16, three consecutive series on the 0028 profile: `capped-audit` 20/20; `audit`, `held-audit`, `grounded-audit` 0/20, all on `reports_tool_output` (the reply restates the tool's numbers, the grader wants the exact string); protocol validity 140/140 each; 69,620 tokens, ~500 s wall, ~483 sampled GPU s per series; one reply text per task over 60 trials. Owner chose new-failure frequency 0.05 and accepted ADR 0005; `benchmark-v1.live-qwen38.json` promoted. 6 new tests, 52 in lab 17 | ✅ |
-| 0030 | The Agent SDK, Evaluated | `18-agent-sdk` | `@qwen-code/sdk` query behind `NamedLoop`; MCP tools, held permissions park; compare responsibility changes and run lab 12 tests plus live benchmark | ○ |
+| 0030 | [The Agent SDK, Evaluated](lessons/0030-the-agent-sdk-evaluated.html) | `18-agent-sdk` | `@qwen-code/sdk` 0.1.56 `query()` behind `NamedLoop`; lab 07 tools over an in-process MCP server; `canUseTool` → `gateToolCall`; per-job `settings.json` (memory off, sampling pinned, `permissions.ask` for held tools); recording proxy judged by lab 17's parser. Held permissions **cannot park**: the CLI session is not Hermes state, so a held call with no operator ends `retry_later`. Offline: `benchmark-v1` through the real CLI on the seeded fake matches lab 12's grades, 7 wire calls = 7 reply lines. Measured 2026-12-17, one live series on the 0029 profile: same pass counts as lab 12 (`capped-audit` 20/20, others 0/20); protocol 140/140; wire = trace in all 80 trials; 138,826 tokens (lab 12: 69,620), 493.4 GPU s. Live gate **refused**: new failures `grounded-audit` `ends_as_expected` + `within_ceiling` (every grounded trial 2,099–2,201 tokens > 2,000 ceiling; CLI added text, 871 vs 390 first-call input tokens). Evidence: `18-agent-sdk/evidence/2026-12-17/` | ✅ |
 | 0031 | Adopt, Wrap, or Keep | `18-agent-sdk` continues | per-subsystem decisions from 0029/0030 measurements, recorded in ADR 0006 | ○ |
 
 Lesson 0028 shipped 2026-12-16 on five live fixtures. The frozen recordings

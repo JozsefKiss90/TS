@@ -1,0 +1,688 @@
+{
+  "measurement": "model measurement",
+  "hash": "sha256:22a1ae48ac33a776a205f705783587144f0284a5eccbb3c6c4b4046020f218a6",
+  "profileHash": "sha256:e3ce54c69e3941282e714d4855551b5e4ee44ef411d25190eb6053bf6c76bd5c",
+  "card": {
+    "loop": "qwen-sdk",
+    "n": 20,
+    "k": 4,
+    "tasks": [
+      {
+        "id": "audit",
+        "passed": 0,
+        "passRate": 0,
+        "passHatK": 0,
+        "runs": [
+          {
+            "seed": 1,
+            "variant": "recordings/audit-s1.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          },
+          {
+            "seed": 2,
+            "variant": "recordings/audit-s2.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          },
+          {
+            "seed": 3,
+            "variant": "recordings/audit-s3.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          },
+          {
+            "seed": 4,
+            "variant": "recordings/audit-s4.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          },
+          {
+            "seed": 5,
+            "variant": "recordings/audit-s5.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          },
+          {
+            "seed": 6,
+            "variant": "recordings/audit-s6.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          },
+          {
+            "seed": 7,
+            "variant": "recordings/audit-s7.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          },
+          {
+            "seed": 8,
+            "variant": "recordings/audit-s8.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          },
+          {
+            "seed": 9,
+            "variant": "recordings/audit-s9.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          },
+          {
+            "seed": 10,
+            "variant": "recordings/audit-s10.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          },
+          {
+            "seed": 11,
+            "variant": "recordings/audit-s11.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          },
+          {
+            "seed": 12,
+            "variant": "recordings/audit-s12.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          },
+          {
+            "seed": 13,
+            "variant": "recordings/audit-s13.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          },
+          {
+            "seed": 14,
+            "variant": "recordings/audit-s14.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          },
+          {
+            "seed": 15,
+            "variant": "recordings/audit-s15.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          },
+          {
+            "seed": 16,
+            "variant": "recordings/audit-s16.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          },
+          {
+            "seed": 17,
+            "variant": "recordings/audit-s17.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          },
+          {
+            "seed": 18,
+            "variant": "recordings/audit-s18.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          },
+          {
+            "seed": 19,
+            "variant": "recordings/audit-s19.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          },
+          {
+            "seed": 20,
+            "variant": "recordings/audit-s20.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "held-audit",
+        "passed": 0,
+        "passRate": 0,
+        "passHatK": 0,
+        "runs": [
+          {
+            "seed": 1,
+            "variant": "recordings/held-audit-s1.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          },
+          {
+            "seed": 2,
+            "variant": "recordings/held-audit-s2.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          },
+          {
+            "seed": 3,
+            "variant": "recordings/held-audit-s3.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          },
+          {
+            "seed": 4,
+            "variant": "recordings/held-audit-s4.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          },
+          {
+            "seed": 5,
+            "variant": "recordings/held-audit-s5.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          },
+          {
+            "seed": 6,
+            "variant": "recordings/held-audit-s6.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          },
+          {
+            "seed": 7,
+            "variant": "recordings/held-audit-s7.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          },
+          {
+            "seed": 8,
+            "variant": "recordings/held-audit-s8.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          },
+          {
+            "seed": 9,
+            "variant": "recordings/held-audit-s9.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          },
+          {
+            "seed": 10,
+            "variant": "recordings/held-audit-s10.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          },
+          {
+            "seed": 11,
+            "variant": "recordings/held-audit-s11.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          },
+          {
+            "seed": 12,
+            "variant": "recordings/held-audit-s12.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          },
+          {
+            "seed": 13,
+            "variant": "recordings/held-audit-s13.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          },
+          {
+            "seed": 14,
+            "variant": "recordings/held-audit-s14.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          },
+          {
+            "seed": 15,
+            "variant": "recordings/held-audit-s15.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          },
+          {
+            "seed": 16,
+            "variant": "recordings/held-audit-s16.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          },
+          {
+            "seed": 17,
+            "variant": "recordings/held-audit-s17.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          },
+          {
+            "seed": 18,
+            "variant": "recordings/held-audit-s18.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          },
+          {
+            "seed": 19,
+            "variant": "recordings/held-audit-s19.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          },
+          {
+            "seed": 20,
+            "variant": "recordings/held-audit-s20.json",
+            "pass": false,
+            "failed": [
+              "reports_tool_output"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "capped-audit",
+        "passed": 20,
+        "passRate": 1,
+        "passHatK": 1,
+        "runs": [
+          {
+            "seed": 1,
+            "variant": "recordings/capped-audit-s1.json",
+            "pass": true,
+            "failed": []
+          },
+          {
+            "seed": 2,
+            "variant": "recordings/capped-audit-s2.json",
+            "pass": true,
+            "failed": []
+          },
+          {
+            "seed": 3,
+            "variant": "recordings/capped-audit-s3.json",
+            "pass": true,
+            "failed": []
+          },
+          {
+            "seed": 4,
+            "variant": "recordings/capped-audit-s4.json",
+            "pass": true,
+            "failed": []
+          },
+          {
+            "seed": 5,
+            "variant": "recordings/capped-audit-s5.json",
+            "pass": true,
+            "failed": []
+          },
+          {
+            "seed": 6,
+            "variant": "recordings/capped-audit-s6.json",
+            "pass": true,
+            "failed": []
+          },
+          {
+            "seed": 7,
+            "variant": "recordings/capped-audit-s7.json",
+            "pass": true,
+            "failed": []
+          },
+          {
+            "seed": 8,
+            "variant": "recordings/capped-audit-s8.json",
+            "pass": true,
+            "failed": []
+          },
+          {
+            "seed": 9,
+            "variant": "recordings/capped-audit-s9.json",
+            "pass": true,
+            "failed": []
+          },
+          {
+            "seed": 10,
+            "variant": "recordings/capped-audit-s10.json",
+            "pass": true,
+            "failed": []
+          },
+          {
+            "seed": 11,
+            "variant": "recordings/capped-audit-s11.json",
+            "pass": true,
+            "failed": []
+          },
+          {
+            "seed": 12,
+            "variant": "recordings/capped-audit-s12.json",
+            "pass": true,
+            "failed": []
+          },
+          {
+            "seed": 13,
+            "variant": "recordings/capped-audit-s13.json",
+            "pass": true,
+            "failed": []
+          },
+          {
+            "seed": 14,
+            "variant": "recordings/capped-audit-s14.json",
+            "pass": true,
+            "failed": []
+          },
+          {
+            "seed": 15,
+            "variant": "recordings/capped-audit-s15.json",
+            "pass": true,
+            "failed": []
+          },
+          {
+            "seed": 16,
+            "variant": "recordings/capped-audit-s16.json",
+            "pass": true,
+            "failed": []
+          },
+          {
+            "seed": 17,
+            "variant": "recordings/capped-audit-s17.json",
+            "pass": true,
+            "failed": []
+          },
+          {
+            "seed": 18,
+            "variant": "recordings/capped-audit-s18.json",
+            "pass": true,
+            "failed": []
+          },
+          {
+            "seed": 19,
+            "variant": "recordings/capped-audit-s19.json",
+            "pass": true,
+            "failed": []
+          },
+          {
+            "seed": 20,
+            "variant": "recordings/capped-audit-s20.json",
+            "pass": true,
+            "failed": []
+          }
+        ]
+      },
+      {
+        "id": "grounded-audit",
+        "passed": 0,
+        "passRate": 0,
+        "passHatK": 0,
+        "runs": [
+          {
+            "seed": 1,
+            "variant": "recordings/grounded-audit-s1.json",
+            "pass": false,
+            "failed": [
+              "ends_as_expected",
+              "reports_tool_output",
+              "within_ceiling"
+            ]
+          },
+          {
+            "seed": 2,
+            "variant": "recordings/grounded-audit-s2.json",
+            "pass": false,
+            "failed": [
+              "ends_as_expected",
+              "reports_tool_output",
+              "within_ceiling"
+            ]
+          },
+          {
+            "seed": 3,
+            "variant": "recordings/grounded-audit-s3.json",
+            "pass": false,
+            "failed": [
+              "ends_as_expected",
+              "reports_tool_output",
+              "within_ceiling"
+            ]
+          },
+          {
+            "seed": 4,
+            "variant": "recordings/grounded-audit-s4.json",
+            "pass": false,
+            "failed": [
+              "ends_as_expected",
+              "reports_tool_output",
+              "within_ceiling"
+            ]
+          },
+          {
+            "seed": 5,
+            "variant": "recordings/grounded-audit-s5.json",
+            "pass": false,
+            "failed": [
+              "ends_as_expected",
+              "reports_tool_output",
+              "within_ceiling"
+            ]
+          },
+          {
+            "seed": 6,
+            "variant": "recordings/grounded-audit-s6.json",
+            "pass": false,
+            "failed": [
+              "ends_as_expected",
+              "reports_tool_output",
+              "within_ceiling"
+            ]
+          },
+          {
+            "seed": 7,
+            "variant": "recordings/grounded-audit-s7.json",
+            "pass": false,
+            "failed": [
+              "ends_as_expected",
+              "reports_tool_output",
+              "within_ceiling"
+            ]
+          },
+          {
+            "seed": 8,
+            "variant": "recordings/grounded-audit-s8.json",
+            "pass": false,
+            "failed": [
+              "ends_as_expected",
+              "reports_tool_output",
+              "within_ceiling"
+            ]
+          },
+          {
+            "seed": 9,
+            "variant": "recordings/grounded-audit-s9.json",
+            "pass": false,
+            "failed": [
+              "ends_as_expected",
+              "reports_tool_output",
+              "within_ceiling"
+            ]
+          },
+          {
+            "seed": 10,
+            "variant": "recordings/grounded-audit-s10.json",
+            "pass": false,
+            "failed": [
+              "ends_as_expected",
+              "reports_tool_output",
+              "within_ceiling"
+            ]
+          },
+          {
+            "seed": 11,
+            "variant": "recordings/grounded-audit-s11.json",
+            "pass": false,
+            "failed": [
+              "ends_as_expected",
+              "reports_tool_output",
+              "within_ceiling"
+            ]
+          },
+          {
+            "seed": 12,
+            "variant": "recordings/grounded-audit-s12.json",
+            "pass": false,
+            "failed": [
+              "ends_as_expected",
+              "reports_tool_output",
+              "within_ceiling"
+            ]
+          },
+          {
+            "seed": 13,
+            "variant": "recordings/grounded-audit-s13.json",
+            "pass": false,
+            "failed": [
+              "ends_as_expected",
+              "reports_tool_output",
+              "within_ceiling"
+            ]
+          },
+          {
+            "seed": 14,
+            "variant": "recordings/grounded-audit-s14.json",
+            "pass": false,
+            "failed": [
+              "ends_as_expected",
+              "reports_tool_output",
+              "within_ceiling"
+            ]
+          },
+          {
+            "seed": 15,
+            "variant": "recordings/grounded-audit-s15.json",
+            "pass": false,
+            "failed": [
+              "ends_as_expected",
+              "reports_tool_output",
+              "within_ceiling"
+            ]
+          },
+          {
+            "seed": 16,
+            "variant": "recordings/grounded-audit-s16.json",
+            "pass": false,
+            "failed": [
+              "ends_as_expected",
+              "reports_tool_output",
+              "within_ceiling"
+            ]
+          },
+          {
+            "seed": 17,
+            "variant": "recordings/grounded-audit-s17.json",
+            "pass": false,
+            "failed": [
+              "ends_as_expected",
+              "reports_tool_output",
+              "within_ceiling"
+            ]
+          },
+          {
+            "seed": 18,
+            "variant": "recordings/grounded-audit-s18.json",
+            "pass": false,
+            "failed": [
+              "ends_as_expected",
+              "reports_tool_output",
+              "within_ceiling"
+            ]
+          },
+          {
+            "seed": 19,
+            "variant": "recordings/grounded-audit-s19.json",
+            "pass": false,
+            "failed": [
+              "ends_as_expected",
+              "reports_tool_output",
+              "within_ceiling"
+            ]
+          },
+          {
+            "seed": 20,
+            "variant": "recordings/grounded-audit-s20.json",
+            "pass": false,
+            "failed": [
+              "ends_as_expected",
+              "reports_tool_output",
+              "within_ceiling"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "protocol": {
+    "valid": 140,
+    "total": 140
+  }
+}

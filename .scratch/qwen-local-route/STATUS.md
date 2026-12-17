@@ -40,8 +40,11 @@ Updated 2026-12-10. Source proposal: root `PLAN.md` (left unchanged).
    exact-string grader); protocol 140/140 each. Owner chose 0.05, accepted
    ADR 0005; `benchmark-v1.live-qwen38.json` promoted. Open: a fact-reading
    grader would be a new benchmark (owner decision).
-7. Lesson 0030: verify/pin SDK docs and installed interfaces; implement lab 18
-   through NamedLoop, measure MCP/permissions/bounds and run regression tests.
+7. Done 2026-12-17: lesson 0030 shipped. `@qwen-code/sdk` 0.1.56 (CLI 0.30.5)
+   pinned; lab 18 `sdkLoop` behind NamedLoop; one live series (owner-approved
+   GPU window, service stopped after). Same pass counts as lab 12; live gate
+   REFUSED on grounded-audit ends_as_expected + within_ceiling (SDK tokens ~2x).
+   Held calls cannot park through the SDK. Evidence: 18-agent-sdk/evidence/.
 8. Lesson 0031: ADR 0006 from the comparison, not from assumptions.
 9. Phase 6 check with the larger-profile rerun rule.
 
