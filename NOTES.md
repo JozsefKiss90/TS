@@ -2959,9 +2959,38 @@ meta-lesson summaries (spec `.scratch/meta-lesson-summaries/spec.md`, tickets 01
 - Bookkeeping: ROADMAP row 0031 ✅, Phase 5 *✅ 4 of 4; exit met*, SDK pin
   line and exit criteria updated; module graph synced; lab 18 README;
   `.scratch/qwen-local-route/STATUS.md` item 8 done. Also committed: the
-  earlier uncommitted ROADMAP row-0030 link fix.
+  previous session's uncommitted edit to ROADMAP row 0030, which made the row
+  render as a link by removing bold, quotes and a bare `>`. That changed wording
+  in a shipped row ("> 2,000" became "over the 2,000", the "Lab 12 tests"
+  sentence was reworded); the facts are unchanged.
 - **Recall debt:** say-it answers for lessons 0016 to 0031 still not in the
   repo. No glossary promotions.
+- **Code review (two axes, after def8ad7), fixes on top:**
+  - Spec: four claims were cited to tests that did not pin them. Now pinned:
+    the session file's `tool_result` line equals `{callId, status: "cancelled",
+    executionStatus: "not_started"}` and the last line holds the unseen reply;
+    `continueLastTurn()` equals the full reply incl. `interruption: "none"`;
+    the deadline probe asserts the CLI's parent is not the test process, that
+    the server wrote 10+ more frames after the stop, and an end within 500 ms
+    of the deadline (was 2,000). All pass on the real CLI; no process left.
+  - Spec: the "Met" line in ROADMAP and ADR 0006's "Answers" now say which
+    jobs rest on live series (loop, budgets), on offline probes (permissions,
+    deadline, trace) and on lesson 0030 plus code reading (tools, evidence).
+    The exit test is disclosed as expected by construction: the live baseline
+    was promoted from the same three lab 12 series; the SDK refusal is the
+    informative half (ADR, ROADMAP, lesson footer).
+  - Spec: the NOTES line above misdescribed the row-0030 edit as a link fix
+    only; corrected.
+  - Standards: shared `UNUSED_GATEWAY`, `sleep`, `jobFolders()` moved into
+    `tests/probe-server.ts`; `sessionIdOf` named; waits named
+    (`AFTER_STOP_MS`, `SPAWN_MS`, `EXIT_MS`, `CLOSE_MS`); `as Reply` became
+    `satisfies Reply`; the `as unknown as string` prompt cast was not needed
+    and is gone. Status-table label set back to the fixed word "planned".
+  - Left standing (judgement): the status table sits in §4, before the lab,
+    as in lesson 0030. `stopProcesses` is exported from `src/` but used only
+    by tests, by the user's "record only" decision.
+  - Design hook: two `side-tab` findings on the shared `.callout`
+    (`assets/course.css`) suppressed for this lesson's file only, as for 0030.
 
 ## Workspace conventions
 

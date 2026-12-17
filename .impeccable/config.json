@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "lessons/0030-the-agent-sdk-evaluated.html"
+        ],
+        "createdAt": "2026-12-17T13:07:39.570Z",
+        "reason": "Claude: the .callout box comes from the shared assets/course.css used by every shipped lesson; CLAUDE.md Article I.1 requires reusing shared components"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "lessons/0031-adopt-wrap-or-keep.html"
+        ],
+        "createdAt": "2026-12-17T14:49:16.538Z",
+        "reason": "Claude: the .callout box comes from the shared assets/course.css used by every shipped lesson; CLAUDE.md Article I.1 requires reusing shared components"
+      }
+    ]
+  }
+}

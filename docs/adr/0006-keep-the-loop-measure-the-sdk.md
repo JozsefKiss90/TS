@@ -6,7 +6,11 @@
 - **Answers:** `ROADMAP.md` Phase 5 exit criterion: written adopt/wrap/keep
   decisions for loop, tools, permissions, budgets, deadline, trace and
   evidence, supported by live measurements, and an adopted route that passes
-  the live benchmark's own gate.
+  the live benchmark's own gate. Read narrowly: live series (lessons 0029,
+  0030) decide loop and budgets; offline probes on the real CLI against a
+  scripted server decide permissions, deadline and trace; tools and evidence
+  rest on lesson 0030's run and on reading `sdk-loop.ts`, with no new
+  measurement.
 
 ## Context
 
@@ -41,8 +45,8 @@ typescript 5.9.3, Node 22.23.5, Linux.
 | Lab 07's catalogue ran unchanged over the SDK's in-process MCP server; `gateToolCall` decided every held call. Nothing moved to the SDK. | lesson 0030 | tools |
 | A held call with no operator: the job ends `retry_later`; the trace has 1 reply line; the server received 2 calls. The second carries `[Operation Cancelled] Reason: Error: Input closed`. | `tests/park-probe.test.ts` | permissions, trace |
 | The CLI's session file records the held call as `"status": "cancelled", "executionStatus": "not_started"`, followed by the model's next reply. A second record of the job, which disagrees with Hermes's trace. | `tests/park-probe.test.ts` | permissions |
-| `resume` on that session with an approving `canUseTool`: the tool ran 0 times and `canUseTool` was asked 0 times; the model was asked again. `continueLastTurn()` returned `{ accepted: false, interruption: "none" }`. | `tests/park-probe.test.ts` | permissions |
-| A 4,000 ms deadline inside a never-ending model call: the job ends `out_of_time` on time, but the CLI keeps running, no longer a child of the Hermes process, and the request stays open. No disconnect in 60 s (watched once by hand; the test watches 5 s). Lab 17's own abort freed the slot in 106 ms (lesson 0028). | `tests/deadline-probe.test.ts` | deadline |
+| `resume` on that session with an approving `canUseTool`: the tool ran 0 times and `canUseTool` was asked 0 times; the model was asked again. `continueLastTurn()` returned `{ subtype: "continue_last_turn", accepted: false, interruption: "none" }`. | `tests/park-probe.test.ts` | permissions |
+| A 4,000 ms deadline inside a never-ending model call: the job ends `out_of_time` within 500 ms of the deadline (4,016–4,023 ms in runs), but the CLI keeps running, its parent no longer the Hermes process, the server keeps sending frames, and the request stays open. No disconnect in 60 s (watched once by hand; the test watches 5 s). Lab 17's own abort freed the slot in 106 ms (lesson 0028). | `tests/deadline-probe.test.ts` | deadline |
 | Killing the CLI by its working folder ends the request: a reverted trial edit that called `stopProcesses(home)` at job end made the server see the disconnect at 4,023 ms. | lesson 0031 | deadline (what a wrap fix would cost) |
 | SDK messages carry no per-call start time; one reply can arrive as two messages; a call can reach the server with no message (probe 1). The proxy, not the trace, counted it. | lessons 0030, 0031 | trace |
 | The evidence-pack check runs in Hermes before dispatch on both routes. | `src/sdk-loop.ts` | evidence |
@@ -66,7 +70,10 @@ offline run and one live series.
 
 **Exit criterion.** The kept route (lab 12's loop) passes lab 16's live gate in
 all three series of lesson 0029; the SDK route is refused on the same
-benchmark and profile hashes. `tests/adr-0006.test.ts` holds this.
+benchmark and profile hashes. `tests/adr-0006.test.ts` holds this. The live
+baseline was promoted from those same three series (ADR 0005), so lab 12
+passing it is expected by construction; the informative half is that the SDK
+series, judged by the same baseline, is refused.
 
 ## Consequences
 

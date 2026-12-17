@@ -10,7 +10,13 @@ import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { processesIn, stopProcesses } from "../src/cli-processes.js";
+import { sleep } from "./probe-server.js";
 import { freshDir } from "./support.js";
+
+/** Time for a spawned process to have its working folder in /proc. */
+const SPAWN_MS = 50;
+/** Time for a killed process to leave /proc. */
+const EXIT_MS = 100;
 
 const started: number[] = [];
 afterEach(() => { for (const pid of started.splice(0)) try { process.kill(pid, "SIGKILL"); } catch { /* gone */ } });
@@ -28,7 +34,7 @@ describe("processesIn", () => {
     mkdirSync(work);
     const inside = sleeper(work);
     const outside = sleeper(freshDir());
-    await new Promise((r) => setTimeout(r, 50));
+    await sleep(SPAWN_MS);
     const found = processesIn(job);
     expect(found).toContain(inside);
     expect(found).not.toContain(outside);
@@ -38,16 +44,16 @@ describe("processesIn", () => {
     const job = freshDir();
     mkdirSync(`${job}-other`);
     sleeper(`${job}-other`);
-    await new Promise((r) => setTimeout(r, 50));
+    await sleep(SPAWN_MS);
     expect(processesIn(job)).toEqual([]);
   });
 
   it("stopProcesses kills what it finds, and the folder is then empty of processes", async () => {
     const job = freshDir();
     sleeper(job);
-    await new Promise((r) => setTimeout(r, 50));
+    await sleep(SPAWN_MS);
     expect(stopProcesses(job)).toHaveLength(1);
-    await new Promise((r) => setTimeout(r, 100));
+    await sleep(EXIT_MS);
     expect(processesIn(job)).toEqual([]);
   });
 });

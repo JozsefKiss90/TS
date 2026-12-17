@@ -20,31 +20,34 @@ import type { TraceEvent } from "../../07-tool-loop/src/trace.js";
 import { stopProcesses } from "../src/cli-processes.js";
 import { sdkLoop, type QueryFn } from "../src/sdk-loop.js";
 import { SERVER } from "../src/sdk-settings.js";
-import { startProbeServer, text, toolCall, type ProbeServer } from "./probe-server.js";
-import { freshDir, PROFILE, task } from "./support.js";
+import { jobFolders, sleep, startProbeServer, text, toolCall, UNUSED_GATEWAY, type ProbeServer } from "./probe-server.js";
+import { PROFILE, task } from "./support.js";
 
-const UNUSED_GATEWAY = { complete: () => Promise.reject(new Error("the SDK loop must not use the gateway")) };
 const OUTPUT = "graph=atlas nodes=1284 orphans=3 stale_edges=2";
+/** Time for the CLI to send what it sends after the stop (one call, measured). */
+const AFTER_STOP_MS = 1_500;
 
 let server: ProbeServer | undefined;
-const homes: string[] = [];
+const folders = jobFolders();
 afterEach(async () => {
-  for (const home of homes.splice(0)) stopProcesses(home);
+  folders.stopAll();
   await server?.close();
 });
+
+/** The session id is the session file's name: `<id>.jsonl`. */
+const sessionIdOf = (sessionFile: string): string => sessionFile.split("/").at(-1)!.replace(/\.jsonl$/, "");
 
 /** Parks held-audit through sdkLoop, and keeps what a resume needs. */
 async function parkHeldAudit() {
   server = await startProbeServer([toolCall("graph_health", { graph: "atlas" }), text(OUTPUT), text("resumed")]);
-  const home = freshDir();
-  homes.push(home);
+  const home = folders.make();
   let used: { prompt: string; options: QueryOptions } | undefined;
   const recordingQuery: QueryFn = (args) => { used = args; return query(args); };
   const loop = sdkLoop({ query: recordingQuery, profile: PROFILE, baseUrl: server.baseUrl, apiKey: "offline", home: () => home });
   const trace: TraceEvent[] = [];
   const result = await loop.run(task("held-audit").spec, UNUSED_GATEWAY, { park: true, trace: { append: (e) => trace.push(e) } });
   // Let the CLI finish what it does after the stop, then end it.
-  await new Promise((r) => setTimeout(r, 1_500));
+  await sleep(AFTER_STOP_MS);
   stopProcesses(home);
   const chats = readdirSync(join(home, ".qwen", "projects"), { recursive: true, encoding: "utf8" })
     .filter((f) => f.endsWith(".jsonl"))
@@ -78,14 +81,17 @@ describe("parking a held call through the SDK, real CLI, offline", () => {
   it("leaves a second record of the job, the CLI's own session file, with the call cancelled", async () => {
     const { chats } = await parkHeldAudit();
     expect(chats).toHaveLength(1);
-    const session = readFileSync(chats[0]!, "utf8");
-    expect(session).toContain("graph_health");
-    expect(session).toContain("[Operation Cancelled]");
+    const lines = readFileSync(chats[0]!, "utf8").trim().split("\n").map((l) => JSON.parse(l) as { type: string; toolCallResult?: unknown; message?: unknown });
+    const results = lines.filter((l) => l.type === "tool_result");
+    expect(results.map((l) => l.toolCallResult)).toEqual([{ callId: "call_graph_health", status: "cancelled", executionStatus: "not_started" }]);
+    expect(JSON.stringify(results[0]!.message)).toContain("[Operation Cancelled]");
+    // After the cancelled call, the session holds the model's next reply: the call Hermes never saw.
+    expect(JSON.stringify(lines.at(-1))).toContain(OUTPUT);
   }, 60_000);
 
   it("a resumed session with the operator's approval does not run the held tool", async () => {
     const { used, chats } = await parkHeldAudit();
-    const sessionId = chats[0]!.split("/").at(-1)!.replace(/\.jsonl$/, "");
+    const sessionId = sessionIdOf(chats[0]!);
     const { server: tools, runs } = countingTools();
     let asked = 0;
     const resumed = query({
@@ -112,18 +118,20 @@ describe("parking a held call through the SDK, real CLI, offline", () => {
 
   it("continueLastTurn() refuses, because the CLI already finished the turn", async () => {
     const { used, chats } = await parkHeldAudit();
-    const sessionId = chats[0]!.split("/").at(-1)!.replace(/\.jsonl$/, "");
+    const sessionId = sessionIdOf(chats[0]!);
     const controller = new AbortController();
     // An input stream that stays open, so the session waits for control requests.
     let release: () => void = () => {};
     const input = (async function* () { await new Promise<void>((r) => { release = r; }); })();
     const q = query({
-      prompt: input as unknown as string,
+      // query() also takes an AsyncIterable<SDKUserMessage> as the prompt. This
+      // one yields nothing and stays open until released.
+      prompt: input,
       options: { ...used.options, resume: sessionId, mcpServers: { [SERVER]: countingTools().server }, abortController: controller },
     });
     const drain = (async () => { try { for await (const _ of q) { /* nothing */ } } catch { /* aborted */ } })();
     const answer = await q.continueLastTurn();
-    expect(answer).toMatchObject({ accepted: false });
+    expect(answer).toEqual({ subtype: "continue_last_turn", accepted: false, interruption: "none" });
     release();
     controller.abort();
     await drain;

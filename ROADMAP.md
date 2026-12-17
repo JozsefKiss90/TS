@@ -163,8 +163,12 @@ The Claude Agent SDK is an optional later comparison.
 **Exit criteria:** written adopt/wrap/skip decisions for loop, tools, permissions,
 budgets, deadline, trace and evidence, supported by live measurements.
 The adopted route passes the live benchmark's own gate, never the fake baseline.
-**Met 2026-12-17:** ADR 0006 keeps all seven jobs in Hermes (lesson 0031). The kept
-route, lab 12's loop, passes the live gate in all three series of lesson 0029.
+**Met 2026-12-17:** ADR 0006 keeps all seven jobs in Hermes (lesson 0031). Live
+series decide loop and budgets; offline probes on the real CLI decide permissions,
+deadline and trace; tools and evidence rest on lesson 0030's run and the code. The
+kept route, lab 12's loop, passes the live gate in all three series of lesson 0029.
+That baseline was promoted from those series, so the informative half is that the
+SDK route is refused by it.
 
 ---
 
