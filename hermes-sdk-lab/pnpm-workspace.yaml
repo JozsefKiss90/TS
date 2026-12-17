@@ -10,5 +10,10 @@ packages:
 # platform binary, so it is allowed explicitly.
 allowBuilds:
   esbuild: true
+# pnpm also refuses a version younger than its minimum release age
+# (supply-chain protection; not set in this workspace, so pnpm's default).
+# Lesson 0030 pins @qwen-code/sdk 0.1.56, published 2026-12-17 02:19 UTC,
+# hours before the lab was built. The exemption names that one version
+# only; a later version must age normally or be exempted on purpose.
 minimumReleaseAgeExclude:
   - "@qwen-code/sdk@0.1.56"

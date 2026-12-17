@@ -13,6 +13,7 @@ import { createServer } from "node:http";
 import type { GatewayResult, ModelGateway } from "../../07-tool-loop/src/gateway.js";
 import type { JobResult } from "../../12-workflow-graph/src/handlers.js";
 import type { NamedLoop } from "../../16-benchmark/src/loop.js";
+import { LOOP_NAME } from "./sdk-loop.js";
 import { mcpName } from "./sdk-settings.js";
 
 const FINISH = { completed: "stop", wants_tool: "tool_calls", hit_length_cap: "length", hit_stop_sequence: "stop" } as const;
@@ -76,7 +77,7 @@ export function gatewayServedLoop(
   wrap: (upstream: string, run: (loop: NamedLoop) => Promise<JobResult>) => Promise<JobResult>,
 ): NamedLoop {
   return {
-    name: "qwen-sdk",
+    name: LOOP_NAME,
     run: async (spec, gateway, options) => {
       const server = await startGatewayServer(gateway);
       try {

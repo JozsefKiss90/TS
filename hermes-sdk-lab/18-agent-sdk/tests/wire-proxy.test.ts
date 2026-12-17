@@ -29,7 +29,7 @@ const open: { proxy?: WireProxy; server?: Server }[] = [];
 afterEach(async () => {
   for (const o of open.splice(0)) {
     await o.proxy?.close();
-    await new Promise((r) => o.server?.close(r));
+    if (o.server !== undefined) await new Promise((r) => o.server!.close(r));
   }
 });
 
@@ -57,6 +57,22 @@ describe("the recording wire proxy", () => {
     const response = await fetch(`${proxy.baseUrl}/chat/completions`, { method: "POST", body: TOOL_ASK.requestBody });
     expect(await response.text()).toBe(truncated);
     expect(proxy.calls[0]!.result.ok).toBe(false);
+  });
+
+  it("records a call whose upstream is unreachable, answers 502, and stops the GPU meter", async () => {
+    const closed = await upstream("");
+    await new Promise((r) => closed.server.close(r));
+    let started = 0, stopped = 0;
+    const gpu = { start: () => { started++; return () => { stopped++; return { gpuSeconds: 0 }; }; } };
+    const proxy = await startWireProxy({ upstream: closed.origin, profile: PROFILE, gpu: gpu as never });
+    open.push({ proxy });
+    const response = await fetch(`${proxy.baseUrl}/chat/completions`, { method: "POST", body: TOOL_ASK.requestBody });
+    expect(response.status).toBe(502);
+    expect([started, stopped]).toEqual([1, 1]);
+    expect(proxy.calls).toHaveLength(1);
+    expect(proxy.calls[0]!.status).toBe(502);
+    const result = proxy.calls[0]!.result;
+    expect(!result.ok && result.failure.kind).toBe("transport");
   });
 
   it("passes other requests through and records only model calls", async () => {

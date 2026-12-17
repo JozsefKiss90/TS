@@ -123,6 +123,18 @@ message, and that message's usage did not count it.</p>
   <tr><td>usage statistics sent out</td><td><code>privacy</code> off</td><td>only <code>127.0.0.1</code> in an <code>strace</code> of the offline run</td></tr>
 </table>
 
+<pre><code>POST /v1/chat/completions        // audit-s1, live, first call, abridged
+{ "model": "local-qwen38", "stream": true, "stream_options": { "include_usage": true },
+  "temperature": 0, "top_p": 1, "top_k": 0,
+  "min_p": 0, "seed": 42, "max_tokens": 1024,
+  "messages": [ { "role": "system", "content": "You are a Hermes worker. … Output language …" },
+                { "role": "user", "content": [ "&lt;system-reminder&gt; date, folder …", "…", "Audit …" ] } ],
+  "tools": [ { "type": "function", "function": { "name": "mcp__hermes__graph_health", … } } ] }
+
+// the proxy's parse of the streamed reply, by lab 17's adapter:
+{ "ok": true, "reply": { "stop": "wants_tool", "calls": [ { "name": "mcp__hermes__graph_health",
+  "input": { "graph": "atlas" } } ], "usage": { "inputTokens": 828, "outputTokens": 68 } } }</code></pre>
+
 <p>The CLI still adds its own text to every request: an output-language rule, the date and the working
 folder. The folder name is random per job, so live prompts differ by a few tokens.</p>
 
@@ -205,8 +217,7 @@ trace's. The settings left no hidden call.</p>
   <tr><th>Capability</th><th>Status</th><th>Where it lives, or the record that governs it</th></tr>
   <tr><td>The SDK loop, settings, proxy and offline benchmark</td><td>implemented</td><td>lab 18</td></tr>
   <tr><td>One live series through the SDK</td><td>implemented</td><td><code>18-agent-sdk/evidence/2026-12-17/</code></td></tr>
-  <tr><td>A held call parked inside an SDK session</td><td>planned</td><td>lesson 0031 decides it, <a href="../ROADMAP.md">ROADMAP</a> Phase 5</td></tr>
-  <tr><td>Adopt, wrap or keep, per job</td><td>planned</td><td>ADR 0006, lesson 0031</td></tr>
+  <tr><td>Adopt, wrap or keep, per job, given that held calls cannot park</td><td>planned</td><td>ADR 0006, lesson 0031, <a href="../ROADMAP.md">ROADMAP</a> Phase 5</td></tr>
 </table>
 
 <h2>5 · The exercise</h2>
@@ -323,6 +334,9 @@ that chain.</p>
   not the live model. The usage-statistics endpoint comes from the Qwen Code privacy docs, not a
   capture. The proxy buffers each reply, so the CLI sees no streaming. GPU seconds are sampled
   estimates, as in lesson 0029. One series is evidence for a comparison, not a baseline.</p>
+  <p>The first-call input tokens, 871 and 390,
+  come from the first <code>grounded-audit</code> recording of each series. The recordings stay outside
+  the repo, and the committed measurements hold only per-trial totals.</p>
   <p><strong>Next.</strong> Lesson 0031 decides adopt, wrap or keep for each job, in ADR 0006, per
   <a href="../ROADMAP.md">ROADMAP</a>.</p>
 </footer>

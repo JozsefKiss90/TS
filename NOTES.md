@@ -2858,13 +2858,34 @@ meta-lesson summaries (spec `.scratch/meta-lesson-summaries/spec.md`, tickets 01
   not measured: SENT-2, SENT-3, PARA-2, PARA-4 to PARA-6, TERM-2, TERM-3,
   TERM-5, TERM-6, BAN-6 to BAN-14, BAN-18; lab steps against 20 words.
 - **Totals:** labs 08 29, 10 32, 11 21, 12 74, 13 107, 14 56, 15 26, 16 76,
-  17 52, 18 21; typecheck clean for 07/12/14/16/17/18; frozen install passes.
+  17 52, 18 21 (22 after review); typecheck clean for 07/12/14/16/17/18; frozen install passes.
 - **`meta-summary stale`:** 0 stale of 4 summaries.
 - Bookkeeping: ROADMAP row 0030 ✅, Phase 5 *3 of 4 shipped; 0031 next*, SDK
   pin recorded; module graph synced; lab 18 README;
   `.scratch/qwen-local-route/STATUS.md` item 7 done.
 - **Recall debt:** say-it answers for lessons 0016 to 0030 still not in the
   repo. No glossary promotions.
+- **Code review (two axes, after b393422), fixes on top:**
+  - Bug: `wire-proxy.ts` never stopped the GPU meter and never recorded the
+    call when the upstream fetch threw, so `protocol.total` could undercount.
+    Red first (new test, meter started 1, stopped 0), then fixed. A test
+    cleanup hang (`o.server?.close(r)` with no server) fixed too. The live
+    series had no transport failure, so the committed evidence is unchanged.
+  - `pnpm-workspace.yaml`'s `minimumReleaseAgeExclude` for
+    `@qwen-code/sdk@0.1.56` now carries a teaching comment (Article I.4): the
+    version was published 2026-12-17 02:19 UTC, the same day.
+  - Lesson: the status table no longer calls parking "planned" (the lesson
+    shows it is not possible); one row now says ADR 0006 decides with that
+    known. Added an abridged live first request and the proxy's recorded
+    parse (III.1). Footer discloses that 871/390 first-call input tokens come
+    from recordings outside the repo, not committed measurements.
+  - "Run lab 12 tests" is read narrowly and now says so in ROADMAP: lab 12's
+    grades are the offline oracle and its 74 tests pass; its parking tests
+    were not ported, because the SDK loop cannot park.
+  - Tidy: one `LOOP_NAME` constant, orphaned `canUseTool` doc moved, one
+    `gateToolCall` per call, `for await` indented, live-main literals named.
+  - Left standing (judgement): `sdkLoop.run` is long (~175 lines); the
+    measurement row is an inline type. Not split in this lesson.
 
 ## Workspace conventions
 

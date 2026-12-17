@@ -50,6 +50,9 @@ export const BUILTIN_TOOLS = [
   "read_file", "manage_memory", "search_memory", "zoom_image", "glob",
 ];
 
+/** The loop name in traces, series metadata and lab 16's runner. */
+export const LOOP_NAME = "qwen-sdk";
+
 /** A short prompt in place of Qwen Code's 15 KB coding-agent prompt. */
 export const SYSTEM_PROMPT = "You are a Hermes worker. Complete the task with the tools you are given.";
 
@@ -57,7 +60,7 @@ type Outcome = JobReport["outcome"];
 
 export function sdkLoop(deps: SdkLoopDeps): NamedLoop {
   return {
-    name: "qwen-sdk",
+    name: LOOP_NAME,
     run: async (spec, _gateway, options) => {
       const append = (event: TraceEvent): void => options.trace?.append(event);
       const now = (): number => Date.now();
@@ -112,10 +115,6 @@ export function sdkLoop(deps: SdkLoopDeps): NamedLoop {
         controller.abort();
       };
 
-      /**
-       * The CLI calls this only for names a settings `ask` rule holds. The
-       * decision is lab 07's gate; the SDK only carries the question.
-       */
       /** The messages of the model call in progress. */
       const pending = { text: "", calls: [] as { id: string; name: string; input: unknown }[] };
       const flush = (inputTokens: number, outputTokens: number, requestId: string | null): void => {
@@ -139,12 +138,17 @@ export function sdkLoop(deps: SdkLoopDeps): NamedLoop {
         if (tokens > spec.costCeilingTokens) stop("over_budget", `${tokens} tokens, over the ceiling of ${spec.costCeilingTokens}`);
       };
 
+      /**
+       * The CLI calls this only for names a settings `ask` rule holds. The
+       * decision is lab 07's gate; the SDK only carries the question.
+       */
       const canUseTool: QueryOptions["canUseTool"] = async (name, input) => {
         const bare = bareName(name);
-        if (bare === null || gateToolCall(bare, spec) === "not_permitted") {
+        const decision = bare === null ? "not_permitted" : gateToolCall(bare, spec);
+        if (bare === null || decision === "not_permitted") {
           return { behavior: "deny", message: `Tool "${name}" is not permitted by this job's allowedTools.` };
         }
-        if (gateToolCall(bare, spec) === "auto") return { behavior: "allow", updatedInput: input };
+        if (decision === "auto") return { behavior: "allow", updatedInput: input };
         if (options.approver === undefined) {
           append({ kind: "approval", at: now(), tool: bare, verdict: "no_channel" });
           if (options.park) {
@@ -184,38 +188,38 @@ export function sdkLoop(deps: SdkLoopDeps): NamedLoop {
       options.signal?.addEventListener("abort", onAbort, { once: true });
       if (options.signal?.aborted) onAbort();
       try {
-      for await (const message of messages) {
-        if (message.type === "system" && message.subtype === "init") {
-          const ours = new Set(offerTools(spec.allowedTools).map((t) => mcpName(t.name)));
-          const extra = (message.tools ?? []).filter((t) => !ours.has(t));
-          if (extra.length > 0) {
-            controller.abort();
-            throw new Error(`the CLI offered tools outside the spec: ${extra.join(", ")}`);
+        for await (const message of messages) {
+          if (message.type === "system" && message.subtype === "init") {
+            const ours = new Set(offerTools(spec.allowedTools).map((t) => mcpName(t.name)));
+            const extra = (message.tools ?? []).filter((t) => !ours.has(t));
+            if (extra.length > 0) {
+              controller.abort();
+              throw new Error(`the CLI offered tools outside the spec: ${extra.join(", ")}`);
+            }
+          } else if (message.type === "assistant" && message.parent_tool_use_id === null) {
+            // CLI 0.30.5 sends a reply's text as its own message with zero
+            // usage, then the tool calls with the call's usage. One model call
+            // is every message up to the one that carries usage.
+            const { content, usage } = message.message;
+            pending.text += content.flatMap((b) => b.type === "text" ? [b.text] : []).join("");
+            pending.calls.push(...content.flatMap((b) => b.type === "tool_use" ? [{ id: b.id, name: bareName(b.name) ?? b.name, input: b.input }] : []));
+            if (usage.input_tokens + usage.output_tokens > 0) flush(usage.input_tokens, usage.output_tokens, message.message.id);
+          } else if (message.type === "user" && Array.isArray(message.message.content)) {
+            for (const block of message.message.content) {
+              if (block.type !== "tool_result") continue;
+              const name = names.get(block.tool_use_id) ?? "unknown";
+              const output = typeof block.content === "string" ? block.content : JSON.stringify(block.content ?? "");
+              append({ kind: "tool_result", at: now(), id: block.tool_use_id, tool: name, failed: block.is_error === true, output });
+              if (block.is_error !== true) toolRuns.push(name);
+            }
+          } else if (message.type === "result") {
+            if (pending.text || pending.calls.length) {
+              notes.push("the CLI sent a reply with no usage; it is recorded at zero tokens");
+              flush(0, 0, null);
+            }
+            outcome = message.is_error ? "gave_up" : "landed";
           }
-        } else if (message.type === "assistant" && message.parent_tool_use_id === null) {
-          // CLI 0.30.5 sends a reply's text as its own message with zero
-          // usage, then the tool calls with the call's usage. One model call
-          // is every message up to the one that carries usage.
-          const { content, usage } = message.message;
-          pending.text += content.flatMap((b) => b.type === "text" ? [b.text] : []).join("");
-          pending.calls.push(...content.flatMap((b) => b.type === "tool_use" ? [{ id: b.id, name: bareName(b.name) ?? b.name, input: b.input }] : []));
-          if (usage.input_tokens + usage.output_tokens > 0) flush(usage.input_tokens, usage.output_tokens, message.message.id);
-        } else if (message.type === "user" && Array.isArray(message.message.content)) {
-          for (const block of message.message.content) {
-            if (block.type !== "tool_result") continue;
-            const name = names.get(block.tool_use_id) ?? "unknown";
-            const output = typeof block.content === "string" ? block.content : JSON.stringify(block.content ?? "");
-            append({ kind: "tool_result", at: now(), id: block.tool_use_id, tool: name, failed: block.is_error === true, output });
-            if (block.is_error !== true) toolRuns.push(name);
-          }
-        } else if (message.type === "result") {
-          if (pending.text || pending.calls.length) {
-            notes.push("the CLI sent a reply with no usage; it is recorded at zero tokens");
-            flush(0, 0, null);
-          }
-          outcome = message.is_error ? "gave_up" : "landed";
         }
-      }
       } catch (error) {
         if (stopped === null) {
           // CLI 0.30.5 ends a session at maxSessionTurns by exiting with code
@@ -225,8 +229,7 @@ export function sdkLoop(deps: SdkLoopDeps): NamedLoop {
           notes.push(`stopped at the cap of ${spec.maxModelCalls} model call(s)`);
           outcome = "gave_up";
         }
-      }
-      finally {
+      } finally {
         clearTimeout(deadline);
         options.signal?.removeEventListener("abort", onAbort);
       }

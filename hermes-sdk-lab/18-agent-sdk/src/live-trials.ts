@@ -20,7 +20,7 @@ import { runTrials } from "../../16-benchmark/src/trials.js";
 import type { GpuMeter } from "../../17-local-gateway/src/gpu-meter.js";
 import { BENCHMARK_V1_HASH } from "../../17-local-gateway/src/live-trials.js";
 import { profileHash } from "../../17-local-gateway/src/profile.js";
-import { type QueryFn, sdkLoop } from "./sdk-loop.js";
+import { LOOP_NAME, type QueryFn, sdkLoop } from "./sdk-loop.js";
 import { startWireProxy } from "./wire-proxy.js";
 
 /** The SDK loop never calls the runner's gateway; this one says so if it ever does. */
@@ -44,7 +44,7 @@ export async function runSdkSeries(o: {
   if (existsSync(o.root)) throw new Error("live output directory already exists; preserve the previous evidence");
   await o.preflight?.();
   mkdirSync(join(o.root, "recordings"), { recursive: true });
-  const metadata = { measurement: "model measurement" as const, loop: "qwen-sdk", hash, profile, profileHash: profileHash(profile) };
+  const metadata = { measurement: "model measurement" as const, loop: LOOP_NAME, hash, profile, profileHash: profileHash(profile) };
   writeAtomic(join(o.root, "profile.json"), `${JSON.stringify(metadata, null, 2)}\n`);
 
   const proxy = await startWireProxy({ upstream: o.upstream, profile, ...(o.gpu ? { gpu: o.gpu } : {}) });

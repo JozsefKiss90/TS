@@ -72,19 +72,36 @@ export async function startWireProxy(o: { upstream: string; profile: ModelProfil
         if (typeof value === "string" && !["host", "content-length", "connection"].includes(name)) headers.set(name, value);
       }
       const model = req.method === "POST" && (req.url ?? "").endsWith("/chat/completions");
+      let request: unknown = null;
+      if (model) {
+        try { request = JSON.parse(body.toString("utf8")); } catch { /* kept as null; the verdict still stands */ }
+      }
       const began = performance.now();
       const stopGpu = model ? o.gpu?.start() : undefined;
-      const upstream = await fetch(new URL(req.url ?? "/", o.upstream), {
-        method: req.method ?? "GET", headers, redirect: "error",
-        ...(body.length > 0 ? { body: new Uint8Array(body) } : {}),
-      });
-      const reply = Buffer.from(await upstream.arrayBuffer());
+      let upstream: Response;
+      let reply: Buffer;
+      try {
+        upstream = await fetch(new URL(req.url ?? "/", o.upstream), {
+          method: req.method ?? "GET", headers, redirect: "error",
+          ...(body.length > 0 ? { body: new Uint8Array(body) } : {}),
+        });
+        reply = Buffer.from(await upstream.arrayBuffer());
+      } catch (error: unknown) {
+        // A transport failure is still a call on the wire: it counts in the
+        // protocol denominator as an invalid reply, and the meter stops.
+        const gpu = stopGpu?.();
+        if (model) {
+          calls.push({
+            request, status: 502, wallMs: performance.now() - began, gpuSeconds: gpu?.gpuSeconds ?? null,
+            result: { ok: false, failure: { kind: "transport", detail: String(error) } },
+          });
+        }
+        throw error;
+      }
       const wallMs = performance.now() - began;
       const gpu = stopGpu?.();
       const contentType = upstream.headers.get("content-type") ?? "application/octet-stream";
       if (model) {
-        let request: unknown = null;
-        try { request = JSON.parse(body.toString("utf8")); } catch { /* kept as null; the verdict still stands */ }
         calls.push({ request, status: upstream.status, wallMs, gpuSeconds: gpu?.gpuSeconds ?? null, result: await judge(o.profile, request, upstream.status, contentType, reply) });
       }
       res.writeHead(upstream.status, { "content-type": contentType });
