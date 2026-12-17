@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 0031 — Adopt, Wrap, or Keep</title>
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../assets/quiz.js" defer></script>
+<script src="../assets/vendor/mermaid.min.js" defer></script>
+<script src="../assets/mermaid-init.js" defer></script>
+</head>
+<body>
+
+<header class="lesson-head">
+  <p class="kicker">Hermes · Phase 5 · Lesson 0031 · lab exercise 18-agent-sdk · ~45–60 min</p>
+  <h1>Adopt, Wrap, or Keep</h1>
+  <p class="lede">An agent SDK can take seven jobs from Hermes. For each job, which measurement decides
+  whether Hermes hands it over, wraps it, or keeps its own code?</p>
+</header>
+
+<div class="callout mission">
+  <strong>Why this matters for Hermes</strong>
+  It decides S5 (the loop iterates), S6 (budget enforcement) and S7 (the trace), judged by S9 (scoring
+  against golden tasks). It continues the course thread about lesson 0001's responsibilities. The win:
+  ADR 0006, one decision per job, each resting on a test in lab 18.
+</div>
+
+<h2>1 · Three answers for each job</h2>
+
+<p>Each job has three possible owners. An ADR, an architecture decision record, states one decision, its
+evidence, and when to revisit it.</p>
+
+<table>
+  <tr><th>Answer</th><th>Who does the job</th><th>What Hermes still owns</th></tr>
+  <tr><td>adopt</td><td>the SDK, with its own settings and its own record</td><td>nothing for that job. Hermes reads the result</td></tr>
+  <tr><td>wrap</td><td>the SDK, behind a Hermes port</td><td>the bounds, the record, and the check that the job ran right</td></tr>
+  <tr><td>keep</td><td>Hermes's own code, lab 12's loop</td><td>everything. The SDK does not run that job</td></tr>
+</table>
+
+<p>Lesson 0021 asked the same question of LangGraph.js. ADR 0001 chose skip: Hermes's own interpreter
+runs the graph, and <code>runGraph</code> stays the one place an engine plugs in. Keep and ADR 0001's
+skip mean the same thing.</p>
+
+<p>Phase 5's exit criterion names the judge. The route Hermes adopts must pass the live benchmark's own
+gate, never the fake baseline. Lab 18 is already a wrap: it keeps tools, approval, bounds and trace in
+Hermes. Lesson 0030 left two jobs open, and two probes on the real CLI close them.</p>
+
+<figure class="diagram">
+<pre class="mermaid">
+flowchart TD
+    J["one job the SDK could take"] --> A{"SDK alone: passes the live gate,<br/>and the job still works?"}
+    A -- yes --> AD["adopt"]
+    A -- no --> W{"SDK behind a Hermes port:<br/>passes, and the job still works?"}
+    W -- yes --> WR["wrap"]
+    W -- no --> K["keep: Hermes's own code"]
+</pre>
+<figcaption>Diagram 1. The question ADR 0006 asks of each job. "Works" means the job's own test: a
+held call parks, a stop reaches the server, every call is counted.</figcaption>
+</figure>
+
+<div class="callout">
+  <strong>New today</strong>
+  <ul>
+    <li>A session file, the CLI's own record of a job.</li>
+    <li>An orphan process, which outlives the job that started it.</li>
+    <li>The SDK's <code>resume</code> option and its <code>continueLastTurn()</code> method.</li>
+    <li>One decision per job, with a test behind each.</li>
+  </ul>
+  Reprise: the parked run (0019), the ADR (0021), abort mid-stream (0004, 0028), the live gate (0029),
+  <code>sdkLoop</code> (0030).
+</div>
+
+<h2>2 · Can a held job park inside the SDK?</h2>
+
+<p>Lab 12 parks a held call by saving a checkpoint, and a second process answers it later. The SDK
+declares two ways back into a session.</p>
+
+<pre><code>// @qwen-code/sdk 0.1.56, dist/index.d.ts, abridged
+interface QueryOptions {
+  resume?: string;        // "Resume a previous session by providing its session ID."
+}
+declare class Query implements AsyncIterable&lt;SDKMessage&gt; {
+  continueLastTurn(): Promise&lt;Record&lt;string, unknown&gt; | null&gt;;
+}</code></pre>
+
+<table>
+  <tr><th>Syntax</th><th>Meaning</th><th>At run time</th></tr>
+  <tr><td><code>query({ prompt, options: { resume: id } })</code></td><td>reopen session <code>id</code></td><td>a new CLI process reads its session file and sends that history to the model</td></tr>
+  <tr><td><code>q.continueLastTurn()</code></td><td>finish an unfinished turn</td><td>a control request on the CLI's stdin. The reply says whether the CLI accepted it</td></tr>
+</table>
+
+<p>Neither return type depends on the arguments, so there is no overload to read. A signature tells
+TypeScript what may be called. The implementation does the runtime work, and here the CLI decides what
+"unfinished" means.</p>
+
+<p>A <dfn>session file</dfn> is the CLI's own record of one conversation, one JSON line per step, in its
+home folder.</p>
+
+<table>
+  <tr><th>Term</th><th>Where</th><th>Meaning</th></tr>
+  <tr><td>resume</td><td>lab 12, lesson 0018</td><td>load a Hermes checkpoint and run the parked node again</td></tr>
+  <tr><td><code>resume</code></td><td><code>QueryOptions</code></td><td>start the CLI again from its session file</td></tr>
+  <tr><td><code>continueLastTurn()</code></td><td><code>Query</code></td><td>ask a running CLI to finish a turn it left open</td></tr>
+</table>
+
+<p><code>park-probe.test.ts</code> runs <code>held-audit</code> through <code>sdkLoop</code>, with
+<code>park</code> set and no operator. The job ends <code>retry_later</code>, as in lesson 0030. The
+scripted server then receives a second request.</p>
+
+<pre><code>POST /v1/chat/completions      // held-audit, second call, after the stop, abridged
+{ "messages": [ …,
+  { "role": "assistant", "tool_calls": [ { "id": "call_graph_health",
+      "function": { "name": "mcp__hermes__graph_health", "arguments": "{\"graph\":\"atlas\"}" } } ] },
+  { "role": "tool", "tool_call_id": "call_graph_health",
+    "content": [ { "type": "text", "text": "[Operation Cancelled] Reason: Error: Input closed" } ] } ] }</code></pre>
+
+<pre><code>interface ToolResultLine {            // its line in the session file:
+  type: "tool_result";                  { "type": "tool_result",
+  toolCallResult: {                       "toolCallResult": {
+    callId: string;                         "callId": "call_graph_health",
+    status: string;                         "status": "cancelled",
+    executionStatus: string;                "executionStatus": "not_started" } }
+  };
+}</code></pre>
+
+<table>
+  <tr><th>Try</th><th>Measured</th><th>Why it is not a park</th></tr>
+  <tr><td>stop the held job</td><td>1 reply line in the trace, 2 calls at the server</td><td>the CLI spends a call that Hermes never counts</td></tr>
+  <tr><td>read the session file</td><td>the call is <code>cancelled</code>, and the model's next reply follows it</td><td>a second record of the job, and it disagrees with Hermes's</td></tr>
+  <tr><td><code>resume</code> with approval</td><td>the tool ran 0 times. <code>canUseTool</code> was asked 0 times</td><td>the CLI does not replay the held call. It asks the model again</td></tr>
+  <tr><td><code>continueLastTurn()</code></td><td><code>{ accepted: false, interruption: "none" }</code></td><td>the CLI had already closed the turn</td></tr>
+</table>
+
+<p>A park needs one record that says the job waits. It also needs the held call to run once when the
+operator answers. The SDK gives neither, and lab 12's checkpoint and queue give both.</p>
+
+<h2>3 · Does a deadline reach the model server?</h2>
+
+<p>Lesson 0028 stopped a live stream, and <code>llama-server</code>'s slot was idle 106 ms later.
+<code>deadline-probe.test.ts</code> asks the same of the SDK route. Its scripted server streams one
+token every 100 ms and never finishes, so the 4,000 ms deadline fires inside the call.</p>
+
+<table>
+  <tr><th>Layer</th><th>After the deadline fires</th></tr>
+  <tr><td>Hermes job</td><td>ends <code>out_of_time</code> at about 4.0 s, as the spec asks</td></tr>
+  <tr><td><code>Query</code></td><td>aborted. The <code>for await</code> loop throws</td></tr>
+  <tr><td>CLI process</td><td>still running, and no longer a child of the Hermes process</td></tr>
+  <tr><td>HTTP request</td><td>still open. No disconnect in 60 s, watched once by hand. The test watches 5 s</td></tr>
+  <tr><td>model server</td><td>still sending tokens to the CLI</td></tr>
+</table>
+
+<p>An <dfn>orphan process</dfn> is a process whose parent has exited. The operating system gives it a
+new parent, and it keeps running. The CLI became one. On <code>llama-server</code>, an open request keeps
+its slot busy until the reply ends. That live cost was not measured.</p>
+
+<figure class="diagram">
+<pre class="mermaid">
+sequenceDiagram
+    participant L as sdkLoop
+    participant C as Qwen Code CLI
+    participant S as model server
+    L->>C: query()
+    C->>S: POST /v1/chat/completions
+    S-->>C: token, token, token
+    Note over L: deadline, 4,000 ms
+    L->>L: abort(), job ends out_of_time
+    S-->>C: token, token, token
+    Note over C,S: CLI still running, request still open
+    L->>C: stopProcesses(folder)
+    C--xS: connection closed
+</pre>
+<figcaption>Diagram 2. The abort ends the Hermes job, not the CLI. Only stopping the process closes the
+request.</figcaption>
+</figure>
+
+<p>The SDK exposes no process id. Lab 18's <code>processesIn(folder)</code> reads <code>/proc</code> and
+finds the CLI by its working folder, which is new for every job. In one trial edit, <code>sdkLoop</code>
+called <code>stopProcesses</code> when the job ended. The server then saw the disconnect at 4,023 ms.</p>
+
+<h2>4 · The decision, job by job</h2>
+
+<table>
+  <tr><th>Job</th><th>The measurement</th><th>Decision</th></tr>
+  <tr><td>loop and model calls</td><td>same pass counts as lab 12, at 138,826 tokens against 69,620. Live gate refused (0030)</td><td>keep</td></tr>
+  <tr><td>tools</td><td>lab 07's catalogue ran unchanged over the SDK's MCP server. Nothing moved (0030)</td><td>keep</td></tr>
+  <tr><td>permissions</td><td>a held call cannot park. The CLI spends a call and writes a second record (probe 1)</td><td>keep</td></tr>
+  <tr><td>budgets</td><td>no token ceiling in the SDK. Its added text put every <code>grounded-audit</code> trial over 2,000 (0030)</td><td>keep</td></tr>
+  <tr><td>deadline</td><td>the abort ends the job, not the CLI or its request (probe 2)</td><td>keep</td></tr>
+  <tr><td>trace</td><td>SDK messages carry no call start time. The trace missed probe 1's second call</td><td>keep</td></tr>
+  <tr><td>evidence</td><td>the pack check runs in Hermes before dispatch on both routes</td><td>keep</td></tr>
+</table>
+
+<p>Wrap failed as a whole, not job by job. Lab 18 kept every bound in Hermes, and the CLI's added text
+and its process still sat inside the wrap. The wrap also costs 178 code lines in
+<code>sdk-loop.ts</code>, an 89 MB bundled CLI, and 81 more package entries in the lockfile.</p>
+
+<p><code>adr-0006.test.ts</code> holds the exit criterion. Lab 12's three live series pass lab 16's
+live gate. The SDK series fails it, with the same benchmark and profile hashes.</p>
+
+<p>ADR 0006 keeps <code>NamedLoop</code> as the one place a loop plugs in, and keeps lab 18 as the
+test bench. A newer SDK costs one offline run and one live series to measure again.</p>
+
+<table>
+  <tr><th>Capability</th><th>Status</th><th>Where it lives, or the record that governs it</th></tr>
+  <tr><td>Park and deadline probes, <code>processesIn</code>, exit test</td><td>implemented</td><td>lab 18</td></tr>
+  <tr><td>Keep all seven jobs in Hermes</td><td>accepted, 2026-12-17</td><td><a href="../docs/adr/0006-keep-the-loop-measure-the-sdk.md">ADR 0006</a></td></tr>
+  <tr><td><code>sdkLoop</code> stops the CLI process on every stop</td><td>planned only if ADR 0006 reopens</td><td>ADR 0006, "Revisit when"</td></tr>
+  <tr><td>Multi-agent work</td><td>planned, gated on benchmark evidence</td><td><a href="../ROADMAP.md">ROADMAP</a> Phase 6</td></tr>
+</table>
+
+<h2>5 · The exercise</h2>
+
+<p>Commands live in <code>18-agent-sdk/README.md</code>. No step needs the GPU.</p>
+
+<ol>
+  <li>Run <code>pnpm --filter 18-agent-sdk test</code>. Find the two probe files.</li>
+  <li>In <code>park-probe.test.ts</code>, print <code>server.requests[1]</code>. Find the cancelled tool message.</li>
+  <li>Open one probe's session file under the temp folder. Find <code>executionStatus</code>.</li>
+  <li>Make <code>sdkLoop</code> call <code>stopProcesses(home)</code> when a job ends. Predict which assertion fails.</li>
+  <li>Revert the edit. Run <code>adr-0006.test.ts</code> and name what it compares.</li>
+</ol>
+
+<h2>6 · Exercise: which job does it decide?</h2>
+
+<section class="exercise" data-scored>
+  <h3>Place each finding</h3>
+  <p class="rules">Each finding is the evidence for one job in ADR 0006.</p>
+
+  <div class="cl" data-cats="permissions|deadline|budgets|trace">
+    <div class="cl-item" data-cat="0" data-why="A park needs the held call to run once on approval. The CLI marked it cancelled instead.">
+      <p>The session file records the held call as <code>not_started</code>.</p>
+    </div>
+    <div class="cl-item" data-cat="1" data-why="The stop ended the Hermes job but never reached the model server.">
+      <p>The CLI still holds the model request open after the abort.</p>
+    </div>
+    <div class="cl-item" data-cat="2" data-why="The SDK has no ceiling, and its own text pushed the job over Hermes's.">
+      <p>The CLI's added text puts a grounded trial past 2,000 tokens.</p>
+    </div>
+    <div class="cl-item" data-cat="3" data-why="Probe 1's second call reached the server with no reply line in the trace.">
+      <p>A model call reaches the server, and no reply line records it.</p>
+    </div>
+  </div>
+
+  <p class="score" data-score>Score: 0 / 0</p>
+</section>
+
+<h2>7 · Quiz</h2>
+
+<section class="exercise" data-scored>
+  <h3>Four questions</h3>
+
+  <div class="qz" data-correct="1" data-why="The session file says cancelled and not started. On resume the CLI asks the model again.">
+    <p class="qz-prompt">Q1. Why does <code>resume</code> not answer a parked call?</p>
+    <button class="qz-opt" type="button">The SDK deletes the session file when the query is aborted</button>
+    <button class="qz-opt" type="button">The CLI recorded the call as cancelled, so it never replays it</button>
+    <button class="qz-opt" type="button">The resumed process has no MCP server, so the tool is missing</button>
+    <button class="qz-opt" type="button">The operator's approval reaches Hermes but never reaches the CLI</button>
+    <p class="qz-feedback" hidden></p>
+  </div>
+
+  <div class="qz" data-correct="3" data-why="The CLI became an orphan process. Only stopping it closed the request.">
+    <p class="qz-prompt">Q2. After the deadline fires, what keeps the model request open?</p>
+    <button class="qz-opt" type="button">The recording proxy, which buffers each reply before it answers</button>
+    <button class="qz-opt" type="button">Lab 16's runner, which waits for the trace file to be closed</button>
+    <button class="qz-opt" type="button">The model server, which ignores a client that has disconnected</button>
+    <button class="qz-opt" type="button">The CLI process, which keeps running after the query is aborted</button>
+    <p class="qz-feedback" hidden></p>
+  </div>
+
+  <div class="qz" data-correct="0" data-why="Lab 18 kept every bound in Hermes and still failed the live gate.">
+    <p class="qz-prompt">Q3. Why does ADR 0006 not choose wrap for the loop?</p>
+    <button class="qz-opt" type="button">Lab 18 is a wrap, and it failed the live benchmark's gate</button>
+    <button class="qz-opt" type="button">A wrap would need a cloud model, which ADR 0004 does not allow</button>
+    <button class="qz-opt" type="button">The SDK's licence forbids running it behind another interface</button>
+    <button class="qz-opt" type="button">Wrap was never measured, so the ADR has no evidence for it</button>
+    <p class="qz-feedback" hidden></p>
+  </div>
+
+  <div class="qz" data-correct="2" data-why="Re-measuring a newer SDK then costs one offline run and one live series.">
+    <p class="qz-prompt">Q4. What does ADR 0006 keep in place for a future SDK?</p>
+    <button class="qz-opt" type="button">A copy of the CLI's session files, to resume a future job</button>
+    <button class="qz-opt" type="button">The SDK as a dependency of lab 12, switched off by a setting</button>
+    <button class="qz-opt" type="button"><code>NamedLoop</code> as the plug-in point, and lab 18 as the test bench</button>
+    <button class="qz-opt" type="button">A second live baseline that only the SDK route is judged by</button>
+    <p class="qz-feedback" hidden></p>
+  </div>
+
+  <p class="score" data-score>Score: 0 / 0</p>
+</section>
+
+<h2>8 · Say it in your own words</h2>
+
+<p>Answer in the chat after the lab, with no notes.</p>
+
+<ol>
+  <li>Say what adopt, wrap and keep mean, and which one lab 18 is.</li>
+  <li>Say why <code>resume</code> cannot stand in for lab 12's park.</li>
+  <li>Say what an abort ends through the SDK, and what it leaves running.</li>
+</ol>
+
+<p>If you keep only four sentences from this lesson, keep these. Each job gets one of three owners,
+and the live gate judges the route. A held SDK call cannot park, because the CLI cancels it in its own
+session file. An abort ends the Hermes job, but the CLI process keeps the model request open. Hermes
+keeps all seven jobs, and lab 18 stays to measure the next SDK.</p>
+
+<h2>Primary source</h2>
+
+<p>Read the Qwen Code TypeScript SDK reference, <code>docs/developers/sdk-typescript.md</code> in
+<a href="https://github.com/QwenLM/qwen-code">QwenLM/qwen-code</a>. Find <code>resume</code> in the
+<code>QueryOptions</code> table. Then read <code>/proc/[pid]/cwd</code> in the Linux
+<code>proc(5)</code> manual page, which <code>processesIn</code> depends on.</p>
+
+<footer>
+  <p><strong>Version pin.</strong> <code>@qwen-code/sdk</code> 0.1.56 with its bundled CLI 0.30.5,
+  verified against the installed <code>dist/index.d.ts</code> and the SDK docs on 2026-12-17. Code
+  verified with <code>zod</code> 4.4.3, <code>vitest</code> 3.2.7 and <code>typescript</code> 5.9.3 on
+  Node 22.23.5, Linux. The live numbers are lessons 0029 and 0030's, on <code>llama-server</code>
+  <code>b13070-b40e0def7</code>, Qwen3.8-27B <code>UD-Q4_K_M</code>.</p>
+  <p><strong>Disclosed.</strong> Both probes ran the real CLI against a scripted server, not the live
+  model. No GPU ran for this lesson. The 60 s watch ran once by hand. The committed test watches 5 s.
+  The stopped CLI's GPU cost on <code>llama-server</code> is inferred, not measured.</p>
+  <p>The 4,023 ms
+  disconnect came from a trial edit that was reverted. The lockfile count includes optional
+  platform packages. <code>processesIn</code> reads <code>/proc</code>, so it runs on Linux only.</p>
+  <p><strong>Next.</strong> Phase 5 is complete. Phase 6 opens only on benchmark evidence, per
+  <a href="../ROADMAP.md">ROADMAP</a>.</p>
+</footer>
+
+</body>
+</html>

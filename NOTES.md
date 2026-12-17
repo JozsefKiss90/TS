@@ -2897,6 +2897,72 @@ meta-lesson summaries (spec `.scratch/meta-lesson-summaries/spec.md`, tickets 01
   24/24 pass, typecheck clean. The shipped lesson footer still says the
   counts are not committed; not edited (Article VII: retro-edit on request).
 
+## Update 2026-12-17 — lesson 0031 shipped: adopt, wrap, or keep; ADR 0006 accepted; Phase 5 complete
+
+- **User decisions:** `/implement lesson 0031 Adopt, Wrap, or Keep`. After two
+  spikes, the user chose (1) ADR 0006 = keep all seven jobs, keep `NamedLoop`
+  as the plug-in point and lab 18 as the test bench; (2) seams = real-CLI
+  offline probes + a `/proc` process finder + an exit test on the live gate;
+  (3) record the orphaned-CLI leak, do not fix it in `sdkLoop`. No GPU used.
+- **Why probes, not just the 0030 numbers:** lesson 0030 said a held call
+  "cannot park", but the installed `dist/index.d.ts` declares `resume` and
+  `Query.continueLastTurn()`. The claim was reasoning, not a measurement. The
+  deadline row in 0030 also had no measurement of the model server's side.
+- **Probe 1, park** (`park-probe.test.ts`, CLI 0.30.5, scripted server):
+  `held-audit` through `sdkLoop`, park set, no operator → `retry_later`, 1
+  reply line in the trace, **2 calls** at the server; the second carries
+  `[Operation Cancelled] Reason: Error: Input closed`. Spikes: the same extra
+  call after deny + `interrupt: true` and after an abort while `canUseTool`
+  waits. Session file `.qwen/projects/<folder>/chats/<id>.jsonl` records the
+  call `cancelled`/`not_started`, then the model's reply. `resume` with an
+  approving `canUseTool`: tool ran 0, asked 0, the model was asked again.
+  `continueLastTurn()` → `{accepted:false, interruption:"none"}`; with an empty
+  prompt it then hung 60 s on `streamClose` (spike), so the test keeps the
+  input open and aborts.
+- **Probe 2, deadline** (`deadline-probe.test.ts`): 4,000 ms deadline in a
+  never-ending stream → `out_of_time` at ~4.0 s, but the CLI process was no
+  longer a child of the test process (reparented to the user's systemd) and
+  the request stayed open: no disconnect in 60 s (one hand run); the test
+  watches 5 s. Orphans from the spikes, with a `systemd-inhibit ... sleep
+  infinity` child each, were found and killed by PID (all mine). Trial edit:
+  `stopProcesses(home)` in `sdkLoop`'s `finally` → disconnect at 4,023 ms and
+  the probe's assertion fails (mutation check), then reverted.
+- **Red/green:** `cli-processes.test.ts` red first (module missing), then
+  green. The two probe files and `adr-0006.test.ts` pin measured third-party
+  behaviour and committed evidence: they passed on first run, so they are
+  checks, not red-first. The deadline probe was shown able to fail by the
+  mutation above; the park probe was not mutated.
+- **Measured for the ADR:** `sdk-loop.ts` 178 code lines; bundled CLI 89 MB;
+  lockfile `packages:` entries 156 → 237 since `64ab0b9` (81, many optional
+  platform packages). Context7 (`/qwenlm/qwen-code`) confirms `resume` and
+  `sessionId` as documented.
+- **ADR 0006** `docs/adr/0006-keep-the-loop-measure-the-sdk.md`, accepted.
+  Records that lesson 0030's footer (871/390 "not committed") is out of date;
+  0030 not edited (Article VII).
+- **Prose:** two new Technical Names: session file, orphan process. Adopt /
+  wrap / keep kept as ordinary words defined in one table (ADR 0001 pattern).
+  III.3 signature table for `resume`/`continueLastTurn`, III.4
+  `ToolResultLine` beside a recorded value, III.5 collision table for
+  "resume", III.2 layer table for the deadline, III.1 the second wire request.
+  Linter: lesson 0 errors 0 warnings at 1,892 words; map 0 errors, 1 warning
+  (SENT-6 "held job cannot park", judged a verb phrase); two term notes 0/0.
+  `course-module-graph.md` fails SENT-1 at line 89, a sentence this session
+  did not write (fails identically before the edit). Judged, not measured:
+  SENT-2, SENT-3, PARA-2, PARA-4 to PARA-6, TERM-2, TERM-3, TERM-5, TERM-6,
+  BAN-6 to BAN-14, BAN-18; lab steps against 20 words. "harness" replaced by
+  "test bench" (banned word).
+- **Totals:** lab 18 34 tests (10 new: 3 process finder, 4 park, 1 deadline,
+  2 exit), typecheck clean. Full workspace run (`pnpm -r test`): labs 08 29,
+  10 32, 11 21, 12 74, 13 107, 14 56, 15 26, 16 76, 17 52, 18 34; all pass,
+  and no CLI process was left running afterwards.
+- **`meta-summary stale`:** 0 stale of 4 summaries.
+- Bookkeeping: ROADMAP row 0031 ✅, Phase 5 *✅ 4 of 4; exit met*, SDK pin
+  line and exit criteria updated; module graph synced; lab 18 README;
+  `.scratch/qwen-local-route/STATUS.md` item 8 done. Also committed: the
+  earlier uncommitted ROADMAP row-0030 link fix.
+- **Recall debt:** say-it answers for lessons 0016 to 0031 still not in the
+  repo. No glossary promotions.
+
 ## Workspace conventions
 
 *(Kept for history and detail; where anything below conflicts with CLAUDE.md — the constitution since 2026-07-25 — CLAUDE.md wins.)*

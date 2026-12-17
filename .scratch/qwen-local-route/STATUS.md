@@ -45,8 +45,13 @@ Updated 2026-12-10. Source proposal: root `PLAN.md` (left unchanged).
    GPU window, service stopped after). Same pass counts as lab 12; live gate
    REFUSED on grounded-audit ends_as_expected + within_ceiling (SDK tokens ~2x).
    Held calls cannot park through the SDK. Evidence: 18-agent-sdk/evidence/.
-8. Lesson 0031: ADR 0006 from the comparison, not from assumptions.
-9. Phase 6 check with the larger-profile rerun rule.
+8. Done 2026-12-17: lesson 0031 shipped. ADR 0006 accepted by the owner: keep
+   all seven jobs in lab 12's loop; lab 18 stays as the test bench. Two offline
+   probes on the real CLI: a held call cannot park (cancelled in the CLI's
+   session file, one extra model call, `resume` does not run it); a deadline
+   abort leaves an orphaned CLI holding the request open. No GPU used.
+9. Phase 6 check with the larger-profile rerun rule. Not started: Phase 6
+   opens only on benchmark evidence of a single-agent ceiling.
 
 ## Verification
 

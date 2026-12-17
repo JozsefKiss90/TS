@@ -21,7 +21,7 @@ flowchart TD
     P2["Phase 2 · Feed it evidence<br/>Graph RAG through MCP · complete ✅ (0013 to 0016)"]
     P3["Phase 3 · Encode the policy<br/>the workflow graph · complete ✅ (0017 to 0021)"]
     P4["Phase 4 · Prove it<br/>reliability & evaluation · complete ✅ (0022–0027)"]
-    P5["Phase 5 · Live loop and Agent SDK<br/>Qwen, local · 3 of 4 (0028–0030 ✅) · 0031 next"]
+    P5["Phase 5 · Live loop and Agent SDK<br/>Qwen, local · ✅ 4 of 4 (0028–0031) · exit met"]
     P6["Phase 6 · Scale the agents<br/>multi-agent · gated"]
     P0 -->|"0005 ships: every boundary runtime-validated"| P1
     P1 -->|"loop runs offline with fakes & fixtures"| P2
@@ -127,7 +127,7 @@ flowchart TD
     R26 --> R27
 ```
 
-Lesson maps: [[lesson-0022-what-the-run-cost]] · [[lesson-0023-opentelemetry-evaluated]] · [[lesson-0024-landing-the-outputs]] · [[lesson-0025-golden-tasks]] · [[lesson-0026-many-runs-one-verdict]] · [[lesson-0027-the-regression-gate]] · [[lesson-0028-the-local-gateway]] · [[lesson-0029-the-first-live-benchmark]] · [[lesson-0030-the-agent-sdk-evaluated]].
+Lesson maps: [[lesson-0022-what-the-run-cost]] · [[lesson-0023-opentelemetry-evaluated]] · [[lesson-0024-landing-the-outputs]] · [[lesson-0025-golden-tasks]] · [[lesson-0026-many-runs-one-verdict]] · [[lesson-0027-the-regression-gate]] · [[lesson-0028-the-local-gateway]] · [[lesson-0029-the-first-live-benchmark]] · [[lesson-0030-the-agent-sdk-evaluated]] · [[lesson-0031-adopt-wrap-or-keep]].
 
 ## Phase 5, provisional module detail
 
@@ -136,14 +136,16 @@ ADR 0004 permits pinned local runs with no cloud fallback. Lesson 0028 shipped
 0029 shipped 2026-12-16 on three live series; ADR 0005 is accepted and the live
 baseline is promoted ([[lesson-0029-the-first-live-benchmark]]). Lesson 0030
 shipped 2026-12-17 on one live series through the Qwen Code SDK; the live gate
-refused it ([[lesson-0030-the-agent-sdk-evaluated]]).
+refused it ([[lesson-0030-the-agent-sdk-evaluated]]). Lesson 0031 shipped
+2026-12-17: ADR 0006 keeps all seven jobs in Hermes, and Phase 5's exit is met
+([[lesson-0031-adopt-wrap-or-keep]]).
 
 ```mermaid
 flowchart LR
     L28["0028 Local Gateway ✅<br/>adapter behind the port; 5 live fixtures replay"]
     L29["0029 First Live Benchmark ✅<br/>three live series; live baseline under ADR 0005"]
     L30["0030 Agent SDK, Evaluated ✅<br/>Qwen SDK behind NamedLoop; one live series, gate refused"]
-    L31["0031 Adopt, Wrap, or Keep ○<br/>ADR 0006 from measurements"]
+    L31["0031 Adopt, Wrap, or Keep ✅<br/>ADR 0006: keep all seven; two CLI probes"]
     L28 --> L29 --> L30 --> L31
 ```
 

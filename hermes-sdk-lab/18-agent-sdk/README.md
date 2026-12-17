@@ -59,3 +59,20 @@ Against a scripted local server, with default options:
 ## Live evidence
 
 See `evidence/2026-12-17/` and lesson 0030.
+
+## Lesson 0031: adopt, wrap, or keep (ADR 0006)
+
+ADR 0006 (`docs/adr/0006-keep-the-loop-measure-the-sdk.md`) keeps all seven
+jobs in lab 12's loop. This lab stays as the test bench for a future SDK.
+Two offline probes run the real CLI against a scripted server
+(`tests/probe-server.ts`), with no GPU:
+
+| File | What it measures |
+|---|---|
+| `tests/park-probe.test.ts` | A held call with no operator: `retry_later`, 1 reply line in the trace, 2 calls at the server. The CLI's session file marks the call `cancelled`. `resume` with approval runs the tool 0 times; `continueLastTurn()` returns `accepted: false`. |
+| `tests/deadline-probe.test.ts` | A deadline inside a never-ending call ends the job on time, but the CLI keeps running and the request stays open for the 5 s watched. Stopping the process closes it. |
+| `src/cli-processes.ts` | `processesIn(folder)` / `stopProcesses(folder)`: the job's CLI, found by its working folder in `/proc`. Linux only. The SDK exposes no process id. |
+| `tests/adr-0006.test.ts` | Phase 5's exit check: lab 12's three live series pass lab 16's live gate; the SDK series is refused. |
+
+The probes stop every CLI they start. If a run is killed part-way, check for
+leftovers with `pgrep -f "Qwen Code"`.
