@@ -1,8 +1,8 @@
 /**
  * Lesson 0030's evidence: one live benchmark-v1 series through the Qwen Code
- * SDK on the pinned profile, committed as scores and measurements only.
- * The recordings, traces and artifacts stay outside the repo (they hold
- * prompts and model output).
+ * SDK on the pinned profile, committed as scores, measurements and per-call
+ * token usage only. The recordings, traces and artifacts stay outside the
+ * repo (they hold prompts and model output).
  *
  * The comparison is with lesson 0029's series 1 through lab 12's loop, on
  * the same profile and benchmark.
@@ -57,5 +57,31 @@ describe("lesson 0030 live evidence", () => {
       expect(ours / theirs).toBeGreaterThan(1.7);
       expect(ours / theirs).toBeLessThan(2.3);
     }
+  });
+
+  describe("per-call usage, read from the recordings", () => {
+    type Trials = { task: string; seed: number; calls: [number, number][] }[];
+    const usage = read("../evidence/2026-12-17/call-usage-1.json") as { sdk: { trials: Trials }; lab12: { trials: Trials } };
+    const sum = (calls: [number, number][]): number => calls.reduce((a, [i, o]) => a + i + o, 0);
+
+    it("sums to the committed per-trial totals of both series", () => {
+      for (const t of sdk.trials as unknown as { task: string; seed: number; wireTokens: number }[]) {
+        const u = usage.sdk.trials.find((x) => x.task === t.task && x.seed === t.seed);
+        expect(u && sum(u.calls)).toBe(t.wireTokens);
+      }
+      for (const t of lab12.trials as unknown as { task: string; seed: number; tokens: number }[]) {
+        const u = usage.lab12.trials.find((x) => x.task === t.task && x.seed === t.seed);
+        expect(u && sum(u.calls)).toBe(t.tokens);
+      }
+    });
+
+    it("the first grounded-audit call costs the SDK about 870 input tokens, against lab 12's 390", () => {
+      const first = (trials: Trials): number[] =>
+        trials.filter((t) => t.task === "grounded-audit").map((t) => t.calls[0]![0]);
+      expect(first(usage.sdk.trials)[0]).toBe(871);
+      expect(first(usage.lab12.trials)[0]).toBe(390);
+      expect(first(usage.sdk.trials).every((n) => n >= 867 && n <= 873)).toBe(true);
+      expect(first(usage.lab12.trials).every((n) => n === 390)).toBe(true);
+    });
   });
 });

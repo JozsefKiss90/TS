@@ -2886,6 +2886,16 @@ meta-lesson summaries (spec `.scratch/meta-lesson-summaries/spec.md`, tickets 01
     `gateToolCall` per call, `for await` indented, live-main literals named.
   - Left standing (judgement): `sdkLoop.run` is long (~175 lines); the
     measurement row is an inline type. Not split in this lesson.
+- **2026-12-17 — first-call evidence committed for lesson 0030.** Owner asked
+  to back the 871/390 claim. `18-agent-sdk/evidence/2026-12-17/call-usage-1.json`
+  holds per-call [input, output] tokens for every trial of the SDK series and
+  of lesson 0029's series 1 (lab 12 loop), read from reply usage in the
+  recordings under `~/AI/hermes-live/`; no prompts or model output. Every
+  trial's sum equals the committed per-trial total (140/140 each side). SDK
+  first grounded-audit calls are 867–873 input tokens (seed 1: 871); lab 12's
+  are 390 in all 20. Two tests in `live-evidence.test.ts` pin this; lab 18
+  24/24 pass, typecheck clean. The shipped lesson footer still says the
+  counts are not committed; not edited (Article VII: retro-edit on request).
 
 ## Workspace conventions
 

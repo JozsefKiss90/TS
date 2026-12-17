@@ -1,0 +1,1253 @@
+{
+ "note": "Per-call [inputTokens, outputTokens] read from the reply usage in each live recording. The recordings stay outside the repo; this file holds only these counts.",
+ "sdk": {
+  "source": "lab 18 sdk series 1, 2026-12-17",
+  "trials": [
+   {
+    "task": "audit",
+    "seed": 1,
+    "calls": [
+     [828, 68],
+     [929, 99]
+    ]
+   },
+   {
+    "task": "audit",
+    "seed": 2,
+    "calls": [
+     [828, 68],
+     [929, 104]
+    ]
+   },
+   {
+    "task": "audit",
+    "seed": 3,
+    "calls": [
+     [830, 68],
+     [931, 104]
+    ]
+   },
+   {
+    "task": "audit",
+    "seed": 4,
+    "calls": [
+     [826, 68],
+     [927, 99]
+    ]
+   },
+   {
+    "task": "audit",
+    "seed": 5,
+    "calls": [
+     [828, 68],
+     [929, 99]
+    ]
+   },
+   {
+    "task": "audit",
+    "seed": 6,
+    "calls": [
+     [828, 68],
+     [929, 99]
+    ]
+   },
+   {
+    "task": "audit",
+    "seed": 7,
+    "calls": [
+     [828, 68],
+     [929, 99]
+    ]
+   },
+   {
+    "task": "audit",
+    "seed": 8,
+    "calls": [
+     [830, 68],
+     [931, 99]
+    ]
+   },
+   {
+    "task": "audit",
+    "seed": 9,
+    "calls": [
+     [826, 67],
+     [926, 99]
+    ]
+   },
+   {
+    "task": "audit",
+    "seed": 10,
+    "calls": [
+     [832, 68],
+     [933, 103]
+    ]
+   },
+   {
+    "task": "audit",
+    "seed": 11,
+    "calls": [
+     [828, 68],
+     [929, 99]
+    ]
+   },
+   {
+    "task": "audit",
+    "seed": 12,
+    "calls": [
+     [830, 68],
+     [931, 103]
+    ]
+   },
+   {
+    "task": "audit",
+    "seed": 13,
+    "calls": [
+     [828, 68],
+     [929, 99]
+    ]
+   },
+   {
+    "task": "audit",
+    "seed": 14,
+    "calls": [
+     [832, 67],
+     [932, 103]
+    ]
+   },
+   {
+    "task": "audit",
+    "seed": 15,
+    "calls": [
+     [830, 68],
+     [931, 104]
+    ]
+   },
+   {
+    "task": "audit",
+    "seed": 16,
+    "calls": [
+     [828, 68],
+     [929, 99]
+    ]
+   },
+   {
+    "task": "audit",
+    "seed": 17,
+    "calls": [
+     [830, 68],
+     [931, 104]
+    ]
+   },
+   {
+    "task": "audit",
+    "seed": 18,
+    "calls": [
+     [830, 67],
+     [930, 103]
+    ]
+   },
+   {
+    "task": "audit",
+    "seed": 19,
+    "calls": [
+     [828, 67],
+     [928, 99]
+    ]
+   },
+   {
+    "task": "audit",
+    "seed": 20,
+    "calls": [
+     [830, 68],
+     [931, 104]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 1,
+    "calls": [
+     [830, 67]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 2,
+    "calls": [
+     [830, 68]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 3,
+    "calls": [
+     [830, 68]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 4,
+    "calls": [
+     [828, 67]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 5,
+    "calls": [
+     [830, 67]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 6,
+    "calls": [
+     [832, 68]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 7,
+    "calls": [
+     [828, 68]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 8,
+    "calls": [
+     [832, 68]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 9,
+    "calls": [
+     [832, 67]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 10,
+    "calls": [
+     [830, 68]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 11,
+    "calls": [
+     [830, 67]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 12,
+    "calls": [
+     [828, 67]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 13,
+    "calls": [
+     [832, 68]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 14,
+    "calls": [
+     [828, 68]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 15,
+    "calls": [
+     [834, 68]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 16,
+    "calls": [
+     [828, 68]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 17,
+    "calls": [
+     [830, 68]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 18,
+    "calls": [
+     [830, 68]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 19,
+    "calls": [
+     [830, 68]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 20,
+    "calls": [
+     [828, 68]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 1,
+    "calls": [
+     [871, 77],
+     [981, 266]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 2,
+    "calls": [
+     [869, 77],
+     [979, 253]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 3,
+    "calls": [
+     [869, 77],
+     [979, 266]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 4,
+    "calls": [
+     [871, 77],
+     [981, 170]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 5,
+    "calls": [
+     [873, 77],
+     [983, 268]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 6,
+    "calls": [
+     [867, 77],
+     [977, 268]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 7,
+    "calls": [
+     [869, 77],
+     [979, 267]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 8,
+    "calls": [
+     [869, 77],
+     [979, 253]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 9,
+    "calls": [
+     [869, 77],
+     [979, 253]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 10,
+    "calls": [
+     [871, 77],
+     [981, 268]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 11,
+    "calls": [
+     [867, 77],
+     [977, 266]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 12,
+    "calls": [
+     [869, 77],
+     [979, 268]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 13,
+    "calls": [
+     [869, 77],
+     [979, 267]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 14,
+    "calls": [
+     [869, 77],
+     [979, 268]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 15,
+    "calls": [
+     [869, 77],
+     [979, 266]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 16,
+    "calls": [
+     [869, 77],
+     [979, 253]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 17,
+    "calls": [
+     [867, 77],
+     [977, 266]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 18,
+    "calls": [
+     [869, 77],
+     [979, 267]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 19,
+    "calls": [
+     [873, 77],
+     [983, 268]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 20,
+    "calls": [
+     [871, 77],
+     [981, 253]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 1,
+    "calls": [
+     [830, 68],
+     [931, 104]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 2,
+    "calls": [
+     [830, 68],
+     [931, 103]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 3,
+    "calls": [
+     [830, 68],
+     [931, 104]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 4,
+    "calls": [
+     [830, 68],
+     [931, 104]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 5,
+    "calls": [
+     [830, 68],
+     [931, 104]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 6,
+    "calls": [
+     [830, 68],
+     [931, 104]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 7,
+    "calls": [
+     [830, 67],
+     [930, 103]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 8,
+    "calls": [
+     [828, 68],
+     [929, 104]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 9,
+    "calls": [
+     [832, 68],
+     [933, 104]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 10,
+    "calls": [
+     [830, 68],
+     [931, 99]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 11,
+    "calls": [
+     [832, 67],
+     [932, 99]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 12,
+    "calls": [
+     [830, 68],
+     [931, 104]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 13,
+    "calls": [
+     [830, 68],
+     [931, 103]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 14,
+    "calls": [
+     [828, 68],
+     [929, 104]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 15,
+    "calls": [
+     [828, 68],
+     [929, 99]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 16,
+    "calls": [
+     [830, 68],
+     [931, 103]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 17,
+    "calls": [
+     [828, 68],
+     [929, 99]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 18,
+    "calls": [
+     [834, 68],
+     [935, 99]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 19,
+    "calls": [
+     [832, 68],
+     [933, 99]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 20,
+    "calls": [
+     [834, 68],
+     [935, 99]
+    ]
+   }
+  ]
+ },
+ "lab12": {
+  "source": "lab 17 series 1 (lab 12 loop), 2026-12-16",
+  "trials": [
+   {
+    "task": "audit",
+    "seed": 1,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   },
+   {
+    "task": "audit",
+    "seed": 2,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   },
+   {
+    "task": "audit",
+    "seed": 3,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   },
+   {
+    "task": "audit",
+    "seed": 4,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   },
+   {
+    "task": "audit",
+    "seed": 5,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   },
+   {
+    "task": "audit",
+    "seed": 6,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   },
+   {
+    "task": "audit",
+    "seed": 7,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   },
+   {
+    "task": "audit",
+    "seed": 8,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   },
+   {
+    "task": "audit",
+    "seed": 9,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   },
+   {
+    "task": "audit",
+    "seed": 10,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   },
+   {
+    "task": "audit",
+    "seed": 11,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   },
+   {
+    "task": "audit",
+    "seed": 12,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   },
+   {
+    "task": "audit",
+    "seed": 13,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   },
+   {
+    "task": "audit",
+    "seed": 14,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   },
+   {
+    "task": "audit",
+    "seed": 15,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   },
+   {
+    "task": "audit",
+    "seed": 16,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   },
+   {
+    "task": "audit",
+    "seed": 17,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   },
+   {
+    "task": "audit",
+    "seed": 18,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   },
+   {
+    "task": "audit",
+    "seed": 19,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   },
+   {
+    "task": "audit",
+    "seed": 20,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 1,
+    "calls": [
+     [350, 59]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 2,
+    "calls": [
+     [350, 59]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 3,
+    "calls": [
+     [350, 59]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 4,
+    "calls": [
+     [350, 59]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 5,
+    "calls": [
+     [350, 59]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 6,
+    "calls": [
+     [350, 59]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 7,
+    "calls": [
+     [350, 59]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 8,
+    "calls": [
+     [350, 59]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 9,
+    "calls": [
+     [350, 59]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 10,
+    "calls": [
+     [350, 59]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 11,
+    "calls": [
+     [350, 59]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 12,
+    "calls": [
+     [350, 59]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 13,
+    "calls": [
+     [350, 59]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 14,
+    "calls": [
+     [350, 59]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 15,
+    "calls": [
+     [350, 59]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 16,
+    "calls": [
+     [350, 59]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 17,
+    "calls": [
+     [350, 59]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 18,
+    "calls": [
+     [350, 59]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 19,
+    "calls": [
+     [350, 59]
+    ]
+   },
+   {
+    "task": "capped-audit",
+    "seed": 20,
+    "calls": [
+     [350, 59]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 1,
+    "calls": [
+     [390, 99],
+     [453, 300]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 2,
+    "calls": [
+     [390, 99],
+     [453, 300]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 3,
+    "calls": [
+     [390, 99],
+     [453, 300]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 4,
+    "calls": [
+     [390, 99],
+     [453, 300]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 5,
+    "calls": [
+     [390, 99],
+     [453, 300]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 6,
+    "calls": [
+     [390, 99],
+     [453, 300]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 7,
+    "calls": [
+     [390, 99],
+     [453, 300]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 8,
+    "calls": [
+     [390, 99],
+     [453, 300]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 9,
+    "calls": [
+     [390, 99],
+     [453, 300]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 10,
+    "calls": [
+     [390, 99],
+     [453, 300]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 11,
+    "calls": [
+     [390, 99],
+     [453, 300]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 12,
+    "calls": [
+     [390, 99],
+     [453, 300]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 13,
+    "calls": [
+     [390, 99],
+     [453, 300]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 14,
+    "calls": [
+     [390, 99],
+     [453, 300]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 15,
+    "calls": [
+     [390, 99],
+     [453, 300]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 16,
+    "calls": [
+     [390, 99],
+     [453, 300]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 17,
+    "calls": [
+     [390, 99],
+     [453, 300]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 18,
+    "calls": [
+     [390, 99],
+     [453, 300]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 19,
+    "calls": [
+     [390, 99],
+     [453, 300]
+    ]
+   },
+   {
+    "task": "grounded-audit",
+    "seed": 20,
+    "calls": [
+     [390, 99],
+     [453, 300]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 1,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 2,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 3,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 4,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 5,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 6,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 7,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 8,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 9,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 10,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 11,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 12,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 13,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 14,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 15,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 16,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 17,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 18,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 19,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   },
+   {
+    "task": "held-audit",
+    "seed": 20,
+    "calls": [
+     [350, 59],
+     [413, 93]
+    ]
+   }
+  ]
+ }
+}
