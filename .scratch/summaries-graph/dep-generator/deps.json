@@ -1,0 +1,604 @@
+{
+ "02-model-client-sdk/src/client.ts": [
+  "npm:@anthropic-ai/sdk"
+ ],
+ "03-streaming-and-cancellation/src/client.ts": [
+  "npm:@anthropic-ai/sdk"
+ ],
+ "04-validate-the-boundary/src/client.ts": [
+  "npm:zod"
+ ],
+ "05-model-gateway/src/anthropic-gateway.ts": [
+  "05-model-gateway/src/gateway.ts",
+  "npm:@anthropic-ai/sdk",
+  "npm:zod"
+ ],
+ "05-model-gateway/src/fake-gateway.ts": [
+  "05-model-gateway/src/gateway.ts"
+ ],
+ "05-model-gateway/src/main.ts": [
+  "05-model-gateway/src/anthropic-gateway.ts",
+  "05-model-gateway/src/fake-gateway.ts",
+  "05-model-gateway/src/supervisor.ts",
+  "npm:@anthropic-ai/sdk"
+ ],
+ "05-model-gateway/src/supervisor.ts": [
+  "05-model-gateway/src/gateway.ts"
+ ],
+ "06-taskspec/src/anthropic-gateway.ts": [
+  "06-taskspec/src/gateway.ts",
+  "npm:@anthropic-ai/sdk",
+  "npm:zod"
+ ],
+ "06-taskspec/src/fake-gateway.ts": [
+  "06-taskspec/src/gateway.ts"
+ ],
+ "06-taskspec/src/main.ts": [
+  "06-taskspec/src/anthropic-gateway.ts",
+  "06-taskspec/src/fake-gateway.ts",
+  "06-taskspec/src/supervisor.ts",
+  "06-taskspec/src/task-spec.ts",
+  "npm:@anthropic-ai/sdk"
+ ],
+ "06-taskspec/src/supervisor.ts": [
+  "06-taskspec/src/gateway.ts",
+  "06-taskspec/src/task-spec.ts"
+ ],
+ "06-taskspec/src/task-spec.ts": [
+  "npm:zod"
+ ],
+ "07-tool-loop/src/anthropic-gateway.ts": [
+  "07-tool-loop/src/gateway.ts",
+  "07-tool-loop/src/issues.ts",
+  "npm:@anthropic-ai/sdk",
+  "npm:zod"
+ ],
+ "07-tool-loop/src/approval.ts": [
+  "07-tool-loop/src/gateway.ts",
+  "07-tool-loop/src/task-spec.ts"
+ ],
+ "07-tool-loop/src/fake-gateway.ts": [
+  "07-tool-loop/src/gateway.ts"
+ ],
+ "07-tool-loop/src/issues.ts": [
+  "npm:zod"
+ ],
+ "07-tool-loop/src/main.ts": [
+  "07-tool-loop/src/anthropic-gateway.ts",
+  "07-tool-loop/src/approval.ts",
+  "07-tool-loop/src/fake-gateway.ts",
+  "07-tool-loop/src/gateway.ts",
+  "07-tool-loop/src/supervisor.ts",
+  "07-tool-loop/src/task-spec.ts",
+  "07-tool-loop/src/tools.ts",
+  "07-tool-loop/src/trace-story.ts",
+  "07-tool-loop/src/trace.ts",
+  "npm:@anthropic-ai/sdk"
+ ],
+ "07-tool-loop/src/model-profile.ts": [
+  "npm:zod"
+ ],
+ "07-tool-loop/src/read-trace.ts": [
+  "07-tool-loop/src/trace-story.ts"
+ ],
+ "07-tool-loop/src/supervisor.ts": [
+  "07-tool-loop/src/approval.ts",
+  "07-tool-loop/src/gateway.ts",
+  "07-tool-loop/src/task-spec.ts",
+  "07-tool-loop/src/tools.ts",
+  "07-tool-loop/src/trace.ts"
+ ],
+ "07-tool-loop/src/task-spec.ts": [
+  "07-tool-loop/src/issues.ts",
+  "npm:zod"
+ ],
+ "07-tool-loop/src/tools.ts": [
+  "07-tool-loop/src/gateway.ts",
+  "07-tool-loop/src/issues.ts",
+  "npm:zod"
+ ],
+ "07-tool-loop/src/trace-story.ts": [
+  "07-tool-loop/src/trace.ts"
+ ],
+ "07-tool-loop/src/trace.ts": [
+  "07-tool-loop/src/gateway.ts",
+  "07-tool-loop/src/issues.ts",
+  "07-tool-loop/src/model-profile.ts",
+  "npm:zod"
+ ],
+ "08-tested-adapters/src/record-fixtures.ts": [
+  "07-tool-loop/src/anthropic-gateway.ts",
+  "07-tool-loop/src/supervisor.ts",
+  "07-tool-loop/src/task-spec.ts",
+  "08-tested-adapters/src/replay.ts",
+  "npm:@anthropic-ai/sdk"
+ ],
+ "08-tested-adapters/src/replay.ts": [
+  "07-tool-loop/src/issues.ts",
+  "npm:zod"
+ ],
+ "09-mcp-server/src/server.ts": [
+  "09-mcp-server/src/graph.ts",
+  "npm:@modelcontextprotocol/server",
+  "npm:@modelcontextprotocol/server/stdio",
+  "npm:zod"
+ ],
+ "10-graph-evidence/src/build-server.ts": [
+  "10-graph-evidence/src/evidence.ts",
+  "10-graph-evidence/src/graph-port.ts",
+  "npm:@modelcontextprotocol/server",
+  "npm:zod"
+ ],
+ "10-graph-evidence/src/client.ts": [
+  "10-graph-evidence/src/evidence.ts",
+  "npm:@modelcontextprotocol/client",
+  "npm:@modelcontextprotocol/client/stdio"
+ ],
+ "10-graph-evidence/src/evidence.ts": [
+  "npm:zod"
+ ],
+ "10-graph-evidence/src/export-adapter.ts": [
+  "10-graph-evidence/src/evidence.ts",
+  "10-graph-evidence/src/graph-port.ts",
+  "npm:zod"
+ ],
+ "10-graph-evidence/src/fake-graph.ts": [
+  "10-graph-evidence/src/evidence.ts",
+  "10-graph-evidence/src/graph-port.ts"
+ ],
+ "10-graph-evidence/src/fixtures.ts": [
+  "10-graph-evidence/src/evidence.ts",
+  "10-graph-evidence/src/export-adapter.ts",
+  "npm:zod"
+ ],
+ "10-graph-evidence/src/graph-port.ts": [
+  "10-graph-evidence/src/evidence.ts"
+ ],
+ "10-graph-evidence/src/record-fixtures.ts": [
+  "10-graph-evidence/src/build-server.ts",
+  "10-graph-evidence/src/evidence.ts",
+  "10-graph-evidence/src/export-adapter.ts",
+  "10-graph-evidence/src/fixtures.ts",
+  "npm:@modelcontextprotocol/client"
+ ],
+ "10-graph-evidence/src/server.ts": [
+  "10-graph-evidence/src/build-server.ts",
+  "10-graph-evidence/src/export-adapter.ts",
+  "10-graph-evidence/src/graph-port.ts",
+  "npm:@modelcontextprotocol/server/stdio"
+ ],
+ "11-evidence-in-the-loop/src/context-pack.ts": [
+  "07-tool-loop/src/issues.ts",
+  "07-tool-loop/src/supervisor.ts",
+  "07-tool-loop/src/task-spec.ts",
+  "10-graph-evidence/src/evidence.ts",
+  "npm:zod"
+ ],
+ "11-evidence-in-the-loop/src/main.ts": [
+  "07-tool-loop/src/anthropic-gateway.ts",
+  "07-tool-loop/src/fake-gateway.ts",
+  "07-tool-loop/src/gateway.ts",
+  "07-tool-loop/src/supervisor.ts",
+  "07-tool-loop/src/task-spec.ts",
+  "07-tool-loop/src/trace-story.ts",
+  "07-tool-loop/src/trace.ts",
+  "11-evidence-in-the-loop/src/context-pack.ts",
+  "11-evidence-in-the-loop/src/mcp-evidence.ts",
+  "npm:@anthropic-ai/sdk"
+ ],
+ "11-evidence-in-the-loop/src/mcp-evidence.ts": [
+  "10-graph-evidence/src/evidence.ts",
+  "11-evidence-in-the-loop/src/context-pack.ts",
+  "npm:@modelcontextprotocol/client",
+  "npm:@modelcontextprotocol/client/stdio"
+ ],
+ "12-workflow-graph/src/checkpoint.ts": [
+  "07-tool-loop/src/issues.ts",
+  "12-workflow-graph/src/interpreter.ts",
+  "12-workflow-graph/src/job-state.ts",
+  "npm:zod"
+ ],
+ "12-workflow-graph/src/guards.ts": [
+  "12-workflow-graph/src/walker.ts"
+ ],
+ "12-workflow-graph/src/handlers.ts": [
+  "07-tool-loop/src/approval.ts",
+  "07-tool-loop/src/gateway.ts",
+  "07-tool-loop/src/supervisor.ts",
+  "07-tool-loop/src/task-spec.ts",
+  "07-tool-loop/src/tools.ts",
+  "07-tool-loop/src/trace.ts",
+  "12-workflow-graph/src/guards.ts",
+  "12-workflow-graph/src/interpreter.ts",
+  "12-workflow-graph/src/job-state.ts",
+  "12-workflow-graph/src/walker.ts",
+  "12-workflow-graph/src/workflow-graph.ts"
+ ],
+ "12-workflow-graph/src/interpreter.ts": [
+  "07-tool-loop/src/trace.ts",
+  "12-workflow-graph/src/walker.ts",
+  "12-workflow-graph/src/workflow-graph.ts"
+ ],
+ "12-workflow-graph/src/job-state.ts": [
+  "07-tool-loop/src/task-spec.ts",
+  "npm:zod"
+ ],
+ "12-workflow-graph/src/load-graph.ts": [
+  "12-workflow-graph/src/workflow-graph.ts"
+ ],
+ "12-workflow-graph/src/main.ts": [
+  "07-tool-loop/src/approval.ts",
+  "07-tool-loop/src/fake-gateway.ts",
+  "07-tool-loop/src/supervisor.ts",
+  "07-tool-loop/src/task-spec.ts",
+  "07-tool-loop/src/trace.ts",
+  "12-workflow-graph/src/checkpoint.ts",
+  "12-workflow-graph/src/guards.ts",
+  "12-workflow-graph/src/handlers.ts",
+  "12-workflow-graph/src/interpreter.ts",
+  "12-workflow-graph/src/job-state.ts",
+  "12-workflow-graph/src/load-graph.ts",
+  "12-workflow-graph/src/queue.ts",
+  "12-workflow-graph/src/recordings.ts",
+  "12-workflow-graph/src/scripted-replies.ts",
+  "12-workflow-graph/src/walker.ts",
+  "12-workflow-graph/src/workflow-graph.ts"
+ ],
+ "12-workflow-graph/src/queue.ts": [
+  "12-workflow-graph/src/checkpoint.ts",
+  "12-workflow-graph/src/job-state.ts"
+ ],
+ "12-workflow-graph/src/recordings.ts": [
+  "07-tool-loop/src/trace.ts"
+ ],
+ "12-workflow-graph/src/scripted-replies.ts": [
+  "07-tool-loop/src/gateway.ts"
+ ],
+ "12-workflow-graph/src/walker.ts": [
+  "07-tool-loop/src/trace.ts",
+  "12-workflow-graph/src/workflow-graph.ts"
+ ],
+ "12-workflow-graph/src/workflow-graph.ts": [
+  "07-tool-loop/src/issues.ts",
+  "npm:zod"
+ ],
+ "13-graph-orchestration/src/dispatch.ts": [
+  "07-tool-loop/src/gateway.ts",
+  "07-tool-loop/src/task-spec.ts",
+  "12-workflow-graph/src/handlers.ts",
+  "12-workflow-graph/src/workflow-graph.ts",
+  "13-graph-orchestration/src/graph-for-spec.ts"
+ ],
+ "13-graph-orchestration/src/graph-for-spec.ts": [
+  "07-tool-loop/src/task-spec.ts",
+  "12-workflow-graph/src/workflow-graph.ts"
+ ],
+ "13-graph-orchestration/src/job-thread.ts": [
+  "07-tool-loop/src/gateway.ts",
+  "07-tool-loop/src/task-spec.ts",
+  "07-tool-loop/src/trace.ts",
+  "12-workflow-graph/src/guards.ts",
+  "12-workflow-graph/src/handlers.ts",
+  "12-workflow-graph/src/interpreter.ts",
+  "12-workflow-graph/src/job-state.ts",
+  "12-workflow-graph/src/workflow-graph.ts",
+  "13-graph-orchestration/src/langgraph-runner.ts",
+  "npm:@langchain/langgraph",
+  "npm:zod"
+ ],
+ "13-graph-orchestration/src/langgraph-runner.ts": [
+  "12-workflow-graph/src/interpreter.ts",
+  "12-workflow-graph/src/walker.ts",
+  "12-workflow-graph/src/workflow-graph.ts",
+  "npm:@langchain/langgraph",
+  "npm:zod"
+ ],
+ "13-graph-orchestration/src/main.ts": [
+  "07-tool-loop/src/fake-gateway.ts",
+  "07-tool-loop/src/task-spec.ts",
+  "07-tool-loop/src/trace.ts",
+  "12-workflow-graph/src/guards.ts",
+  "12-workflow-graph/src/handlers.ts",
+  "12-workflow-graph/src/interpreter.ts",
+  "12-workflow-graph/src/job-state.ts",
+  "12-workflow-graph/src/load-graph.ts",
+  "12-workflow-graph/src/queue.ts",
+  "12-workflow-graph/src/scripted-replies.ts",
+  "12-workflow-graph/src/walker.ts",
+  "12-workflow-graph/src/workflow-graph.ts",
+  "13-graph-orchestration/src/dispatch.ts",
+  "13-graph-orchestration/src/graph-for-spec.ts",
+  "13-graph-orchestration/src/job-thread.ts",
+  "npm:@langchain/langgraph"
+ ],
+ "14-reliability/src/artifact.ts": [
+  "07-tool-loop/src/issues.ts",
+  "07-tool-loop/src/trace.ts",
+  "14-reliability/src/cost-report.ts",
+  "14-reliability/src/prices.ts",
+  "npm:zod"
+ ],
+ "14-reliability/src/cost-report.ts": [
+  "07-tool-loop/src/trace.ts",
+  "14-reliability/src/prices.ts"
+ ],
+ "14-reliability/src/landing.ts": [
+  "07-tool-loop/src/trace.ts",
+  "14-reliability/src/artifact.ts",
+  "14-reliability/src/prices.ts"
+ ],
+ "14-reliability/src/main.ts": [
+  "07-tool-loop/src/trace.ts",
+  "14-reliability/src/cost-report.ts",
+  "14-reliability/src/landing.ts",
+  "14-reliability/src/prices.ts",
+  "14-reliability/src/print-report.ts",
+  "14-reliability/src/recordings.ts"
+ ],
+ "14-reliability/src/print-report.ts": [
+  "14-reliability/src/cost-report.ts",
+  "14-reliability/src/prices.ts"
+ ],
+ "14-reliability/src/recordings.ts": [
+  "07-tool-loop/src/trace.ts",
+  "12-workflow-graph/src/recordings.ts"
+ ],
+ "14-reliability/src/run-and-land.ts": [
+  "07-tool-loop/src/trace.ts",
+  "12-workflow-graph/src/handlers.ts",
+  "14-reliability/src/artifact.ts",
+  "14-reliability/src/landing.ts",
+  "14-reliability/src/prices.ts"
+ ],
+ "15-opentelemetry/src/export-run.ts": [
+  "07-tool-loop/src/trace.ts",
+  "14-reliability/src/cost-report.ts",
+  "14-reliability/src/prices.ts",
+  "15-opentelemetry/src/conventions.ts",
+  "npm:@opentelemetry/api"
+ ],
+ "15-opentelemetry/src/main.ts": [
+  "07-tool-loop/src/trace.ts",
+  "14-reliability/src/cost-report.ts",
+  "14-reliability/src/prices.ts",
+  "14-reliability/src/recordings.ts",
+  "15-opentelemetry/src/export-run.ts",
+  "15-opentelemetry/src/read-back.ts",
+  "15-opentelemetry/src/telemetry.ts"
+ ],
+ "15-opentelemetry/src/read-back.ts": [
+  "14-reliability/src/cost-report.ts",
+  "15-opentelemetry/src/conventions.ts",
+  "15-opentelemetry/src/export-run.ts",
+  "npm:@opentelemetry/api",
+  "npm:@opentelemetry/sdk-trace"
+ ],
+ "15-opentelemetry/src/telemetry.ts": [
+  "npm:@opentelemetry/api",
+  "npm:@opentelemetry/otlp-transformer",
+  "npm:@opentelemetry/resources",
+  "npm:@opentelemetry/sdk-trace"
+ ],
+ "16-benchmark/src/benchmark.ts": [
+  "07-tool-loop/src/issues.ts",
+  "14-reliability/src/artifact.ts",
+  "16-benchmark/src/golden-task.ts",
+  "16-benchmark/src/trials.ts",
+  "npm:zod"
+ ],
+ "16-benchmark/src/defects.ts": [
+  "16-benchmark/src/loop.ts"
+ ],
+ "16-benchmark/src/fixture.ts": [
+  "07-tool-loop/src/gateway.ts",
+  "07-tool-loop/src/trace.ts"
+ ],
+ "16-benchmark/src/gate-defects.ts": [
+  "16-benchmark/src/loop.ts"
+ ],
+ "16-benchmark/src/gate-main.ts": [
+  "14-reliability/src/prices.ts",
+  "16-benchmark/src/benchmark.ts",
+  "16-benchmark/src/defects.ts",
+  "16-benchmark/src/gate-defects.ts",
+  "16-benchmark/src/gate.ts",
+  "16-benchmark/src/golden-task.ts",
+  "16-benchmark/src/loop.ts",
+  "16-benchmark/src/promote.ts",
+  "16-benchmark/src/trials.ts"
+ ],
+ "16-benchmark/src/gate.ts": [
+  "16-benchmark/src/benchmark.ts",
+  "16-benchmark/src/trials.ts"
+ ],
+ "16-benchmark/src/golden-task.ts": [
+  "07-tool-loop/src/issues.ts",
+  "07-tool-loop/src/supervisor.ts",
+  "07-tool-loop/src/task-spec.ts",
+  "14-reliability/src/artifact.ts",
+  "npm:zod"
+ ],
+ "16-benchmark/src/graders.ts": [
+  "07-tool-loop/src/trace.ts",
+  "14-reliability/src/artifact.ts",
+  "16-benchmark/src/golden-task.ts"
+ ],
+ "16-benchmark/src/live-baseline.ts": [
+  "07-tool-loop/src/model-profile.ts",
+  "16-benchmark/src/benchmark.ts",
+  "16-benchmark/src/golden-task.ts",
+  "16-benchmark/src/trials.ts",
+  "npm:zod"
+ ],
+ "16-benchmark/src/live-gate-main.ts": [
+  "16-benchmark/src/benchmark.ts",
+  "16-benchmark/src/live-baseline.ts"
+ ],
+ "16-benchmark/src/loop.ts": [
+  "07-tool-loop/src/gateway.ts",
+  "07-tool-loop/src/task-spec.ts",
+  "12-workflow-graph/src/handlers.ts",
+  "12-workflow-graph/src/load-graph.ts"
+ ],
+ "16-benchmark/src/main.ts": [
+  "14-reliability/src/prices.ts",
+  "16-benchmark/src/defects.ts",
+  "16-benchmark/src/golden-task.ts",
+  "16-benchmark/src/loop.ts",
+  "16-benchmark/src/runner.ts"
+ ],
+ "16-benchmark/src/promote.ts": [
+  "14-reliability/src/prices.ts",
+  "16-benchmark/src/benchmark.ts",
+  "16-benchmark/src/gate.ts",
+  "16-benchmark/src/golden-task.ts",
+  "16-benchmark/src/loop.ts",
+  "16-benchmark/src/trials.ts"
+ ],
+ "16-benchmark/src/runner.ts": [
+  "07-tool-loop/src/approval.ts",
+  "07-tool-loop/src/gateway.ts",
+  "07-tool-loop/src/issues.ts",
+  "07-tool-loop/src/trace.ts",
+  "14-reliability/src/artifact.ts",
+  "14-reliability/src/landing.ts",
+  "14-reliability/src/prices.ts",
+  "14-reliability/src/run-and-land.ts",
+  "16-benchmark/src/fixture.ts",
+  "16-benchmark/src/golden-task.ts",
+  "16-benchmark/src/graders.ts",
+  "16-benchmark/src/loop.ts",
+  "16-benchmark/src/seeded-gateway.ts",
+  "npm:zod"
+ ],
+ "16-benchmark/src/seeded-gateway.ts": [
+  "07-tool-loop/src/fake-gateway.ts",
+  "07-tool-loop/src/gateway.ts"
+ ],
+ "16-benchmark/src/trials-main.ts": [
+  "14-reliability/src/prices.ts",
+  "16-benchmark/src/golden-task.ts",
+  "16-benchmark/src/loop.ts",
+  "16-benchmark/src/trials.ts"
+ ],
+ "16-benchmark/src/trials.ts": [
+  "07-tool-loop/src/issues.ts",
+  "14-reliability/src/artifact.ts",
+  "14-reliability/src/landing.ts",
+  "14-reliability/src/prices.ts",
+  "16-benchmark/src/golden-task.ts",
+  "16-benchmark/src/loop.ts",
+  "16-benchmark/src/runner.ts",
+  "16-benchmark/src/seeded-gateway.ts",
+  "npm:zod"
+ ],
+ "17-local-gateway/src/abort-after.ts": [
+  "07-tool-loop/src/gateway.ts"
+ ],
+ "17-local-gateway/src/capture-main.ts": [
+  "07-tool-loop/src/gateway.ts",
+  "07-tool-loop/src/model-profile.ts",
+  "07-tool-loop/src/tools.ts",
+  "17-local-gateway/src/abort-after.ts",
+  "17-local-gateway/src/openai-compat-gateway.ts",
+  "17-local-gateway/src/profile.ts",
+  "17-local-gateway/src/recording-gateway.ts",
+  "17-local-gateway/src/verify-server.ts",
+  "17-local-gateway/src/wire-recorder.ts",
+  "npm:zod"
+ ],
+ "17-local-gateway/src/live-main.ts": [
+  "07-tool-loop/src/model-profile.ts",
+  "14-reliability/src/landing.ts",
+  "16-benchmark/src/loop.ts",
+  "17-local-gateway/src/gpu-meter.ts",
+  "17-local-gateway/src/live-trials.ts",
+  "17-local-gateway/src/openai-compat-gateway.ts",
+  "17-local-gateway/src/verify-server.ts",
+  "17-local-gateway/src/wire-recorder.ts"
+ ],
+ "17-local-gateway/src/live-trials.ts": [
+  "07-tool-loop/src/gateway.ts",
+  "07-tool-loop/src/model-profile.ts",
+  "14-reliability/src/landing.ts",
+  "14-reliability/src/prices.ts",
+  "16-benchmark/src/benchmark.ts",
+  "16-benchmark/src/golden-task.ts",
+  "16-benchmark/src/loop.ts",
+  "16-benchmark/src/runner.ts",
+  "16-benchmark/src/trials.ts",
+  "17-local-gateway/src/gpu-meter.ts",
+  "17-local-gateway/src/profile.ts",
+  "17-local-gateway/src/recording-gateway.ts"
+ ],
+ "17-local-gateway/src/openai-compat-gateway.ts": [
+  "07-tool-loop/src/gateway.ts",
+  "07-tool-loop/src/model-profile.ts",
+  "17-local-gateway/src/profile.ts",
+  "npm:zod"
+ ],
+ "17-local-gateway/src/profile.ts": [
+  "07-tool-loop/src/model-profile.ts"
+ ],
+ "17-local-gateway/src/recording-gateway.ts": [
+  "07-tool-loop/src/gateway.ts",
+  "07-tool-loop/src/model-profile.ts",
+  "07-tool-loop/src/trace.ts",
+  "17-local-gateway/src/gpu-meter.ts",
+  "npm:zod"
+ ],
+ "17-local-gateway/src/verify-server.ts": [
+  "07-tool-loop/src/model-profile.ts",
+  "17-local-gateway/src/profile.ts",
+  "npm:zod"
+ ],
+ "18-agent-sdk/src/gateway-server.ts": [
+  "07-tool-loop/src/gateway.ts",
+  "12-workflow-graph/src/handlers.ts",
+  "16-benchmark/src/loop.ts",
+  "18-agent-sdk/src/sdk-loop.ts",
+  "18-agent-sdk/src/sdk-settings.ts"
+ ],
+ "18-agent-sdk/src/live-main.ts": [
+  "07-tool-loop/src/model-profile.ts",
+  "17-local-gateway/src/gpu-meter.ts",
+  "17-local-gateway/src/verify-server.ts",
+  "18-agent-sdk/src/live-trials.ts",
+  "npm:@qwen-code/sdk"
+ ],
+ "18-agent-sdk/src/live-trials.ts": [
+  "07-tool-loop/src/model-profile.ts",
+  "14-reliability/src/landing.ts",
+  "14-reliability/src/prices.ts",
+  "16-benchmark/src/benchmark.ts",
+  "16-benchmark/src/golden-task.ts",
+  "16-benchmark/src/runner.ts",
+  "16-benchmark/src/trials.ts",
+  "17-local-gateway/src/gpu-meter.ts",
+  "17-local-gateway/src/live-trials.ts",
+  "17-local-gateway/src/profile.ts",
+  "18-agent-sdk/src/sdk-loop.ts",
+  "18-agent-sdk/src/wire-proxy.ts"
+ ],
+ "18-agent-sdk/src/sdk-loop.ts": [
+  "07-tool-loop/src/approval.ts",
+  "07-tool-loop/src/model-profile.ts",
+  "07-tool-loop/src/supervisor.ts",
+  "07-tool-loop/src/tools.ts",
+  "07-tool-loop/src/trace.ts",
+  "16-benchmark/src/loop.ts",
+  "18-agent-sdk/src/sdk-settings.ts",
+  "npm:@qwen-code/sdk",
+  "npm:zod"
+ ],
+ "18-agent-sdk/src/sdk-settings.ts": [
+  "07-tool-loop/src/model-profile.ts",
+  "07-tool-loop/src/task-spec.ts"
+ ],
+ "18-agent-sdk/src/wire-proxy.ts": [
+  "07-tool-loop/src/gateway.ts",
+  "07-tool-loop/src/model-profile.ts",
+  "17-local-gateway/src/gpu-meter.ts",
+  "17-local-gateway/src/openai-compat-gateway.ts"
+ ]
+}
