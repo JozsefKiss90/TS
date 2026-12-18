@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phase 2 · Evidence crosses MCP and is admitted as a pack</title>
+<meta name="claude:search" content="Procedure chart of one Hermes lab job in phase 2, drawn with AFMAN 38-102 symbols: evidence crosses mcp and is admitted as a pack. Also called a process chart or document flow chart.">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --paper:#f5f5f5; --ink:#2d3142; --muted:#4f5d75;
+  --sans:'Geist', system-ui, sans-serif; --serif:'Instrument Serif', serif; --mono:'Geist Mono', ui-monospace, monospace; }
+body { font-family: var(--sans); background: var(--paper); color: var(--ink); padding: 3rem 2rem; }
+.frame { max-width: 1320px; margin: 0 auto; }
+.eyebrow { font-family: var(--mono); font-size: .66rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-bottom: .5rem; }
+h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 2.4vw + .8rem, 2.2rem); letter-spacing: -.02em; line-height: 1.15; margin-bottom: .75rem; }
+.lede, .cap { max-width: 72ch; line-height: 1.55; margin-bottom: .75rem; }
+.note { max-width: 72ch; line-height: 1.5; font-size: .9rem; color: var(--muted); font-style: italic; margin-bottom: .5rem; }
+nav { font-family: var(--mono); font-size: .75rem; margin-bottom: 1.5rem; }
+nav a { color: var(--muted); margin-right: 1rem; }
+table { border-collapse: collapse; font-size: .88rem; margin: 1rem 0 2rem; }
+th, td { text-align: left; padding: .45rem 1.2rem .45rem 0; border-bottom: 1px solid rgba(45,49,66,.12); vertical-align: top; }
+th { font-family: var(--mono); font-size: .62rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+a { color: var(--ink); }
+code { font-family: var(--mono); font-size: .86em; }
+.scroll { overflow-x: auto; margin-top: 1.25rem; }
+.scroll svg { display: block; width: 100%; }
+footer { border-top: 1px solid rgba(45,49,66,.12); padding-top: 1.5rem; margin-top: 2.5rem; font-size: .85rem; line-height: 1.6; color: var(--muted); max-width: 80ch; }
+footer p + p { margin-top: .6rem; }
+</style>
+</head>
+<body>
+<div class="frame">
+<nav><a href="index.html">Index</a><a href="p0.html">Phase 0</a><a href="p1.html">Phase 1</a><a href="p2.html">Phase 2</a><a href="p3.html">Phase 3</a><a href="p4.html">Phase 4</a><a href="p5.html">Phase 5</a></nav>
+<p class="eyebrow">Procedure chart · Labs 09–11</p>
+<h1>Phase 2 · Graph RAG through MCP</h1>
+<p class="cap">The evidence bundle crosses the MCP connection and is parsed on arrival. The context pack is built from it and admitted before any model call.</p>
+<p class="note">Charted from Part B of <code>11-evidence-in-the-loop/src/main.ts</code> and <code>assembleContextPack</code>, for one query. The loop column is lab 07's <code>runTask</code>.</p>
+<div class="scroll">
+<svg viewBox="0 0 1312 834" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="lab-procedure-p2-title lab-procedure-p2-desc" data-diagram="procedure-chart" style="min-width:1312px">
+<title id="lab-procedure-p2-title">Evidence crosses MCP and is admitted as a pack</title>
+<desc id="lab-procedure-p2-desc">The lab 10 MCP server answers a search, lab 11&#x27;s adapter parses the bundle, and the context pack is built, admitted and handed to lab 07&#x27;s runTask.</desc>
+<defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/></pattern><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<rect width="100%" height="100%" fill="url(#dots)" opacity="0.55"/>
+<g data-role="columns">
+<rect data-proc-column="personnel" data-proc-column-id="personnel" data-proc-column-label="Personnel" x="64" y="64" width="248" height="644" fill="rgba(45,49,66,0.03)"/>
+<text x="76" y="84" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">PERSONNEL</text>
+<rect data-proc-column="element" data-proc-column-id="server" data-proc-column-label="MCP server" x="312" y="64" width="192" height="644" fill="none"/>
+<text x="324" y="84" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">MCP SERVER</text>
+<rect data-proc-column="element" data-proc-column-id="adapter" data-proc-column-label="Adapter" x="504" y="64" width="200" height="644" fill="rgba(45,49,66,0.03)"/>
+<text x="516" y="84" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">ADAPTER</text>
+<rect data-proc-column="element" data-proc-column-id="pack" data-proc-column-label="Context pack" x="704" y="64" width="264" height="644" fill="none"/>
+<text x="716" y="84" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">CONTEXT PACK</text>
+<rect data-proc-column="element" data-proc-column-id="loop" data-proc-column-label="Loop" x="968" y="64" width="320" height="644" fill="rgba(45,49,66,0.03)"/>
+<text x="980" y="84" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LOOP</text>
+<line x1="312" y1="64" x2="312" y2="708" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<line x1="504" y1="64" x2="504" y2="708" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<line x1="704" y1="64" x2="704" y2="708" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<line x1="968" y1="64" x2="968" y2="708" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<line x1="24" y1="96" x2="1288" y2="96" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="44" y="133" fill="#5a6580" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">01</text>
+<text x="44" y="201" fill="#5a6580" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">02</text>
+<text x="44" y="269" fill="#5a6580" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">03</text>
+<text x="44" y="337" fill="#5a6580" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">04</text>
+<text x="44" y="405" fill="#5a6580" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">05</text>
+<text x="44" y="473" fill="#5a6580" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">06</text>
+<text x="44" y="541" fill="#5a6580" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">07</text>
+<text x="44" y="609" fill="#5a6580" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">08</text>
+<text x="44" y="677" fill="#5a6580" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">09</text>
+</g>
+<g data-proc-kind="procedure" data-block-id="HRM-P2" data-block-name="Lab 11 · evidence fetched over MCP and admitted as a pack" data-proc-date="2026-12-18" data-proc-analyst="Claude">
+<text x="24" y="40" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif">Lab 11 · evidence fetched over MCP and admitted as a pack</text>
+<text data-proc-label="header" x="1288" y="40" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end" letter-spacing="0.06em">HRM-P2 · charted 2026-12-18 · analyst Claude</text>
+</g>
+<g data-role="flow">
+<line data-proc-connector="flow" data-from="HRM-P2-01" data-to="HRM-P2-02" x1="92" y1="142" x2="92" y2="186" stroke="#4f5d75" stroke-width="1.2" data-proc-connector-id="flow:HRM-P2-01:HRM-P2-02"/>
+<line data-proc-connector="flow" data-from="HRM-P2-02" data-to="HRM-P2-04" x1="92" y1="210" x2="92" y2="254" stroke="#4f5d75" stroke-width="1.2" data-proc-connector-id="flow:HRM-P2-02:HRM-P2-04"/>
+<line data-proc-connector="flow" data-from="HRM-P2-04" data-to="HRM-P2-06" x1="92" y1="278" x2="92" y2="322" stroke="#4f5d75" stroke-width="1.2" data-proc-connector-id="flow:HRM-P2-04:HRM-P2-06"/>
+<line data-proc-connector="flow" data-from="HRM-P2-06" data-to="HRM-P2-08" x1="92" y1="346" x2="92" y2="390" stroke="#4f5d75" stroke-width="1.2" data-proc-connector-id="flow:HRM-P2-06:HRM-P2-08"/>
+<line data-proc-connector="flow" data-from="HRM-P2-08" data-to="HRM-P2-10" x1="92" y1="414" x2="92" y2="458" stroke="#4f5d75" stroke-width="1.2" data-proc-connector-id="flow:HRM-P2-08:HRM-P2-10"/>
+<line data-proc-connector="flow" data-from="HRM-P2-10" data-to="HRM-P2-13" x1="92" y1="482" x2="92" y2="526" stroke="#4f5d75" stroke-width="1.2" data-proc-connector-id="flow:HRM-P2-10:HRM-P2-13"/>
+<line data-proc-connector="flow" data-from="HRM-P2-13" data-to="HRM-P2-16" x1="92" y1="550" x2="92" y2="594" stroke="#4f5d75" stroke-width="1.2" data-proc-connector-id="flow:HRM-P2-13:HRM-P2-16"/>
+<line data-proc-connector="flow" data-from="HRM-P2-16" data-to="HRM-P2-18" x1="92" y1="618" x2="92" y2="662" stroke="#4f5d75" stroke-width="1.2" data-proc-connector-id="flow:HRM-P2-16:HRM-P2-18"/>
+<line data-proc-connector="flow" data-from="HRM-P2-03" data-to="HRM-P2-05" data-proc-artifact="HRM-P2-A1" x1="336" y1="208" x2="336" y2="256" stroke="#4f5d75" stroke-width="1.2" data-proc-connector-id="flow:HRM-P2-03:HRM-P2-05"/>
+<line data-proc-connector="flow" data-from="HRM-P2-07" data-to="HRM-P2-09" data-proc-artifact="HRM-P2-A1" x1="528" y1="344" x2="528" y2="392" stroke="#4f5d75" stroke-width="1.2" data-proc-connector-id="flow:HRM-P2-07:HRM-P2-09"/>
+<line data-proc-connector="flow" data-from="HRM-P2-11" data-to="HRM-P2-14" data-proc-artifact="HRM-P2-A1" x1="728" y1="480" x2="728" y2="528" stroke="#4f5d75" stroke-width="1.2" data-proc-connector-id="flow:HRM-P2-11:HRM-P2-14"/>
+<line data-proc-connector="flow" data-from="HRM-P2-12" data-to="HRM-P2-15" data-proc-artifact="HRM-P2-A2" x1="860" y1="480" x2="860" y2="528" stroke="#4f5d75" stroke-width="1.2" data-proc-connector-id="flow:HRM-P2-12:HRM-P2-15"/>
+<line data-proc-connector="flow" data-from="HRM-P2-15" data-to="HRM-P2-17" data-proc-artifact="HRM-P2-A2" x1="860" y1="548" x2="860" y2="596" stroke="#4f5d75" stroke-width="1.2" data-proc-connector-id="flow:HRM-P2-15:HRM-P2-17"/>
+</g>
+<g data-role="handoffs">
+<path data-proc-connector="handoff" data-proc-connector-id="HRM-P2-H1" data-from="HRM-P2-05" data-to="HRM-P2-07" data-proc-artifact="HRM-P2-A1" d="M 336,276 V 292 Q 336,300 344,300 H 520 Q 528,300 528,308 V 324" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path data-proc-connector="handoff" data-proc-connector-id="HRM-P2-H2" data-from="HRM-P2-09" data-to="HRM-P2-11" data-proc-artifact="HRM-P2-A1" d="M 528,412 V 428 Q 528,436 536,436 H 720 Q 728,436 728,444 V 460" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path data-proc-connector="handoff" data-proc-connector-id="HRM-P2-H3" data-from="HRM-P2-17" data-to="HRM-P2-19" data-proc-artifact="HRM-P2-A2" d="M 860,616 V 632 Q 860,640 868,640 H 1116 Q 1124,640 1124,648 V 664" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<g data-proc-label-for="HRM-P2-H1"><rect x="361" y="282" width="155" height="12" rx="2" fill="#f5f5f5"/><text x="512" y="291" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">HRM-P2-H1 MCP server → Adapter</text></g>
+<g data-proc-label-for="HRM-P2-H2"><rect x="552" y="418" width="164" height="12" rx="2" fill="#f5f5f5"/><text x="712" y="427" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">HRM-P2-H2 Adapter → Context pack</text></g>
+<g data-proc-label-for="HRM-P2-H3"><rect x="962" y="622" width="150" height="12" rx="2" fill="#f5f5f5"/><text x="1108" y="631" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">HRM-P2-H3 Context pack → Loop</text></g>
+</g>
+<g data-role="take-offs">
+<path data-proc-connector="information-take-off" data-proc-connector-id="take-off:HRM-P2-11:HRM-P2-12" data-from="HRM-P2-11" data-to="HRM-P2-12" data-proc-artifact="HRM-P2-A2" d="M 734,470 H 742 V 444 H 860 V 460" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+</g>
+<g data-role="activities">
+<g data-proc-symbol="operation" data-proc-track="personnel" data-block-id="HRM-P2-01" data-block-parent="HRM-P2" data-block-name="Sends one search per query" data-proc-step="1" data-proc-at="92 130" data-proc-role="pack">
+<circle data-role="mark" cx="92" cy="130" r="11" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+<text data-proc-label="comment" x="114" y="131" fill="#2d3142" font-size="10" font-family="'Geist', sans-serif">Sends one search per query</text>
+<text x="114" y="143" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace"><tspan data-proc-label="role">context pack</tspan> · <tspan data-proc-label="meta">HRM-P2-01</tspan></text>
+</g>
+<g data-proc-symbol="operation" data-proc-track="personnel" data-block-id="HRM-P2-02" data-block-parent="HRM-P2" data-block-name="Answers search_evidence" data-proc-step="2" data-proc-at="92 198" data-proc-role="server">
+<circle data-role="mark" cx="92" cy="198" r="11" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+<text data-proc-label="comment" x="114" y="199" fill="#2d3142" font-size="10" font-family="'Geist', sans-serif">Answers search_evidence</text>
+<text x="114" y="211" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace"><tspan data-proc-label="role">mcp server</tspan> · <tspan data-proc-label="meta">HRM-P2-02</tspan></text>
+</g>
+<g data-proc-symbol="origination" data-proc-track="paperwork" data-block-id="HRM-P2-03" data-block-parent="HRM-P2" data-block-name="Bundle created" data-proc-step="2" data-proc-at="336 198" data-proc-column="server" data-proc-artifact="HRM-P2-A1">
+<rect data-role="mark" x="328" y="190" width="16" height="16" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+<text data-proc-label="comment" x="356" y="199" fill="#2d3142" font-size="10" font-family="'Geist', sans-serif">Bundle created</text>
+<text x="356" y="211" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace"><tspan data-proc-label="meta">HRM-P2-03</tspan></text>
+</g>
+<g data-proc-symbol="move" data-proc-track="personnel" data-block-id="HRM-P2-04" data-block-parent="HRM-P2" data-block-name="Returns structuredContent" data-proc-step="3" data-proc-at="92 266" data-proc-role="server">
+<polygon data-role="mark" points="87,255 97,255 97,265 103,265 92,277 81,265 87,265" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+<text data-proc-label="comment" x="114" y="267" fill="#2d3142" font-size="10" font-family="'Geist', sans-serif">Returns structuredContent</text>
+<text x="114" y="279" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace"><tspan data-proc-label="role">mcp server</tspan> · <tspan data-proc-label="meta">HRM-P2-04</tspan></text>
+</g>
+<g data-proc-symbol="move" data-proc-track="paperwork" data-block-id="HRM-P2-05" data-block-parent="HRM-P2" data-block-name="Bundle moved" data-proc-step="3" data-proc-at="336 266" data-proc-column="server" data-proc-artifact="HRM-P2-A1">
+<polygon data-role="mark" points="331,256 341,256 341,265 346,265 336,276 326,265 331,265" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+<text data-proc-label="comment" x="356" y="267" fill="#2d3142" font-size="10" font-family="'Geist', sans-serif">Bundle moved</text>
+<text x="356" y="279" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace"><tspan data-proc-label="meta">HRM-P2-05</tspan></text>
+</g>
+<g data-proc-symbol="inspection" data-proc-track="personnel" data-block-id="HRM-P2-06" data-block-parent="HRM-P2" data-block-name="Parses with EvidenceBundleSchema" data-proc-step="4" data-proc-at="92 334" data-proc-role="adapter">
+<polygon data-role="mark" points="92,323 103,334 92,345 81,334" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+<text data-proc-label="comment" x="114" y="335" fill="#2d3142" font-size="10" font-family="'Geist', sans-serif">Parses with EvidenceBundleSchema</text>
+<text x="114" y="347" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace"><tspan data-proc-label="role">adapter</tspan> · <tspan data-proc-label="meta">HRM-P2-06</tspan></text>
+</g>
+<g data-proc-symbol="inspection" data-proc-track="paperwork" data-block-id="HRM-P2-07" data-block-parent="HRM-P2" data-block-name="Bundle parsed" data-proc-step="4" data-proc-at="528 334" data-proc-column="adapter" data-proc-artifact="HRM-P2-A1">
+<polygon data-role="mark" points="528,324 538,334 528,344 518,334" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+<text data-proc-label="comment" x="548" y="335" fill="#2d3142" font-size="10" font-family="'Geist', sans-serif">Bundle parsed</text>
+<text x="548" y="347" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace"><tspan data-proc-label="meta">HRM-P2-07</tspan></text>
+</g>
+<g data-proc-symbol="move" data-proc-track="personnel" data-block-id="HRM-P2-08" data-block-parent="HRM-P2" data-block-name="Returns the bundle" data-proc-step="5" data-proc-at="92 402" data-proc-role="adapter">
+<polygon data-role="mark" points="87,391 97,391 97,401 103,401 92,413 81,401 87,401" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+<text data-proc-label="comment" x="114" y="403" fill="#2d3142" font-size="10" font-family="'Geist', sans-serif">Returns the bundle</text>
+<text x="114" y="415" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace"><tspan data-proc-label="role">adapter</tspan> · <tspan data-proc-label="meta">HRM-P2-08</tspan></text>
+</g>
+<g data-proc-symbol="move" data-proc-track="paperwork" data-block-id="HRM-P2-09" data-block-parent="HRM-P2" data-block-name="Bundle moved" data-proc-step="5" data-proc-at="528 402" data-proc-column="adapter" data-proc-artifact="HRM-P2-A1">
+<polygon data-role="mark" points="523,392 533,392 533,401 538,401 528,412 518,401 523,401" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+<text data-proc-label="comment" x="548" y="403" fill="#2d3142" font-size="10" font-family="'Geist', sans-serif">Bundle moved</text>
+<text x="548" y="415" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace"><tspan data-proc-label="meta">HRM-P2-09</tspan></text>
+</g>
+<g data-proc-symbol="operation" data-proc-track="personnel" data-block-id="HRM-P2-10" data-block-parent="HRM-P2" data-block-name="Merges items, skips repeats" data-proc-step="6" data-proc-at="92 470" data-proc-role="pack">
+<circle data-role="mark" cx="92" cy="470" r="11" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+<text data-proc-label="comment" x="114" y="471" fill="#2d3142" font-size="10" font-family="'Geist', sans-serif">Merges items, skips repeats</text>
+<text x="114" y="483" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace"><tspan data-proc-label="role">context pack</tspan> · <tspan data-proc-label="meta">HRM-P2-10</tspan></text>
+</g>
+<g data-proc-symbol="information-take-off" data-proc-track="paperwork" data-block-id="HRM-P2-11" data-block-parent="HRM-P2" data-block-name="Items taken off" data-proc-step="6" data-proc-at="728 470" data-proc-column="pack" data-proc-artifact="HRM-P2-A1" data-proc-target-artifact="HRM-P2-A2">
+<path data-role="mark" d="M 722,462 L 734,470 L 722,478" fill="none" stroke="#4f5d75" stroke-width="1.4"/>
+<text data-proc-label="comment" x="748" y="471" fill="#2d3142" font-size="10" font-family="'Geist', sans-serif">Items taken off</text>
+<text x="748" y="483" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace"><tspan data-proc-label="meta">HRM-P2-11</tspan></text>
+<text data-proc-label="target" x="748" y="496" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace">To HRM-P2-A2</text>
+</g>
+<g data-proc-symbol="origination" data-proc-track="paperwork" data-block-id="HRM-P2-12" data-block-parent="HRM-P2" data-block-name="Pack built" data-proc-step="6" data-proc-at="860 470" data-proc-column="pack" data-proc-artifact="HRM-P2-A2">
+<rect data-role="mark" x="852" y="462" width="16" height="16" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+<text data-proc-label="comment" x="880" y="471" fill="#2d3142" font-size="10" font-family="'Geist', sans-serif">Pack built</text>
+<text x="880" y="483" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace"><tspan data-proc-label="meta">HRM-P2-12</tspan></text>
+</g>
+<g data-proc-symbol="inspection" data-proc-track="personnel" data-block-id="HRM-P2-13" data-block-parent="HRM-P2" data-block-name="Admits the pack" data-proc-step="7" data-proc-at="92 538" data-proc-role="pack">
+<polygon data-role="mark" points="92,527 103,538 92,549 81,538" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+<text data-proc-label="comment" x="114" y="539" fill="#2d3142" font-size="10" font-family="'Geist', sans-serif">Admits the pack</text>
+<text x="114" y="551" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace"><tspan data-proc-label="role">context pack</tspan> · <tspan data-proc-label="meta">HRM-P2-13</tspan></text>
+</g>
+<g data-proc-symbol="destroy" data-proc-track="paperwork" data-block-id="HRM-P2-14" data-block-parent="HRM-P2" data-block-name="Bundle released" data-proc-step="7" data-proc-at="728 538" data-proc-column="pack" data-proc-artifact="HRM-P2-A1">
+<path data-role="mark" d="M 720,530 L 736,546 M 736,530 L 720,546" fill="none" stroke="#4f5d75" stroke-width="1.4"/>
+<text data-proc-label="comment" x="748" y="539" fill="#2d3142" font-size="10" font-family="'Geist', sans-serif">Bundle released</text>
+<text x="748" y="551" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace"><tspan data-proc-label="meta">HRM-P2-14</tspan></text>
+</g>
+<g data-proc-symbol="inspection" data-proc-track="paperwork" data-block-id="HRM-P2-15" data-block-parent="HRM-P2" data-block-name="Pack admitted" data-proc-step="7" data-proc-at="860 538" data-proc-column="pack" data-proc-artifact="HRM-P2-A2">
+<polygon data-role="mark" points="860,528 870,538 860,548 850,538" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.2"/>
+<text data-proc-label="comment" x="880" y="539" fill="#2d3142" font-size="10" font-family="'Geist', sans-serif">Pack admitted</text>
+<text x="880" y="551" fill="#bf4520" font-size="8" font-family="'Geist Mono', monospace"><tspan data-proc-label="meta">HRM-P2-15</tspan></text>
+</g>
+<g data-proc-symbol="move" data-proc-track="personnel" data-block-id="HRM-P2-16" data-block-parent="HRM-P2" data-block-name="Dispatches the job with it" data-proc-step="8" data-proc-at="92 606" data-proc-role="pack">
+<polygon data-role="mark" points="87,595 97,595 97,605 103,605 92,617 81,605 87,605" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+<text data-proc-label="comment" x="114" y="607" fill="#2d3142" font-size="10" font-family="'Geist', sans-serif">Dispatches the job with it</text>
+<text x="114" y="619" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace"><tspan data-proc-label="role">context pack</tspan> · <tspan data-proc-label="meta">HRM-P2-16</tspan></text>
+</g>
+<g data-proc-symbol="move" data-proc-track="paperwork" data-block-id="HRM-P2-17" data-block-parent="HRM-P2" data-block-name="Pack moved" data-proc-step="8" data-proc-at="860 606" data-proc-column="pack" data-proc-artifact="HRM-P2-A2">
+<polygon data-role="mark" points="855,596 865,596 865,605 870,605 860,616 850,605 855,605" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+<text data-proc-label="comment" x="880" y="607" fill="#2d3142" font-size="10" font-family="'Geist', sans-serif">Pack moved</text>
+<text x="880" y="619" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace"><tspan data-proc-label="meta">HRM-P2-17</tspan></text>
+</g>
+<g data-proc-symbol="move" data-proc-track="personnel" data-block-id="HRM-P2-18" data-block-parent="HRM-P2" data-block-name="Sends the pack with call 1" data-proc-step="9" data-proc-at="92 674" data-proc-role="loop">
+<polygon data-role="mark" points="87,663 97,663 97,673 103,673 92,685 81,673 87,673" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+<text data-proc-label="comment" x="114" y="675" fill="#2d3142" font-size="10" font-family="'Geist', sans-serif">Sends the pack with call 1</text>
+<text x="114" y="687" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace"><tspan data-proc-label="role">loop</tspan> · <tspan data-proc-label="meta">HRM-P2-18</tspan></text>
+</g>
+<g data-proc-symbol="move" data-proc-track="paperwork" data-block-id="HRM-P2-19" data-block-parent="HRM-P2" data-block-name="Pack sent to the model" data-proc-step="9" data-proc-at="1124 674" data-proc-column="loop" data-proc-artifact="HRM-P2-A2">
+<polygon data-role="mark" points="1119,664 1129,664 1129,673 1134,673 1124,684 1114,673 1119,673" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+<text data-proc-label="comment" x="1144" y="675" fill="#2d3142" font-size="10" font-family="'Geist', sans-serif">Pack sent to the model</text>
+<text x="1144" y="687" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace"><tspan data-proc-label="meta">HRM-P2-19</tspan></text>
+</g>
+</g>
+<g data-role="artifacts">
+<text x="24" y="728" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">ARTIFACTS</text>
+<g data-proc-kind="artifact" data-block-id="HRM-P2-A1" data-block-parent="HRM-P2" data-block-name="Evidence bundle" data-proc-copies="1" data-proc-source="server" data-proc-disposition="destroy"><text data-proc-label="artifact" x="24" y="744" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">HRM-P2-A1 Evidence bundle · 1 copy · source server · destroyed</text></g>
+<g data-proc-kind="artifact" data-block-id="HRM-P2-A2" data-block-parent="HRM-P2" data-block-name="Context pack" data-proc-copies="1" data-proc-source="pack" data-proc-disposition="move"><text data-proc-label="artifact" x="24" y="758" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">HRM-P2-A2 Context pack · 1 copy · source pack · moved out</text></g>
+</g>
+<g data-role="legend">
+<line x1="24" y1="782" x2="1288" y2="782" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="24" y="798" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND · AFMAN 38-102 FIG. 11.4</text>
+<text x="1288" y="798" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">personnel track: operation, inspection, move · diamond = inspection, never a decision</text>
+<g data-proc-legend="origination" data-proc-at="36 818"><rect data-role="mark" x="28" y="810" width="16" height="16" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/><text x="54" y="821" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Origination</text></g>
+<g data-proc-legend="operation" data-proc-at="186 818"><circle data-role="mark" cx="186" cy="818" r="9" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/><text x="204" y="821" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Operation</text></g>
+<g data-proc-legend="move" data-proc-at="336 818"><polygon data-role="mark" points="331,808 341,808 341,817 346,817 336,828 326,817 331,817" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/><text x="354" y="821" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Move</text></g>
+<g data-proc-legend="inspection" data-proc-at="486 818"><polygon data-role="mark" points="486,808 496,818 486,828 476,818" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/><text x="504" y="821" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Inspection</text></g>
+<g data-proc-legend="information-take-off" data-proc-at="636 818"><path data-role="mark" d="M 630,810 L 642,818 L 630,826" fill="none" stroke="#4f5d75" stroke-width="1.4"/><text x="654" y="821" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Information take-off</text></g>
+<g data-proc-legend="destroy" data-proc-at="786 818"><path data-role="mark" d="M 778,810 L 794,826 M 794,810 L 778,826" fill="none" stroke="#4f5d75" stroke-width="1.4"/><text x="804" y="821" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Destroy</text></g>
+</g>
+</svg>
+</div>
+<footer>
+<p><strong>Reading the chart.</strong> Each row is one step, top to bottom. The left column says what each actor does, and the actor's name is printed under the step. The other columns hold the documents. A document changes column only at a move symbol, with a labelled arrow. Symbols follow AFMAN 38-102 Figure 11.4, so a diamond is an inspection, never a decision.</p>
+<p><strong>Mapping to the labs.</strong> Columns are parts of the lab code, and only the operator is a person. Documents are files or values the code passes on, such as a trace file, a checkpoint or a tool call. Destroy marks a value the code stops holding. Nothing is deleted from disk. No step times are charted, because none were measured.</p>
+<p><strong>Sources.</strong> Read from <code>hermes-sdk-lab/*/src</code> at commit <code>c30abd1</code>. Each chart was checked with diagram-design's <code>verify-procedure-chart.py</code>, <code>self_check.py</code> and <code>verify_geometry.py</code>.</p>
+</footer>
+</div>
+</body>
+</html>

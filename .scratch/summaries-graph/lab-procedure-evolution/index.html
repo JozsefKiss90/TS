@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hermes lab jobs, phase 0 to phase 5 · procedure charts</title>
+<meta name="claude:search" content="Index of six procedure charts, one per phase of a TypeScript teaching lab, that follow one job's documents through the lab code with AFMAN 38-102 symbols. Also called process charts.">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --paper:#f5f5f5; --ink:#2d3142; --muted:#4f5d75;
+  --sans:'Geist', system-ui, sans-serif; --serif:'Instrument Serif', serif; --mono:'Geist Mono', ui-monospace, monospace; }
+body { font-family: var(--sans); background: var(--paper); color: var(--ink); padding: 3rem 2rem; }
+.frame { max-width: 1320px; margin: 0 auto; }
+.eyebrow { font-family: var(--mono); font-size: .66rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-bottom: .5rem; }
+h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 2.4vw + .8rem, 2.2rem); letter-spacing: -.02em; line-height: 1.15; margin-bottom: .75rem; }
+.lede, .cap { max-width: 72ch; line-height: 1.55; margin-bottom: .75rem; }
+.note { max-width: 72ch; line-height: 1.5; font-size: .9rem; color: var(--muted); font-style: italic; margin-bottom: .5rem; }
+nav { font-family: var(--mono); font-size: .75rem; margin-bottom: 1.5rem; }
+nav a { color: var(--muted); margin-right: 1rem; }
+table { border-collapse: collapse; font-size: .88rem; margin: 1rem 0 2rem; }
+th, td { text-align: left; padding: .45rem 1.2rem .45rem 0; border-bottom: 1px solid rgba(45,49,66,.12); vertical-align: top; }
+th { font-family: var(--mono); font-size: .62rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+a { color: var(--ink); }
+code { font-family: var(--mono); font-size: .86em; }
+.scroll { overflow-x: auto; margin-top: 1.25rem; }
+.scroll svg { display: block; width: 100%; }
+footer { border-top: 1px solid rgba(45,49,66,.12); padding-top: 1.5rem; margin-top: 2.5rem; font-size: .85rem; line-height: 1.6; color: var(--muted); max-width: 80ch; }
+footer p + p { margin-top: .6rem; }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">Procedure chart · Hermes SDK lab · phases 0–5</p>
+<h1>What happens to a job’s documents, phase 0 to phase 5</h1>
+<p class="lede">Each chart follows one job through the lab code, one step per row. Phase 0 checks a reply at the boundary. Phase 1 adds a trace file and a gate that holds a tool call for the operator. Later phases keep more on disk: evidence, checkpoints, artifacts and recorded replies. The orange symbol on each chart is the step it exists to show.</p>
+<table><thead><tr><th>Phase</th><th>Labs</th><th>Procedure</th><th>Documents</th><th>Focal step</th></tr></thead><tbody>
+<tr><td><a href="p0.html">0</a></td><td>01–04</td><td><a href="p0.html">A drifted reply is refused at the boundary</a></td><td>Request body, Reply body</td><td>Reply refused by the schema</td></tr>
+<tr><td><a href="p1.html">1</a></td><td>05–08</td><td><a href="p1.html">A held tool call waits for the operator</a></td><td>Trace file, Tool call</td><td>Call waits for an answer</td></tr>
+<tr><td><a href="p2.html">2</a></td><td>09–11</td><td><a href="p2.html">Evidence crosses MCP and is admitted as a pack</a></td><td>Evidence bundle, Context pack</td><td>Pack admitted</td></tr>
+<tr><td><a href="p3.html">3</a></td><td>12–13</td><td><a href="p3.html">A parked job waits for a verdict</a></td><td>Checkpoint file, Trace file</td><td>Checkpoint waits for a verdict</td></tr>
+<tr><td><a href="p4.html">4</a></td><td>14–16</td><td><a href="p4.html">A golden task is landed and graded</a></td><td>Trace file, artifact.json, scorecard.json</td><td>Artifact graded</td></tr>
+<tr><td><a href="p5.html">5</a></td><td>17–18</td><td><a href="p5.html">A live reply is recorded and replayed</a></td><td>Model reply, Replay fixture</td><td>Request matched</td></tr>
+</tbody></table>
+<footer>
+<p><strong>Reading the chart.</strong> Each row is one step, top to bottom. The left column says what each actor does, and the actor's name is printed under the step. The other columns hold the documents. A document changes column only at a move symbol, with a labelled arrow. Symbols follow AFMAN 38-102 Figure 11.4, so a diamond is an inspection, never a decision.</p>
+<p><strong>Mapping to the labs.</strong> Columns are parts of the lab code, and only the operator is a person. Documents are files or values the code passes on, such as a trace file, a checkpoint or a tool call. Destroy marks a value the code stops holding. Nothing is deleted from disk. No step times are charted, because none were measured.</p>
+<p><strong>Sources.</strong> Read from <code>hermes-sdk-lab/*/src</code> at commit <code>c30abd1</code>. Each chart was checked with diagram-design's <code>verify-procedure-chart.py</code>, <code>self_check.py</code> and <code>verify_geometry.py</code>.</p>
+</footer>
+</div>
+</body>
+</html>

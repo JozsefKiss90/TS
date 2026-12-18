@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phase 0 · A drifted reply is refused at the boundary</title>
+<meta name="claude:search" content="Procedure chart of one Hermes lab job in phase 0, drawn with AFMAN 38-102 symbols: a drifted reply is refused at the boundary. Also called a process chart or document flow chart.">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --paper:#f5f5f5; --ink:#2d3142; --muted:#4f5d75;
+  --sans:'Geist', system-ui, sans-serif; --serif:'Instrument Serif', serif; --mono:'Geist Mono', ui-monospace, monospace; }
+body { font-family: var(--sans); background: var(--paper); color: var(--ink); padding: 3rem 2rem; }
+.frame { max-width: 1320px; margin: 0 auto; }
+.eyebrow { font-family: var(--mono); font-size: .66rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-bottom: .5rem; }
+h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 2.4vw + .8rem, 2.2rem); letter-spacing: -.02em; line-height: 1.15; margin-bottom: .75rem; }
+.lede, .cap { max-width: 72ch; line-height: 1.55; margin-bottom: .75rem; }
+.note { max-width: 72ch; line-height: 1.5; font-size: .9rem; color: var(--muted); font-style: italic; margin-bottom: .5rem; }
+nav { font-family: var(--mono); font-size: .75rem; margin-bottom: 1.5rem; }
+nav a { color: var(--muted); margin-right: 1rem; }
+table { border-collapse: collapse; font-size: .88rem; margin: 1rem 0 2rem; }
+th, td { text-align: left; padding: .45rem 1.2rem .45rem 0; border-bottom: 1px solid rgba(45,49,66,.12); vertical-align: top; }
+th { font-family: var(--mono); font-size: .62rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+a { color: var(--ink); }
+code { font-family: var(--mono); font-size: .86em; }
+.scroll { overflow-x: auto; margin-top: 1.25rem; }
+.scroll svg { display: block; width: 100%; }
+footer { border-top: 1px solid rgba(45,49,66,.12); padding-top: 1.5rem; margin-top: 2.5rem; font-size: .85rem; line-height: 1.6; color: var(--muted); max-width: 80ch; }
+footer p + p { margin-top: .6rem; }
+</style>
+</head>
+<body>
+<div class="frame">
+<nav><a href="index.html">Index</a><a href="p0.html">Phase 0</a><a href="p1.html">Phase 1</a><a href="p2.html">Phase 2</a><a href="p3.html">Phase 3</a><a href="p4.html">Phase 4</a><a href="p5.html">Phase 5</a></nav>
+<p class="eyebrow">Procedure chart · Labs 01–04</p>
+<h1>Phase 0 · TS/SDK literacy</h1>
+<p class="cap">Lab 04 sends one request to the lab 01 mock, which answers with a drifted body. <code>MessageSchema.safeParse</code> refuses the body, and nothing downstream reads it.</p>
+<p class="note">Charted from Part B of <code>04-validate-the-boundary/src/client.ts</code>. The mock runs with <code>x-mock-scenario: drift</code>.</p>
+<div class="scroll">
+<svg viewBox="0 0 1024 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="lab-procedure-p0-title lab-procedure-p0-desc" data-diagram="procedure-chart" style="min-width:1024px">
+<title id="lab-procedure-p0-title">A drifted reply is refused at the boundary</title>
+<desc id="lab-procedure-p0-desc">Lab 04 posts a request to the lab 01 mock, which answers with a drifted body. MessageSchema rejects the body, and the client drops it.</desc>
+<defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/></pattern><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<rect width="100%" height="100%" fill="url(#dots)" opacity="0.55"/>
+<g data-role="columns">
+<rect data-proc-column="personnel" data-proc-column-id="personnel" data-proc-column-label="Personnel" x="64" y="64" width="216" height="440" fill="rgba(45,49,66,0.03)"/>
+<text x="76" y="84" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">PERSONNEL</text>
+<rect data-proc-column="element" data-proc-column-id="client" data-proc-column-label="Client" x="280" y="64" width="384" height="440" fill="none"/>
+<text x="292" y="84" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">CLIENT</text>
+<rect data-proc-column="element" data-proc-column-id="mock" data-proc-column-label="Mock server" x="664" y="64" width="336" height="440" fill="rgba(45,49,66,0.03)"/>
+<text x="676" y="84" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">MOCK SERVER</text>
+<line x1="280" y1="64" x2="280" y2="504" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<line x1="664" y1="64" x2="664" y2="504" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<line x1="24" y1="96" x2="1000" y2="96" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="44" y="133" fill="#5a6580" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">01</text>
+<text x="44" y="201" fill="#5a6580" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">02</text>
+<text x="44" y="269" fill="#5a6580" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">03</text>
+<text x="44" y="337" fill="#5a6580" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">04</text>
+<text x="44" y="405" fill="#5a6580" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">05</text>
+<text x="44" y="473" fill="#5a6580" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">06</text>
+</g>
+<g data-proc-kind="procedure" data-block-id="HRM-P0" data-block-name="Lab 04 · a drifted reply refused at the boundary" data-proc-date="2026-12-18" data-proc-analyst="Claude">
+<text x="24" y="40" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif">Lab 04 · a drifted reply refused at the boundary</text>
+<text data-proc-label="header" x="1000" y="40" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end" letter-spacing="0.06em">HRM-P0 · charted 2026-12-18 · analyst Claude</text>
+</g>
+<g data-role="flow">
+<line data-proc-connector="flow" data-from="HRM-P0-01" data-to="HRM-P0-03" x1="92" y1="142" x2="92" y2="186" stroke="#4f5d75" stroke-width="1.2" data-proc-connector-id="flow:HRM-P0-01:HRM-P0-03"/>
+<line data-proc-connector="flow" data-from="HRM-P0-03" data-to="HRM-P0-05" x1="92" y1="210" x2="92" y2="254" stroke="#4f5d75" stroke-width="1.2" data-proc-connector-id="flow:HRM-P0-03:HRM-P0-05"/>
+<line data-proc-connector="flow" data-from="HRM-P0-05" data-to="HRM-P0-08" x1="92" y1="278" x2="92" y2="322" stroke="#4f5d75" stroke-width="1.2" data-proc-connector-id="flow:HRM-P0-05:HRM-P0-08"/>
+<line data-proc-connector="flow" data-from="HRM-P0-08" data-to="HRM-P0-10" x1="92" y1="346" x2="92" y2="390" stroke="#4f5d75" stroke-width="1.2" data-proc-connector-id="flow:HRM-P0-08:HRM-P0-10"/>
+<line data-proc-connector="flow" data-from="HRM-P0-10" data-to="HRM-P0-12" x1="92" y1="414" x2="92" y2="458" stroke="#4f5d75" stroke-width="1.2" data-proc-connector-id="flow:HRM-P0-10:HRM-P0-12"/>
+<line data-proc-connector="flow" data-from="HRM-P0-02" data-to="HRM-P0-04" data-proc-artifact="HRM-P0-A1" x1="304" y1="140" x2="304" y2="188" stroke="#4f5d75" stroke-width="1.2" data-proc-connector-id="flow:HRM-P0-02:HRM-P0-04"/>
+<line data-proc-connector="flow" data-from="HRM-P0-07" data-to="HRM-P0-09" data-proc-artifact="HRM-P0-A2" x1="860" y1="276" x2="860" y2="324" stroke="#4f5d75" stroke-width="1.2" data-proc-connector-id="flow:HRM-P0-07:HRM-P0-09"/>
+<line data-proc-connector="flow" data-from="HRM-P0-11" data-to="HRM-P0-13" data-proc-artifact="HRM-P0-A2" x1="476" y1="412" x2="476" y2="460" stroke="#4f5d75" stroke-width="1.2" data-proc-connector-id="flow:HRM-P0-11:HRM-P0-13"/>
+</g>
+<g data-role="handoffs">
+<path data-proc-connector="handoff" data-proc-connector-id="HRM-P0-H1" data-from="HRM-P0-04" data-to="HRM-P0-06" data-proc-artifact="HRM-P0-A1" d="M 304,208 V 224 Q 304,232 312,232 H 680 Q 688,232 688,240 V 256" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path data-proc-connector="handoff" data-proc-connector-id="HRM-P0-H2" data-from="HRM-P0-09" data-to="HRM-P0-11" data-proc-artifact="HRM-P0-A2" d="M 860,344 V 360 Q 860,368 852,368 H 484 Q 476,368 476,376 V 392" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<g data-proc-label-for="HRM-P0-H1"><rect x="521" y="214" width="155" height="12" rx="2" fill="#f5f5f5"/><text x="672" y="223" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">HRM-P0-H1 Client → Mock server</text></g>
+<g data-proc-label-for="HRM-P0-H2"><rect x="488" y="350" width="155" height="12" rx="2" fill="#f5f5f5"/><text x="492" y="359" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="start">HRM-P0-H2 Mock server → Client</text></g>
+</g>
+<g data-role="take-offs">
+</g>
+<g data-role="activities">
+<g data-proc-symbol="operation" data-proc-track="personnel" data-block-id="HRM-P0-01" data-block-parent="HRM-P0" data-block-name="Builds the request" data-proc-step="1" data-proc-at="92 130" data-proc-role="client">
+<circle data-role="mark" cx="92" cy="130" r="11" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+<text data-proc-label="comment" x="114" y="131" fill="#2d3142" font-size="10" font-family="'Geist', sans-serif">Builds the request</text>
+<text x="114" y="143" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace"><tspan data-proc-label="role">client</tspan> · <tspan data-proc-label="meta">HRM-P0-01</tspan></text>
+</g>
+<g data-proc-symbol="origination" data-proc-track="paperwork" data-block-id="HRM-P0-02" data-block-parent="HRM-P0" data-block-name="Request created" data-proc-step="1" data-proc-at="304 130" data-proc-column="client" data-proc-artifact="HRM-P0-A1">
+<rect data-role="mark" x="296" y="122" width="16" height="16" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+<text data-proc-label="comment" x="324" y="131" fill="#2d3142" font-size="10" font-family="'Geist', sans-serif">Request created</text>
+<text x="324" y="143" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace"><tspan data-proc-label="meta">HRM-P0-02</tspan></text>
+</g>
+<g data-proc-symbol="move" data-proc-track="personnel" data-block-id="HRM-P0-03" data-block-parent="HRM-P0" data-block-name="Posts to /v1/messages" data-proc-step="2" data-proc-at="92 198" data-proc-role="client">
+<polygon data-role="mark" points="87,187 97,187 97,197 103,197 92,209 81,197 87,197" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+<text data-proc-label="comment" x="114" y="199" fill="#2d3142" font-size="10" font-family="'Geist', sans-serif">Posts to /v1/messages</text>
+<text x="114" y="211" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace"><tspan data-proc-label="role">client</tspan> · <tspan data-proc-label="meta">HRM-P0-03</tspan></text>
+</g>
+<g data-proc-symbol="move" data-proc-track="paperwork" data-block-id="HRM-P0-04" data-block-parent="HRM-P0" data-block-name="Request moved" data-proc-step="2" data-proc-at="304 198" data-proc-column="client" data-proc-artifact="HRM-P0-A1">
+<polygon data-role="mark" points="299,188 309,188 309,197 314,197 304,208 294,197 299,197" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+<text data-proc-label="comment" x="324" y="199" fill="#2d3142" font-size="10" font-family="'Geist', sans-serif">Request moved</text>
+<text x="324" y="211" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace"><tspan data-proc-label="meta">HRM-P0-04</tspan></text>
+</g>
+<g data-proc-symbol="operation" data-proc-track="personnel" data-block-id="HRM-P0-05" data-block-parent="HRM-P0" data-block-name="Answers with a drifted body" data-proc-step="3" data-proc-at="92 266" data-proc-role="mock">
+<circle data-role="mark" cx="92" cy="266" r="11" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+<text data-proc-label="comment" x="114" y="267" fill="#2d3142" font-size="10" font-family="'Geist', sans-serif">Answers with a drifted body</text>
+<text x="114" y="279" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace"><tspan data-proc-label="role">mock server</tspan> · <tspan data-proc-label="meta">HRM-P0-05</tspan></text>
+</g>
+<g data-proc-symbol="destroy" data-proc-track="paperwork" data-block-id="HRM-P0-06" data-block-parent="HRM-P0" data-block-name="Request read and dropped" data-proc-step="3" data-proc-at="688 266" data-proc-column="mock" data-proc-artifact="HRM-P0-A1">
+<path data-role="mark" d="M 680,258 L 696,274 M 696,258 L 680,274" fill="none" stroke="#4f5d75" stroke-width="1.4"/>
+<text data-proc-label="comment" x="708" y="267" fill="#2d3142" font-size="10" font-family="'Geist', sans-serif">Request read and dropped</text>
+<text x="708" y="279" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace"><tspan data-proc-label="meta">HRM-P0-06</tspan></text>
+</g>
+<g data-proc-symbol="origination" data-proc-track="paperwork" data-block-id="HRM-P0-07" data-block-parent="HRM-P0" data-block-name="Reply body created" data-proc-step="3" data-proc-at="860 266" data-proc-column="mock" data-proc-artifact="HRM-P0-A2">
+<rect data-role="mark" x="852" y="258" width="16" height="16" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+<text data-proc-label="comment" x="880" y="267" fill="#2d3142" font-size="10" font-family="'Geist', sans-serif">Reply body created</text>
+<text x="880" y="279" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace"><tspan data-proc-label="meta">HRM-P0-07</tspan></text>
+</g>
+<g data-proc-symbol="move" data-proc-track="personnel" data-block-id="HRM-P0-08" data-block-parent="HRM-P0" data-block-name="Returns status 200" data-proc-step="4" data-proc-at="92 334" data-proc-role="mock">
+<polygon data-role="mark" points="87,323 97,323 97,333 103,333 92,345 81,333 87,333" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+<text data-proc-label="comment" x="114" y="335" fill="#2d3142" font-size="10" font-family="'Geist', sans-serif">Returns status 200</text>
+<text x="114" y="347" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace"><tspan data-proc-label="role">mock server</tspan> · <tspan data-proc-label="meta">HRM-P0-08</tspan></text>
+</g>
+<g data-proc-symbol="move" data-proc-track="paperwork" data-block-id="HRM-P0-09" data-block-parent="HRM-P0" data-block-name="Reply moved" data-proc-step="4" data-proc-at="860 334" data-proc-column="mock" data-proc-artifact="HRM-P0-A2">
+<polygon data-role="mark" points="855,324 865,324 865,333 870,333 860,344 850,333 855,333" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+<text data-proc-label="comment" x="880" y="335" fill="#2d3142" font-size="10" font-family="'Geist', sans-serif">Reply moved</text>
+<text x="880" y="347" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace"><tspan data-proc-label="meta">HRM-P0-09</tspan></text>
+</g>
+<g data-proc-symbol="inspection" data-proc-track="personnel" data-block-id="HRM-P0-10" data-block-parent="HRM-P0" data-block-name="Parses with MessageSchema" data-proc-step="5" data-proc-at="92 402" data-proc-role="client">
+<polygon data-role="mark" points="92,391 103,402 92,413 81,402" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+<text data-proc-label="comment" x="114" y="403" fill="#2d3142" font-size="10" font-family="'Geist', sans-serif">Parses with MessageSchema</text>
+<text x="114" y="415" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace"><tspan data-proc-label="role">client</tspan> · <tspan data-proc-label="meta">HRM-P0-10</tspan></text>
+</g>
+<g data-proc-symbol="inspection" data-proc-track="paperwork" data-block-id="HRM-P0-11" data-block-parent="HRM-P0" data-block-name="Reply refused by the schema" data-proc-step="5" data-proc-at="476 402" data-proc-column="client" data-proc-artifact="HRM-P0-A2">
+<polygon data-role="mark" points="476,392 486,402 476,412 466,402" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.2"/>
+<text data-proc-label="comment" x="496" y="403" fill="#2d3142" font-size="10" font-family="'Geist', sans-serif">Reply refused by the schema</text>
+<text x="496" y="415" fill="#bf4520" font-size="8" font-family="'Geist Mono', monospace"><tspan data-proc-label="meta">HRM-P0-11</tspan></text>
+</g>
+<g data-proc-symbol="operation" data-proc-track="personnel" data-block-id="HRM-P0-12" data-block-parent="HRM-P0" data-block-name="Prints the issues" data-proc-step="6" data-proc-at="92 470" data-proc-role="client">
+<circle data-role="mark" cx="92" cy="470" r="11" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+<text data-proc-label="comment" x="114" y="471" fill="#2d3142" font-size="10" font-family="'Geist', sans-serif">Prints the issues</text>
+<text x="114" y="483" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace"><tspan data-proc-label="role">client</tspan> · <tspan data-proc-label="meta">HRM-P0-12</tspan></text>
+</g>
+<g data-proc-symbol="destroy" data-proc-track="paperwork" data-block-id="HRM-P0-13" data-block-parent="HRM-P0" data-block-name="Reply dropped" data-proc-step="6" data-proc-at="476 470" data-proc-column="client" data-proc-artifact="HRM-P0-A2">
+<path data-role="mark" d="M 468,462 L 484,478 M 484,462 L 468,478" fill="none" stroke="#4f5d75" stroke-width="1.4"/>
+<text data-proc-label="comment" x="496" y="471" fill="#2d3142" font-size="10" font-family="'Geist', sans-serif">Reply dropped</text>
+<text x="496" y="483" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace"><tspan data-proc-label="meta">HRM-P0-13</tspan></text>
+</g>
+</g>
+<g data-role="artifacts">
+<text x="24" y="524" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">ARTIFACTS</text>
+<g data-proc-kind="artifact" data-block-id="HRM-P0-A1" data-block-parent="HRM-P0" data-block-name="Request body" data-proc-copies="1" data-proc-source="client" data-proc-disposition="destroy"><text data-proc-label="artifact" x="24" y="540" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">HRM-P0-A1 Request body · 1 copy · source client · destroyed</text></g>
+<g data-proc-kind="artifact" data-block-id="HRM-P0-A2" data-block-parent="HRM-P0" data-block-name="Reply body" data-proc-copies="1" data-proc-source="mock" data-proc-disposition="destroy"><text data-proc-label="artifact" x="24" y="554" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">HRM-P0-A2 Reply body · 1 copy · source mock · destroyed</text></g>
+</g>
+<g data-role="legend">
+<line x1="24" y1="578" x2="1000" y2="578" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="24" y="594" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND · AFMAN 38-102 FIG. 11.4</text>
+<text x="1000" y="594" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">personnel track: operation, inspection, move · diamond = inspection, never a decision</text>
+<g data-proc-legend="origination" data-proc-at="36 614"><rect data-role="mark" x="28" y="606" width="16" height="16" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/><text x="54" y="617" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Origination</text></g>
+<g data-proc-legend="operation" data-proc-at="186 614"><circle data-role="mark" cx="186" cy="614" r="9" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/><text x="204" y="617" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Operation</text></g>
+<g data-proc-legend="move" data-proc-at="336 614"><polygon data-role="mark" points="331,604 341,604 341,613 346,613 336,624 326,613 331,613" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/><text x="354" y="617" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Move</text></g>
+<g data-proc-legend="inspection" data-proc-at="486 614"><polygon data-role="mark" points="486,604 496,614 486,624 476,614" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/><text x="504" y="617" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Inspection</text></g>
+<g data-proc-legend="destroy" data-proc-at="636 614"><path data-role="mark" d="M 628,606 L 644,622 M 644,606 L 628,622" fill="none" stroke="#4f5d75" stroke-width="1.4"/><text x="654" y="617" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Destroy</text></g>
+</g>
+</svg>
+</div>
+<footer>
+<p><strong>Reading the chart.</strong> Each row is one step, top to bottom. The left column says what each actor does, and the actor's name is printed under the step. The other columns hold the documents. A document changes column only at a move symbol, with a labelled arrow. Symbols follow AFMAN 38-102 Figure 11.4, so a diamond is an inspection, never a decision.</p>
+<p><strong>Mapping to the labs.</strong> Columns are parts of the lab code, and only the operator is a person. Documents are files or values the code passes on, such as a trace file, a checkpoint or a tool call. Destroy marks a value the code stops holding. Nothing is deleted from disk. No step times are charted, because none were measured.</p>
+<p><strong>Sources.</strong> Read from <code>hermes-sdk-lab/*/src</code> at commit <code>c30abd1</code>. Each chart was checked with diagram-design's <code>verify-procedure-chart.py</code>, <code>self_check.py</code> and <code>verify_geometry.py</code>.</p>
+</footer>
+</div>
+</body>
+</html>
