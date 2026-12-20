@@ -103,9 +103,17 @@ Option 1 was built. The artifact check decided it: the Phase 1 artifact holds on
 - `animated_p0.py` holds the change: `wikiA()` replaces the term, map and glossary anchors, and `wikinotes.js()` and `wikinotes.CSS` are appended to `P0.JS` and `P0.CSS`. Phases 1–5 changed by two lines each: `{P0.LINKMODE}` in the footer and `{P0.wiki_tag()}` after the data tag.
 - The link selector offers "beside the diagram" (the default) and "in Obsidian (vault TS)". The raw-file option is gone.
 - Mermaid loads on first use: first the vendored `assets/vendor/mermaid.min.js`, then the same version, 11.16.0, from cdn.jsdelivr.net, which the artifact policy allows.
-- Deep link: `#note=terms/<slug>` opens a note at load.
+- Deep link: `#note=terms/<slug>` opens a note at load. This was not asked for. It is there for headless checks.
+- A wikilink with a heading, such as `[[hermes-integration#…|why]]`, opens the note at that heading.
+- A Markdown link to a repo `.md` file outside `wiki/` (`ROADMAP.md`, `CLAUDE.md`, `docs/hermes_os/…`) opens in Obsidian, because a browser shows its source. Links to `lessons/*.html` stay relative: they work locally and lead nowhere in a single-file artifact, the same as the lesson links that were already on the pages.
 
-Checked: unit tests (`test_wikinotes.py`, 9 tests). All six pages build. On local files in headless Chrome, on all six pages: a term opens, a wikilink inside it opens the next note, back returns, and home returns to the summary or to the selected card. No page errors. Obsidian mode gives `obsidian://` links. 73 of 74 Mermaid blocks in the wiki draw.
+Checked: unit tests (`test_wikinotes.py`, 11 tests). All six pages build. On local files in headless Chrome, on all six pages: a term opens, a wikilink inside it opens the next note, back returns, and home returns to the summary or to the selected card. No page errors. Obsidian mode gives `obsidian://` links. 73 of 74 Mermaid blocks in the wiki draw.
+Lint: `node tools/lesson-lint.mjs` on the added text ("wiki links open beside the diagram", "in Obsidian (vault TS)", "open in Obsidian", the back labels) gave 0 errors and 0 warnings. The Phase 1 narrative gave 0 errors and 1 warning, as before this change.
 Not checked: the claude.ai artifact itself (not updated), and Obsidian on the user's machine.
 
 Found, not fixed (wiki notes are out of scope): `wiki/course/hermes-integration.md`, second Mermaid block, last line. `S9 score vs golden tasks; Drift → Open Decision` has a `;`, which Mermaid reads as the end of a statement, so the diagram fails to parse.
+
+Known limits, left as they are:
+- During play, a card that leaves the diagram calls `select(null)`, which also closes an open note.
+- A note opened from a class, module or flow panel returns to the selected card or the summary, not to that panel.
+- The build checks use `assert`, like the existing `wiki_term` check, so `python3 -O` would skip them.

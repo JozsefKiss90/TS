@@ -150,6 +150,17 @@ class BuildNotes(unittest.TestCase):
         html = self.w.build("terms/a")["terms/a"]["html"]
         self.assertIn('<th>Graph</th><th><a class="wl" data-note="terms/guard">Guards</a></th>', html)
 
+    def test_a_wikilink_heading_is_kept_for_the_panel_to_scroll_to(self):
+        self.w.note("course/c.md", "---\ntitle: C\n---\n## The three graphs\n")
+        self.w.note("terms/a.md", "---\nterm: A\n---\nSee [[c#The three graphs|why]].\n")
+        html = self.w.build("terms/a")["terms/a"]["html"]
+        self.assertIn('<a class="wl" data-note="course/c" data-heading="The three graphs">why</a>', html)
+
+    def test_a_markdown_file_outside_the_wiki_opens_in_obsidian(self):
+        self.w.note("terms/a.md", "---\nterm: A\n---\nSee [the roadmap](../../ROADMAP.md).\n")
+        html = self.w.build("terms/a")["terms/a"]["html"]
+        self.assertIn('<a href="obsidian://open?vault=TS&amp;file=ROADMAP" target="_blank">the roadmap</a>', html)
+
 
 if __name__ == "__main__":
     unittest.main()

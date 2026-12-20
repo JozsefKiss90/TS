@@ -8,11 +8,13 @@ import json
 import re
 from html import escape
 from pathlib import Path
+from urllib.parse import quote
 
 import yaml
 
 ROOT = Path(__file__).resolve().parents[3]
 FIELDS = ["aliases", "lesson", "phase", "category", "status"]
+OBSIDIAN = "obsidian://open?vault=TS&amp;file="   # the vault is the repo root, named TS
 
 
 def _split(text):
@@ -76,7 +78,7 @@ def _index(root):
     return {p.stem: str(p.relative_to(wiki).with_suffix("")) for p in sorted(wiki.rglob("*.md"))}
 
 
-WIKILINK = re.compile(r"\[\[([^\]|#\\]+)(?:#[^\]|\\]*)?(?:\\?\|([^\]]+))?\]\]")
+WIKILINK = re.compile(r"\[\[([^\]|#\\]+)(?:#([^\]|\\]*))?(?:\\?\|([^\]]+))?\]\]")
 
 
 class _Ctx:
@@ -84,11 +86,12 @@ class _Ctx:
         self.nid, self.root, self.index, self.rel, self.links = nid, root, index, rel, []
 
     def wikilink(self, m):
-        name, text = m.group(1).strip(), (m.group(2) or m.group(1)).strip()
+        name, heading, text = m.group(1).strip(), (m.group(2) or "").strip(), (m.group(3) or m.group(1)).strip()
         target = self.index.get(Path(name).name)
         assert target, f"wiki/{self.nid}.md: [[{name}]] names no note in wiki/"
         self.links.append(target)
-        return f'<a class="wl" data-note="{target}">{text}</a>'
+        h = f' data-heading="{heading}"' if heading else ""
+        return f'<a class="wl" data-note="{target}"{h}>{text}</a>'
 
     def mdlink(self, m):
         text, url = m.group(1), m.group(2).replace('"', "&quot;")
@@ -102,6 +105,10 @@ class _Ctx:
             assert nid in self.index.values(), f"wiki/{self.nid}.md: link to {url} names no note"
             self.links.append(nid)
             return f'<a class="wl" data-note="{nid}">{text}</a>'
+        if rel and rel.suffix == ".md":
+            # A repo Markdown file outside wiki/ (ROADMAP.md, docs/...): the browser would show its
+            # source, so it opens in Obsidian, whose vault is the repo root.
+            return f'<a href="{OBSIDIAN}{quote(str(rel.with_suffix("")), safe="")}" target="_blank">{text}</a>'
         href = self.rel + str(rel) + (f"#{frag}" if frag else "") if rel else url
         return f'<a href="{href}" target="_blank">{text}</a>'
 
@@ -293,21 +300,24 @@ CSS = """
 
 
 def js(rel="../../"):
-    """Added after the page script's helpers. href() and its callers stay; wikiA() replaces the
-    term and map anchors, and openNote() draws a note in #top with a route back."""
+    """Appended to the page script. wikiA() draws the term, map and glossary anchors, and
+    openNote() draws a note in #top with a route back."""
     return r"""
 const WIKI = JSON.parse(document.getElementById('wiki-notes').textContent);
 let noteTrail = [];
+function obsURL(path){ return 'obsidian://open?vault=TS&file=' + encodeURIComponent(path); }
 function wikiA(obs, text, title){
   const id = obs.replace(/^wiki\//, '');
   const t = title ? ` title="${title}"` : '';
-  if(linkMode === 'obsidian') return `<a href="obsidian://open?vault=TS&file=${encodeURIComponent(obs)}"${t}>${text}</a>`;
+  if(linkMode === 'obsidian') return `<a href="${obsURL(obs)}"${t}>${text}</a>`;
   return `<a href="#" class="wl" data-note="${id}"${t}>${text}</a>`;
 }
-function openNote(id, deeper){
+function openNote(id, deeper, heading){
   if(!WIKI[id]) return;
   noteTrail = deeper ? noteTrail.concat(id) : [id];
   renderNote();
+  const h = heading && $$('#top .note :is(h1,h2,h3,h4)').find(x => x.textContent.trim() === heading);
+  if(h) h.scrollIntoView({block: 'start'});
 }
 function renderNote(){
   const n = WIKI[noteTrail[noteTrail.length - 1]];
@@ -318,7 +328,7 @@ function renderNote(){
     `<button class="back" data-notehome>← ${esc(home)}</button></div>` +
     (n.fields.length ? '<dl class="nf">' + n.fields.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('') + '</dl>' : '') +
     `<div class="note">${n.html}</div>` +
-    `<p class="notesrc">${n.path} · <a href="obsidian://open?vault=TS&file=${encodeURIComponent(n.path.slice(0, -3))}">open in Obsidian</a></p>`;
+    `<p class="notesrc">${n.path} · <a href="${obsURL(n.path.slice(0, -3))}">open in Obsidian</a></p>`;
   $('#top').scrollTop = 0;
   const m = $$('#top pre.mermaid');
   if(m.length) loadMermaid().then(mm => mm && mm.run({nodes: m}).catch(() => {}));
@@ -339,7 +349,7 @@ function loadMermaid(){
 }
 document.addEventListener('click', e => {
   const a = e.target.closest('a.wl[data-note]');
-  if(a){ e.preventDefault(); openNote(a.dataset.note, !!a.closest('#top .note')); return; }
+  if(a){ e.preventDefault(); openNote(a.dataset.note, !!a.closest('#top .note'), a.dataset.heading); return; }
   if(e.target.closest('[data-noteback]')){ noteTrail.pop(); renderNote(); return; }
   if(e.target.closest('[data-notehome]')) select(sel);
 });
