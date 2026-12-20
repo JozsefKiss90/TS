@@ -1,0 +1,3759 @@
+{
+ "meta": {
+  "recorded_at": "2026-12-19T17:59:22+00:00",
+  "node": "v22.23.5",
+  "pnpm": "12.25.1",
+  "git_head": "c426370",
+  "mock_port": 8790,
+  "sandbox": "copy of hermes-sdk-lab; the repo is not touched",
+  "note": "Real output of each command. Timestamps are ms from the start of the run, mock start included."
+ },
+ "runs": [
+  {
+   "id": "05a",
+   "steps": [
+    2,
+    3
+   ],
+   "lab": "05-model-gateway",
+   "cwd": "hermes-sdk-lab/05-model-gateway",
+   "cmd": "pnpm job a",
+   "mock": true,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 151,
+   "duration_ms": 1097,
+   "lines": [
+    {
+     "t_ms": 112,
+     "src": "mock",
+     "text": "mock Messages API listening on http://localhost:8790"
+    },
+    {
+     "t_ms": 112,
+     "src": "mock",
+     "text": "POST /v1/messages — Ctrl+C to stop"
+    },
+    {
+     "t_ms": 302,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 302,
+     "src": "client",
+     "text": "=== A. One job through the port — Anthropic adapter, mock wire ==="
+    },
+    {
+     "t_ms": 327,
+     "src": "mock",
+     "text": ""
+    },
+    {
+     "t_ms": 327,
+     "src": "mock",
+     "text": "POST /v1/messages  (req_mock_0001)"
+    },
+    {
+     "t_ms": 730,
+     "src": "mock",
+     "text": "  req_mock_0001 → 200 stop_reason=end_turn input_tokens=11"
+    },
+    {
+     "t_ms": 735,
+     "src": "client",
+     "text": "{"
+    },
+    {
+     "t_ms": 735,
+     "src": "client",
+     "text": "  outcome: 'landed',"
+    },
+    {
+     "t_ms": 735,
+     "src": "client",
+     "text": "  tokensSpent: 53,"
+    },
+    {
+     "t_ms": 735,
+     "src": "client",
+     "text": "  notes: [ 'stop: completed', 'request: req_mock_0001' ]"
+    },
+    {
+     "t_ms": 735,
+     "src": "client",
+     "text": "}"
+    }
+   ],
+   "expect": [
+    {
+     "text": "landed",
+     "found": true
+    },
+    {
+     "text": "53",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "05b",
+   "steps": [
+    4
+   ],
+   "lab": "05-model-gateway",
+   "cwd": "hermes-sdk-lab/05-model-gateway",
+   "cmd": "pnpm job b",
+   "mock": true,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 101,
+   "duration_ms": 1147,
+   "lines": [
+    {
+     "t_ms": 90,
+     "src": "mock",
+     "text": "mock Messages API listening on http://localhost:8790"
+    },
+    {
+     "t_ms": 90,
+     "src": "mock",
+     "text": "POST /v1/messages — Ctrl+C to stop"
+    },
+    {
+     "t_ms": 249,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 249,
+     "src": "client",
+     "text": "=== B. Failures arrive as data — classified, not crashed ==="
+    },
+    {
+     "t_ms": 272,
+     "src": "mock",
+     "text": ""
+    },
+    {
+     "t_ms": 272,
+     "src": "mock",
+     "text": "POST /v1/messages  (req_mock_0001)"
+    },
+    {
+     "t_ms": 273,
+     "src": "mock",
+     "text": "  req_mock_0001 → 429 rate_limit_error: Number of requests has exceeded your rate limit (simulated by x-mock-scenario)"
+    },
+    {
+     "t_ms": 275,
+     "src": "client",
+     "text": "B1 throttled → {"
+    },
+    {
+     "t_ms": 275,
+     "src": "client",
+     "text": "  outcome: 'retry_later',"
+    },
+    {
+     "t_ms": 275,
+     "src": "client",
+     "text": "  tokensSpent: 0,"
+    },
+    {
+     "t_ms": 275,
+     "src": "client",
+     "text": "  notes: [ 'provider asked for 5000 ms of backoff' ]"
+    },
+    {
+     "t_ms": 275,
+     "src": "client",
+     "text": "}"
+    },
+    {
+     "t_ms": 277,
+     "src": "mock",
+     "text": ""
+    },
+    {
+     "t_ms": 277,
+     "src": "mock",
+     "text": "POST /v1/messages  (req_mock_0002)"
+    },
+    {
+     "t_ms": 377,
+     "src": "client",
+     "text": "B2 aborted   → {"
+    },
+    {
+     "t_ms": 377,
+     "src": "client",
+     "text": "  outcome: 'gave_up',"
+    },
+    {
+     "t_ms": 377,
+     "src": "client",
+     "text": "  tokensSpent: 0,"
+    },
+    {
+     "t_ms": 377,
+     "src": "client",
+     "text": "  notes: [ 'aborted by the operator' ]"
+    },
+    {
+     "t_ms": 377,
+     "src": "client",
+     "text": "}"
+    },
+    {
+     "t_ms": 377,
+     "src": "mock",
+     "text": "  req_mock_0002 → client aborted the request mid-flight (⑥)"
+    },
+    {
+     "t_ms": 378,
+     "src": "mock",
+     "text": ""
+    },
+    {
+     "t_ms": 378,
+     "src": "mock",
+     "text": "POST /v1/messages  (req_mock_0003)"
+    },
+    {
+     "t_ms": 779,
+     "src": "mock",
+     "text": "  req_mock_0003 → 200 DRIFTED — output_tokens: \"42\" (a string), stop_reason: end-turn — will any layer notice?"
+    },
+    {
+     "t_ms": 782,
+     "src": "client",
+     "text": "B3 malformed → {"
+    },
+    {
+     "t_ms": 782,
+     "src": "client",
+     "text": "  outcome: 'gave_up',"
+    },
+    {
+     "t_ms": 782,
+     "src": "client",
+     "text": "  tokensSpent: 0,"
+    },
+    {
+     "t_ms": 782,
+     "src": "client",
+     "text": "  notes: ["
+    },
+    {
+     "t_ms": 782,
+     "src": "client",
+     "text": "    'reply refused at the boundary',"
+    },
+    {
+     "t_ms": 782,
+     "src": "client",
+     "text": "    'stop_reason: [invalid_value] Invalid option: expected one of \"end_turn\"|\"max_tokens\"|\"stop_sequence\"|\"tool_use\"',"
+    },
+    {
+     "t_ms": 782,
+     "src": "client",
+     "text": "    'usage.output_tokens: [invalid_type] Invalid input: expected number, received string'"
+    },
+    {
+     "t_ms": 782,
+     "src": "client",
+     "text": "  ]"
+    },
+    {
+     "t_ms": 782,
+     "src": "client",
+     "text": "}"
+    }
+   ],
+   "expect": [
+    {
+     "text": "reply refused at the boundary",
+     "found": true
+    },
+    {
+     "text": "invalid_type",
+     "found": true
+    },
+    {
+     "text": "5000 ms of backoff",
+     "found": true
+    },
+    {
+     "text": "aborted",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "05c",
+   "steps": [
+    3
+   ],
+   "lab": "05-model-gateway",
+   "cwd": "hermes-sdk-lab/05-model-gateway",
+   "cmd": "pnpm job c",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 514,
+   "lines": [
+    {
+     "t_ms": 155,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 155,
+     "src": "client",
+     "text": "=== C. The fake — same supervisor, no wire at all ==="
+    },
+    {
+     "t_ms": 155,
+     "src": "client",
+     "text": "(run this with the mock STOPPED — that is the point)"
+    },
+    {
+     "t_ms": 156,
+     "src": "client",
+     "text": "C1 landed      → {"
+    },
+    {
+     "t_ms": 156,
+     "src": "client",
+     "text": "  outcome: 'landed',"
+    },
+    {
+     "t_ms": 156,
+     "src": "client",
+     "text": "  tokensSpent: 53,"
+    },
+    {
+     "t_ms": 156,
+     "src": "client",
+     "text": "  notes: [ 'stop: completed', 'request: (none)' ]"
+    },
+    {
+     "t_ms": 156,
+     "src": "client",
+     "text": "}"
+    },
+    {
+     "t_ms": 156,
+     "src": "client",
+     "text": "C2 retry_later → {"
+    },
+    {
+     "t_ms": 156,
+     "src": "client",
+     "text": "  outcome: 'retry_later',"
+    },
+    {
+     "t_ms": 156,
+     "src": "client",
+     "text": "  tokensSpent: 0,"
+    },
+    {
+     "t_ms": 156,
+     "src": "client",
+     "text": "  notes: [ 'provider asked for 5000 ms of backoff' ]"
+    },
+    {
+     "t_ms": 156,
+     "src": "client",
+     "text": "} (throttle POLICY, tested offline)"
+    },
+    {
+     "t_ms": 156,
+     "src": "client",
+     "text": "calls the domain actually made: ["
+    },
+    {
+     "t_ms": 156,
+     "src": "client",
+     "text": "  { prompt: 'Hello, Claude!', maxTokens: 100 },"
+    },
+    {
+     "t_ms": 156,
+     "src": "client",
+     "text": "  { prompt: 'Hello again', maxTokens: 100 }"
+    },
+    {
+     "t_ms": 156,
+     "src": "client",
+     "text": "]"
+    },
+    {
+     "t_ms": 156,
+     "src": "client",
+     "text": "elapsed: 0.1 ms — no port 8787, no process, no network"
+    }
+   ],
+   "expect": [
+    {
+     "text": "landed",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "06a",
+   "steps": [
+    8
+   ],
+   "lab": "06-taskspec",
+   "cwd": "hermes-sdk-lab/06-taskspec",
+   "cmd": "pnpm job a",
+   "mock": true,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 101,
+   "duration_ms": 1047,
+   "lines": [
+    {
+     "t_ms": 94,
+     "src": "mock",
+     "text": "mock Messages API listening on http://localhost:8790"
+    },
+    {
+     "t_ms": 94,
+     "src": "mock",
+     "text": "POST /v1/messages — Ctrl+C to stop"
+    },
+    {
+     "t_ms": 252,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 252,
+     "src": "client",
+     "text": "=== A. An admitted spec runs the job ==="
+    },
+    {
+     "t_ms": 255,
+     "src": "client",
+     "text": "file keys   (5): title, owner, instruction, costCeilingTokens, outputPath"
+    },
+    {
+     "t_ms": 255,
+     "src": "client",
+     "text": "spec keys   (7): title, owner, instruction, maxTokens, costCeilingTokens, allowedTools, outputPath"
+    },
+    {
+     "t_ms": 256,
+     "src": "client",
+     "text": "filled by the schema → { maxTokens: 1024, allowedTools: [] }"
+    },
+    {
+     "t_ms": 279,
+     "src": "mock",
+     "text": ""
+    },
+    {
+     "t_ms": 279,
+     "src": "mock",
+     "text": "POST /v1/messages  (req_mock_0001)"
+    },
+    {
+     "t_ms": 682,
+     "src": "mock",
+     "text": "  req_mock_0001 → 200 stop_reason=end_turn input_tokens=23"
+    },
+    {
+     "t_ms": 686,
+     "src": "client",
+     "text": "{"
+    },
+    {
+     "t_ms": 686,
+     "src": "client",
+     "text": "  task: 'Audit the atlas graph',"
+    },
+    {
+     "t_ms": 686,
+     "src": "client",
+     "text": "  outcome: 'landed',"
+    },
+    {
+     "t_ms": 686,
+     "src": "client",
+     "text": "  tokensSpent: 65,"
+    },
+    {
+     "t_ms": 686,
+     "src": "client",
+     "text": "  notes: ["
+    },
+    {
+     "t_ms": 686,
+     "src": "client",
+     "text": "    'stop: completed',"
+    },
+    {
+     "t_ms": 686,
+     "src": "client",
+     "text": "    'request: req_mock_0001',"
+    },
+    {
+     "t_ms": 686,
+     "src": "client",
+     "text": "    'ceiling declared: 2000 tokens',"
+    },
+    {
+     "t_ms": 686,
+     "src": "client",
+     "text": "    'tools permitted: (none)'"
+    },
+    {
+     "t_ms": 686,
+     "src": "client",
+     "text": "  ]"
+    },
+    {
+     "t_ms": 686,
+     "src": "client",
+     "text": "}"
+    },
+    {
+     "t_ms": 686,
+     "src": "client",
+     "text": "TaskSpecInput permits a file with no maxTokens: true"
+    }
+   ],
+   "expect": [
+    {
+     "text": "65",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "06b",
+   "steps": [
+    7
+   ],
+   "lab": "06-taskspec",
+   "cwd": "hermes-sdk-lab/06-taskspec",
+   "cmd": "pnpm job b",
+   "mock": true,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 101,
+   "duration_ms": 647,
+   "lines": [
+    {
+     "t_ms": 94,
+     "src": "mock",
+     "text": "mock Messages API listening on http://localhost:8790"
+    },
+    {
+     "t_ms": 94,
+     "src": "mock",
+     "text": "POST /v1/messages — Ctrl+C to stop"
+    },
+    {
+     "t_ms": 259,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 259,
+     "src": "client",
+     "text": "=== B. Bad specs are refused — before a token is spent ==="
+    },
+    {
+     "t_ms": 259,
+     "src": "client",
+     "text": "(watch the mock's terminal: it stays silent for all of these)"
+    },
+    {
+     "t_ms": 263,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 263,
+     "src": "client",
+     "text": "no-owner.json → REFUSED, 3 reason(s):"
+    },
+    {
+     "t_ms": 263,
+     "src": "client",
+     "text": "  · title: [too_small] Too small: expected string to have >=1 characters"
+    },
+    {
+     "t_ms": 263,
+     "src": "client",
+     "text": "  · owner: [invalid_type] Invalid input: expected string, received undefined"
+    },
+    {
+     "t_ms": 263,
+     "src": "client",
+     "text": "  · costCeilingTokens: [invalid_type] Invalid input: expected number, received string"
+    },
+    {
+     "t_ms": 264,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 264,
+     "src": "client",
+     "text": "not-a-spec.json → REFUSED, 1 reason(s):"
+    },
+    {
+     "t_ms": 264,
+     "src": "client",
+     "text": "  · (root): [invalid_type] Invalid input: expected object, received array"
+    },
+    {
+     "t_ms": 264,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 264,
+     "src": "client",
+     "text": "model calls made: 0 — tokens spent: 0"
+    }
+   ],
+   "expect": [
+    {
+     "text": "(root)",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "06c",
+   "steps": [
+    7
+   ],
+   "lab": "06-taskspec",
+   "cwd": "hermes-sdk-lab/06-taskspec",
+   "cmd": "pnpm job c",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 464,
+   "lines": [
+    {
+     "t_ms": 147,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 147,
+     "src": "client",
+     "text": "=== C. The cross-field rule — every field valid, the pair is not ==="
+    },
+    {
+     "t_ms": 151,
+     "src": "client",
+     "text": "over-ceiling.json → REFUSED:"
+    },
+    {
+     "t_ms": 151,
+     "src": "client",
+     "text": "  · maxTokens: [custom] maxTokens may not exceed the job's costCeilingTokens"
+    },
+    {
+     "t_ms": 151,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 151,
+     "src": "client",
+     "text": "Every field in that file has the right type. Read the path in the rejection."
+    }
+   ],
+   "expect": [
+    {
+     "text": "maxTokens",
+     "found": true
+    },
+    {
+     "text": "custom",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "07a",
+   "steps": [
+    11
+   ],
+   "lab": "07-tool-loop",
+   "cwd": "hermes-sdk-lab/07-tool-loop",
+   "cmd": "pnpm job a",
+   "mock": true,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 101,
+   "duration_ms": 3251,
+   "lines": [
+    {
+     "t_ms": 94,
+     "src": "mock",
+     "text": "mock Messages API listening on http://localhost:8790"
+    },
+    {
+     "t_ms": 94,
+     "src": "mock",
+     "text": "POST /v1/messages — Ctrl+C to stop"
+    },
+    {
+     "t_ms": 262,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 262,
+     "src": "client",
+     "text": "=== A. One tool call, answered ==="
+    },
+    {
+     "t_ms": 266,
+     "src": "client",
+     "text": "allowedTools : graph_health"
+    },
+    {
+     "t_ms": 266,
+     "src": "client",
+     "text": "declared     : graph_health"
+    },
+    {
+     "t_ms": 266,
+     "src": "client",
+     "text": "input_schema : {\"type\":\"object\",\"properties\":{\"graph\":{\"type\":\"string\",\"minLength\":1,\"description\":\"The graph to inspect, for example 'atlas'.\"}},\"required\":[\"graph\"]}"
+    },
+    {
+     "t_ms": 291,
+     "src": "mock",
+     "text": ""
+    },
+    {
+     "t_ms": 291,
+     "src": "mock",
+     "text": "POST /v1/messages  (req_mock_0001)"
+    },
+    {
+     "t_ms": 293,
+     "src": "mock",
+     "text": "  req_mock_0001 → 200 text/event-stream — the response is now a process"
+    },
+    {
+     "t_ms": 694,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ message_start (skeleton: content=[], stop_reason=null)"
+    },
+    {
+     "t_ms": 694,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ ping (on the wire — but will your client ever see it?)"
+    },
+    {
+     "t_ms": 815,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \"I\""
+    },
+    {
+     "t_ms": 935,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" need\""
+    },
+    {
+     "t_ms": 1055,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" the\""
+    },
+    {
+     "t_ms": 1176,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" graph\""
+    },
+    {
+     "t_ms": 1296,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" health\""
+    },
+    {
+     "t_ms": 1417,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" report\""
+    },
+    {
+     "t_ms": 1537,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" first.\""
+    },
+    {
+     "t_ms": 1658,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ input_json_delta \"{\\\"grap\""
+    },
+    {
+     "t_ms": 1779,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ input_json_delta \"h\\\":\\\"at\""
+    },
+    {
+     "t_ms": 1899,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ input_json_delta \"las\\\"}\""
+    },
+    {
+     "t_ms": 1899,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ message_delta (stop_reason=tool_use) → message_stop — 10 deltas over ~1600 ms"
+    },
+    {
+     "t_ms": 1904,
+     "src": "mock",
+     "text": ""
+    },
+    {
+     "t_ms": 1904,
+     "src": "mock",
+     "text": "POST /v1/messages  (req_mock_0002)"
+    },
+    {
+     "t_ms": 1904,
+     "src": "mock",
+     "text": "  req_mock_0002 → 200 text/event-stream — the response is now a process"
+    },
+    {
+     "t_ms": 2304,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ message_start (skeleton: content=[], stop_reason=null)"
+    },
+    {
+     "t_ms": 2304,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ ping (on the wire — but will your client ever see it?)"
+    },
+    {
+     "t_ms": 2424,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ content_block_delta \"Audit complete.\""
+    },
+    {
+     "t_ms": 2545,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ content_block_delta \" The tool\""
+    },
+    {
+     "t_ms": 2665,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ content_block_delta \" reported: graph=atlas\""
+    },
+    {
+     "t_ms": 2786,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ content_block_delta \" nodes=1284 orphans=3\""
+    },
+    {
+     "t_ms": 2906,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ content_block_delta \" stale_edges=2\""
+    },
+    {
+     "t_ms": 2906,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ message_delta (stop_reason=end_turn) → message_stop — 5 deltas over ~1000 ms"
+    },
+    {
+     "t_ms": 2908,
+     "src": "client",
+     "text": "{"
+    },
+    {
+     "t_ms": 2908,
+     "src": "client",
+     "text": "  task: 'Audit the atlas graph',"
+    },
+    {
+     "t_ms": 2908,
+     "src": "client",
+     "text": "  outcome: 'landed',"
+    },
+    {
+     "t_ms": 2908,
+     "src": "client",
+     "text": "  modelCalls: 2,"
+    },
+    {
+     "t_ms": 2908,
+     "src": "client",
+     "text": "  toolRuns: [ 'graph_health → ran' ],"
+    },
+    {
+     "t_ms": 2908,
+     "src": "client",
+     "text": "  tokensSpent: 217,"
+    },
+    {
+     "t_ms": 2908,
+     "src": "client",
+     "text": "  evidenceIds: [],"
+    },
+    {
+     "t_ms": 2908,
+     "src": "client",
+     "text": "  notes: ["
+    },
+    {
+     "t_ms": 2908,
+     "src": "client",
+     "text": "    'stop: completed',"
+    },
+    {
+     "t_ms": 2908,
+     "src": "client",
+     "text": "    'request: req_mock_0002',"
+    },
+    {
+     "t_ms": 2908,
+     "src": "client",
+     "text": "    'answer: Audit complete. The tool reported: graph=atlas nodes=1284 orphans=3 stale_edges=2'"
+    },
+    {
+     "t_ms": 2908,
+     "src": "client",
+     "text": "  ]"
+    },
+    {
+     "t_ms": 2908,
+     "src": "client",
+     "text": "}"
+    },
+    {
+     "t_ms": 2908,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 2908,
+     "src": "client",
+     "text": "2 model calls for one job, and one tool call between them. Watch the mock's terminal: the first reply asked, the second answered."
+    }
+   ],
+   "expect": [
+    {
+     "text": "217",
+     "found": true
+    },
+    {
+     "text": "graph_health",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "07b",
+   "steps": [
+    11
+   ],
+   "lab": "07-tool-loop",
+   "cwd": "hermes-sdk-lab/07-tool-loop",
+   "cmd": "pnpm job b",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 514,
+   "lines": [
+    {
+     "t_ms": 163,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 163,
+     "src": "client",
+     "text": "=== B. The loop, with a fake and a tool the job never permitted ==="
+    },
+    {
+     "t_ms": 168,
+     "src": "client",
+     "text": "{"
+    },
+    {
+     "t_ms": 168,
+     "src": "client",
+     "text": "  task: 'Audit the atlas graph',"
+    },
+    {
+     "t_ms": 168,
+     "src": "client",
+     "text": "  outcome: 'landed',"
+    },
+    {
+     "t_ms": 168,
+     "src": "client",
+     "text": "  modelCalls: 2,"
+    },
+    {
+     "t_ms": 168,
+     "src": "client",
+     "text": "  toolRuns: [ 'graph_writeback → refused' ],"
+    },
+    {
+     "t_ms": 168,
+     "src": "client",
+     "text": "  tokensSpent: 95,"
+    },
+    {
+     "t_ms": 168,
+     "src": "client",
+     "text": "  evidenceIds: [],"
+    },
+    {
+     "t_ms": 168,
+     "src": "client",
+     "text": "  notes: ["
+    },
+    {
+     "t_ms": 168,
+     "src": "client",
+     "text": "    'stop: completed',"
+    },
+    {
+     "t_ms": 168,
+     "src": "client",
+     "text": "    'request: (none)',"
+    },
+    {
+     "t_ms": 168,
+     "src": "client",
+     "text": "    'answer: Understood. Reporting from the health counters instead.'"
+    },
+    {
+     "t_ms": 168,
+     "src": "client",
+     "text": "  ]"
+    },
+    {
+     "t_ms": 168,
+     "src": "client",
+     "text": "}"
+    },
+    {
+     "t_ms": 168,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 168,
+     "src": "client",
+     "text": "turns sent per model call: [ 1, 3 ]"
+    },
+    {
+     "t_ms": 168,
+     "src": "client",
+     "text": "  model call 1: operator"
+    },
+    {
+     "t_ms": 168,
+     "src": "client",
+     "text": "  model call 2: operator → model → tools"
+    }
+   ],
+   "expect": [
+    {
+     "text": "graph_writeback",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "07c",
+   "steps": [
+    10
+   ],
+   "lab": "07-tool-loop",
+   "cwd": "hermes-sdk-lab/07-tool-loop",
+   "cmd": "pnpm job c",
+   "mock": true,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 101,
+   "duration_ms": 1999,
+   "lines": [
+    {
+     "t_ms": 95,
+     "src": "mock",
+     "text": "mock Messages API listening on http://localhost:8790"
+    },
+    {
+     "t_ms": 95,
+     "src": "mock",
+     "text": "POST /v1/messages — Ctrl+C to stop"
+    },
+    {
+     "t_ms": 264,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 264,
+     "src": "client",
+     "text": "=== C. A job that permits no tools ==="
+    },
+    {
+     "t_ms": 267,
+     "src": "client",
+     "text": "allowedTools : (none, by default)"
+    },
+    {
+     "t_ms": 267,
+     "src": "client",
+     "text": "declared     : 0 tool(s)"
+    },
+    {
+     "t_ms": 289,
+     "src": "mock",
+     "text": ""
+    },
+    {
+     "t_ms": 289,
+     "src": "mock",
+     "text": "POST /v1/messages  (req_mock_0001)"
+    },
+    {
+     "t_ms": 290,
+     "src": "mock",
+     "text": "  req_mock_0001 → 200 text/event-stream — the response is now a process"
+    },
+    {
+     "t_ms": 692,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ message_start (skeleton: content=[], stop_reason=null)"
+    },
+    {
+     "t_ms": 692,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ ping (on the wire — but will your client ever see it?)"
+    },
+    {
+     "t_ms": 812,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \"Hello from the mock.\""
+    },
+    {
+     "t_ms": 933,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" These bytes have the\""
+    },
+    {
+     "t_ms": 1053,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" exact shape of a\""
+    },
+    {
+     "t_ms": 1173,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" real Messages API response\""
+    },
+    {
+     "t_ms": 1294,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" — but no model\""
+    },
+    {
+     "t_ms": 1415,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" produced them, and nothing\""
+    },
+    {
+     "t_ms": 1535,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" has checked them against\""
+    },
+    {
+     "t_ms": 1656,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" your types.\""
+    },
+    {
+     "t_ms": 1656,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ message_delta (stop_reason=end_turn) → message_stop — 8 deltas over ~1360 ms"
+    },
+    {
+     "t_ms": 1658,
+     "src": "client",
+     "text": "{"
+    },
+    {
+     "t_ms": 1658,
+     "src": "client",
+     "text": "  task: 'Audit the atlas graph, from memory',"
+    },
+    {
+     "t_ms": 1658,
+     "src": "client",
+     "text": "  outcome: 'landed',"
+    },
+    {
+     "t_ms": 1658,
+     "src": "client",
+     "text": "  modelCalls: 1,"
+    },
+    {
+     "t_ms": 1658,
+     "src": "client",
+     "text": "  toolRuns: [],"
+    },
+    {
+     "t_ms": 1658,
+     "src": "client",
+     "text": "  tokensSpent: 65,"
+    },
+    {
+     "t_ms": 1658,
+     "src": "client",
+     "text": "  evidenceIds: [],"
+    },
+    {
+     "t_ms": 1658,
+     "src": "client",
+     "text": "  notes: ["
+    },
+    {
+     "t_ms": 1658,
+     "src": "client",
+     "text": "    'stop: completed',"
+    },
+    {
+     "t_ms": 1658,
+     "src": "client",
+     "text": "    'request: req_mock_0001',"
+    },
+    {
+     "t_ms": 1658,
+     "src": "client",
+     "text": "    'answer: Hello from the mock. These bytes have the exact shape of a real Messages API response — but no model produced them, and nothing has checked them against your types.'"
+    },
+    {
+     "t_ms": 1658,
+     "src": "client",
+     "text": "  ]"
+    },
+    {
+     "t_ms": 1658,
+     "src": "client",
+     "text": "}"
+    },
+    {
+     "t_ms": 1658,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 1658,
+     "src": "client",
+     "text": "No tools declared, so no request carried a tools key, and one call finished the job."
+    }
+   ],
+   "expect": [
+    {
+     "text": "65",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "07d",
+   "steps": [
+    12
+   ],
+   "lab": "07-tool-loop",
+   "cwd": "hermes-sdk-lab/07-tool-loop",
+   "cmd": "pnpm job d",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 514,
+   "lines": [
+    {
+     "t_ms": 161,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 161,
+     "src": "client",
+     "text": "=== D. The call cap comes from the spec ==="
+    },
+    {
+     "t_ms": 165,
+     "src": "client",
+     "text": "maxModelCalls: 2 (from the spec, not a literal)"
+    },
+    {
+     "t_ms": 167,
+     "src": "client",
+     "text": "{"
+    },
+    {
+     "t_ms": 167,
+     "src": "client",
+     "text": "  task: 'Audit the atlas graph, two calls at most',"
+    },
+    {
+     "t_ms": 167,
+     "src": "client",
+     "text": "  outcome: 'gave_up',"
+    },
+    {
+     "t_ms": 167,
+     "src": "client",
+     "text": "  modelCalls: 2,"
+    },
+    {
+     "t_ms": 167,
+     "src": "client",
+     "text": "  toolRuns: [ 'graph_health → ran', 'graph_health → ran' ],"
+    },
+    {
+     "t_ms": 167,
+     "src": "client",
+     "text": "  tokensSpent: 60,"
+    },
+    {
+     "t_ms": 167,
+     "src": "client",
+     "text": "  evidenceIds: [],"
+    },
+    {
+     "t_ms": 167,
+     "src": "client",
+     "text": "  notes: [ 'the model still wanted a tool after 2 model calls' ]"
+    },
+    {
+     "t_ms": 167,
+     "src": "client",
+     "text": "}"
+    },
+    {
+     "t_ms": 167,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 167,
+     "src": "client",
+     "text": "The fake was scripted for 3 replies and answered 2. The cap held whatever the model wanted."
+    }
+   ],
+   "expect": [
+    {
+     "text": "gave_up",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "07e",
+   "steps": [
+    13
+   ],
+   "lab": "07-tool-loop",
+   "cwd": "hermes-sdk-lab/07-tool-loop",
+   "cmd": "pnpm job e",
+   "mock": true,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 101,
+   "duration_ms": 3051,
+   "lines": [
+    {
+     "t_ms": 93,
+     "src": "mock",
+     "text": "mock Messages API listening on http://localhost:8790"
+    },
+    {
+     "t_ms": 93,
+     "src": "mock",
+     "text": "POST /v1/messages — Ctrl+C to stop"
+    },
+    {
+     "t_ms": 260,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 260,
+     "src": "client",
+     "text": "=== E. The budget: abort mid-generation at the ceiling ==="
+    },
+    {
+     "t_ms": 264,
+     "src": "client",
+     "text": "costCeilingTokens: 190"
+    },
+    {
+     "t_ms": 288,
+     "src": "mock",
+     "text": ""
+    },
+    {
+     "t_ms": 288,
+     "src": "mock",
+     "text": "POST /v1/messages  (req_mock_0001)"
+    },
+    {
+     "t_ms": 289,
+     "src": "mock",
+     "text": "  req_mock_0001 → 200 text/event-stream — the response is now a process"
+    },
+    {
+     "t_ms": 690,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ message_start (skeleton: content=[], stop_reason=null)"
+    },
+    {
+     "t_ms": 690,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ ping (on the wire — but will your client ever see it?)"
+    },
+    {
+     "t_ms": 810,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \"I\""
+    },
+    {
+     "t_ms": 931,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" need\""
+    },
+    {
+     "t_ms": 1052,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" the\""
+    },
+    {
+     "t_ms": 1172,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" graph\""
+    },
+    {
+     "t_ms": 1292,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" health\""
+    },
+    {
+     "t_ms": 1412,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" report\""
+    },
+    {
+     "t_ms": 1532,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" first.\""
+    },
+    {
+     "t_ms": 1653,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ input_json_delta \"{\\\"grap\""
+    },
+    {
+     "t_ms": 1773,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ input_json_delta \"h\\\":\\\"at\""
+    },
+    {
+     "t_ms": 1894,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ input_json_delta \"las\\\"}\""
+    },
+    {
+     "t_ms": 1894,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ message_delta (stop_reason=tool_use) → message_stop — 10 deltas over ~1600 ms"
+    },
+    {
+     "t_ms": 1898,
+     "src": "mock",
+     "text": ""
+    },
+    {
+     "t_ms": 1898,
+     "src": "mock",
+     "text": "POST /v1/messages  (req_mock_0002)"
+    },
+    {
+     "t_ms": 1899,
+     "src": "mock",
+     "text": "  req_mock_0002 → 200 text/event-stream — the response is now a process"
+    },
+    {
+     "t_ms": 2300,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ message_start (skeleton: content=[], stop_reason=null)"
+    },
+    {
+     "t_ms": 2300,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ ping (on the wire — but will your client ever see it?)"
+    },
+    {
+     "t_ms": 2420,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ content_block_delta \"Audit complete.\""
+    },
+    {
+     "t_ms": 2540,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ content_block_delta \" The tool\""
+    },
+    {
+     "t_ms": 2661,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ content_block_delta \" reported: graph=atlas\""
+    },
+    {
+     "t_ms": 2665,
+     "src": "mock",
+     "text": "  req_mock_0002 → client aborted the request mid-flight (⑥)"
+    },
+    {
+     "t_ms": 2666,
+     "src": "client",
+     "text": "{"
+    },
+    {
+     "t_ms": 2666,
+     "src": "client",
+     "text": "  task: 'Audit the atlas graph under a tight budget',"
+    },
+    {
+     "t_ms": 2666,
+     "src": "client",
+     "text": "  outcome: 'over_budget',"
+    },
+    {
+     "t_ms": 2666,
+     "src": "client",
+     "text": "  modelCalls: 2,"
+    },
+    {
+     "t_ms": 2666,
+     "src": "client",
+     "text": "  toolRuns: [ 'graph_health → ran' ],"
+    },
+    {
+     "t_ms": 2666,
+     "src": "client",
+     "text": "  tokensSpent: 191,"
+    },
+    {
+     "t_ms": 2666,
+     "src": "client",
+     "text": "  evidenceIds: [],"
+    },
+    {
+     "t_ms": 2666,
+     "src": "client",
+     "text": "  notes: ["
+    },
+    {
+     "t_ms": 2666,
+     "src": "client",
+     "text": "    'budget alert: estimated spend passed 80% of 190',"
+    },
+    {
+     "t_ms": 2666,
+     "src": "client",
+     "text": "    'ceiling 190 reached mid-generation; spend is estimated — the true count never arrived',"
+    },
+    {
+     "t_ms": 2666,
+     "src": "client",
+     "text": "    'partial artifact kept (46 chars): Audit complete. The tool reported: graph=atlas'"
+    },
+    {
+     "t_ms": 2666,
+     "src": "client",
+     "text": "  ]"
+    },
+    {
+     "t_ms": 2666,
+     "src": "client",
+     "text": "}"
+    },
+    {
+     "t_ms": 2666,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 2666,
+     "src": "client",
+     "text": "Watch the mock's terminal: the second reply stops mid-delta. The rest was never generated, and the partial text above is what the abort kept."
+    }
+   ],
+   "expect": [
+    {
+     "text": "over_budget",
+     "found": true
+    },
+    {
+     "text": "191",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "07f",
+   "steps": [
+    13
+   ],
+   "lab": "07-tool-loop",
+   "cwd": "hermes-sdk-lab/07-tool-loop",
+   "cmd": "pnpm job f",
+   "mock": true,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 101,
+   "duration_ms": 3051,
+   "lines": [
+    {
+     "t_ms": 92,
+     "src": "mock",
+     "text": "mock Messages API listening on http://localhost:8790"
+    },
+    {
+     "t_ms": 92,
+     "src": "mock",
+     "text": "POST /v1/messages — Ctrl+C to stop"
+    },
+    {
+     "t_ms": 266,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 266,
+     "src": "client",
+     "text": "=== F. The deadline: abort mid-generation on the clock ==="
+    },
+    {
+     "t_ms": 270,
+     "src": "client",
+     "text": "deadlineMs: 2400"
+    },
+    {
+     "t_ms": 295,
+     "src": "mock",
+     "text": ""
+    },
+    {
+     "t_ms": 295,
+     "src": "mock",
+     "text": "POST /v1/messages  (req_mock_0001)"
+    },
+    {
+     "t_ms": 297,
+     "src": "mock",
+     "text": "  req_mock_0001 → 200 text/event-stream — the response is now a process"
+    },
+    {
+     "t_ms": 697,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ message_start (skeleton: content=[], stop_reason=null)"
+    },
+    {
+     "t_ms": 698,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ ping (on the wire — but will your client ever see it?)"
+    },
+    {
+     "t_ms": 817,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \"I\""
+    },
+    {
+     "t_ms": 938,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" need\""
+    },
+    {
+     "t_ms": 1059,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" the\""
+    },
+    {
+     "t_ms": 1179,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" graph\""
+    },
+    {
+     "t_ms": 1300,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" health\""
+    },
+    {
+     "t_ms": 1420,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" report\""
+    },
+    {
+     "t_ms": 1541,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" first.\""
+    },
+    {
+     "t_ms": 1661,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ input_json_delta \"{\\\"grap\""
+    },
+    {
+     "t_ms": 1782,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ input_json_delta \"h\\\":\\\"at\""
+    },
+    {
+     "t_ms": 1902,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ input_json_delta \"las\\\"}\""
+    },
+    {
+     "t_ms": 1902,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ message_delta (stop_reason=tool_use) → message_stop — 10 deltas over ~1600 ms"
+    },
+    {
+     "t_ms": 1907,
+     "src": "mock",
+     "text": ""
+    },
+    {
+     "t_ms": 1907,
+     "src": "mock",
+     "text": "POST /v1/messages  (req_mock_0002)"
+    },
+    {
+     "t_ms": 1907,
+     "src": "mock",
+     "text": "  req_mock_0002 → 200 text/event-stream — the response is now a process"
+    },
+    {
+     "t_ms": 2308,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ message_start (skeleton: content=[], stop_reason=null)"
+    },
+    {
+     "t_ms": 2308,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ ping (on the wire — but will your client ever see it?)"
+    },
+    {
+     "t_ms": 2427,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ content_block_delta \"Audit complete.\""
+    },
+    {
+     "t_ms": 2548,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ content_block_delta \" The tool\""
+    },
+    {
+     "t_ms": 2668,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ content_block_delta \" reported: graph=atlas\""
+    },
+    {
+     "t_ms": 2676,
+     "src": "mock",
+     "text": "  req_mock_0002 → client aborted the request mid-flight (⑥)"
+    },
+    {
+     "t_ms": 2677,
+     "src": "client",
+     "text": "{"
+    },
+    {
+     "t_ms": 2677,
+     "src": "client",
+     "text": "  task: 'Audit the atlas graph before the clock runs out',"
+    },
+    {
+     "t_ms": 2677,
+     "src": "client",
+     "text": "  outcome: 'out_of_time',"
+    },
+    {
+     "t_ms": 2677,
+     "src": "client",
+     "text": "  modelCalls: 2,"
+    },
+    {
+     "t_ms": 2677,
+     "src": "client",
+     "text": "  toolRuns: [ 'graph_health → ran' ],"
+    },
+    {
+     "t_ms": 2677,
+     "src": "client",
+     "text": "  tokensSpent: 191,"
+    },
+    {
+     "t_ms": 2677,
+     "src": "client",
+     "text": "  evidenceIds: [],"
+    },
+    {
+     "t_ms": 2677,
+     "src": "client",
+     "text": "  notes: ["
+    },
+    {
+     "t_ms": 2677,
+     "src": "client",
+     "text": "    'deadline of 2400 ms passed',"
+    },
+    {
+     "t_ms": 2677,
+     "src": "client",
+     "text": "    'partial artifact kept (46 chars): Audit complete. The tool reported: graph=atlas'"
+    },
+    {
+     "t_ms": 2677,
+     "src": "client",
+     "text": "  ]"
+    },
+    {
+     "t_ms": 2677,
+     "src": "client",
+     "text": "}"
+    },
+    {
+     "t_ms": 2677,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 2677,
+     "src": "client",
+     "text": "elapsed: ~2407 ms — the job ended near its deadline, not after it."
+    }
+   ],
+   "expect": [
+    {
+     "text": "out_of_time",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "07g",
+   "steps": [
+    14
+   ],
+   "lab": "07-tool-loop",
+   "cwd": "hermes-sdk-lab/07-tool-loop",
+   "cmd": "pnpm job g",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 514,
+   "lines": [
+    {
+     "t_ms": 164,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 164,
+     "src": "client",
+     "text": "=== G. The gate, offline: auto beside denied ==="
+    },
+    {
+     "t_ms": 167,
+     "src": "client",
+     "text": "allowedTools    : graph_writeback, graph_health"
+    },
+    {
+     "t_ms": 167,
+     "src": "client",
+     "text": "approvalRequired: graph_writeback"
+    },
+    {
+     "t_ms": 169,
+     "src": "client",
+     "text": "  operator (scripted): deny graph_writeback"
+    },
+    {
+     "t_ms": 169,
+     "src": "client",
+     "text": "{"
+    },
+    {
+     "t_ms": 169,
+     "src": "client",
+     "text": "  task: 'Patch the atlas orphans',"
+    },
+    {
+     "t_ms": 169,
+     "src": "client",
+     "text": "  outcome: 'landed',"
+    },
+    {
+     "t_ms": 169,
+     "src": "client",
+     "text": "  modelCalls: 2,"
+    },
+    {
+     "t_ms": 169,
+     "src": "client",
+     "text": "  toolRuns: [ 'graph_health → ran', 'graph_writeback → denied by the operator' ],"
+    },
+    {
+     "t_ms": 169,
+     "src": "client",
+     "text": "  tokensSpent: 136,"
+    },
+    {
+     "t_ms": 169,
+     "src": "client",
+     "text": "  evidenceIds: [],"
+    },
+    {
+     "t_ms": 169,
+     "src": "client",
+     "text": "  notes: ["
+    },
+    {
+     "t_ms": 169,
+     "src": "client",
+     "text": "    'stop: completed',"
+    },
+    {
+     "t_ms": 169,
+     "src": "client",
+     "text": "    'request: (none)',"
+    },
+    {
+     "t_ms": 169,
+     "src": "client",
+     "text": "    'answer: The patch was declined. Reporting the orphan count instead.'"
+    },
+    {
+     "t_ms": 169,
+     "src": "client",
+     "text": "  ]"
+    },
+    {
+     "t_ms": 169,
+     "src": "client",
+     "text": "}"
+    },
+    {
+     "t_ms": 169,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 169,
+     "src": "client",
+     "text": "One reply, two calls, two different gate decisions. The denial went back to the model as a failed tool result, and the loop still landed."
+    }
+   ],
+   "expect": [
+    {
+     "text": "136",
+     "found": true
+    },
+    {
+     "text": "denied",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "07h-y",
+   "steps": [
+    15,
+    16
+   ],
+   "lab": "07-tool-loop",
+   "cwd": "hermes-sdk-lab/07-tool-loop",
+   "cmd": "pnpm job h",
+   "mock": true,
+   "answer": "y",
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 101,
+   "duration_ms": 4793,
+   "lines": [
+    {
+     "t_ms": 95,
+     "src": "mock",
+     "text": "mock Messages API listening on http://localhost:8790"
+    },
+    {
+     "t_ms": 95,
+     "src": "mock",
+     "text": "POST /v1/messages — Ctrl+C to stop"
+    },
+    {
+     "t_ms": 263,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 263,
+     "src": "client",
+     "text": "=== H. The gate, live: you are the operator ==="
+    },
+    {
+     "t_ms": 290,
+     "src": "mock",
+     "text": ""
+    },
+    {
+     "t_ms": 290,
+     "src": "mock",
+     "text": "POST /v1/messages  (req_mock_0001)"
+    },
+    {
+     "t_ms": 292,
+     "src": "mock",
+     "text": "  req_mock_0001 → 200 text/event-stream — the response is now a process"
+    },
+    {
+     "t_ms": 693,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ message_start (skeleton: content=[], stop_reason=null)"
+    },
+    {
+     "t_ms": 693,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ ping (on the wire — but will your client ever see it?)"
+    },
+    {
+     "t_ms": 813,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \"I\""
+    },
+    {
+     "t_ms": 933,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" need\""
+    },
+    {
+     "t_ms": 1054,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" the\""
+    },
+    {
+     "t_ms": 1174,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" graph\""
+    },
+    {
+     "t_ms": 1294,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" health\""
+    },
+    {
+     "t_ms": 1414,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" report\""
+    },
+    {
+     "t_ms": 1534,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" first.\""
+    },
+    {
+     "t_ms": 1654,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ input_json_delta \"{\\\"graph\\\":\\\"a\""
+    },
+    {
+     "t_ms": 1774,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ input_json_delta \"tlas\\\",\\\"patc\""
+    },
+    {
+     "t_ms": 1893,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ input_json_delta \"h\\\":\\\"atlas\\\"}\""
+    },
+    {
+     "t_ms": 1894,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ message_delta (stop_reason=tool_use) → message_stop — 10 deltas over ~1600 ms"
+    },
+    {
+     "t_ms": 1896,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 1896,
+     "src": "client",
+     "text": "  approve graph_writeback({\"graph\":\"atlas\",\"patch\":\"atlas\"})? [y/N] ",
+     "prompt": true
+    },
+    {
+     "t_ms": 3396,
+     "src": "stdin",
+     "text": "y"
+    },
+    {
+     "t_ms": 3399,
+     "src": "mock",
+     "text": ""
+    },
+    {
+     "t_ms": 3399,
+     "src": "mock",
+     "text": "POST /v1/messages  (req_mock_0002)"
+    },
+    {
+     "t_ms": 3399,
+     "src": "mock",
+     "text": "  req_mock_0002 → 200 text/event-stream — the response is now a process"
+    },
+    {
+     "t_ms": 3799,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ message_start (skeleton: content=[], stop_reason=null)"
+    },
+    {
+     "t_ms": 3799,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ ping (on the wire — but will your client ever see it?)"
+    },
+    {
+     "t_ms": 3920,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ content_block_delta \"Audit complete.\""
+    },
+    {
+     "t_ms": 4040,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ content_block_delta \" The tool\""
+    },
+    {
+     "t_ms": 4161,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ content_block_delta \" reported: wrote\""
+    },
+    {
+     "t_ms": 4281,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ content_block_delta \" patch to\""
+    },
+    {
+     "t_ms": 4401,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ content_block_delta \" atlas\""
+    },
+    {
+     "t_ms": 4401,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ message_delta (stop_reason=end_turn) → message_stop — 5 deltas over ~1000 ms"
+    },
+    {
+     "t_ms": 4402,
+     "src": "client",
+     "text": "{"
+    },
+    {
+     "t_ms": 4402,
+     "src": "client",
+     "text": "  task: 'Patch the atlas orphans',"
+    },
+    {
+     "t_ms": 4402,
+     "src": "client",
+     "text": "  outcome: 'landed',"
+    },
+    {
+     "t_ms": 4402,
+     "src": "client",
+     "text": "  modelCalls: 2,"
+    },
+    {
+     "t_ms": 4402,
+     "src": "client",
+     "text": "  toolRuns: [ 'graph_writeback → ran (approved)' ],"
+    },
+    {
+     "t_ms": 4402,
+     "src": "client",
+     "text": "  tokensSpent: 221,"
+    },
+    {
+     "t_ms": 4402,
+     "src": "client",
+     "text": "  evidenceIds: [],"
+    },
+    {
+     "t_ms": 4402,
+     "src": "client",
+     "text": "  notes: ["
+    },
+    {
+     "t_ms": 4402,
+     "src": "client",
+     "text": "    'stop: completed',"
+    },
+    {
+     "t_ms": 4402,
+     "src": "client",
+     "text": "    'request: req_mock_0002',"
+    },
+    {
+     "t_ms": 4402,
+     "src": "client",
+     "text": "    'answer: Audit complete. The tool reported: wrote patch to atlas'"
+    },
+    {
+     "t_ms": 4402,
+     "src": "client",
+     "text": "  ]"
+    },
+    {
+     "t_ms": 4402,
+     "src": "client",
+     "text": "}"
+    },
+    {
+     "t_ms": 4402,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 4402,
+     "src": "client",
+     "text": "Run it twice: approve once, deny once. Compare toolRuns and the final answer — the provider never saw the gate, only your outcome."
+    }
+   ],
+   "expect": [
+    {
+     "text": "221",
+     "found": true
+    },
+    {
+     "text": "wrote patch to atlas",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "07h-n",
+   "steps": [
+    15,
+    16
+   ],
+   "lab": "07-tool-loop",
+   "cwd": "hermes-sdk-lab/07-tool-loop",
+   "cmd": "pnpm job h",
+   "mock": true,
+   "answer": "n",
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 101,
+   "duration_ms": 4902,
+   "lines": [
+    {
+     "t_ms": 98,
+     "src": "mock",
+     "text": "mock Messages API listening on http://localhost:8790"
+    },
+    {
+     "t_ms": 98,
+     "src": "mock",
+     "text": "POST /v1/messages — Ctrl+C to stop"
+    },
+    {
+     "t_ms": 265,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 265,
+     "src": "client",
+     "text": "=== H. The gate, live: you are the operator ==="
+    },
+    {
+     "t_ms": 293,
+     "src": "mock",
+     "text": ""
+    },
+    {
+     "t_ms": 293,
+     "src": "mock",
+     "text": "POST /v1/messages  (req_mock_0001)"
+    },
+    {
+     "t_ms": 295,
+     "src": "mock",
+     "text": "  req_mock_0001 → 200 text/event-stream — the response is now a process"
+    },
+    {
+     "t_ms": 696,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ message_start (skeleton: content=[], stop_reason=null)"
+    },
+    {
+     "t_ms": 696,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ ping (on the wire — but will your client ever see it?)"
+    },
+    {
+     "t_ms": 817,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \"I\""
+    },
+    {
+     "t_ms": 937,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" need\""
+    },
+    {
+     "t_ms": 1058,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" the\""
+    },
+    {
+     "t_ms": 1179,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" graph\""
+    },
+    {
+     "t_ms": 1299,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" health\""
+    },
+    {
+     "t_ms": 1420,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" report\""
+    },
+    {
+     "t_ms": 1540,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" first.\""
+    },
+    {
+     "t_ms": 1661,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ input_json_delta \"{\\\"graph\\\":\\\"a\""
+    },
+    {
+     "t_ms": 1781,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ input_json_delta \"tlas\\\",\\\"patc\""
+    },
+    {
+     "t_ms": 1902,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ input_json_delta \"h\\\":\\\"atlas\\\"}\""
+    },
+    {
+     "t_ms": 1902,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ message_delta (stop_reason=tool_use) → message_stop — 10 deltas over ~1600 ms"
+    },
+    {
+     "t_ms": 1905,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 1905,
+     "src": "client",
+     "text": "  approve graph_writeback({\"graph\":\"atlas\",\"patch\":\"atlas\"})? [y/N] ",
+     "prompt": true
+    },
+    {
+     "t_ms": 3405,
+     "src": "stdin",
+     "text": "n"
+    },
+    {
+     "t_ms": 3407,
+     "src": "mock",
+     "text": ""
+    },
+    {
+     "t_ms": 3407,
+     "src": "mock",
+     "text": "POST /v1/messages  (req_mock_0002)"
+    },
+    {
+     "t_ms": 3408,
+     "src": "mock",
+     "text": "  req_mock_0002 → 200 text/event-stream — the response is now a process"
+    },
+    {
+     "t_ms": 3808,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ message_start (skeleton: content=[], stop_reason=null)"
+    },
+    {
+     "t_ms": 3808,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ ping (on the wire — but will your client ever see it?)"
+    },
+    {
+     "t_ms": 3928,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ content_block_delta \"Audit complete.\""
+    },
+    {
+     "t_ms": 4048,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ content_block_delta \" The tool\""
+    },
+    {
+     "t_ms": 4169,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ content_block_delta \" reported: The\""
+    },
+    {
+     "t_ms": 4289,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ content_block_delta \" operator declined\""
+    },
+    {
+     "t_ms": 4410,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ content_block_delta \" \\\"graph_writeback\\\" for\""
+    },
+    {
+     "t_ms": 4530,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ content_block_delta \" this job.\""
+    },
+    {
+     "t_ms": 4530,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ message_delta (stop_reason=end_turn) → message_stop — 6 deltas over ~1120 ms"
+    },
+    {
+     "t_ms": 4531,
+     "src": "client",
+     "text": "{"
+    },
+    {
+     "t_ms": 4531,
+     "src": "client",
+     "text": "  task: 'Patch the atlas orphans',"
+    },
+    {
+     "t_ms": 4531,
+     "src": "client",
+     "text": "  outcome: 'landed',"
+    },
+    {
+     "t_ms": 4531,
+     "src": "client",
+     "text": "  modelCalls: 2,"
+    },
+    {
+     "t_ms": 4531,
+     "src": "client",
+     "text": "  toolRuns: [ 'graph_writeback → denied by the operator' ],"
+    },
+    {
+     "t_ms": 4531,
+     "src": "client",
+     "text": "  tokensSpent: 229,"
+    },
+    {
+     "t_ms": 4531,
+     "src": "client",
+     "text": "  evidenceIds: [],"
+    },
+    {
+     "t_ms": 4531,
+     "src": "client",
+     "text": "  notes: ["
+    },
+    {
+     "t_ms": 4531,
+     "src": "client",
+     "text": "    'stop: completed',"
+    },
+    {
+     "t_ms": 4531,
+     "src": "client",
+     "text": "    'request: req_mock_0002',"
+    },
+    {
+     "t_ms": 4531,
+     "src": "client",
+     "text": "    'answer: Audit complete. The tool reported: The operator declined \"graph_writeback\" for this job.'"
+    },
+    {
+     "t_ms": 4531,
+     "src": "client",
+     "text": "  ]"
+    },
+    {
+     "t_ms": 4531,
+     "src": "client",
+     "text": "}"
+    },
+    {
+     "t_ms": 4531,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 4531,
+     "src": "client",
+     "text": "Run it twice: approve once, deny once. Compare toolRuns and the final answer — the provider never saw the gate, only your outcome."
+    }
+   ],
+   "expect": [
+    {
+     "text": "229",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "07i",
+   "steps": [
+    16
+   ],
+   "lab": "07-tool-loop",
+   "cwd": "hermes-sdk-lab/07-tool-loop",
+   "cmd": "pnpm job i",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 2518,
+   "lines": [
+    {
+     "t_ms": 168,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 168,
+     "src": "client",
+     "text": "=== I. An operator who never answers ==="
+    },
+    {
+     "t_ms": 172,
+     "src": "client",
+     "text": "deadlineMs: 2000"
+    },
+    {
+     "t_ms": 2175,
+     "src": "client",
+     "text": "{"
+    },
+    {
+     "t_ms": 2175,
+     "src": "client",
+     "text": "  task: 'Patch the atlas orphans, unattended',"
+    },
+    {
+     "t_ms": 2175,
+     "src": "client",
+     "text": "  outcome: 'out_of_time',"
+    },
+    {
+     "t_ms": 2175,
+     "src": "client",
+     "text": "  modelCalls: 1,"
+    },
+    {
+     "t_ms": 2175,
+     "src": "client",
+     "text": "  toolRuns: [ 'graph_health → ran', 'graph_writeback → held when the job ended' ],"
+    },
+    {
+     "t_ms": 2175,
+     "src": "client",
+     "text": "  tokensSpent: 42,"
+    },
+    {
+     "t_ms": 2175,
+     "src": "client",
+     "text": "  evidenceIds: [],"
+    },
+    {
+     "t_ms": 2175,
+     "src": "client",
+     "text": "  notes: ["
+    },
+    {
+     "t_ms": 2175,
+     "src": "client",
+     "text": "    'deadline of 2000 ms passed while \"graph_writeback\" waited for approval'"
+    },
+    {
+     "t_ms": 2175,
+     "src": "client",
+     "text": "  ]"
+    },
+    {
+     "t_ms": 2175,
+     "src": "client",
+     "text": "}"
+    },
+    {
+     "t_ms": 2175,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 2175,
+     "src": "client",
+     "text": "elapsed: ~2004 ms — the deadline ended the wait. The tool never ran, and the job still terminated with a classified outcome."
+    }
+   ],
+   "expect": [
+    {
+     "text": "out_of_time",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "07j",
+   "steps": [
+    17
+   ],
+   "lab": "07-tool-loop",
+   "cwd": "hermes-sdk-lab/07-tool-loop",
+   "cmd": "pnpm job j",
+   "mock": true,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 101,
+   "duration_ms": 3301,
+   "lines": [
+    {
+     "t_ms": 95,
+     "src": "mock",
+     "text": "mock Messages API listening on http://localhost:8790"
+    },
+    {
+     "t_ms": 95,
+     "src": "mock",
+     "text": "POST /v1/messages — Ctrl+C to stop"
+    },
+    {
+     "t_ms": 267,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 267,
+     "src": "client",
+     "text": "=== J. Every run leaves a trace ==="
+    },
+    {
+     "t_ms": 294,
+     "src": "mock",
+     "text": ""
+    },
+    {
+     "t_ms": 294,
+     "src": "mock",
+     "text": "POST /v1/messages  (req_mock_0001)"
+    },
+    {
+     "t_ms": 295,
+     "src": "mock",
+     "text": "  req_mock_0001 → 200 text/event-stream — the response is now a process"
+    },
+    {
+     "t_ms": 696,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ message_start (skeleton: content=[], stop_reason=null)"
+    },
+    {
+     "t_ms": 696,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ ping (on the wire — but will your client ever see it?)"
+    },
+    {
+     "t_ms": 817,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \"I\""
+    },
+    {
+     "t_ms": 938,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" need\""
+    },
+    {
+     "t_ms": 1057,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" the\""
+    },
+    {
+     "t_ms": 1178,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" graph\""
+    },
+    {
+     "t_ms": 1298,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" health\""
+    },
+    {
+     "t_ms": 1419,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" report\""
+    },
+    {
+     "t_ms": 1540,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" first.\""
+    },
+    {
+     "t_ms": 1660,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ input_json_delta \"{\\\"grap\""
+    },
+    {
+     "t_ms": 1781,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ input_json_delta \"h\\\":\\\"at\""
+    },
+    {
+     "t_ms": 1901,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ input_json_delta \"las\\\"}\""
+    },
+    {
+     "t_ms": 1901,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ message_delta (stop_reason=tool_use) → message_stop — 10 deltas over ~1600 ms"
+    },
+    {
+     "t_ms": 1906,
+     "src": "mock",
+     "text": ""
+    },
+    {
+     "t_ms": 1906,
+     "src": "mock",
+     "text": "POST /v1/messages  (req_mock_0002)"
+    },
+    {
+     "t_ms": 1906,
+     "src": "mock",
+     "text": "  req_mock_0002 → 200 text/event-stream — the response is now a process"
+    },
+    {
+     "t_ms": 2307,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ message_start (skeleton: content=[], stop_reason=null)"
+    },
+    {
+     "t_ms": 2307,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ ping (on the wire — but will your client ever see it?)"
+    },
+    {
+     "t_ms": 2427,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ content_block_delta \"Audit complete.\""
+    },
+    {
+     "t_ms": 2548,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ content_block_delta \" The tool\""
+    },
+    {
+     "t_ms": 2668,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ content_block_delta \" reported: graph=atlas\""
+    },
+    {
+     "t_ms": 2789,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ content_block_delta \" nodes=1284 orphans=3\""
+    },
+    {
+     "t_ms": 2909,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ content_block_delta \" stale_edges=2\""
+    },
+    {
+     "t_ms": 2909,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ message_delta (stop_reason=end_turn) → message_stop — 5 deltas over ~1000 ms"
+    },
+    {
+     "t_ms": 2911,
+     "src": "client",
+     "text": "{"
+    },
+    {
+     "t_ms": 2911,
+     "src": "client",
+     "text": "  task: 'Audit the atlas graph',"
+    },
+    {
+     "t_ms": 2911,
+     "src": "client",
+     "text": "  outcome: 'landed',"
+    },
+    {
+     "t_ms": 2911,
+     "src": "client",
+     "text": "  modelCalls: 2,"
+    },
+    {
+     "t_ms": 2911,
+     "src": "client",
+     "text": "  toolRuns: [ 'graph_health → ran' ],"
+    },
+    {
+     "t_ms": 2911,
+     "src": "client",
+     "text": "  tokensSpent: 217,"
+    },
+    {
+     "t_ms": 2911,
+     "src": "client",
+     "text": "  evidenceIds: [],"
+    },
+    {
+     "t_ms": 2911,
+     "src": "client",
+     "text": "  notes: ["
+    },
+    {
+     "t_ms": 2911,
+     "src": "client",
+     "text": "    'stop: completed',"
+    },
+    {
+     "t_ms": 2911,
+     "src": "client",
+     "text": "    'request: req_mock_0002',"
+    },
+    {
+     "t_ms": 2911,
+     "src": "client",
+     "text": "    'answer: Audit complete. The tool reported: graph=atlas nodes=1284 orphans=3 stale_edges=2'"
+    },
+    {
+     "t_ms": 2911,
+     "src": "client",
+     "text": "  ]"
+    },
+    {
+     "t_ms": 2911,
+     "src": "client",
+     "text": "}"
+    },
+    {
+     "t_ms": 2912,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 2912,
+     "src": "client",
+     "text": "trace: /tmp/claude-1000/s/164102618619/scratchpad/lab-sandbox/07-tool-loop/traces/audit-atlas.jsonl"
+    },
+    {
+     "t_ms": 2912,
+     "src": "client",
+     "text": "8 lines, one event each:"
+    },
+    {
+     "t_ms": 2912,
+     "src": "client",
+     "text": "  job_started"
+    },
+    {
+     "t_ms": 2912,
+     "src": "client",
+     "text": "  call_started"
+    },
+    {
+     "t_ms": 2912,
+     "src": "client",
+     "text": "  reply"
+    },
+    {
+     "t_ms": 2912,
+     "src": "client",
+     "text": "  gate"
+    },
+    {
+     "t_ms": 2912,
+     "src": "client",
+     "text": "  tool_result"
+    },
+    {
+     "t_ms": 2912,
+     "src": "client",
+     "text": "  call_started"
+    },
+    {
+     "t_ms": 2912,
+     "src": "client",
+     "text": "  reply"
+    },
+    {
+     "t_ms": 2912,
+     "src": "client",
+     "text": "  job_ended"
+    },
+    {
+     "t_ms": 2912,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 2912,
+     "src": "client",
+     "text": "Same job as Part A, same report — plus a file that outlives the process. Open it: every line is one JSON object you can read in any editor."
+    }
+   ],
+   "expect": [
+    {
+     "text": "217",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "07k",
+   "steps": [
+    18
+   ],
+   "lab": "07-tool-loop",
+   "cwd": "hermes-sdk-lab/07-tool-loop",
+   "cmd": "pnpm job k",
+   "mock": true,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 151,
+   "duration_ms": 3101,
+   "lines": [
+    {
+     "t_ms": 104,
+     "src": "mock",
+     "text": "mock Messages API listening on http://localhost:8790"
+    },
+    {
+     "t_ms": 104,
+     "src": "mock",
+     "text": "POST /v1/messages — Ctrl+C to stop"
+    },
+    {
+     "t_ms": 321,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 321,
+     "src": "client",
+     "text": "=== K. Diagnose a finished run from its trace alone ==="
+    },
+    {
+     "t_ms": 352,
+     "src": "mock",
+     "text": ""
+    },
+    {
+     "t_ms": 352,
+     "src": "mock",
+     "text": "POST /v1/messages  (req_mock_0001)"
+    },
+    {
+     "t_ms": 354,
+     "src": "mock",
+     "text": "  req_mock_0001 → 200 text/event-stream — the response is now a process"
+    },
+    {
+     "t_ms": 755,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ message_start (skeleton: content=[], stop_reason=null)"
+    },
+    {
+     "t_ms": 755,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ ping (on the wire — but will your client ever see it?)"
+    },
+    {
+     "t_ms": 875,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \"I\""
+    },
+    {
+     "t_ms": 995,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" need\""
+    },
+    {
+     "t_ms": 1116,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" the\""
+    },
+    {
+     "t_ms": 1236,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" graph\""
+    },
+    {
+     "t_ms": 1357,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" health\""
+    },
+    {
+     "t_ms": 1477,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" report\""
+    },
+    {
+     "t_ms": 1598,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" first.\""
+    },
+    {
+     "t_ms": 1718,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ input_json_delta \"{\\\"grap\""
+    },
+    {
+     "t_ms": 1839,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ input_json_delta \"h\\\":\\\"at\""
+    },
+    {
+     "t_ms": 1959,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ input_json_delta \"las\\\"}\""
+    },
+    {
+     "t_ms": 1960,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ message_delta (stop_reason=tool_use) → message_stop — 10 deltas over ~1600 ms"
+    },
+    {
+     "t_ms": 1964,
+     "src": "mock",
+     "text": ""
+    },
+    {
+     "t_ms": 1964,
+     "src": "mock",
+     "text": "POST /v1/messages  (req_mock_0002)"
+    },
+    {
+     "t_ms": 1964,
+     "src": "mock",
+     "text": "  req_mock_0002 → 200 text/event-stream — the response is now a process"
+    },
+    {
+     "t_ms": 2365,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ message_start (skeleton: content=[], stop_reason=null)"
+    },
+    {
+     "t_ms": 2365,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ ping (on the wire — but will your client ever see it?)"
+    },
+    {
+     "t_ms": 2485,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ content_block_delta \"Audit complete.\""
+    },
+    {
+     "t_ms": 2606,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ content_block_delta \" The tool\""
+    },
+    {
+     "t_ms": 2726,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ content_block_delta \" reported: graph=atlas\""
+    },
+    {
+     "t_ms": 2731,
+     "src": "client",
+     "text": "The run finished. Its report is deliberately not printed."
+    },
+    {
+     "t_ms": 2731,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 2731,
+     "src": "client",
+     "text": "Reading /tmp/claude-1000/s/164102618619/scratchpad/lab-sandbox/07-tool-loop/traces/tight-budget.jsonl back:"
+    },
+    {
+     "t_ms": 2731,
+     "src": "mock",
+     "text": "  req_mock_0002 → client aborted the request mid-flight (⑥)"
+    },
+    {
+     "t_ms": 2733,
+     "src": "client",
+     "text": "  +    0 ms  job \"Audit the atlas graph under a tight budget\" for themis, ceiling 190 tokens"
+    },
+    {
+     "t_ms": 2733,
+     "src": "client",
+     "text": "  +    1 ms  model call 1 started"
+    },
+    {
+     "t_ms": 2733,
+     "src": "client",
+     "text": "  + 1635 ms  call 1 replied: stop=wants_tool, 23+42 tokens, request req_mock_0001, asks for graph_health"
+    },
+    {
+     "t_ms": 2733,
+     "src": "client",
+     "text": "  + 1635 ms  gate: graph_health → auto"
+    },
+    {
+     "t_ms": 2733,
+     "src": "client",
+     "text": "  + 1635 ms  tool graph_health → ok: graph=atlas nodes=1284 orphans=3 stale_edges=2"
+    },
+    {
+     "t_ms": 2733,
+     "src": "client",
+     "text": "  + 1636 ms  model call 2 started"
+    },
+    {
+     "t_ms": 2733,
+     "src": "client",
+     "text": "  + 2404 ms  job ended: over_budget, 2 calls, 191 tokens, partial artifact kept (46 chars)"
+    },
+    {
+     "t_ms": 2733,
+     "src": "client",
+     "text": "           budget alert: estimated spend passed 80% of 190"
+    },
+    {
+     "t_ms": 2733,
+     "src": "client",
+     "text": "           ceiling 190 reached mid-generation; spend is estimated — the true count never arrived"
+    },
+    {
+     "t_ms": 2733,
+     "src": "client",
+     "text": "           partial artifact kept (46 chars): Audit complete. The tool reported: graph=atlas"
+    },
+    {
+     "t_ms": 2733,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 2733,
+     "src": "client",
+     "text": "Everything above came from the file — which call overspent, what the abort kept, and the request ids the provider also logged. Now tamper with one line in the file and run: pnpm trace traces/tight-budget.jsonl"
+    }
+   ],
+   "expect": [
+    {
+     "text": "191",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "07l",
+   "steps": [
+    18
+   ],
+   "lab": "07-tool-loop",
+   "cwd": "hermes-sdk-lab/07-tool-loop",
+   "cmd": "pnpm job l",
+   "mock": true,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 101,
+   "duration_ms": 4052,
+   "lines": [
+    {
+     "t_ms": 97,
+     "src": "mock",
+     "text": "mock Messages API listening on http://localhost:8790"
+    },
+    {
+     "t_ms": 97,
+     "src": "mock",
+     "text": "POST /v1/messages — Ctrl+C to stop"
+    },
+    {
+     "t_ms": 271,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 271,
+     "src": "client",
+     "text": "=== L. Resume an interrupted job from its trace ==="
+    },
+    {
+     "t_ms": 275,
+     "src": "client",
+     "text": "run 1, under the spec's 2400 ms deadline:"
+    },
+    {
+     "t_ms": 300,
+     "src": "mock",
+     "text": ""
+    },
+    {
+     "t_ms": 300,
+     "src": "mock",
+     "text": "POST /v1/messages  (req_mock_0001)"
+    },
+    {
+     "t_ms": 301,
+     "src": "mock",
+     "text": "  req_mock_0001 → 200 text/event-stream — the response is now a process"
+    },
+    {
+     "t_ms": 702,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ message_start (skeleton: content=[], stop_reason=null)"
+    },
+    {
+     "t_ms": 702,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ ping (on the wire — but will your client ever see it?)"
+    },
+    {
+     "t_ms": 822,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \"I\""
+    },
+    {
+     "t_ms": 942,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" need\""
+    },
+    {
+     "t_ms": 1063,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" the\""
+    },
+    {
+     "t_ms": 1183,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" graph\""
+    },
+    {
+     "t_ms": 1304,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" health\""
+    },
+    {
+     "t_ms": 1424,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" report\""
+    },
+    {
+     "t_ms": 1545,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" first.\""
+    },
+    {
+     "t_ms": 1665,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ input_json_delta \"{\\\"grap\""
+    },
+    {
+     "t_ms": 1786,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ input_json_delta \"h\\\":\\\"at\""
+    },
+    {
+     "t_ms": 1906,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ input_json_delta \"las\\\"}\""
+    },
+    {
+     "t_ms": 1907,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ message_delta (stop_reason=tool_use) → message_stop — 10 deltas over ~1600 ms"
+    },
+    {
+     "t_ms": 1911,
+     "src": "mock",
+     "text": ""
+    },
+    {
+     "t_ms": 1911,
+     "src": "mock",
+     "text": "POST /v1/messages  (req_mock_0002)"
+    },
+    {
+     "t_ms": 1912,
+     "src": "mock",
+     "text": "  req_mock_0002 → 200 text/event-stream — the response is now a process"
+    },
+    {
+     "t_ms": 2312,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ message_start (skeleton: content=[], stop_reason=null)"
+    },
+    {
+     "t_ms": 2312,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ ping (on the wire — but will your client ever see it?)"
+    },
+    {
+     "t_ms": 2433,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ content_block_delta \"Audit complete.\""
+    },
+    {
+     "t_ms": 2553,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ content_block_delta \" The tool\""
+    },
+    {
+     "t_ms": 2673,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ content_block_delta \" reported: graph=atlas\""
+    },
+    {
+     "t_ms": 2681,
+     "src": "mock",
+     "text": "  req_mock_0002 → client aborted the request mid-flight (⑥)"
+    },
+    {
+     "t_ms": 2682,
+     "src": "client",
+     "text": "{"
+    },
+    {
+     "t_ms": 2682,
+     "src": "client",
+     "text": "  task: 'Audit the atlas graph before the clock runs out',"
+    },
+    {
+     "t_ms": 2682,
+     "src": "client",
+     "text": "  outcome: 'out_of_time',"
+    },
+    {
+     "t_ms": 2682,
+     "src": "client",
+     "text": "  modelCalls: 2,"
+    },
+    {
+     "t_ms": 2682,
+     "src": "client",
+     "text": "  toolRuns: [ 'graph_health → ran' ],"
+    },
+    {
+     "t_ms": 2682,
+     "src": "client",
+     "text": "  tokensSpent: 191,"
+    },
+    {
+     "t_ms": 2682,
+     "src": "client",
+     "text": "  evidenceIds: [],"
+    },
+    {
+     "t_ms": 2682,
+     "src": "client",
+     "text": "  notes: ["
+    },
+    {
+     "t_ms": 2682,
+     "src": "client",
+     "text": "    'deadline of 2400 ms passed',"
+    },
+    {
+     "t_ms": 2682,
+     "src": "client",
+     "text": "    'partial artifact kept (46 chars): Audit complete. The tool reported: graph=atlas'"
+    },
+    {
+     "t_ms": 2682,
+     "src": "client",
+     "text": "  ]"
+    },
+    {
+     "t_ms": 2682,
+     "src": "client",
+     "text": "}"
+    },
+    {
+     "t_ms": 2683,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 2683,
+     "src": "client",
+     "text": "rebuilt from the file: { turns: 'operator → model → tools', tokensSpent: 191, modelCalls: 2 }"
+    },
+    {
+     "t_ms": 2683,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 2683,
+     "src": "client",
+     "text": "run 2, resumed — fresh clock, same ledger:"
+    },
+    {
+     "t_ms": 2685,
+     "src": "mock",
+     "text": ""
+    },
+    {
+     "t_ms": 2685,
+     "src": "mock",
+     "text": "POST /v1/messages  (req_mock_0003)"
+    },
+    {
+     "t_ms": 2685,
+     "src": "mock",
+     "text": "  req_mock_0003 → 200 text/event-stream — the response is now a process"
+    },
+    {
+     "t_ms": 3085,
+     "src": "mock",
+     "text": "  req_mock_0003 ⋯ message_start (skeleton: content=[], stop_reason=null)"
+    },
+    {
+     "t_ms": 3085,
+     "src": "mock",
+     "text": "  req_mock_0003 ⋯ ping (on the wire — but will your client ever see it?)"
+    },
+    {
+     "t_ms": 3206,
+     "src": "mock",
+     "text": "  req_mock_0003 ⋯ content_block_delta \"Audit complete.\""
+    },
+    {
+     "t_ms": 3327,
+     "src": "mock",
+     "text": "  req_mock_0003 ⋯ content_block_delta \" The tool\""
+    },
+    {
+     "t_ms": 3447,
+     "src": "mock",
+     "text": "  req_mock_0003 ⋯ content_block_delta \" reported: graph=atlas\""
+    },
+    {
+     "t_ms": 3567,
+     "src": "mock",
+     "text": "  req_mock_0003 ⋯ content_block_delta \" nodes=1284 orphans=3\""
+    },
+    {
+     "t_ms": 3688,
+     "src": "mock",
+     "text": "  req_mock_0003 ⋯ content_block_delta \" stale_edges=2\""
+    },
+    {
+     "t_ms": 3688,
+     "src": "mock",
+     "text": "  req_mock_0003 ⋯ message_delta (stop_reason=end_turn) → message_stop — 5 deltas over ~1000 ms"
+    },
+    {
+     "t_ms": 3689,
+     "src": "client",
+     "text": "{"
+    },
+    {
+     "t_ms": 3689,
+     "src": "client",
+     "text": "  task: 'Audit the atlas graph before the clock runs out',"
+    },
+    {
+     "t_ms": 3689,
+     "src": "client",
+     "text": "  outcome: 'landed',"
+    },
+    {
+     "t_ms": 3689,
+     "src": "client",
+     "text": "  modelCalls: 3,"
+    },
+    {
+     "t_ms": 3689,
+     "src": "client",
+     "text": "  toolRuns: [],"
+    },
+    {
+     "t_ms": 3689,
+     "src": "client",
+     "text": "  tokensSpent: 343,"
+    },
+    {
+     "t_ms": 3689,
+     "src": "client",
+     "text": "  evidenceIds: [],"
+    },
+    {
+     "t_ms": 3689,
+     "src": "client",
+     "text": "  notes: ["
+    },
+    {
+     "t_ms": 3689,
+     "src": "client",
+     "text": "    'stop: completed',"
+    },
+    {
+     "t_ms": 3689,
+     "src": "client",
+     "text": "    'request: req_mock_0003',"
+    },
+    {
+     "t_ms": 3689,
+     "src": "client",
+     "text": "    'answer: Audit complete. The tool reported: graph=atlas nodes=1284 orphans=3 stale_edges=2'"
+    },
+    {
+     "t_ms": 3689,
+     "src": "client",
+     "text": "  ]"
+    },
+    {
+     "t_ms": 3689,
+     "src": "client",
+     "text": "}"
+    },
+    {
+     "t_ms": 3689,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 3689,
+     "src": "client",
+     "text": "Run 2's ledger started at 191, so 343 is the whole job's spend, and its calls continue run 1's numbering. The deadline restarted: time lost is gone either way, but tokens spent stay spent."
+    }
+   ],
+   "expect": [
+    {
+     "text": "183",
+     "found": false
+    },
+    {
+     "text": "335",
+     "found": false
+    }
+   ]
+  },
+  {
+   "id": "07trace-tampered",
+   "steps": [
+    18
+   ],
+   "lab": "07-tool-loop",
+   "cwd": "hermes-sdk-lab/07-tool-loop",
+   "cmd": "pnpm trace traces/tight-budget.jsonl",
+   "mock": false,
+   "answer": null,
+   "prep": [
+    "traces/tight-budget.jsonl",
+    "\"tokensSpent\":191",
+    "\"tokensSpent\":\"191\""
+   ],
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 464,
+   "lines": [
+    {
+     "t_ms": 132,
+     "src": "client",
+     "text": "  +    0 ms  job \"Audit the atlas graph under a tight budget\" for themis, ceiling 190 tokens"
+    },
+    {
+     "t_ms": 132,
+     "src": "client",
+     "text": "  +    1 ms  model call 1 started"
+    },
+    {
+     "t_ms": 132,
+     "src": "client",
+     "text": "  + 1635 ms  call 1 replied: stop=wants_tool, 23+42 tokens, request req_mock_0001, asks for graph_health"
+    },
+    {
+     "t_ms": 132,
+     "src": "client",
+     "text": "  + 1635 ms  gate: graph_health → auto"
+    },
+    {
+     "t_ms": 132,
+     "src": "client",
+     "text": "  + 1635 ms  tool graph_health → ok: graph=atlas nodes=1284 orphans=3 stale_edges=2"
+    },
+    {
+     "t_ms": 132,
+     "src": "client",
+     "text": "  + 1636 ms  model call 2 started"
+    },
+    {
+     "t_ms": 132,
+     "src": "client",
+     "text": "  line 7 REFUSED: tokensSpent: [invalid_type] Invalid input: expected number, received string"
+    },
+    {
+     "t_ms": 132,
+     "src": "client",
+     "text": "  NOTE: no job_ended — the run crashed, or the record was cut short."
+    }
+   ],
+   "expect": [
+    {
+     "text": "invalid_type",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "08test",
+   "steps": [
+    19
+   ],
+   "lab": "08-tested-adapters",
+   "cwd": "hermes-sdk-lab/08-tested-adapters",
+   "cmd": "pnpm test",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 866,
+   "lines": [
+    {
+     "t_ms": 163,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 163,
+     "src": "client",
+     "text": " RUN  v3.2.7 /tmp/claude-1000/s/164102618619/scratchpad/lab-sandbox/08-tested-adapters"
+    },
+    {
+     "t_ms": 163,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 421,
+     "src": "client",
+     "text": " ✓ tests/task-spec.test.ts (4 tests) 3ms"
+    },
+    {
+     "t_ms": 421,
+     "src": "client",
+     "text": " ✓ tests/replay.test.ts (3 tests) 5ms"
+    },
+    {
+     "t_ms": 431,
+     "src": "client",
+     "text": " ✓ tests/trace.test.ts (6 tests) 7ms"
+    },
+    {
+     "t_ms": 448,
+     "src": "client",
+     "text": " ✓ tests/supervisor.test.ts (9 tests) 8ms"
+    },
+    {
+     "t_ms": 456,
+     "src": "client",
+     "text": " ✓ tests/loop-offline.test.ts (1 test) 16ms"
+    },
+    {
+     "t_ms": 465,
+     "src": "client",
+     "text": " ✓ tests/adapter.test.ts (6 tests) 24ms"
+    },
+    {
+     "t_ms": 474,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 474,
+     "src": "client",
+     "text": " Test Files  6 passed (6)"
+    },
+    {
+     "t_ms": 474,
+     "src": "client",
+     "text": "      Tests  29 passed (29)"
+    },
+    {
+     "t_ms": 474,
+     "src": "client",
+     "text": "   Start at  19:00:03"
+    },
+    {
+     "t_ms": 474,
+     "src": "client",
+     "text": "   Duration  311ms (transform 178ms, setup 0ms, collect 485ms, tests 62ms, environment 1ms, prepare 326ms)"
+    },
+    {
+     "t_ms": 474,
+     "src": "client",
+     "text": ""
+    }
+   ],
+   "expect": [
+    {
+     "text": "29 passed",
+     "found": true
+    },
+    {
+     "text": "6 passed",
+     "found": true
+    }
+   ]
+  }
+ ]
+}
