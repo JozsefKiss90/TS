@@ -84,6 +84,14 @@ function zFrame(bd, p) {
   bd.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { zTab[p.n] = b.dataset.z; zFrame(bd, p); fit(); });
   frame(bd, p, k);
 }
+function pickNode(s, comp) {                     // a scene node opens its own component, as a lane node does on the navigation page
+  if (open === null || !EMBED[open]) { setStep(s); return; }
+  stopPlay();
+  act = comp === 'dia' ? 'x' : comp === 'runs' ? 'y' : 'z';
+  if (act === 'z') zTab[open] = comp;
+  setStep(s);
+  if (act === 'z' && !frames[comp]) { zFrame(document.querySelector('#pz .bd'), PH[open]); fit(); }
+}
 function panels() {
   const inP = open !== null && g > .5, key = inP ? 'p' + open : 'course';
   document.body.classList.toggle('is-open', inP);
@@ -147,7 +155,7 @@ def build():
         ("<title>PROTOTYPE · Course tower, one scene</title>", "<title>PROTOTYPE · Course tower with live panels</title>"),
         ("<h1>The course as a stack of phase graphs</h1>", "<h1>The course tower, with the phase page in its panels</h1>"),
         ('<p class="lede">Each phase is the 3D graph of the progress prototype, folded into one master node. The six nodes stand on top of each other. Click a node and its phase unfolds. The other phases move apart, X stretches out, Z slides out, then Y rises. Click the node again to fold it back.</p>',
-         '<p class="lede">Open any phase on the tower. Each panel then holds one component of that phase page, the same components as the Phase 0 frame of the navigation page. X holds the high-level diagram, Y the terminal, and Z one view at a time. One panel is open at a time, and its axis is marked in the scene. A step set in the scene or in any panel reaches all of them.</p>'),
+         '<p class="lede">Open any phase on the tower. Each panel then holds one component of that phase page, the same components as the Phase 0 frame of the navigation page. X holds the high-level diagram, Y the terminal, and Z one view at a time. One panel is open at a time, and its axis is marked in the scene. A step set in the scene or in any panel reaches all of them. A node in the scene also opens its own panel, and a node on a Z rail opens that view.</p>'),
         ("<footer><p>Built by <code>meta-generator/tower3d.py</code>.",
          "<footer><p>Built by <code>meta-generator/tower_panes.py</code> on top of <code>meta-generator/tower3d.py</code>. Each panel frames the phase page in embed mode."),
         ("<p>All six phases have recorded runs and views. Phase 5 records its offline runs only, because its live runs need the GPU.</p>",

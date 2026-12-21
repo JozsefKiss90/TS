@@ -115,14 +115,15 @@ function text(w, s, cls, dx = 0, dy = 0, anchor = 'start', op = 1, parent) {
   const t = el('text', {x, y: p[1] + dy, class: cls, 'text-anchor': anchor, opacity: op}, parent); t.textContent = s; return t;
 }
 const state = (p, s) => s < cur[p.n] ? 'done' : s === cur[p.n] ? 'cur' : 'ahead';
-function nodeAt(p, F, x, y, z, s, label, tip, op) {
+function nodeAt(p, F, x, y, z, s, label, tip, op, comp) {   // comp: the phase-page component this node stands for
   const q = P(Wp(p, x, y, z, F));
   const g = el('g', {class: 'node ' + state(p, s), tabindex: 0, role: 'button', 'aria-label': tip, opacity: op}, svg);
   el('title', {}, g).textContent = tip;
   el('circle', {cx: q[0], cy: q[1], r: label ? 9 : 7}, g);
   if (label) { const t = el('text', {x: q[0], y: q[1] + 3.5}, g); t.textContent = label; }
-  g.addEventListener('click', () => setStep(s));
-  g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); setStep(s); } });
+  const pick = () => typeof pickNode === 'function' ? pickNode(s, comp) : setStep(s);   // a page with panels opens comp
+  g.addEventListener('click', pick);
+  g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(); } });
   push(q[2], g);
 }
 function phaseScene(p) {
@@ -166,16 +167,16 @@ function phaseScene(p) {
     if (ss.length) line(Wp(p, Math.min(...ss), 0, i + 1, F), Wp(p, Math.max(...ss), 0, i + 1, F), 'rail');
   });
   layer = svg;
-  for (let s = 1; s <= n; s++) nodeAt(p, F, s, 0, 0, s, '', 'High-level diagram · step ' + s + ' · ' + p.steps[s - 1].t, o);
+  for (let s = 1; s <= n; s++) nodeAt(p, F, s, 0, 0, s, '', 'High-level diagram · step ' + s + ' · ' + p.steps[s - 1].t, o, 'dia');
   p.views.forEach((v, i) => Object.entries(v.steps).forEach(([s, k]) =>
-    nodeAt(p, F, +s, 0, i + 1, +s, '', v.label + ' · step ' + s + ' · ' + k + ' new element' + (k > 1 ? 's' : ''), o)));
+    nodeAt(p, F, +s, 0, i + 1, +s, '', v.label + ' · step ' + s + ' · ' + k + ' new element' + (k > 1 ? 's' : ''), o, v.k)));
   Object.entries(p.runsAt).forEach(([s, k]) => {
     s = +s;
     const sg = el('g', {opacity: o}, svg); layer = sg;
     line(Wp(p, s, 0, 0, F), Wp(p, s, k, 0, F), 'stem ' + state(p, s));
     for (let y = 1; y < k; y++) { const q = P(Wp(p, s, y, 0, F)); el('circle', {cx: q[0], cy: q[1], r: 2.2, class: 'tick'}); }
     layer = svg; push(P(Wp(p, s, k / 2, 0, F))[2] - 1, sg);
-    nodeAt(p, F, s, k, 0, s, String(k), 'Terminal · step ' + s + ' · ' + k + ' recorded run' + (k > 1 ? 's' : ''), o);
+    nodeAt(p, F, s, k, 0, s, String(k), 'Terminal · step ' + s + ' · ' + k + ' recorded run' + (k > 1 ? 's' : ''), o, 'runs');
   });
 }
 
