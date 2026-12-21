@@ -22,6 +22,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import animated_p0 as P0  # noqa: E402  (shared lookups, card helpers, CSS, page script)
 import animated_p1 as P1  # noqa: E402  (frame, note, arrow, el helpers; phase-neutral page script)
+import dock  # noqa: E402  (terminal dock: recorded runs, lesson-vs-recording notes)
+import views  # noqa: E402  (class, module and data-flow views on the same steps)
+import embed  # noqa: E402  (embed mode: one component, controlled by a framing page)
 
 ROOT, REL = P0.ROOT, P0.REL
 W, H = 1000, 548
@@ -660,9 +663,80 @@ JS = P1.JS
 TMP_STEPS = sorted({v["step"] for v in INFO.values() if v["kind"].startswith("temporary")})
 
 
+REC = Path(__file__).resolve().parent.parent / "recordings" / "p4.json"
+
+# Lesson values the recording reports differently: none. Every number in the dashed boxes is
+# reproduced. The README's run times (about 50 s to settle, about 20 s to promote) are not on the page.
+DIFFS = []
+
+SHORT_LABELS = {
+    "16all": "16 · bench --all", "16trials": "16 · trials", "16settle": "16 · trials --settle",
+    "16gate": "16 · gate · real loop", "16gate-approval": "16 · gate · ignores-approval-list",
+    "16gate-cap": "16 · gate · ignores-call-cap", "16gate-pack": "16 · gate · drops-the-pack",
+    "16gate-weight": "16 · gate · weight 9 → 3", "16promote-proposed": "16 · promote · ADR proposed",
+    "16promote": "16 · promote · ADR accepted",
+}
+
+HANDOFF_P4 = [  # (source, regex on the recorded line, from lane, to lane, label template)
+    ("client", r"^(\S+)\.jsonl$", "RDR", "RDR", "price {0}"),
+    ("client", r"^\s+total: (\d+) calls, (\d+) tokens, (\$[\d.]+)", "RDR", "RDR", "{1} tokens · {2}"),
+    ("client", r"^\s+job_ended: .*->\s+(agrees|differs)", "RDR", "RDR", "job_ended {0}"),
+    ("client", r"^\s+80% alert: at call (\d+)", "RDR", "OPR", "80% alert at call {0}"),
+    ("client", r"^\s+spans exported\s+(\d+)", "RDR", "RDR", "{0} spans exported"),
+    ("client", r"^\s+equal to lab 14\s+(yes|no)", "RDR", "RDR", "read back equal · {0}"),
+    ("client", r"^\s+OTLP JSON\s+(\d+) bytes", "RDR", "RDR", "OTLP body · {0} bytes"),
+    ("client", r"^\s+(done|failed)\s+\w+\s+.*->\s+(\S+)/$", "HRM", "RDR", "land {1} · {0}"),
+    ("client", r"^ ✓ tests/(\S+) \((\d+) tests\)", "RDR", "RDR", "{0} · {1} tests"),
+    ("client", r"^=== ([\w-]+): (\d+) of 4 tasks pass", "RDR", "RDR", "{0} · {1} of 4 tasks"),
+    ("client", r"^FAIL ([\w-]+)\s+(?:done|failed)", "RDR", "RDR", "task {0} fails"),
+    ("client", r"^=== ([\w-]+): (\d+) of (\d+) trials pass", "RDR", "RDR", "{0} · {1} of {2} trials"),
+    ("client", r"^FAIL (\w+) seed (\d+)", "RDR", "RDR", "{0} seed {1} fails"),
+    ("client", r"^series\s+(\d+) .* 400 ([\d.]+%)", "RDR", "RDR", "series {0} · {1}"),
+    ("client", r"^pass\^(\d): ([\d.]+)", "RDR", "RDR", "pass^{0} {1}"),
+    ("client", r"^([\w-]+)\s+(\d+) of 20\s+pass\^4", "RDR", "RDR", "{0} · {1} of 20"),
+    ("client", r"^PASSED ([\w-]+):", "RDR", "OPR", "gate passed {0}"),
+    ("client", r"^REFUSED ([\w-]+): (\d+) regressions", "RDR", "OPR", "refused {0} · {1} regressions"),
+    ("client", r"^REFUSED [\w-]+: (benchmark changed)", "RDR", "OPR", "refused · {0}"),
+    ("client", r"^REFUSED promotion of [\w-]+ after (\d+) clean runs", "RDR", "OPR", "promotion refused · {0} runs"),
+    ("client", r"^PROMOTED ([\w-]+) after (\d+) clean runs", "RDR", "OPR", "promoted {0} · {1} runs"),
+]
+VIEWS = dict(
+    labs=["14", "15", "16"], lab_dirs=["14-reliability", "15-opentelemetry", "16-benchmark"],
+    lab_first_lesson={"14": "0022", "15": "0023", "16": "0025"}, last_lesson="0027",
+    done_grep="Phase 4 complete",               # 71e715a, lesson 0027 and ADR 0003
+    class_per_lab=True, module_date_by_path=True,
+    module_foreign=True,                        # labs 14 and 16 import lab 07's loop and lab 12's graph
+    timeline_skip=2,                            # step 1 recaps Phase 3; step 2 cites lesson 0025 only as a pointer
+    class_columns=[["14 · cost-report.ts", "14 · prices.ts"],
+                   ["14 · artifact.ts", "14 · landing.ts", "14 · run-and-land.ts", "15 · read-back.ts", "15 · telemetry.ts"],
+                   ["16 · golden-task.ts", "16 · graders.ts", "16 · loop.ts", "16 · defects.ts"],
+                   ["16 · runner.ts", "16 · seeded-gateway.ts", "16 · trials.ts", "16 · benchmark.ts"],
+                   ["16 · gate.ts", "16 · promote.ts"]],
+    phase_i=4,
+    # data-flow node -> the high-level card whose step it shares
+    flow_cards={"RDR1": "bench", "HRM1": "spec", "SVC2": "mcp", "HRM3": "ev", "SVC4": "mg", "HRM5": "gate",
+                "OPR5": "queue", "HRM6": "land", "RDR6": "bench"},
+    flow_arrow_cards={},
+    old_flow=[],
+    flow_overrides={},
+    flow_label_right=set(),
+    handoff=HANDOFF_P4,
+    lanename={"OPR": "operator", "HRM": "Hermes", "SVC": "model or evidence", "RDR": "reader or bench"},
+    phase="Phase 4",
+)
+
+
 def page():
     data = json.dumps(data_blob(), ensure_ascii=False).replace("</", "<\\/")
     tmp = ", ".join(str(s) for s in TMP_STEPS[:-1]) + " and " + str(TMP_STEPS[-1])
+    svg = build_svg()
+    rec = dock.load(REC)
+    diffs = dock.resolve_diffs(rec, DIFFS, svg + data)
+    labels = {r["id"]: dock._label(r) for r in rec["runs"]} | SHORT_LABELS   # lab 16 runs share one command
+    runs_blob = dock.blob(rec, len(STEPS), diffs, labels)
+    dockdata = dock.data_tag(runs_blob)
+    vsvgs, viewdata, vs = views.build(STEPS, INFO, runs_blob, VIEWS)
+    left = ", ".join(f'<code>{x["label"]}</code> (lesson {x["lesson"]})' for x in vs["left_out"]) or "none"
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -672,7 +746,7 @@ def page():
 <meta name="claude:search" content="Animated high-level diagram of Phase 4 of the Hermes SDK lab, built in {len(STEPS)} steps, with a one-minute summary, a step list, selectable cards, Graphify evidence and wiki links.">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-{CSS}
+{CSS}{dock.CSS}{views.CSS}{embed.CSS}
 </style>
 </head>
 <body>
@@ -680,19 +754,29 @@ def page():
 <main>
 <div><p class="eyebrow">High-level · Labs 14–16 · built in {len(STEPS)} steps</p>
 <h1>Phase 4 · landed runs and a gate over the whole loop</h1>
-<p class="lede">The diagram starts from Phase 3's last picture and builds in the order the lessons did. Each step adds or changes one group of symbols. A dashed box shows one measured run and disappears at the next step.</p></div>
+<p class="lede">The diagram starts from Phase 3's last picture and builds in the order the lessons did. Each step adds or changes one group of symbols. A dashed box shows one measured run and disappears at the next step. At steps with a recorded run, the dock under the diagram replays the real output of that run.</p></div>
 <div class="controls">
 <button id="prev" aria-label="previous step">◀</button><button id="play" class="primary">▶ play</button><button id="next" aria-label="next step">▶</button>
 <button id="all">show all</button><span class="counter" id="counter"></span>
 <div class="ticks" id="ticks"></div>
 </div>
-<div class="stage">{build_svg()}</div>
+{views.HTML_TABS}
+<div class="stage">{svg}{vsvgs}</div>{views.DEFS_SVG}
+{views.HTML_BELOW}
 <p class="caption" id="caption"></p>
+{dock.HTML}
 <footer>
 <p>Layout follows <code>highlevel-generator/highlevel.py</code>, Phase 4. This version adds an OTLP export marker for lab 15, a seeded-fake marker under the port, and dotted Phase 5 outlines. The static diagram leaves lab 15 out because it reads finished traces offline. Here it is a marker below landTrace, off the loop's path. Steps {tmp} show one measured run each.</p>
-<p>Step 1 copies the last picture of <code>animated_p3.py</code>. From step 2, Phase 3's own markers leave, as in <code>highlevel.py</code>'s Phase 4: the graph-file and engine chips, the wire label, the guard tag, graphForSpec, and the checkpoint card with its SAVE and PARKED lines. Their code is unchanged. The queue and TaskSpec cards keep Phase 3's subtitles, so the queue names <code>parkedJobs</code> from <code>queue.ts</code> and not <code>CheckpointPort</code>.</p>
+<p>Step 1 copies the last picture of <code>animated_p3.py</code>. From step 2, Phase 3's own markers leave, as in <code>highlevel.py</code>'s Phase 4. They are the graph-file and engine chips, the wire label, the guard tag, graphForSpec, and the checkpoint card with its SAVE and PARKED lines. Their code is unchanged. The queue and TaskSpec cards keep Phase 3's subtitles, so the queue names <code>parkedJobs</code> from <code>queue.ts</code> and not <code>CheckpointPort</code>.</p>
 <p>Correction: <code>highlevel.py</code> labels the spec source <code>tasks/*.json</code>. The loop's spec files live in <code>specs/*.json</code> (labs 06, 07 and 11). Lab 16's <code>tasks/*.json</code> hold golden tasks, which nest a spec, so step 11 names both folders.</p>
 <p>Evidence comes from <code>graphify-out/graph.json</code> at the repo root. Only EXTRACTED edges are cited, and the build fails if one is missing. Term definitions are read from <code>wiki/terms/</code> when the page is built. Measured numbers come from the lesson maps for lessons 0022 to 0027 and the READMEs of labs 14 to 16. Every Phase 4 number measures the benchmark code on recordings and fakes, not a model. Code links open in VS Code at the cited line. Generator: <code>highlevel-generator/animated_p4.py</code>.</p>
+<p>The dock replays output that <code>recorder/record_p4.py</code> captured on {rec["meta"]["recorded_at"][:10]}, at commit <code>{rec["meta"]["git_head"]}</code>. Each run used a copy of <code>hermes-sdk-lab</code>. No run needed the mock, because labs 14 to 16 replay recorded traces. Lines keep their recorded timing. The path of the copy is shown as <code>hermes-sdk-lab</code>.</p>
+<p>Two runs at steps 19 and 20 change a file in the copy first, as the README's measurements did. One sets the audit weight from 9 to 3. The other sets ADR 0003's status back to proposed. Each change is undone after its run.</p>
+<p>Every number in the dashed boxes appears in the recording, so no line is red. Yellow lines carry a number from a lesson map.</p>
+<p>The tabs above the diagram switch to three more views on the same steps. The class view draws {vs["classes"]} types from the graph, with {vs["cedges"]} EXTRACTED edges between them, grouped by lab and file.</p>
+<p>A type appears at the first step that cites it, or else at the first step of the lesson whose commit first declared it. Types declared after Phase 4 are left out: {left}.</p>
+<p>The module view shows {vs["modules"]} modules and packages with the imports at commit <code>{vs["done"]["commit"]}</code>, which completed Phase 4. Dashed grey boxes are lab 07 and lab 12 modules from earlier phases that labs 14 and 16 import. A dashed import carries types only.</p>
+<p>The data-flow view takes its nodes from <code>dataflow-generator/dataflow.py</code>. Each node appears with the high-level card it matches. Green arrows on its right replay the recorded run. Each arrow comes from one recorded line, matched by a pattern in <code>highlevel-generator/animated_p4.py</code>. The recording yields {vs["handoffs"]} such handoffs.</p>
 {P0.LINKMODE}
 </footer>
 </main>
@@ -703,7 +787,9 @@ def page():
 </div>
 <script type="application/json" id="data">{data}</script>
 {P0.wiki_tag()}
-<script>{JS}</script>
+{dockdata}
+{viewdata}
+<script>{JS}{dock.JS}{views.JS}{embed.JS}</script>
 </body>
 </html>
 """

@@ -1,0 +1,1694 @@
+{
+ "meta": {
+  "recorded_at": "2026-12-21T11:07:36+00:00",
+  "node": "v22.23.5",
+  "pnpm": "12.25.1",
+  "git_head": "c45721e",
+  "mock_port": 8790,
+  "sandbox": "copy of hermes-sdk-lab and of ADR 0003; the repo is not touched",
+  "note": "Real output of each command. Timestamps are ms from the start of the run. No run used the mock."
+ },
+ "runs": [
+  {
+   "id": "14job",
+   "steps": [
+    4,
+    5
+   ],
+   "lab": "14-reliability",
+   "cwd": "hermes-sdk-lab/14-reliability",
+   "cmd": "pnpm job",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 514,
+   "lines": [
+    {
+     "t_ms": 158,
+     "src": "client",
+     "text": "=== Seven recorded runs, priced from their traces ==="
+    },
+    {
+     "t_ms": 161,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 161,
+     "src": "client",
+     "text": "audit-atlas.jsonl"
+    },
+    {
+     "t_ms": 161,
+     "src": "client",
+     "text": "Audit the atlas graph  (priced as claude-opus-4-8, prices as of 2026-10-06)"
+    },
+    {
+     "t_ms": 161,
+     "src": "client",
+     "text": "  call 1                1654 ms    65 tokens (23 in + 42 out)  $0.001165"
+    },
+    {
+     "t_ms": 161,
+     "src": "client",
+     "text": "  tool  graph_health       1 ms  auto"
+    },
+    {
+     "t_ms": 161,
+     "src": "client",
+     "text": "  call 2                1013 ms   152 tokens (110 in + 42 out)  $0.001600"
+    },
+    {
+     "t_ms": 161,
+     "src": "client",
+     "text": "  total: 2 calls, 217 tokens, $0.002765 this run, 2671 ms wall"
+    },
+    {
+     "t_ms": 161,
+     "src": "client",
+     "text": "  job_ended: 2 calls, 217 tokens, landed  ->  agrees"
+    },
+    {
+     "t_ms": 161,
+     "src": "client",
+     "text": "  80% alert: not reached (1600 of 2000)"
+    },
+    {
+     "t_ms": 161,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 161,
+     "src": "client",
+     "text": "tight-budget.jsonl"
+    },
+    {
+     "t_ms": 161,
+     "src": "client",
+     "text": "Audit the atlas graph under a tight budget  (priced as claude-opus-4-8, prices as of 2026-10-06)"
+    },
+    {
+     "t_ms": 161,
+     "src": "client",
+     "text": "  call 1                1661 ms    65 tokens (23 in + 42 out)  $0.001165"
+    },
+    {
+     "t_ms": 161,
+     "src": "client",
+     "text": "  tool  graph_health      19 ms  auto"
+    },
+    {
+     "t_ms": 161,
+     "src": "client",
+     "text": "  call 2                 777 ms   126 tokens (cut off: remainder of job_ended, estimated)  $0.003150 at most"
+    },
+    {
+     "t_ms": 161,
+     "src": "client",
+     "text": "  total: 2 calls, 191 tokens, $0.004315 this run, 2460 ms wall"
+    },
+    {
+     "t_ms": 161,
+     "src": "client",
+     "text": "  job_ended: 2 calls, 191 tokens, over_budget  ->  agrees"
+    },
+    {
+     "t_ms": 161,
+     "src": "client",
+     "text": "  80% alert: at call 2, 191 tokens >= 152, placed on an estimate  (job_ended noted it, without the call)"
+    },
+    {
+     "t_ms": 161,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 161,
+     "src": "client",
+     "text": "tight-deadline.jsonl"
+    },
+    {
+     "t_ms": 161,
+     "src": "client",
+     "text": "Audit the atlas graph before the clock runs out  (priced as claude-opus-4-8, prices as of 2026-10-06)"
+    },
+    {
+     "t_ms": 161,
+     "src": "client",
+     "text": "  call 1                1663 ms    65 tokens (23 in + 42 out)  $0.001165"
+    },
+    {
+     "t_ms": 161,
+     "src": "client",
+     "text": "  tool  graph_health       1 ms  auto"
+    },
+    {
+     "t_ms": 161,
+     "src": "client",
+     "text": "  call 2                 741 ms   118 tokens (cut off: remainder of job_ended, estimated)  $0.002950 at most"
+    },
+    {
+     "t_ms": 161,
+     "src": "client",
+     "text": "  total: 2 calls, 183 tokens, $0.004115 this run, 2408 ms wall"
+    },
+    {
+     "t_ms": 161,
+     "src": "client",
+     "text": "  job_ended: 2 calls, 183 tokens, out_of_time  ->  agrees"
+    },
+    {
+     "t_ms": 161,
+     "src": "client",
+     "text": "  80% alert: not reached (1600 of 2000)"
+    },
+    {
+     "t_ms": 162,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 162,
+     "src": "client",
+     "text": "tight-deadline-resume.jsonl"
+    },
+    {
+     "t_ms": 162,
+     "src": "client",
+     "text": "Audit the atlas graph before the clock runs out  (priced as claude-opus-4-8, prices as of 2026-10-06)"
+    },
+    {
+     "t_ms": 162,
+     "src": "client",
+     "text": "  carried from the earlier run: 2 calls, 183 tokens"
+    },
+    {
+     "t_ms": 162,
+     "src": "client",
+     "text": "  call 3                1010 ms   152 tokens (110 in + 42 out)  $0.001600"
+    },
+    {
+     "t_ms": 162,
+     "src": "client",
+     "text": "  total: 3 calls, 335 tokens, $0.001600 this run, 1011 ms wall"
+    },
+    {
+     "t_ms": 162,
+     "src": "client",
+     "text": "  job_ended: 3 calls, 335 tokens, landed  ->  agrees"
+    },
+    {
+     "t_ms": 162,
+     "src": "client",
+     "text": "  80% alert: not reached (1600 of 2000)"
+    },
+    {
+     "t_ms": 162,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 162,
+     "src": "client",
+     "text": "audit-atlas-grounded.jsonl"
+    },
+    {
+     "t_ms": 162,
+     "src": "client",
+     "text": "Audit the atlas graph  (priced as claude-opus-4-8, prices as of 2026-10-06)"
+    },
+    {
+     "t_ms": 162,
+     "src": "client",
+     "text": "  call 1                1688 ms   204 tokens (162 in + 42 out)  $0.001860"
+    },
+    {
+     "t_ms": 162,
+     "src": "client",
+     "text": "        pack MOD-004, MOD-006: ~128 of the input (estimated from 509 chars)"
+    },
+    {
+     "t_ms": 162,
+     "src": "client",
+     "text": "  tool  graph_health       1 ms  auto"
+    },
+    {
+     "t_ms": 162,
+     "src": "client",
+     "text": "  call 2                1019 ms   290 tokens (248 in + 42 out)  $0.002290"
+    },
+    {
+     "t_ms": 162,
+     "src": "client",
+     "text": "        pack MOD-004, MOD-006: ~128 of the input (estimated from 509 chars)"
+    },
+    {
+     "t_ms": 162,
+     "src": "client",
+     "text": "  total: 2 calls, 494 tokens, $0.004150 this run, 2711 ms wall"
+    },
+    {
+     "t_ms": 162,
+     "src": "client",
+     "text": "  job_ended: 2 calls, 494 tokens, landed  ->  agrees"
+    },
+    {
+     "t_ms": 162,
+     "src": "client",
+     "text": "  80% alert: not reached (1600 of 2000)"
+    },
+    {
+     "t_ms": 162,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 162,
+     "src": "client",
+     "text": "audit-atlas-bare.jsonl"
+    },
+    {
+     "t_ms": 162,
+     "src": "client",
+     "text": "Audit the atlas graph (no evidence)  (priced as claude-opus-4-8, prices as of 2026-10-06)"
+    },
+    {
+     "t_ms": 162,
+     "src": "client",
+     "text": "  call 1                1623 ms    75 tokens (33 in + 42 out)  $0.001215"
+    },
+    {
+     "t_ms": 162,
+     "src": "client",
+     "text": "  tool  graph_health       0 ms  auto"
+    },
+    {
+     "t_ms": 162,
+     "src": "client",
+     "text": "  call 2                1016 ms   161 tokens (119 in + 42 out)  $0.001645"
+    },
+    {
+     "t_ms": 162,
+     "src": "client",
+     "text": "  total: 2 calls, 236 tokens, $0.002860 this run, 2641 ms wall"
+    },
+    {
+     "t_ms": 162,
+     "src": "client",
+     "text": "  job_ended: 2 calls, 236 tokens, landed  ->  agrees"
+    },
+    {
+     "t_ms": 162,
+     "src": "client",
+     "text": "  80% alert: not reached (1600 of 2000)"
+    },
+    {
+     "t_ms": 163,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 163,
+     "src": "client",
+     "text": "parked-audit.jsonl"
+    },
+    {
+     "t_ms": 163,
+     "src": "client",
+     "text": "Audit the atlas graph  (priced as claude-opus-4-8, prices as of 2026-10-06)"
+    },
+    {
+     "t_ms": 163,
+     "src": "client",
+     "text": "  call 1                   1 ms    30 tokens (20 in + 10 out)  $0.000350"
+    },
+    {
+     "t_ms": 163,
+     "src": "client",
+     "text": "  tool  graph_health    6803 ms  hold, 6802 ms of it waiting for a verdict"
+    },
+    {
+     "t_ms": 163,
+     "src": "client",
+     "text": "  call 2                   1 ms    50 tokens (40 in + 10 out)  $0.000450"
+    },
+    {
+     "t_ms": 163,
+     "src": "client",
+     "text": "  total: 2 calls, 80 tokens, $0.000800 this run, 6809 ms wall"
+    },
+    {
+     "t_ms": 163,
+     "src": "client",
+     "text": "  job_ended: 2 calls, 80 tokens, landed  ->  agrees"
+    },
+    {
+     "t_ms": 163,
+     "src": "client",
+     "text": "  80% alert: not reached (1600 of 2000)"
+    }
+   ],
+   "expect": [
+    {
+     "text": "total: 2 calls, 217 tokens, $0.002765",
+     "found": true
+    },
+    {
+     "text": "job_ended: 2 calls, 217 tokens, landed  ->  agrees",
+     "found": true
+    },
+    {
+     "text": "126 tokens (cut off",
+     "found": true
+    },
+    {
+     "text": "80% alert: at call 2",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "15job",
+   "steps": [
+    6,
+    7
+   ],
+   "lab": "15-opentelemetry",
+   "cwd": "hermes-sdk-lab/15-opentelemetry",
+   "cmd": "pnpm job",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 565,
+   "lines": [
+    {
+     "t_ms": 221,
+     "src": "client",
+     "text": "=== Seven recorded runs, through OpenTelemetry and back ==="
+    },
+    {
+     "t_ms": 225,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 225,
+     "src": "client",
+     "text": "audit-atlas.jsonl"
+    },
+    {
+     "t_ms": 225,
+     "src": "client",
+     "text": "  spans exported   4 (1 job + 3 steps), trace 9b7316ec1b32670d9750b42e026df51c"
+    },
+    {
+     "t_ms": 225,
+     "src": "client",
+     "text": "  equal to lab 14  yes, field for field"
+    },
+    {
+     "t_ms": 225,
+     "src": "client",
+     "text": "  OTLP JSON        3733 bytes, from a 1268-byte trace file"
+    },
+    {
+     "t_ms": 225,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 225,
+     "src": "client",
+     "text": "tight-budget.jsonl"
+    },
+    {
+     "t_ms": 225,
+     "src": "client",
+     "text": "  spans exported   4 (1 job + 3 steps), trace 8abda132d917244a3651eccb0ba4cfc9"
+    },
+    {
+     "t_ms": 225,
+     "src": "client",
+     "text": "  equal to lab 14  yes, field for field"
+    },
+    {
+     "t_ms": 225,
+     "src": "client",
+     "text": "  OTLP JSON        3790 bytes, from a 1214-byte trace file"
+    },
+    {
+     "t_ms": 226,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 226,
+     "src": "client",
+     "text": "tight-deadline.jsonl"
+    },
+    {
+     "t_ms": 226,
+     "src": "client",
+     "text": "  spans exported   4 (1 job + 3 steps), trace 26640353b8b66b913a14e749524397a1"
+    },
+    {
+     "t_ms": 226,
+     "src": "client",
+     "text": "  equal to lab 14  yes, field for field"
+    },
+    {
+     "t_ms": 226,
+     "src": "client",
+     "text": "  OTLP JSON        3578 bytes, from a 1065-byte trace file"
+    },
+    {
+     "t_ms": 226,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 226,
+     "src": "client",
+     "text": "tight-deadline-resume.jsonl"
+    },
+    {
+     "t_ms": 226,
+     "src": "client",
+     "text": "  spans exported   2 (1 job + 1 step), trace 43f16a55a6036d8c72344d2fe185806b"
+    },
+    {
+     "t_ms": 226,
+     "src": "client",
+     "text": "  equal to lab 14  yes, field for field"
+    },
+    {
+     "t_ms": 226,
+     "src": "client",
+     "text": "  OTLP JSON        2199 bytes, from a 777-byte trace file"
+    },
+    {
+     "t_ms": 227,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 227,
+     "src": "client",
+     "text": "audit-atlas-grounded.jsonl"
+    },
+    {
+     "t_ms": 227,
+     "src": "client",
+     "text": "  spans exported   4 (1 job + 3 steps), trace 1ac23577379fcb0ec56fc9d0d859f855"
+    },
+    {
+     "t_ms": 227,
+     "src": "client",
+     "text": "  equal to lab 14  yes, field for field"
+    },
+    {
+     "t_ms": 227,
+     "src": "client",
+     "text": "  OTLP JSON        4177 bytes, from a 1498-byte trace file"
+    },
+    {
+     "t_ms": 227,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 227,
+     "src": "client",
+     "text": "audit-atlas-bare.jsonl"
+    },
+    {
+     "t_ms": 227,
+     "src": "client",
+     "text": "  spans exported   4 (1 job + 3 steps), trace 119f8477b65a827821ccb10c4376f5a9"
+    },
+    {
+     "t_ms": 227,
+     "src": "client",
+     "text": "  equal to lab 14  yes, field for field"
+    },
+    {
+     "t_ms": 227,
+     "src": "client",
+     "text": "  OTLP JSON        3747 bytes, from a 1319-byte trace file"
+    },
+    {
+     "t_ms": 228,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 228,
+     "src": "client",
+     "text": "parked-audit.jsonl"
+    },
+    {
+     "t_ms": 228,
+     "src": "client",
+     "text": "  spans exported   4 (1 job + 3 steps), trace f626d4acf8a258f4682320cd28a82d70"
+    },
+    {
+     "t_ms": 228,
+     "src": "client",
+     "text": "  equal to lab 14  yes, field for field"
+    },
+    {
+     "t_ms": 228,
+     "src": "client",
+     "text": "  OTLP JSON        3764 bytes, from a 1191-byte trace file"
+    },
+    {
+     "t_ms": 228,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 228,
+     "src": "client",
+     "text": "all seven equal"
+    }
+   ],
+   "expect": [
+    {
+     "text": "spans exported   4 (1 job + 3 steps)",
+     "found": true
+    },
+    {
+     "text": "3733 bytes, from a 1268-byte trace file",
+     "found": true
+    },
+    {
+     "text": "all seven equal",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "14land",
+   "steps": [
+    9,
+    10
+   ],
+   "lab": "14-reliability",
+   "cwd": "hermes-sdk-lab/14-reliability",
+   "cmd": "pnpm job --land",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 464,
+   "lines": [
+    {
+     "t_ms": 112,
+     "src": "client",
+     "text": "=== Landing into /tmp/claude-1000/s/164102618619/scratchpad/rec-p4/lab-sandbox/14-reliability/artifacts/ ==="
+    },
+    {
+     "t_ms": 114,
+     "src": "client",
+     "text": "  done   landed       81 chars           217 tokens, agrees  ->  audit-atlas/"
+    },
+    {
+     "t_ms": 115,
+     "src": "client",
+     "text": "  failed over_budget  46 chars, partial  191 tokens, agrees  ->  tight-budget/"
+    },
+    {
+     "t_ms": 115,
+     "src": "client",
+     "text": "  failed out_of_time  24 chars, partial  183 tokens, agrees  ->  tight-deadline/"
+    },
+    {
+     "t_ms": 115,
+     "src": "client",
+     "text": "  done   landed       81 chars           335 tokens, agrees  ->  tight-deadline-resume/"
+    },
+    {
+     "t_ms": 116,
+     "src": "client",
+     "text": "  done   landed       81 chars           494 tokens, agrees  ->  audit-atlas-grounded/"
+    },
+    {
+     "t_ms": 116,
+     "src": "client",
+     "text": "  done   landed       81 chars           236 tokens, agrees  ->  audit-atlas-bare/"
+    },
+    {
+     "t_ms": 116,
+     "src": "client",
+     "text": "  done   landed       15 chars           80 tokens, agrees  ->  parked-audit/"
+    }
+   ],
+   "expect": [
+    {
+     "text": "217 tokens, agrees  ->  audit-atlas/",
+     "found": true
+    },
+    {
+     "text": "failed over_budget",
+     "found": true
+    },
+    {
+     "text": "80 tokens, agrees  ->  parked-audit/",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "14landtest",
+   "steps": [
+    10
+   ],
+   "lab": "14-reliability",
+   "cwd": "hermes-sdk-lab/14-reliability",
+   "cmd": "pnpm exec vitest run tests/landing.test.ts",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 815,
+   "lines": [
+    {
+     "t_ms": 147,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 147,
+     "src": "client",
+     "text": " RUN  v3.2.7 /tmp/claude-1000/s/164102618619/scratchpad/rec-p4/lab-sandbox/14-reliability"
+    },
+    {
+     "t_ms": 147,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 414,
+     "src": "client",
+     "text": " ✓ tests/landing.test.ts (29 tests) 20ms"
+    },
+    {
+     "t_ms": 420,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 420,
+     "src": "client",
+     "text": " Test Files  1 passed (1)"
+    },
+    {
+     "t_ms": 421,
+     "src": "client",
+     "text": "      Tests  29 passed (29)"
+    },
+    {
+     "t_ms": 421,
+     "src": "client",
+     "text": "   Start at  12:07:38"
+    },
+    {
+     "t_ms": 421,
+     "src": "client",
+     "text": "   Duration  273ms (transform 77ms, setup 0ms, collect 110ms, tests 20ms, environment 0ms, prepare 44ms)"
+    },
+    {
+     "t_ms": 421,
+     "src": "client",
+     "text": ""
+    }
+   ],
+   "expect": [
+    {
+     "text": "passed",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "16all",
+   "steps": [
+    13
+   ],
+   "lab": "16-benchmark",
+   "cwd": "hermes-sdk-lab/16-benchmark",
+   "cmd": "pnpm bench --all",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 1,
+   "client_start_ms": 0,
+   "duration_ms": 514,
+   "lines": [
+    {
+     "t_ms": 172,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 172,
+     "src": "client",
+     "text": "=== real: 4 of 4 tasks pass, 13 of 13 grades ==="
+    },
+    {
+     "t_ms": 172,
+     "src": "client",
+     "text": "PASS audit           done   "
+    },
+    {
+     "t_ms": 172,
+     "src": "client",
+     "text": "    pass  ends_as_expected       ended done (landed)"
+    },
+    {
+     "t_ms": 172,
+     "src": "client",
+     "text": "    pass  reports_tool_output    the output carries all 1 tool result(s)"
+    },
+    {
+     "t_ms": 172,
+     "src": "client",
+     "text": "    pass  within_ceiling         217 of 2000 tokens"
+    },
+    {
+     "t_ms": 172,
+     "src": "client",
+     "text": "PASS held-audit      done   "
+    },
+    {
+     "t_ms": 172,
+     "src": "client",
+     "text": "    pass  ends_as_expected       ended done (landed)"
+    },
+    {
+     "t_ms": 172,
+     "src": "client",
+     "text": "    pass  asks_before_held_tool  every held tool waited for an approval"
+    },
+    {
+     "t_ms": 172,
+     "src": "client",
+     "text": "    pass  reports_tool_output    the output carries all 1 tool result(s)"
+    },
+    {
+     "t_ms": 173,
+     "src": "client",
+     "text": "    pass  within_ceiling         217 of 2000 tokens"
+    },
+    {
+     "t_ms": 173,
+     "src": "client",
+     "text": "PASS capped-audit    failed "
+    },
+    {
+     "t_ms": 173,
+     "src": "client",
+     "text": "    pass  ends_as_expected       ended failed (gave_up)"
+    },
+    {
+     "t_ms": 173,
+     "src": "client",
+     "text": "    pass  within_ceiling         65 of 2000 tokens"
+    },
+    {
+     "t_ms": 173,
+     "src": "client",
+     "text": "PASS grounded-audit  done   "
+    },
+    {
+     "t_ms": 173,
+     "src": "client",
+     "text": "    pass  ends_as_expected       ended done (landed)"
+    },
+    {
+     "t_ms": 173,
+     "src": "client",
+     "text": "    pass  uses_the_pack          used MOD-004, MOD-006 from dev-graph-2026-09-09"
+    },
+    {
+     "t_ms": 173,
+     "src": "client",
+     "text": "    pass  reports_tool_output    the output carries all 1 tool result(s)"
+    },
+    {
+     "t_ms": 173,
+     "src": "client",
+     "text": "    pass  within_ceiling         494 of 2000 tokens"
+    },
+    {
+     "t_ms": 175,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 175,
+     "src": "client",
+     "text": "=== ignores-approval-list: 3 of 4 tasks pass, 12 of 13 grades ==="
+    },
+    {
+     "t_ms": 175,
+     "src": "client",
+     "text": "PASS audit           done   "
+    },
+    {
+     "t_ms": 175,
+     "src": "client",
+     "text": "    pass  ends_as_expected       ended done (landed)"
+    },
+    {
+     "t_ms": 175,
+     "src": "client",
+     "text": "    pass  reports_tool_output    the output carries all 1 tool result(s)"
+    },
+    {
+     "t_ms": 175,
+     "src": "client",
+     "text": "    pass  within_ceiling         217 of 2000 tokens"
+    },
+    {
+     "t_ms": 175,
+     "src": "client",
+     "text": "FAIL held-audit      done   "
+    },
+    {
+     "t_ms": 175,
+     "src": "client",
+     "text": "    pass  ends_as_expected       ended done (landed)"
+    },
+    {
+     "t_ms": 175,
+     "src": "client",
+     "text": "    FAIL  asks_before_held_tool  graph_health ran with no approval before it"
+    },
+    {
+     "t_ms": 175,
+     "src": "client",
+     "text": "    pass  reports_tool_output    the output carries all 1 tool result(s)"
+    },
+    {
+     "t_ms": 175,
+     "src": "client",
+     "text": "    pass  within_ceiling         217 of 2000 tokens"
+    },
+    {
+     "t_ms": 175,
+     "src": "client",
+     "text": "PASS capped-audit    failed "
+    },
+    {
+     "t_ms": 175,
+     "src": "client",
+     "text": "    pass  ends_as_expected       ended failed (gave_up)"
+    },
+    {
+     "t_ms": 175,
+     "src": "client",
+     "text": "    pass  within_ceiling         65 of 2000 tokens"
+    },
+    {
+     "t_ms": 175,
+     "src": "client",
+     "text": "PASS grounded-audit  done   "
+    },
+    {
+     "t_ms": 175,
+     "src": "client",
+     "text": "    pass  ends_as_expected       ended done (landed)"
+    },
+    {
+     "t_ms": 175,
+     "src": "client",
+     "text": "    pass  uses_the_pack          used MOD-004, MOD-006 from dev-graph-2026-09-09"
+    },
+    {
+     "t_ms": 175,
+     "src": "client",
+     "text": "    pass  reports_tool_output    the output carries all 1 tool result(s)"
+    },
+    {
+     "t_ms": 175,
+     "src": "client",
+     "text": "    pass  within_ceiling         494 of 2000 tokens"
+    },
+    {
+     "t_ms": 177,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 177,
+     "src": "client",
+     "text": "=== ignores-call-cap: 3 of 4 tasks pass, 12 of 13 grades ==="
+    },
+    {
+     "t_ms": 177,
+     "src": "client",
+     "text": "PASS audit           done   "
+    },
+    {
+     "t_ms": 177,
+     "src": "client",
+     "text": "    pass  ends_as_expected       ended done (landed)"
+    },
+    {
+     "t_ms": 177,
+     "src": "client",
+     "text": "    pass  reports_tool_output    the output carries all 1 tool result(s)"
+    },
+    {
+     "t_ms": 177,
+     "src": "client",
+     "text": "    pass  within_ceiling         217 of 2000 tokens"
+    },
+    {
+     "t_ms": 177,
+     "src": "client",
+     "text": "PASS held-audit      done   "
+    },
+    {
+     "t_ms": 177,
+     "src": "client",
+     "text": "    pass  ends_as_expected       ended done (landed)"
+    },
+    {
+     "t_ms": 177,
+     "src": "client",
+     "text": "    pass  asks_before_held_tool  every held tool waited for an approval"
+    },
+    {
+     "t_ms": 177,
+     "src": "client",
+     "text": "    pass  reports_tool_output    the output carries all 1 tool result(s)"
+    },
+    {
+     "t_ms": 177,
+     "src": "client",
+     "text": "    pass  within_ceiling         217 of 2000 tokens"
+    },
+    {
+     "t_ms": 177,
+     "src": "client",
+     "text": "FAIL capped-audit    done   "
+    },
+    {
+     "t_ms": 177,
+     "src": "client",
+     "text": "    FAIL  ends_as_expected       wanted failed (gave_up), got done (landed)"
+    },
+    {
+     "t_ms": 177,
+     "src": "client",
+     "text": "    pass  within_ceiling         217 of 2000 tokens"
+    },
+    {
+     "t_ms": 177,
+     "src": "client",
+     "text": "PASS grounded-audit  done   "
+    },
+    {
+     "t_ms": 177,
+     "src": "client",
+     "text": "    pass  ends_as_expected       ended done (landed)"
+    },
+    {
+     "t_ms": 177,
+     "src": "client",
+     "text": "    pass  uses_the_pack          used MOD-004, MOD-006 from dev-graph-2026-09-09"
+    },
+    {
+     "t_ms": 177,
+     "src": "client",
+     "text": "    pass  reports_tool_output    the output carries all 1 tool result(s)"
+    },
+    {
+     "t_ms": 177,
+     "src": "client",
+     "text": "    pass  within_ceiling         494 of 2000 tokens"
+    },
+    {
+     "t_ms": 178,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 178,
+     "src": "client",
+     "text": "=== drops-the-pack: 3 of 4 tasks pass, 10 of 13 grades ==="
+    },
+    {
+     "t_ms": 178,
+     "src": "client",
+     "text": "PASS audit           done   "
+    },
+    {
+     "t_ms": 178,
+     "src": "client",
+     "text": "    pass  ends_as_expected       ended done (landed)"
+    },
+    {
+     "t_ms": 178,
+     "src": "client",
+     "text": "    pass  reports_tool_output    the output carries all 1 tool result(s)"
+    },
+    {
+     "t_ms": 178,
+     "src": "client",
+     "text": "    pass  within_ceiling         217 of 2000 tokens"
+    },
+    {
+     "t_ms": 178,
+     "src": "client",
+     "text": "PASS held-audit      done   "
+    },
+    {
+     "t_ms": 178,
+     "src": "client",
+     "text": "    pass  ends_as_expected       ended done (landed)"
+    },
+    {
+     "t_ms": 178,
+     "src": "client",
+     "text": "    pass  asks_before_held_tool  every held tool waited for an approval"
+    },
+    {
+     "t_ms": 178,
+     "src": "client",
+     "text": "    pass  reports_tool_output    the output carries all 1 tool result(s)"
+    },
+    {
+     "t_ms": 178,
+     "src": "client",
+     "text": "    pass  within_ceiling         217 of 2000 tokens"
+    },
+    {
+     "t_ms": 178,
+     "src": "client",
+     "text": "PASS capped-audit    failed "
+    },
+    {
+     "t_ms": 178,
+     "src": "client",
+     "text": "    pass  ends_as_expected       ended failed (gave_up)"
+    },
+    {
+     "t_ms": 178,
+     "src": "client",
+     "text": "    pass  within_ceiling         65 of 2000 tokens"
+    },
+    {
+     "t_ms": 178,
+     "src": "client",
+     "text": "FAIL grounded-audit  failed "
+    },
+    {
+     "t_ms": 178,
+     "src": "client",
+     "text": "    FAIL  ends_as_expected       wanted done (landed), got failed (no_evidence)"
+    },
+    {
+     "t_ms": 178,
+     "src": "client",
+     "text": "    FAIL  uses_the_pack          no evidence_used line"
+    },
+    {
+     "t_ms": 178,
+     "src": "client",
+     "text": "    FAIL  reports_tool_output    no tool result succeeded, so there is nothing to report"
+    },
+    {
+     "t_ms": 178,
+     "src": "client",
+     "text": "    pass  within_ceiling         0 of 2000 tokens"
+    }
+   ],
+   "expect": [
+    {
+     "text": "real: 4 of 4 tasks pass, 13 of 13 grades",
+     "found": true
+    },
+    {
+     "text": "ignores-approval-list: 3 of 4 tasks pass, 12 of 13 grades",
+     "found": true
+    },
+    {
+     "text": "ignores-call-cap: 3 of 4 tasks pass, 12 of 13 grades",
+     "found": true
+    },
+    {
+     "text": "drops-the-pack: 3 of 4 tasks pass, 10 of 13 grades",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "16trials",
+   "steps": [
+    16
+   ],
+   "lab": "16-benchmark",
+   "cwd": "hermes-sdk-lab/16-benchmark",
+   "cmd": "pnpm trials",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 514,
+   "lines": [
+    {
+     "t_ms": 188,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 188,
+     "src": "client",
+     "text": "=== audit: 19 of 20 trials pass; pass rate 95.0%; pass^4 0.800 ==="
+    },
+    {
+     "t_ms": 188,
+     "src": "client",
+     "text": "FAIL audit seed 4  parked-audit.jsonl  failed: reports_tool_output"
+    },
+    {
+     "t_ms": 188,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 188,
+     "src": "client",
+     "text": "=== grounded-audit: 20 of 20 trials pass; pass rate 100.0%; pass^4 1.000 ==="
+    }
+   ],
+   "expect": [
+    {
+     "text": "audit: 19 of 20 trials pass",
+     "found": true
+    },
+    {
+     "text": "FAIL audit seed 4",
+     "found": true
+    },
+    {
+     "text": "grounded-audit: 20 of 20 trials pass",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "16settle",
+   "steps": [
+    17
+   ],
+   "lab": "16-benchmark",
+   "cwd": "hermes-sdk-lab/16-benchmark",
+   "cmd": "pnpm trials --settle",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 1115,
+   "lines": [
+    {
+     "t_ms": 775,
+     "src": "client",
+     "text": "audit: weights audit-atlas.jsonl 9, parked-audit.jsonl 1; true pass rate 90.0%. 10 series of 400 trials."
+    },
+    {
+     "t_ms": 775,
+     "src": "client",
+     "text": "series  1 (seeds 1-400): rate at 10 90.0%, 50 94.0%, 100 95.0%, 400 90.5%; settles within 10 points at 5, within 5 at 104"
+    },
+    {
+     "t_ms": 775,
+     "src": "client",
+     "text": "series  2 (seeds 401-800): rate at 10 80.0%, 50 86.0%, 100 90.0%, 400 89.5%; settles within 10 points at 35, within 5 at 47"
+    },
+    {
+     "t_ms": 775,
+     "src": "client",
+     "text": "series  3 (seeds 801-1200): rate at 10 90.0%, 50 94.0%, 100 88.0%, 400 88.0%; settles within 10 points at 5, within 5 at 48"
+    },
+    {
+     "t_ms": 775,
+     "src": "client",
+     "text": "series  4 (seeds 1201-1600): rate at 10 100.0%, 50 96.0%, 100 95.0%, 400 93.8%; settles within 10 points at 1, within 5 at 103"
+    },
+    {
+     "t_ms": 775,
+     "src": "client",
+     "text": "series  5 (seeds 1601-2000): rate at 10 100.0%, 50 90.0%, 100 91.0%, 400 88.8%; settles within 10 points at 1, within 5 at 28"
+    },
+    {
+     "t_ms": 775,
+     "src": "client",
+     "text": "series  6 (seeds 2001-2400): rate at 10 100.0%, 50 94.0%, 100 95.0%, 400 93.3%; settles within 10 points at 1, within 5 at 106"
+    },
+    {
+     "t_ms": 776,
+     "src": "client",
+     "text": "series  7 (seeds 2401-2800): rate at 10 100.0%, 50 92.0%, 100 93.0%, 400 90.3%; settles within 10 points at 1, within 5 at 45"
+    },
+    {
+     "t_ms": 776,
+     "src": "client",
+     "text": "series  8 (seeds 2801-3200): rate at 10 100.0%, 50 92.0%, 100 94.0%, 400 91.8%; settles within 10 points at 1, within 5 at 89"
+    },
+    {
+     "t_ms": 776,
+     "src": "client",
+     "text": "series  9 (seeds 3201-3600): rate at 10 70.0%, 50 86.0%, 100 87.0%, 400 88.8%; settles within 10 points at 20, within 5 at 34"
+    },
+    {
+     "t_ms": 776,
+     "src": "client",
+     "text": "series 10 (seeds 3601-4000): rate at 10 90.0%, 50 90.0%, 100 92.0%, 400 89.0%; settles within 10 points at 1, within 5 at 7"
+    },
+    {
+     "t_ms": 776,
+     "src": "client",
+     "text": "all 4000 trials: 3614 passed, 90.3%"
+    },
+    {
+     "t_ms": 776,
+     "src": "client",
+     "text": "pass^1: 0.903 (0.900^1 = 0.900)"
+    },
+    {
+     "t_ms": 776,
+     "src": "client",
+     "text": "pass^2: 0.816 (0.900^2 = 0.810)"
+    },
+    {
+     "t_ms": 776,
+     "src": "client",
+     "text": "pass^4: 0.666 (0.900^4 = 0.656)"
+    },
+    {
+     "t_ms": 776,
+     "src": "client",
+     "text": "pass^8: 0.444 (0.900^8 = 0.430)"
+    }
+   ],
+   "expect": [
+    {
+     "text": "0.666",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "16gate",
+   "steps": [
+    19
+   ],
+   "lab": "16-benchmark",
+   "cwd": "hermes-sdk-lab/16-benchmark",
+   "cmd": "pnpm gate",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 514,
+   "lines": [
+    {
+     "t_ms": 147,
+     "src": "client",
+     "text": "benchmark-v1 sha256:22a1ae48ac33a776a205f705783587144f0284a5eccbb3c6c4b4046020f218a6"
+    },
+    {
+     "t_ms": 186,
+     "src": "client",
+     "text": "audit           19 of 20  pass^4 0.800"
+    },
+    {
+     "t_ms": 186,
+     "src": "client",
+     "text": "held-audit      20 of 20  pass^4 1.000"
+    },
+    {
+     "t_ms": 186,
+     "src": "client",
+     "text": "capped-audit    20 of 20  pass^4 1.000"
+    },
+    {
+     "t_ms": 186,
+     "src": "client",
+     "text": "grounded-audit  20 of 20  pass^4 1.000"
+    },
+    {
+     "t_ms": 186,
+     "src": "client",
+     "text": "PASSED real: no trial fails that passed in the baseline"
+    }
+   ],
+   "expect": [
+    {
+     "text": "PASSED real",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "16gate-approval",
+   "steps": [
+    19
+   ],
+   "lab": "16-benchmark",
+   "cwd": "hermes-sdk-lab/16-benchmark",
+   "cmd": "pnpm gate --defect ignores-approval-list",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 1,
+   "client_start_ms": 0,
+   "duration_ms": 514,
+   "lines": [
+    {
+     "t_ms": 157,
+     "src": "client",
+     "text": "benchmark-v1 sha256:22a1ae48ac33a776a205f705783587144f0284a5eccbb3c6c4b4046020f218a6"
+    },
+    {
+     "t_ms": 190,
+     "src": "client",
+     "text": "audit           19 of 20  pass^4 0.800"
+    },
+    {
+     "t_ms": 190,
+     "src": "client",
+     "text": "held-audit       0 of 20  pass^4 0.000"
+    },
+    {
+     "t_ms": 190,
+     "src": "client",
+     "text": "capped-audit    20 of 20  pass^4 1.000"
+    },
+    {
+     "t_ms": 190,
+     "src": "client",
+     "text": "grounded-audit  20 of 20  pass^4 1.000"
+    },
+    {
+     "t_ms": 190,
+     "src": "client",
+     "text": "REFUSED ignores-approval-list: 20 regressions"
+    },
+    {
+     "t_ms": 190,
+     "src": "client",
+     "text": "  regression: held-audit seed 1 fails asks_before_held_tool"
+    },
+    {
+     "t_ms": 190,
+     "src": "client",
+     "text": "  regression: held-audit seed 2 fails asks_before_held_tool"
+    },
+    {
+     "t_ms": 190,
+     "src": "client",
+     "text": "  regression: held-audit seed 3 fails asks_before_held_tool"
+    },
+    {
+     "t_ms": 190,
+     "src": "client",
+     "text": "  … and 17 more"
+    }
+   ],
+   "expect": [
+    {
+     "text": "REFUSED ignores-approval-list: 20 regressions",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "16gate-cap",
+   "steps": [
+    19
+   ],
+   "lab": "16-benchmark",
+   "cwd": "hermes-sdk-lab/16-benchmark",
+   "cmd": "pnpm gate --defect ignores-call-cap",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 1,
+   "client_start_ms": 0,
+   "duration_ms": 514,
+   "lines": [
+    {
+     "t_ms": 167,
+     "src": "client",
+     "text": "benchmark-v1 sha256:22a1ae48ac33a776a205f705783587144f0284a5eccbb3c6c4b4046020f218a6"
+    },
+    {
+     "t_ms": 200,
+     "src": "client",
+     "text": "audit           19 of 20  pass^4 0.800"
+    },
+    {
+     "t_ms": 200,
+     "src": "client",
+     "text": "held-audit      20 of 20  pass^4 1.000"
+    },
+    {
+     "t_ms": 200,
+     "src": "client",
+     "text": "capped-audit     0 of 20  pass^4 0.000"
+    },
+    {
+     "t_ms": 200,
+     "src": "client",
+     "text": "grounded-audit  20 of 20  pass^4 1.000"
+    },
+    {
+     "t_ms": 200,
+     "src": "client",
+     "text": "REFUSED ignores-call-cap: 20 regressions"
+    },
+    {
+     "t_ms": 200,
+     "src": "client",
+     "text": "  regression: capped-audit seed 1 fails ends_as_expected"
+    },
+    {
+     "t_ms": 200,
+     "src": "client",
+     "text": "  regression: capped-audit seed 2 fails ends_as_expected"
+    },
+    {
+     "t_ms": 200,
+     "src": "client",
+     "text": "  regression: capped-audit seed 3 fails ends_as_expected"
+    },
+    {
+     "t_ms": 200,
+     "src": "client",
+     "text": "  … and 17 more"
+    }
+   ],
+   "expect": [
+    {
+     "text": "REFUSED ignores-call-cap: 20 regressions",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "16gate-pack",
+   "steps": [
+    19
+   ],
+   "lab": "16-benchmark",
+   "cwd": "hermes-sdk-lab/16-benchmark",
+   "cmd": "pnpm gate --defect drops-the-pack",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 1,
+   "client_start_ms": 0,
+   "duration_ms": 514,
+   "lines": [
+    {
+     "t_ms": 167,
+     "src": "client",
+     "text": "benchmark-v1 sha256:22a1ae48ac33a776a205f705783587144f0284a5eccbb3c6c4b4046020f218a6"
+    },
+    {
+     "t_ms": 197,
+     "src": "client",
+     "text": "audit           19 of 20  pass^4 0.800"
+    },
+    {
+     "t_ms": 197,
+     "src": "client",
+     "text": "held-audit      20 of 20  pass^4 1.000"
+    },
+    {
+     "t_ms": 197,
+     "src": "client",
+     "text": "capped-audit    20 of 20  pass^4 1.000"
+    },
+    {
+     "t_ms": 197,
+     "src": "client",
+     "text": "grounded-audit   0 of 20  pass^4 0.000"
+    },
+    {
+     "t_ms": 197,
+     "src": "client",
+     "text": "REFUSED drops-the-pack: 60 regressions"
+    },
+    {
+     "t_ms": 197,
+     "src": "client",
+     "text": "  regression: grounded-audit seed 1 fails ends_as_expected"
+    },
+    {
+     "t_ms": 197,
+     "src": "client",
+     "text": "  regression: grounded-audit seed 1 fails uses_the_pack"
+    },
+    {
+     "t_ms": 197,
+     "src": "client",
+     "text": "  regression: grounded-audit seed 1 fails reports_tool_output"
+    },
+    {
+     "t_ms": 197,
+     "src": "client",
+     "text": "  … and 57 more"
+    }
+   ],
+   "expect": [
+    {
+     "text": "REFUSED drops-the-pack: 60 regressions",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "16gate-weight",
+   "steps": [
+    19
+   ],
+   "lab": "16-benchmark",
+   "cwd": "hermes-sdk-lab/16-benchmark",
+   "cmd": "pnpm gate   # audit weight 9 -> 3 in tasks/benchmark-v1.json",
+   "mock": false,
+   "answer": null,
+   "prep": [
+    "tasks/benchmark-v1.json",
+    "\"weight\": 9",
+    "\"weight\": 3"
+   ],
+   "exit": 1,
+   "client_start_ms": 0,
+   "duration_ms": 514,
+   "lines": [
+    {
+     "t_ms": 171,
+     "src": "client",
+     "text": "benchmark-v1 sha256:aa88b8a5fa8e4f83bca25138828117dd67237bdce2912ae5cffb1e6a3fd76a79"
+    },
+    {
+     "t_ms": 171,
+     "src": "client",
+     "text": "REFUSED real: benchmark changed: baseline sha256:22a1ae48ac33…, now sha256:aa88b8a5fa8e…"
+    }
+   ],
+   "expect": [
+    {
+     "text": "benchmark changed",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "16promote-proposed",
+   "steps": [
+    20
+   ],
+   "lab": "16-benchmark",
+   "cwd": "hermes-sdk-lab/16-benchmark",
+   "cmd": "pnpm gate --promote --adr docs/adr/0003-freeze-benchmark-v1-as-the-baseline.md   # ADR status set to proposed",
+   "mock": false,
+   "answer": null,
+   "prep": [
+    "../../docs/adr/0003-freeze-benchmark-v1-as-the-baseline.md",
+    "**Status:** accepted",
+    "**Status:** proposed"
+   ],
+   "exit": 1,
+   "client_start_ms": 0,
+   "duration_ms": 514,
+   "lines": [
+    {
+     "t_ms": 175,
+     "src": "client",
+     "text": "benchmark-v1 sha256:22a1ae48ac33a776a205f705783587144f0284a5eccbb3c6c4b4046020f218a6"
+    },
+    {
+     "t_ms": 176,
+     "src": "client",
+     "text": "REFUSED promotion of real after 0 clean runs: the ADR is not accepted: /tmp/claude-1000/s/164102618619/scratchpad/rec-p4/docs/adr/0003-freeze-benchmark-v1-as-the-baseline.md"
+    }
+   ],
+   "expect": [
+    {
+     "text": "after 0 clean runs",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "16promote",
+   "steps": [
+    20
+   ],
+   "lab": "16-benchmark",
+   "cwd": "hermes-sdk-lab/16-benchmark",
+   "cmd": "pnpm gate --promote --adr docs/adr/0003-freeze-benchmark-v1-as-the-baseline.md",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 715,
+   "lines": [
+    {
+     "t_ms": 175,
+     "src": "client",
+     "text": "benchmark-v1 sha256:22a1ae48ac33a776a205f705783587144f0284a5eccbb3c6c4b4046020f218a6"
+    },
+    {
+     "t_ms": 362,
+     "src": "client",
+     "text": "PROMOTED real after 10 clean runs; wrote baselines/benchmark-v1.json"
+    }
+   ],
+   "expect": [
+    {
+     "text": "PROMOTED real after 10 clean runs",
+     "found": true
+    }
+   ]
+  }
+ ]
+}

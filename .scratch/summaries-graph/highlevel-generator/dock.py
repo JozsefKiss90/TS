@@ -6,14 +6,15 @@ recorded time. Where the page quotes a lesson-map number that the recording does
 reproduce, a DIFF entry states both; the recorded value is extracted from the recording
 by a pattern, never typed in, and the build fails if the pattern finds nothing.
 
-Used by animated_p1.py (page assembly only; P1.JS and P1.CSS stay dock-free because
-phases 3 to 5 import them).
+Used by animated_p0.py and animated_p1.py (page assembly only; P0.JS/P0.CSS and P1.JS/P1.CSS
+stay dock-free because later phases import them).
 """
 import json
 import re
 from pathlib import Path
 
-SANDBOX = re.compile(r"/\S*?/lab-sandbox(?=/|\b)")
+SANDBOX = re.compile(r"/\S*?/lab-sandbox(?:-p\d+)?(?=/|\b)")   # record_p0 used lab-sandbox-p0
+REPOCOPY = re.compile(r"/\S*?/rec-p\d+/(?=docs/)")   # record_p4's copy of the repo's docs/, shown repo-relative
 
 
 def load(path):
@@ -21,7 +22,7 @@ def load(path):
 
 
 def _clean(text):
-    return SANDBOX.sub("hermes-sdk-lab", text)
+    return SANDBOX.sub("hermes-sdk-lab", REPOCOPY.sub("", text))
 
 
 def _needle(text):
@@ -34,13 +35,17 @@ def _label(run):
         if ln["src"] == "client" and m:
             lab = run["lab"].split("-")[0]
             extra = f" · answer {run['answer']}" if run.get("answer") else ""
-            return f"{lab} · {m.group(1)}{extra}"
+            return f"{lab} · {_clean(m.group(1))}{extra}"
     extra = " · tampered copy" if run.get("prep") else ""
     return f"{run['lab'].split('-')[0]} · {run['cmd']}{extra}"
 
 
 def resolve_diffs(rec, diffs, page_html):
-    """Each diff: step, run, what, lesson, src, map, pattern, pick ('first'|'last'), fmt, needle.
+    """Each diff: step, run, what, lesson, src, map, pattern, pick ('first'|'last'), fmt, needle,
+    and optionally ref=(run, pattern): a second recorded value, from another run, passed to fmt as {1},
+    with that run's first step as {2}.
+    A timing diff sets since=[start, ...] instead: each start is "client" (the client's start time)
+    or a pattern for a line; fmt gets, per start, the seconds from it to the first line `pattern` matches.
     Returns the diffs with the recorded value filled in from the recording."""
     runs = {r["id"]: r for r in rec["runs"]}
     out = []
@@ -48,9 +53,25 @@ def resolve_diffs(rec, diffs, page_html):
         assert d["needle"] in page_html, f"diff needle not on the page any more: {d['needle']!r}"
         run = runs[d["run"]]
         assert d["step"] in run["steps"], f"{d['run']} is not recorded for step {d['step']}"
-        hits = [m.group(1) for ln in run["lines"] for m in [re.search(d["pattern"], ln["text"])] if m]
-        assert hits, f"pattern found nothing in {d['run']}: {d['pattern']}"
-        rec_val = d.get("fmt", "{}").format(hits[-1] if d.get("pick") == "last" else hits[0])
+        if d.get("since"):
+            ends = [ln["t_ms"] for ln in run["lines"] if re.search(d["pattern"], ln["text"])]
+            assert ends, f"pattern found nothing in {d['run']}: {d['pattern']}"
+            args = []
+            for st in d["since"]:
+                t0 = run["client_start_ms"] if st == "client" else \
+                    next((ln["t_ms"] for ln in run["lines"] if re.search(st, ln["text"])), None)
+                assert t0 is not None, f"start pattern found nothing in {d['run']}: {st}"
+                args.append(f"{(ends[0] - t0) / 1000:.2f}")
+        else:
+            hits = [m.group(1) for ln in run["lines"] for m in [re.search(d["pattern"], ln["text"])] if m]
+            assert hits, f"pattern found nothing in {d['run']}: {d['pattern']}"
+            args = [hits[-1] if d.get("pick") == "last" else hits[0]]
+        if d.get("ref"):
+            rrun, rpat = d["ref"]
+            rhits = [m.group(1) for ln in runs[rrun]["lines"] for m in [re.search(rpat, ln["text"])] if m]
+            assert rhits, f"ref pattern found nothing in {rrun}: {rpat}"
+            args += [rhits[0], min(runs[rrun]["steps"])]
+        rec_val = d.get("fmt", "{}").format(*args)
         assert rec_val not in d["lesson"], f"{d['run']}: recording now matches the lesson ({rec_val}); drop the diff"
         out.append(dict(step=d["step"], run=d["run"], what=d["what"], lesson=d["lesson"], src=d["src"],
                         map=d["map"], recorded=rec_val, pattern=d["pattern"]))
@@ -63,7 +84,8 @@ def resolve_diffs(rec, diffs, page_html):
     return out
 
 
-def blob(rec, n_steps, diffs):
+def blob(rec, n_steps, diffs, labels=None):
+    """labels: optional run id -> button label, for runs that share one command (edited copies)."""
     runs, bystep = {}, {str(i): [] for i in range(1, n_steps + 1)}
     for r in rec["runs"]:
         found = [e["text"] for e in r["expect"] if e["found"]]
@@ -74,7 +96,7 @@ def blob(rec, n_steps, diffs):
             mark = "diff" if any(p.search(text) for p in dpat) else \
                    "hit" if any(_needle(f).search(text) for f in found) else ""
             lines.append([ln["t_ms"], ln["src"], text, mark, 1 if ln.get("prompt") else 0])
-        runs[r["id"]] = dict(id=r["id"], label=_label(r), lab=r["lab"], cmd=r["cmd"], mock=r["mock"],
+        runs[r["id"]] = dict(id=r["id"], label=labels[r["id"]] if labels else _label(r), lab=r["lab"], cmd=r["cmd"], mock=r["mock"],
                              start=r.get("client_start_ms", 0), dur=r["duration_ms"], exit=r["exit"],
                              lines=lines, prep=r.get("prep"))
         for s in r["steps"]:

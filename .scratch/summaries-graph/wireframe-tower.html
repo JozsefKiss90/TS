@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WIREFRAME · Course tower, two views</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#333;--mid:#888;--light:#bbb;--fill:#eee;--bg:#fafafa;--accent:#c8501e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 Geist,system-ui,sans-serif;padding:24px 28px 40px}
+main{max-width:1220px;margin:0 auto}
+.tag{display:inline-block;font:600 10px 'Geist Mono',monospace;letter-spacing:.14em;color:var(--accent);border:1px dashed var(--accent);padding:2px 6px}
+h1{font:600 24px Geist,sans-serif;margin:8px 0 4px}
+.lede{max-width:92ch;color:#555;margin-bottom:18px}
+.view{border:1.5px dashed var(--light);background:#fff;margin-bottom:22px}
+.vhead{display:flex;gap:12px;align-items:center;padding:8px 14px;border-bottom:1px dashed var(--light);font:600 12px 'Geist Mono',monospace;letter-spacing:.06em}
+.vhead .k{background:var(--ink);color:#fff;padding:1px 7px}
+.vhead button{font:11px 'Geist Mono',monospace;border:1px solid var(--light);background:#fff;padding:2px 8px;cursor:pointer}
+.vhead .sp{flex:1}
+.vbody{display:grid;grid-template-columns:780px 1fr}
+.scene{border-right:1px dashed var(--light);overflow-x:auto}
+.scene svg{display:block;min-width:780px}
+.panels{padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pn{border:1.5px solid var(--light);padding:8px 10px}
+.pn.big{border-color:var(--ink)}
+.pn.small .pv,.pn.small .rows,.pn.small .bar{display:none}
+.pn h3{font:600 12px 'Geist Mono',monospace;display:flex;gap:8px;align-items:center}
+.pn h3 .ax{border:1.5px solid var(--ink);padding:0 5px}
+.pn h3 button{margin-left:auto;font:11px 'Geist Mono',monospace;border:1px solid var(--light);background:#fff;padding:0 6px;cursor:pointer}
+.pv{font:12px 'Geist Mono',monospace;color:var(--mid);margin:3px 0}
+.bar{height:6px;background:var(--fill)}.bar i{display:block;height:100%;background:#666}
+.rows{margin-top:6px;font-size:12px;max-height:132px;overflow:auto}
+.pn.big .rows{max-height:470px}
+.rows div{display:flex;gap:8px;padding:2px 0;border-top:1px dotted var(--light);cursor:pointer}
+.rows div:hover{background:var(--fill)}
+.rows .m{font:11px 'Geist Mono',monospace;color:var(--mid);white-space:nowrap}
+.rows .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rows .d{width:8px;height:8px;border-radius:50%;border:1.5px solid #666;margin-top:4px;flex:none}
+.rows .d.done{background:#666}.rows .d.cur{background:var(--accent);border-color:var(--accent)}
+.notes{border-top:1px dashed var(--light);padding:10px 14px;display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;font-size:13px;color:#555}
+.notes b{display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--accent);color:#fff;font:600 11px/18px 'Geist Mono',monospace;text-align:center;margin-right:6px}
+svg text{font-family:'Geist Mono',monospace}
+.ax-line{stroke:var(--ink);stroke-width:1.2}
+.seg rect{stroke:#666;stroke-width:1}
+.seg{cursor:pointer}.seg:hover rect.shell{stroke:var(--accent);stroke-width:2}
+.seg.open rect.shell{stroke:var(--accent);stroke-width:2}
+.lbl1{font:600 12px Geist,sans-serif;fill:var(--ink)}
+.lbl2{font-size:10px;fill:var(--mid)}
+.lbl2.on{fill:var(--accent)}
+.small{font-size:9px;fill:var(--mid)}
+.axl{font-size:10px;font-weight:600;fill:var(--ink);letter-spacing:.06em}
+.node{cursor:pointer}
+.node circle{fill:#fff;stroke:#555;stroke-width:1.3}
+.node.done circle{fill:#555}.node.cur circle{fill:var(--accent);stroke:var(--accent)}
+.node text{font-size:8px;text-anchor:middle;fill:#fff;pointer-events:none}.node.ahead text{fill:#555}
+.stem{stroke:#555;stroke-width:1.5}.stem.ahead{stroke:var(--light);stroke-dasharray:3 2}
+.rail{stroke:var(--light);stroke-width:1.2}
+.band{fill:var(--light)}.band.cur{fill:var(--accent)}
+.curline{stroke:var(--accent);stroke-width:1.2;stroke-dasharray:5 3;fill:none}
+.legend rect.box{fill:#fff;stroke:var(--light);stroke-dasharray:4 3}
+.callout circle{fill:var(--accent)}.callout text{fill:#fff;font-size:10px;font-weight:600;text-anchor:middle}
+footer{color:var(--mid);font-size:12px}footer p{margin-top:4px;max-width:100ch}
+</style></head><body><main>
+<span class="tag">WIREFRAME · THROWAWAY</span>
+<h1>Course tower: two views on one spine</h1>
+<p class="lede">Both views draw the same spine in the same place. View 1 shows the phases. View 2 opens one phase on that spine and adds its steps, runs and views. The X, Y and Z panels stand to the right in both views.</p>
+<section class="view"><div class="vhead"><span class="k">VIEW 1</span><span>STRUCTURE · 6 PHASES · 118 STEPS</span></div>
+<div class="vbody"><div class="scene"><svg id="sv1" viewBox="0 0 780 640" width="780" height="640" role="group" aria-label="Course structure on one spine"></svg></div>
+<div class="panels"><div class="pn" id="p1x"></div><div class="pn" id="p1y"></div><div class="pn" id="p1z"></div></div></div>
+<div class="notes"><p><b>1</b>The spine: one column, one segment per phase, phase 0 at the base. Length follows the step count.</p><p><b>2</b>The fill rises to the step reached in that phase.</p><p><b>3</b>Each label names the phase and counts its lessons, runs and views. Click a segment to open it in view 2.</p><p><b>4</b>The panels count across the course. Enlarge one to list every phase.</p></div></section>
+<section class="view"><div class="vhead"><span class="k">VIEW 2</span><span id="v2name"></span><span class="sp"></span><button id="prev" aria-label="previous step">◀ step</button><button id="next" aria-label="next step">step ▶</button></div>
+<div class="vbody"><div class="scene"><svg id="sv2" viewBox="0 0 780 640" width="780" height="640" role="group" aria-label="One phase open on the same spine"></svg></div>
+<div class="panels"><div class="pn" id="p2x"></div><div class="pn" id="p2y"></div><div class="pn" id="p2z"></div></div></div>
+<div class="notes"><p><b>1</b>The same spine. The open segment grows along X. The others shrink to one line each and keep their order.</p><p><b>2</b>Lesson bands run beside the steps. Their labels stand in one column.</p><p><b>3</b>Y: runs grow to the right from each step, one unit per run.</p><p><b>4</b>Z: view rails stand behind the spine, offset down and to the left.</p><p><b>5</b>The dashed line marks the current step on all three axes.</p><p><b>6</b>The legend sits in the scene. A newly opened phase changes segment lengths only. Nothing fades.</p></div></section>
+<footer><p>Built by <code>meta-generator/wire_tower.py</code> from the same data as <code>prototype-progress-3d.html</code>. The progress shown is a sample: phase 0 at step 15, phase 1 at step 8.</p>
+<p>Phases 2 to 5 have no recorded runs or views yet, so their Y and Z axes stay empty.</p></footer>
+</main><script>
+const D = {"phases": [{"n": 0, "name": "TS/SDK literacy", "icon": "plug", "steps": [{"t": "The five stage columns", "lesson": null}, {"t": "Two zones: outside, and your code", "lesson": "0001"}, {"t": "The mock server comes first", "lesson": "0002"}, {"t": "A client that calls with raw fetch", "lesson": "0002"}, {"t": "The wire between them", "lesson": "0002"}, {"t": "Six responsibilities, all by hand", "lesson": "0002"}, {"t": "The SDK takes over the chores", "lesson": "0003"}, {"t": "Retries, measured", "lesson": "0003"}, {"t": "The reply becomes a stream", "lesson": "0004"}, {"t": "Abort in the middle", "lesson": "0004"}, {"t": "A healthy 200 with a wrong body", "lesson": "0005"}, {"t": "MessageSchema, the focal box", "lesson": "0005"}, {"t": "The reply goes through the schema", "lesson": "0005"}, {"t": "Proof or refusal, as data", "lesson": "0005"}, {"t": "What Phase 1 fills in", "lesson": "0005"}], "runs": [{"id": "01a", "steps": [3, 4, 5]}, {"id": "01-no-key", "steps": [6]}, {"id": "01-no-version", "steps": [6]}, {"id": "01-no-max-tokens", "steps": [6]}, {"id": "01-mesages", "steps": [6]}, {"id": "01-rate-limit", "steps": [6]}, {"id": "01-abort", "steps": [6]}, {"id": "02-shipped", "steps": [7]}, {"id": "02a", "steps": [7]}, {"id": "02-retry", "steps": [8]}, {"id": "02-no-retry", "steps": [8]}, {"id": "02-timeout", "steps": [8]}, {"id": "03a", "steps": [9, 10]}, {"id": "04a", "steps": [11, 12, 13, 14]}], "views": [{"k": "vw-class", "label": "classes", "steps": {"3": 4, "4": 1, "11": 2, "14": 1}}, {"k": "vw-mod", "label": "modules", "steps": {"3": 2, "7": 5, "9": 2, "11": 3}}, {"k": "vw-flow", "label": "data flow", "steps": {"3": 1, "4": 1, "5": 1, "12": 1, "13": 1}}], "lessons": [{"n": "0001", "title": "Trace One Request — API vs SDK"}, {"n": "0002", "title": "Raw HTTP Against a Mock"}, {"n": "0003", "title": "The SDK Absorbs the Six Responsibilities"}, {"n": "0004", "title": "The Response Becomes a Process"}, {"n": "0005", "title": "Validate the Boundary"}]}, {"n": 1, "name": "The manual bounded loop", "icon": "repeat", "steps": [{"t": "Where Phase 0 ended", "lesson": null}, {"t": "The client becomes a port", "lesson": "0006"}, {"t": "Two adapters behind one port", "lesson": "0006"}, {"t": "A drifted reply becomes data", "lesson": "0006"}, {"t": "Spec files arrive from outside", "lesson": "0007"}, {"t": "TaskSpec admits the job", "lesson": "0007"}, {"t": "A bad spec costs nothing", "lesson": "0007"}, {"t": "The spec shapes the call", "lesson": "0007"}, {"t": "The supervisor loop", "lesson": "0008"}, {"t": "A reply can ask for a tool", "lesson": "0008"}, {"t": "One round trip", "lesson": "0008"}, {"t": "Bounds on every exit", "lesson": "0009"}, {"t": "A stop in mid-generation", "lesson": "0009"}, {"t": "gateToolCall, the focal box", "lesson": "0010"}, {"t": "ApprovalPort takes held calls", "lesson": "0010"}, {"t": "An operator answers, or does not", "lesson": "0010"}, {"t": "TracePort records each decision", "lesson": "0011"}, {"t": "A job rebuilt from its trace", "lesson": "0011"}, {"t": "Recorded fixtures replace the network", "lesson": "0012"}, {"t": "Zod at every boundary", "lesson": "0012"}, {"t": "What Phase 2 fills in", "lesson": "0012"}], "runs": [{"id": "05a", "steps": [2, 3]}, {"id": "05b", "steps": [4]}, {"id": "05c", "steps": [3]}, {"id": "06a", "steps": [8]}, {"id": "06b", "steps": [7]}, {"id": "06c", "steps": [7]}, {"id": "07a", "steps": [11]}, {"id": "07b", "steps": [11]}, {"id": "07c", "steps": [10]}, {"id": "07d", "steps": [12]}, {"id": "07e", "steps": [13]}, {"id": "07f", "steps": [13]}, {"id": "07g", "steps": [14]}, {"id": "07h-y", "steps": [15, 16]}, {"id": "07h-n", "steps": [15, 16]}, {"id": "07i", "steps": [16]}, {"id": "07j", "steps": [17]}, {"id": "07k", "steps": [18]}, {"id": "07l", "steps": [18]}, {"id": "07trace-tampered", "steps": [18]}, {"id": "08test", "steps": [19]}], "views": [{"k": "vw-class", "label": "classes", "steps": {"2": 8, "3": 8, "4": 1, "5": 4, "9": 7, "12": 1, "14": 2, "15": 1, "17": 6, "19": 5}}, {"k": "vw-mod", "label": "modules", "steps": {"2": 17, "5": 4, "9": 10, "14": 5, "17": 11, "19": 9}}, {"k": "vw-flow", "label": "data flow", "steps": {"1": 3, "2": 1, "5": 1, "6": 2, "8": 1, "14": 2, "15": 2, "17": 2, "18": 2}}], "lessons": [{"n": "0006", "title": "The Model Gateway"}, {"n": "0007", "title": "The TaskSpec Is a Contract"}, {"n": "0008", "title": "Tool Use, the Loop's Heartbeat"}, {"n": "0009", "title": "Bounds and Termination"}, {"n": "0010", "title": "Approval Gates and Permissions"}, {"n": "0011", "title": "The Trace Is What Happened"}, {"n": "0012", "title": "Offline by Construction"}]}, {"n": 2, "name": "Graph RAG through MCP", "icon": "network", "steps": [{"t": "Where Phase 1 ended", "lesson": "0016"}, {"t": "What Phase 2 keeps", "lesson": "0016"}, {"t": "A tool leaves the process", "lesson": "0016"}, {"t": "Seven frames over standard io", "lesson": "0016"}, {"t": "Answers carry provenance", "lesson": "0016"}, {"t": "Two parses guard one answer", "lesson": "0016"}, {"t": "A client parses the answer again", "lesson": "0016"}, {"t": "A fake behind the port, no pipe", "lesson": "0016"}, {"t": "Recorded answers replay", "lesson": "0016"}, {"t": "The spec names its questions", "lesson": "0016"}, {"t": "EvidencePort, the focal box", "lesson": "0016"}, {"t": "Queries over standard io", "lesson": "0016"}, {"t": "The pack is parsed: four rules", "lesson": "0016"}, {"t": "The pack enters the first turn", "lesson": "0016"}, {"t": "No pack, no dispatch", "lesson": "0016"}, {"t": "The trace names the evidence", "lesson": "0016"}, {"t": "Zod at every boundary", "lesson": "0016"}, {"t": "What Phase 3 fills in", "lesson": "0016"}], "runs": [], "views": [], "lessons": [{"n": "0013", "title": "MCP Anatomy"}, {"n": "0014", "title": "Evidence With Provenance"}, {"n": "0015", "title": "Test It Without an LLM"}, {"n": "0016", "title": "Evidence Enters the Loop"}]}, {"n": 3, "name": "The workflow graph", "icon": "workflow", "steps": [{"t": "Where Phase 2 ended", "lesson": null}, {"t": "What Phase 3 keeps", "lesson": "0018"}, {"t": "The lifecycle written as data", "lesson": "0018"}, {"t": "Recorded runs walk the graph", "lesson": "0018"}, {"t": "A guard on the hold edge", "lesson": "0018"}, {"t": "The graph drives the loop", "lesson": "0018"}, {"t": "A move the graph lacks", "lesson": "0018"}, {"t": "A checkpoint after every step", "lesson": "0018"}, {"t": "Killed, then resumed two ways", "lesson": "0018"}, {"t": "The parked-job queue, the focal box", "lesson": "0019"}, {"t": "The queue reads the checkpoints", "lesson": "0019"}, {"t": "A held call parks the run", "lesson": "0019"}, {"t": "A verdict from another process", "lesson": "0019"}, {"t": "The parked run resumes", "lesson": "0019"}, {"t": "Two engines behind one signature", "lesson": "0020"}, {"t": "Lab 12's tests on the framework", "lesson": "0020"}, {"t": "One pause, two records", "lesson": "0020"}, {"t": "The spec decides the graph", "lesson": "0021"}, {"t": "Job graphs, measured", "lesson": "0021"}, {"t": "ADR 0001 skips the framework", "lesson": "0021"}, {"t": "Zod at two new boundaries", "lesson": "0021"}, {"t": "What Phase 4 fills in", "lesson": "0021"}], "runs": [], "views": [], "lessons": [{"n": "0017", "title": "Thinking in State Graphs"}, {"n": "0018", "title": "The Loop Walks the Graph"}, {"n": "0019", "title": "Interruption Is a State"}, {"n": "0020", "title": "LangGraph.js, Evaluated"}, {"n": "0021", "title": "The Spec Decides the Graph"}]}, {"n": 4, "name": "Reliability and evaluation", "icon": "gauge", "steps": [{"t": "Where Phase 3 ended", "lesson": null}, {"t": "The loop under test stays the same", "lesson": "0025"}, {"t": "A report read from the trace", "lesson": "0025"}, {"t": "The sums agree with the record", "lesson": "0025"}, {"t": "A cut-off call and the 80% alert", "lesson": "0025"}, {"t": "The same spans, exported as OTLP", "lesson": "0025"}, {"t": "A lossless round trip, then a decision", "lesson": "0025"}, {"t": "landTrace, the focal box", "lesson": "0025"}, {"t": "Two files, written in order", "lesson": "0025"}, {"t": "A parked run lands nothing yet", "lesson": "0025"}, {"t": "Golden tasks carry a spec", "lesson": "0025"}, {"t": "The benchmark gate", "lesson": "0025"}, {"t": "Planted defects prove the graders can fail", "lesson": "0025"}, {"t": "Zod admits what lands and what is graded", "lesson": "0025"}, {"t": "A seeded fake behind the port", "lesson": "0026"}, {"t": "Twenty trials, one rate", "lesson": "0026"}, {"t": "Four thousand trials", "lesson": "0026"}, {"t": "The benchmark is frozen as benchmark-v1", "lesson": "0027"}, {"t": "The regression gate", "lesson": "0027"}, {"t": "Ten clean runs to promote", "lesson": "0027"}, {"t": "What Phase 5 fills in", "lesson": "0027"}], "runs": [], "views": [], "lessons": [{"n": "0022", "title": "What the Run Cost"}, {"n": "0023", "title": "OpenTelemetry, Evaluated"}, {"n": "0024", "title": "Landing the Outputs"}, {"n": "0025", "title": "Golden Tasks"}, {"n": "0026", "title": "Many Runs, One Verdict"}, {"n": "0027", "title": "The Regression Gate"}]}, {"n": 5, "name": "The live loop and the Agent SDK (Qwen, local)", "icon": "cpu", "steps": [{"t": "Where Phase 4 ended", "lesson": "0028"}, {"t": "A local server takes the model slot", "lesson": "0028"}, {"t": "A new adapter behind the same port", "lesson": "0028"}, {"t": "ModelGateway, the focal box", "lesson": "0028"}, {"t": "The wire changes, the port does not", "lesson": "0028"}, {"t": "A tool call arrives in pieces", "lesson": "0028"}, {"t": "An abort frees the slot", "lesson": "0028"}, {"t": "Record live, replay offline", "lesson": "0028"}, {"t": "A profile pins each number", "lesson": "0028"}, {"t": "Zod at the new boundaries", "lesson": "0028"}, {"t": "The live runner reads benchmark-v1", "lesson": "0029"}, {"t": "Three live series", "lesson": "0029"}, {"t": "A separate gate for live runs", "lesson": "0029"}, {"t": "An agent SDK as the whole loop", "lesson": "0030"}, {"t": "A recording proxy on the CLI's wire", "lesson": "0030"}, {"t": "What the CLI does unless told", "lesson": "0030"}, {"t": "One live series through the SDK", "lesson": "0030"}, {"t": "A held job cannot park", "lesson": "0031"}, {"t": "A deadline does not reach the server", "lesson": "0031"}, {"t": "ADR 0006 keeps every job", "lesson": "0031"}, {"t": "What Phase 6 needs first", "lesson": "0031"}], "runs": [], "views": [], "lessons": [{"n": "0028", "title": "The Local Gateway"}, {"n": "0029", "title": "The First Live Benchmark"}, {"n": "0030", "title": "The Agent SDK, Evaluated"}, {"n": "0031", "title": "Adopt, Wrap, or Keep"}]}], "titles": {"0001": "Trace One Request — API vs SDK", "0002": "Raw HTTP Against a Mock", "0003": "The SDK Absorbs the Six Responsibilities", "0004": "The Response Becomes a Process", "0005": "Validate the Boundary", "0006": "The Model Gateway", "0007": "The TaskSpec Is a Contract", "0008": "Tool Use, the Loop's Heartbeat", "0009": "Bounds and Termination", "0010": "Approval Gates and Permissions", "0011": "The Trace Is What Happened", "0012": "Offline by Construction", "0013": "MCP Anatomy", "0014": "Evidence With Provenance", "0015": "Test It Without an LLM", "0016": "Evidence Enters the Loop", "0017": "Thinking in State Graphs", "0018": "The Loop Walks the Graph", "0019": "Interruption Is a State", "0020": "LangGraph.js, Evaluated", "0021": "The Spec Decides the Graph", "0022": "What the Run Cost", "0023": "OpenTelemetry, Evaluated", "0024": "Landing the Outputs", "0025": "Golden Tasks", "0026": "Many Runs, One Verdict", "0027": "The Regression Gate", "0028": "The Local Gateway", "0029": "The First Live Benchmark", "0030": "The Agent SDK, Evaluated", "0031": "Adopt, Wrap, or Keep"}, "icons": {"plug": "<path d=\"M12 22v-5m3-9V2m2 6a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1zM9 8V2\"/>", "repeat": "<path d=\"m17 2l4 4l-4 4\"/><path d=\"M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4l4-4\"/><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"/>", "network": "<rect width=\"6\" height=\"6\" x=\"16\" y=\"16\" rx=\"1\"/><rect width=\"6\" height=\"6\" x=\"2\" y=\"16\" rx=\"1\"/><rect width=\"6\" height=\"6\" x=\"9\" y=\"2\" rx=\"1\"/><path d=\"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3m-7-4V8\"/>", "workflow": "<rect width=\"8\" height=\"8\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M7 11v4a2 2 0 0 0 2 2h4\"/><rect width=\"8\" height=\"8\" x=\"13\" y=\"13\" rx=\"2\"/>", "gauge": "<path d=\"m12 14l4-4M3.34 19a10 10 0 1 1 17.32 0\"/>", "cpu": "<path d=\"M12 20v2m0-20v2m5 16v2m0-20v2M2 12h2m-2 5h2M2 7h2m16 5h2m-2 5h2M20 7h2M7 20v2M7 2v2\"/><rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"/><rect width=\"8\" height=\"8\" x=\"8\" y=\"8\" rx=\"1\"/>", "page": "<rect width=\"18\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/>", "runs": "<path d=\"m7 11l2-2l-2-2m4 6h4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/>", "class": "<path d=\"M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2a2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1m8 0h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1\"/>", "module": "<path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zm1 .27V12\"/><path d=\"M3.29 7L12 12l8.71-5M7.5 4.27l9 5.15\"/>", "flow": "<path d=\"m16 3l4 4l-4 4m4-4H4m4 14l-4-4l4-4m-4 4h16\"/>"}}, PH = D.phases, NS = 'http://www.w3.org/2000/svg';
+const X0 = 250, TOP = 60, BOT = 556, GAP = 6, MIN = 24, GAPA = 34, YS = 20;
+const NT = PH.reduce((a, p) => a + p.steps.length, 0);
+let cur = [15, 8, 0, 0, 0, 0], open = 0;
+const H0 = new URLSearchParams(location.hash.slice(1));
+if (H0.has('steps')) H0.get('steps').split('.').forEach((v, i) => { if (PH[i]) cur[i] = Math.max(0, Math.min(PH[i].steps.length, +v || 0)); });
+if (H0.has('open') && PH[+H0.get('open')]) open = +H0.get('open');
+PH.forEach(p => { p.N = p.steps.length; p.at = {}; p.runs.forEach(r => r.steps.forEach(s => p.at[s] = (p.at[s] || 0) + 1)); });
+const st = (p, s) => s < cur[p.n] ? 'done' : s === cur[p.n] ? 'cur' : 'ahead';
+
+// ---- layout: one spine, phase 0 at the base. Only segment lengths and gaps differ between the views.
+function layout(view) {
+  const out = []; let y = BOT;
+  const oi = view === 2 ? open : -1;
+  const gaps = PH.slice(1).reduce((a, p, i) => a + (view === 2 && (i + 1 === oi || i === oi) ? GAPA : GAP), 0);
+  const avail = BOT - TOP - gaps;
+  PH.forEach((p, i) => {
+    const len = view === 1 ? avail * p.N / NT : (i === oi ? avail - MIN * 5 : MIN);
+    if (i) y -= view === 2 && (i === oi || i - 1 === oi) ? GAPA : GAP;
+    out.push({p, yb: y, yt: y - len, len}); y -= len;
+  });
+  return out;
+}
+function mk(tag, a, parent) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); parent.appendChild(e); return e; }
+function tx(parent, x, y, s, cls, anchor) { const t = mk('text', {x, y, class: cls || '', 'text-anchor': anchor || 'start'}, parent); t.textContent = s; return t; }
+function callout(g, x, y, n) { const c = mk('g', {class: 'callout'}, g); mk('circle', {cx: x, cy: y, r: 9}, c); tx(c, x, y + 3.5, n); }
+
+function spine(g, L, view) {
+  mk('line', {x1: X0, y1: BOT + 18, x2: X0, y2: TOP - 26, class: 'ax-line', 'marker-end': 'url(#arr' + view + ')'}, g);
+  tx(g, X0, TOP - 32, 'X · STEPS', 'axl', 'middle');
+  L.forEach(({p, yb, yt, len}) => {
+    const isOpen = view === 2 && p.n === open;
+    const sg = mk('g', {class: 'seg' + (isOpen ? ' open' : ''), role: 'button', tabindex: 0, 'aria-label': 'Open phase ' + p.n + ', ' + p.name}, g);
+    const fh = len * cur[p.n] / p.N;
+    mk('rect', {x: X0 - 8, y: yt, width: 16, height: len, fill: '#fff', class: 'shell'}, sg);
+    if (fh) mk('rect', {x: X0 - 8, y: yb - fh, width: 16, height: fh, fill: '#9a9a9a'}, sg);
+    if (!isOpen) {
+      const ym = (yb + yt) / 2;
+      if (view === 1) {
+        mk('rect', {x: X0 + 20, y: ym - 15, width: 14, height: 14, fill: 'none', stroke: '#999'}, sg);
+        tx(sg, X0 + 40, ym - 4, 'Phase ' + p.n + ' · ' + p.name, 'lbl1');
+        tx(sg, X0 + 40, ym + 10, cur[p.n] + '/' + p.N + ' steps · ' + p.lessons.length + ' lessons · ' +
+          (p.runs.length ? p.runs.length + ' runs' : 'no runs') + ' · ' + (p.views.length ? p.views.length + ' views' : 'no views'), 'lbl2');
+      } else tx(sg, X0 + 20, ym + 4, 'P' + p.n + ' · ' + p.name + ' · ' + cur[p.n] + '/' + p.N, 'lbl2');
+    }
+    const go = () => { open = p.n; render(); };
+    sg.addEventListener('click', go);
+    sg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+}
+
+function view1() {
+  const svg = document.getElementById('sv1'); svg.innerHTML = '';
+  defs(svg, 1);
+  const g = mk('g', {}, svg), L = layout(1);
+  spine(g, L, 1);
+  const lg = mk('g', {class: 'legend'}, g);
+  mk('rect', {x: 16, y: 16, width: 216, height: 58, class: 'box'}, lg);
+  tx(lg, 26, 34, 'LEGEND', 'axl');
+  mk('rect', {x: 26, y: 44, width: 10, height: 18, fill: '#fff', stroke: '#666'}, lg); mk('rect', {x: 26, y: 53, width: 10, height: 9, fill: '#9a9a9a'}, lg);
+  tx(lg, 44, 57, 'segment, filled to step reached', 'small');
+  callout(g, X0 - 28, L[3].yt + 12, 1);
+  callout(g, X0 - 28, L[0].yb - 10, 2);
+  callout(g, X0 + 24, L[2].yt - 2, 3);
+}
+
+function view2() {
+  const svg = document.getElementById('sv2'); svg.innerHTML = '';
+  defs(svg, 2);
+  const g = mk('g', {}, svg), L = layout(2), A = L.find(l => l.p.n === open), p = A.p, n = p.N, c = cur[p.n];
+  const pitch = A.len / n, ys = s => A.yb - (s - .5) * pitch;
+  const maxY = Math.max(3, ...Object.values(p.at));
+  const yx = X0 + 22, lx = yx + maxY * YS + 34, ZX = -34, ZY = 12;
+  // Z: view rails behind the spine, offset down and to the left
+  ['classes', 'modules', 'data flow'].forEach((lab, i) => {
+    const k = i + 1, v = p.views.find(v => v.label === lab);
+    mk('line', {x1: X0 + ZX * k, y1: A.yt + ZY * k, x2: X0 + ZX * k, y2: A.yb + ZY * k, class: 'rail', 'stroke-dasharray': v ? '' : '2 3'}, g);
+    tx(g, X0 + ZX * k, A.yt + ZY * k - 8 - (v ? 0 : 10), lab, 'small', 'middle');   // names at the top, staggered by depth
+    if (!v) tx(g, X0 + ZX * k, A.yt + ZY * k - 8, 'none yet', 'small', 'middle');
+  });
+  mk('line', {x1: X0, y1: A.yb, x2: X0 + ZX * 4.2, y2: A.yb + ZY * 4.2, class: 'ax-line', 'marker-end': 'url(#arr2)'}, g);
+  tx(g, X0 + ZX * 4.2 - 6, A.yb + ZY * 4.2 + 4, 'Z · VIEWS', 'axl', 'end');
+  // Y axis under the open segment
+  mk('line', {x1: yx, y1: A.yb + 12, x2: yx + maxY * YS + 14, y2: A.yb + 12, class: 'ax-line', 'marker-end': 'url(#arr2)'}, g);
+  for (let k = 1; k <= maxY; k++) tx(g, yx + k * YS, A.yb + 24, String(k), 'small', 'middle');
+  tx(g, yx + maxY * YS + 20, A.yb + 16, 'Y · RUNS' + (p.runs.length ? '' : ' · none yet'), 'axl');
+  // current-step line across Z, X and Y
+  if (c) mk('polyline', {points: [X0 + ZX * 3, ys(c) + ZY * 3, X0, ys(c), yx + maxY * YS + 8, ys(c)].join(' '), class: 'curline'}, g);
+  spine(g, L, 2);
+  // X: lesson bands beside the spine, labels in one column
+  let a = 1;
+  for (let s = 2; s <= n + 1; s++) {
+    if (s > n || p.steps[s - 1].lesson !== p.steps[a - 1].lesson) {
+      const les = p.steps[a - 1].lesson, on = c && les && p.steps[c - 1].lesson === les;
+      if (les) {
+        mk('rect', {x: X0 + 11, y: ys(s - 1) - pitch / 2 + 1, width: 4, height: (s - a) * pitch - 2, class: 'band' + (on ? ' cur' : '')}, g);
+        const ym = (ys(a) + ys(s - 1)) / 2, t = D.titles[les] || '';
+        mk('line', {x1: lx - 8, y1: ym, x2: lx - 3, y2: ym, stroke: '#bbb'}, g);
+        tx(g, lx, ym + 3, les + ' ' + (t.length > 34 ? t.slice(0, 33) + '…' : t), 'lbl2' + (on ? ' on' : ''));
+      }
+      a = s;
+    }
+  }
+  // Y: runs to the right of each step
+  Object.entries(p.at).forEach(([s, k]) => {
+    s = +s;
+    mk('line', {x1: yx, y1: ys(s), x2: yx + k * YS, y2: ys(s), class: 'stem ' + st(p, s)}, g);
+    node(g, yx + k * YS, ys(s), s, String(k), 'Terminal · step ' + s + ' · ' + k + ' runs');
+  });
+  // Z: view change nodes
+  p.views.forEach((v, i) => Object.keys(v.steps).forEach(s => node(g, X0 + ZX * (i + 1), ys(+s) + ZY * (i + 1), +s, '', v.label + ' · step ' + s, 4)));
+  // X: step nodes on the spine, step numbers on the left
+  for (let s = 1; s <= n; s++) {
+    node(g, X0, ys(s), s, '', 'Step ' + s + ' · ' + p.steps[s - 1].t, 4.5);
+    if (pitch >= 14 || s % 2) tx(g, X0 - 12, ys(s) + 3, String(s), 'small', 'end');
+  }
+  // legend in the scene
+  const lg = mk('g', {class: 'legend'}, g);
+  mk('rect', {x: 16, y: 16, width: 196, height: 118, class: 'box'}, lg);
+  tx(lg, 26, 34, 'LEGEND', 'axl');
+  [['done', 'passed'], ['cur', 'current step'], ['ahead', 'ahead']].forEach(([k, lab], i) => {
+    const q = mk('g', {class: 'node ' + k}, lg); mk('circle', {cx: 31, cy: 47 + i * 15, r: 4.5}, q); tx(lg, 44, 50 + i * 15, lab, 'small');
+  });
+  mk('line', {x1: 26, y1: 92, x2: 38, y2: 92, class: 'curline'}, lg); tx(lg, 44, 95, 'current step, all axes', 'small');
+  tx(lg, 26, 116, 'X ↑ steps  Y → runs  Z ↙ views', 'small');
+  callout(g, X0 - 28, A.yt - 14, 1);
+  callout(g, lx - 18, A.yt + 2, 2);
+  callout(g, yx + maxY * YS + 34, A.yb + 34, 3);
+  callout(g, X0 + ZX * 3 - 16, A.yt + ZY * 3, 4);
+  if (c) callout(g, yx + maxY * YS + 22, ys(c), 5);
+  callout(g, 212, 128, 6);
+  document.getElementById('v2name').textContent = 'PHASE ' + p.n + ' OPEN · ' + p.name.toUpperCase();
+}
+function node(g, x, y, s, label, tip, r) {
+  const p = PH[open], q = mk('g', {class: 'node ' + st(p, s), role: 'button', tabindex: 0, 'aria-label': tip}, g);
+  mk('title', {}, q).textContent = tip;
+  mk('circle', {cx: x, cy: y, r: label ? 7 : r}, q);
+  if (label) tx(q, x, y + 3, label);
+  q.addEventListener('click', ev => { ev.stopPropagation(); cur[open] = s; render(); });
+}
+function defs(svg, v) {
+  mk('title', {}, svg).textContent = v === 1 ? 'Course structure on one spine' : 'One phase open on the same spine';
+  const d = mk('defs', {}, svg), m = mk('marker', {id: 'arr' + v, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse'}, d);
+  mk('path', {d: 'M0 0L10 5L0 10z', fill: '#333'}, m);
+}
+
+// ---- panels to the right
+const vs = p => p.views.reduce((a, v) => a + Object.keys(v.steps).length, 0);
+const vr = p => p.views.reduce((a, v) => a + Object.keys(v.steps).filter(s => +s <= cur[p.n]).length, 0);
+const rr = p => p.runs.filter(r => r.steps[0] <= cur[p.n]).length;
+function panel(id, ax, name, n, of, value, rows) {
+  const el = document.getElementById(id), big = el.classList.contains('big');
+  el.innerHTML = '<h3><span class="ax">' + ax + '</span>' + name + '<button aria-expanded="' + big + '">' + (big ? 'shrink' : 'enlarge') + '</button></h3>' +
+    '<p class="pv">' + (value || n + ' of ' + of) + '</p><div class="bar"><i style="width:' + (of ? 100 * n / of : 0) + '%"></i></div>' +
+    '<div class="rows">' + rows.map(r => '<div data-a="' + r.a + '">' + (r.d ? '<span class="d ' + r.d + '"></span>' : '') +
+      '<span class="m">' + r.m + '</span><span class="t">' + r.t + '</span><span class="m">' + (r.v || '') + '</span></div>').join('') + '</div>';
+  el.querySelector('button').onclick = () => {
+    const col = el.parentElement;
+    col.querySelectorAll('.pn').forEach(o => o.classList.remove('big', 'small'));
+    if (!big) col.querySelectorAll('.pn').forEach(o => o.classList.add(o === el ? 'big' : 'small'));
+    render();
+  };
+  el.querySelectorAll('[data-a]').forEach(r => r.onclick = () => {
+    const [k, v] = r.dataset.a.split(':'); if (k === 'o') open = +v; else cur[open] = +v; render();
+  });
+}
+function panels1() {
+  const sx = PH.reduce((a, p) => a + cur[p.n], 0), wr = PH.filter(p => p.runs.length), wv = PH.filter(p => p.views.length);
+  const row = (p, n, of, none) => ({a: 'o:' + p.n, m: 'P' + p.n, t: p.name, v: of ? n + '/' + of : none});
+  panel('p1x', 'X', 'High-level · course', sx, NT, null, PH.map(p => row(p, cur[p.n], p.N)));
+  panel('p1y', 'Y', 'Terminal · course', wr.reduce((a, p) => a + rr(p), 0), wr.reduce((a, p) => a + p.runs.length, 0), null, PH.map(p => row(p, rr(p), p.runs.length, 'none yet')));
+  panel('p1z', 'Z', 'Views · course', wv.reduce((a, p) => a + vr(p), 0), wv.reduce((a, p) => a + vs(p), 0), null, PH.map(p => row(p, vr(p), vs(p), 'none yet')));
+}
+function panels2() {
+  const p = PH[open];
+  panel('p2x', 'X', 'High-level · phase ' + p.n, cur[p.n], p.N, null, p.steps.map((s, i) => ({a: 's:' + (i + 1), d: st(p, i + 1), m: String(i + 1), t: s.t, v: s.lesson || ''})));
+  panel('p2y', 'Y', 'Terminal · phase ' + p.n, rr(p), p.runs.length, p.runs.length ? null : 'no recordings yet',
+    p.runs.map(r => ({a: 's:' + r.steps[0], d: r.steps[0] <= cur[p.n] ? 'done' : 'ahead', m: r.id, t: '', v: 'step ' + r.steps.join(', ')})));
+  panel('p2z', 'Z', 'Views · phase ' + p.n, vr(p), vs(p), p.views.length ? null : 'no views yet',
+    p.views.flatMap(v => Object.entries(v.steps).map(([s, k]) => ({a: 's:' + s, d: st(p, +s), m: 'step ' + s, t: v.label, v: k + ' new'}))));
+}
+function render() {
+  view1(); view2(); panels1(); panels2();
+  history.replaceState(null, '', '#open=' + open + '&steps=' + cur.join('.'));
+}
+document.getElementById('prev').onclick = () => { cur[open] = Math.max(0, cur[open] - 1); render(); };
+document.getElementById('next').onclick = () => { cur[open] = Math.min(PH[open].N, cur[open] + 1); render(); };
+render();
+</script></body></html>

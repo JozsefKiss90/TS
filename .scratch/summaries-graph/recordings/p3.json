@@ -1,0 +1,1275 @@
+{
+ "meta": {
+  "recorded_at": "2026-12-21T10:59:18+00:00",
+  "node": "v22.23.5",
+  "pnpm": "12.25.1",
+  "git_head": "c45721e",
+  "mock_port": 8790,
+  "sandbox": "copy of hermes-sdk-lab; the repo is not touched",
+  "note": "Real output of each command. Timestamps are ms from the start of the run. No run used the mock."
+ },
+ "runs": [
+  {
+   "id": "12b",
+   "steps": [
+    4
+   ],
+   "lab": "12-workflow-graph",
+   "cwd": "hermes-sdk-lab/12-workflow-graph",
+   "cmd": "pnpm job b",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 515,
+   "lines": [
+    {
+     "t_ms": 189,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 189,
+     "src": "client",
+     "text": "=== B. Six recorded runs, replayed (no model, no mock) ==="
+    },
+    {
+     "t_ms": 193,
+     "src": "client",
+     "text": "  audit-atlas.jsonl              legal, complete, 8 events"
+    },
+    {
+     "t_ms": 193,
+     "src": "client",
+     "text": "                                 started > calling > replied > gating > tool_ran > calling > replied > landed"
+    },
+    {
+     "t_ms": 193,
+     "src": "client",
+     "text": "  tight-budget.jsonl             legal, complete, 7 events"
+    },
+    {
+     "t_ms": 193,
+     "src": "client",
+     "text": "                                 started > calling > replied > gating > tool_ran > calling > over_budget"
+    },
+    {
+     "t_ms": 193,
+     "src": "client",
+     "text": "  tight-deadline.jsonl           legal, complete, 7 events"
+    },
+    {
+     "t_ms": 193,
+     "src": "client",
+     "text": "                                 started > calling > replied > gating > tool_ran > calling > out_of_time"
+    },
+    {
+     "t_ms": 193,
+     "src": "client",
+     "text": "  tight-deadline-resume.jsonl    legal, complete, 4 events"
+    },
+    {
+     "t_ms": 193,
+     "src": "client",
+     "text": "                                 started > calling > replied > landed"
+    },
+    {
+     "t_ms": 194,
+     "src": "client",
+     "text": "  audit-atlas-grounded.jsonl     legal, complete, 9 events"
+    },
+    {
+     "t_ms": 194,
+     "src": "client",
+     "text": "                                 started > grounded > calling > replied > gating > tool_ran > calling > replied > landed"
+    },
+    {
+     "t_ms": 194,
+     "src": "client",
+     "text": "  audit-atlas-bare.jsonl         legal, complete, 8 events"
+    },
+    {
+     "t_ms": 194,
+     "src": "client",
+     "text": "                                 started > calling > replied > gating > tool_ran > calling > replied > landed"
+    },
+    {
+     "t_ms": 194,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 194,
+     "src": "client",
+     "text": "10 of 26 edges taken by the recordings:"
+    },
+    {
+     "t_ms": 194,
+     "src": "client",
+     "text": "  calling>out_of_time, calling>over_budget, calling>replied, gating>tool_ran, grounded>calling, replied>gating, replied>landed, started>calling, started>grounded, tool_ran>calling"
+    },
+    {
+     "t_ms": 194,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 194,
+     "src": "client",
+     "text": "16 edges drawn from supervisor.ts that no recording took:"
+    },
+    {
+     "t_ms": 194,
+     "src": "client",
+     "text": "  started>no_evidence, started>over_budget, started>gave_up, grounded>over_budget, grounded>gave_up, calling>retry_later, calling>gave_up, replied>gave_up, gating>awaiting_approval, awaiting_approval>tool_ran, awaiting_approval>gave_up, awaiting_approval>over_budget, awaiting_approval>out_of_time, tool_ran>gating, tool_ran>over_budget, tool_ran>gave_up"
+    },
+    {
+     "t_ms": 194,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 194,
+     "src": "client",
+     "text": "model calls made by this part: 0"
+    }
+   ],
+   "expect": [
+    {
+     "text": "10 of 26 edges taken",
+     "found": true
+    },
+    {
+     "text": "model calls made by this part: 0",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "12e",
+   "steps": [
+    7
+   ],
+   "lab": "12-workflow-graph",
+   "cwd": "hermes-sdk-lab/12-workflow-graph",
+   "cmd": "pnpm job e",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 565,
+   "lines": [
+    {
+     "t_ms": 209,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 209,
+     "src": "client",
+     "text": "=== E. An edge removed from the file: a typed refusal ==="
+    },
+    {
+     "t_ms": 213,
+     "src": "client",
+     "text": "edge removed    : tool_ran > calling"
+    },
+    {
+     "t_ms": 213,
+     "src": "client",
+     "text": "result          : {"
+    },
+    {
+     "t_ms": 213,
+     "src": "client",
+     "text": "  ok: false,"
+    },
+    {
+     "t_ms": 213,
+     "src": "client",
+     "text": "  kind: 'no_edge',"
+    },
+    {
+     "t_ms": 213,
+     "src": "client",
+     "text": "  step: 5,"
+    },
+    {
+     "t_ms": 213,
+     "src": "client",
+     "text": "  from: 'tool_ran',"
+    },
+    {
+     "t_ms": 213,
+     "src": "client",
+     "text": "  to: 'calling'"
+    },
+    {
+     "t_ms": 213,
+     "src": "client",
+     "text": "}"
+    },
+    {
+     "t_ms": 213,
+     "src": "client",
+     "text": "model calls made: 1 of the 2 the script held"
+    },
+    {
+     "t_ms": 213,
+     "src": "client",
+     "text": "events          : job_started > call_started > reply > gate > tool_result"
+    },
+    {
+     "t_ms": 213,
+     "src": "client",
+     "text": "last checkpoint : step 4, node tool_ran"
+    },
+    {
+     "t_ms": 213,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 213,
+     "src": "client",
+     "text": "The tool ran, its result was recorded, and the move to call 2 was refused before the call. No job_ended: the record is cut short, and the refusal says where. Lesson 0017's walker could only find this after the run."
+    }
+   ],
+   "expect": [
+    {
+     "text": "kind: 'no_edge'",
+     "found": true
+    },
+    {
+     "text": "step: 5",
+     "found": true
+    },
+    {
+     "text": "1 of the 2 the script held",
+     "found": true
+    },
+    {
+     "text": "step 4, node tool_ran",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "12g",
+   "steps": [
+    12
+   ],
+   "lab": "12-workflow-graph",
+   "cwd": "hermes-sdk-lab/12-workflow-graph",
+   "cmd": "pnpm job g",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 464,
+   "lines": [
+    {
+     "t_ms": 110,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 110,
+     "src": "client",
+     "text": "=== G. A held call parks the run, and the process exits ==="
+    },
+    {
+     "t_ms": 112,
+     "src": "client",
+     "text": "the audit, with graph_health held for approval and nobody wired to answer:"
+    },
+    {
+     "t_ms": 122,
+     "src": "client",
+     "text": "  result          : { ok: false, kind: 'parked', step: 4, node: 'awaiting_approval' }"
+    },
+    {
+     "t_ms": 122,
+     "src": "client",
+     "text": "  model calls made: 1 of the 2 the script held"
+    },
+    {
+     "t_ms": 122,
+     "src": "client",
+     "text": "  trace file      : /tmp/claude-1000/s/164102618619/scratchpad/lab-sandbox/12-workflow-graph/traces/parked-audit.jsonl"
+    },
+    {
+     "t_ms": 123,
+     "src": "client",
+     "text": "  trace so far    : job_started > call_started > reply > gate"
+    },
+    {
+     "t_ms": 123,
+     "src": "client",
+     "text": "  checkpoint file : /tmp/claude-1000/s/164102618619/scratchpad/lab-sandbox/12-workflow-graph/checkpoints/parked-audit.json"
+    },
+    {
+     "t_ms": 123,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 123,
+     "src": "client",
+     "text": "the same audit with nothing held, same wiring:"
+    },
+    {
+     "t_ms": 123,
+     "src": "client",
+     "text": "  result          : landed, 2 model calls, 80 tokens"
+    },
+    {
+     "t_ms": 124,
+     "src": "client",
+     "text": "  checkpoint file : /tmp/claude-1000/s/164102618619/scratchpad/lab-sandbox/12-workflow-graph/checkpoints/bare-audit.json, node landed"
+    },
+    {
+     "t_ms": 124,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 124,
+     "src": "client",
+     "text": "The held job stands at awaiting_approval with no process holding it. The other never visited the node: its gate never said hold. Run part h from a new shell."
+    }
+   ],
+   "expect": [
+    {
+     "text": "kind: 'parked', step: 4",
+     "found": true
+    },
+    {
+     "text": "job_started > call_started > reply > gate",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "12h",
+   "steps": [
+    12
+   ],
+   "lab": "12-workflow-graph",
+   "cwd": "hermes-sdk-lab/12-workflow-graph",
+   "cmd": "pnpm job h",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 464,
+   "lines": [
+    {
+     "t_ms": 126,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 126,
+     "src": "client",
+     "text": "=== H. The queue: every checkpoint that waits for a verdict ==="
+    },
+    {
+     "t_ms": 128,
+     "src": "client",
+     "text": "  bare-audit.json      step 7, node landed, verdict null"
+    },
+    {
+     "t_ms": 128,
+     "src": "client",
+     "text": "  parked-audit.json    step 4, node awaiting_approval, verdict null"
+    },
+    {
+     "t_ms": 128,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 128,
+     "src": "client",
+     "text": "1 waiting for an operator:"
+    },
+    {
+     "t_ms": 128,
+     "src": "client",
+     "text": "  \"Audit the atlas graph\"  step 4  asks graph_health({\"graph\":\"atlas\"})"
+    },
+    {
+     "t_ms": 128,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 128,
+     "src": "client",
+     "text": "The queue is a filter over the checkpoint directory: node awaiting_approval, verdict null. Answer with: pnpm job i approved   (or denied)"
+    }
+   ],
+   "expect": [
+    {
+     "text": "parked-audit.json    step 4, node awaiting_approval, verdict null",
+     "found": true
+    },
+    {
+     "text": "1 waiting for an operator",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "12j-early",
+   "steps": [
+    13
+   ],
+   "lab": "12-workflow-graph",
+   "cwd": "hermes-sdk-lab/12-workflow-graph",
+   "cmd": "pnpm job j",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 565,
+   "lines": [
+    {
+     "t_ms": 196,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 196,
+     "src": "client",
+     "text": "=== J. The parked run, resumed in this process ==="
+    },
+    {
+     "t_ms": 199,
+     "src": "client",
+     "text": "  read back       : step 4, node awaiting_approval, verdict null"
+    },
+    {
+     "t_ms": 201,
+     "src": "client",
+     "text": "  trace before    : job_started > call_started > reply > gate"
+    },
+    {
+     "t_ms": 202,
+     "src": "client",
+     "text": "  result          : { ok: false, kind: 'parked', step: 4, node: 'awaiting_approval' }"
+    },
+    {
+     "t_ms": 202,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 202,
+     "src": "client",
+     "text": "Nobody answered, so the handler parked the run again. Nothing was written. Run part i."
+    }
+   ],
+   "expect": [
+    {
+     "text": "awaiting_approval",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "12i",
+   "steps": [
+    13
+   ],
+   "lab": "12-workflow-graph",
+   "cwd": "hermes-sdk-lab/12-workflow-graph",
+   "cmd": "pnpm job i approved",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 464,
+   "lines": [
+    {
+     "t_ms": 150,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 150,
+     "src": "client",
+     "text": "=== I. The verdict, written into the checkpoint by this process ==="
+    },
+    {
+     "t_ms": 151,
+     "src": "client",
+     "text": "  before          : step 4, node awaiting_approval, verdict null"
+    },
+    {
+     "t_ms": 151,
+     "src": "client",
+     "text": "  after           : step 4, node awaiting_approval, verdict approved"
+    },
+    {
+     "t_ms": 152,
+     "src": "client",
+     "text": "  trace file      : untouched, still job_started > call_started > reply > gate"
+    },
+    {
+     "t_ms": 152,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 152,
+     "src": "client",
+     "text": "No event was recorded. The verdict is state until the run resumes. Run part j."
+    }
+   ],
+   "expect": [
+    {
+     "text": "verdict null",
+     "found": true
+    },
+    {
+     "text": "verdict approved",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "12j",
+   "steps": [
+    14
+   ],
+   "lab": "12-workflow-graph",
+   "cwd": "hermes-sdk-lab/12-workflow-graph",
+   "cmd": "pnpm job j",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 464,
+   "lines": [
+    {
+     "t_ms": 117,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 117,
+     "src": "client",
+     "text": "=== J. The parked run, resumed in this process ==="
+    },
+    {
+     "t_ms": 119,
+     "src": "client",
+     "text": "  read back       : step 4, node awaiting_approval, verdict approved"
+    },
+    {
+     "t_ms": 119,
+     "src": "client",
+     "text": "  trace before    : job_started > call_started > reply > gate"
+    },
+    {
+     "t_ms": 130,
+     "src": "client",
+     "text": "  result          : landed, 2 model calls, 80 tokens"
+    },
+    {
+     "t_ms": 130,
+     "src": "client",
+     "text": "  tool runs       : graph_health → ran (approved)"
+    },
+    {
+     "t_ms": 130,
+     "src": "client",
+     "text": "  whole trace     : job_started > call_started > reply > gate > approval > tool_result > call_started > reply > job_ended"
+    },
+    {
+     "t_ms": 130,
+     "src": "client",
+     "text": "  walked          : legal, complete"
+    },
+    {
+     "t_ms": 130,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 130,
+     "src": "client",
+     "text": "Three processes, one trace file, one checkpoint file. The approval event was written here, by the process that read the verdict out of the state."
+    }
+   ],
+   "expect": [
+    {
+     "text": "verdict approved",
+     "found": true
+    },
+    {
+     "text": "landed, 2 model calls, 80 tokens",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "12f",
+   "steps": [
+    9
+   ],
+   "lab": "12-workflow-graph",
+   "cwd": "hermes-sdk-lab/12-workflow-graph",
+   "cmd": "pnpm job f",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 515,
+   "lines": [
+    {
+     "t_ms": 170,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 170,
+     "src": "client",
+     "text": "=== F. A job killed mid-run, resumed from its checkpoint file ==="
+    },
+    {
+     "t_ms": 172,
+     "src": "client",
+     "text": "run 1: the operator is asked, and the process dies during the wait"
+    },
+    {
+     "t_ms": 184,
+     "src": "client",
+     "text": "  crashed         : process died"
+    },
+    {
+     "t_ms": 184,
+     "src": "client",
+     "text": "  trace so far    : job_started > call_started > reply > gate"
+    },
+    {
+     "t_ms": 187,
+     "src": "client",
+     "text": "  checkpoint file : /tmp/claude-1000/s/164102618619/scratchpad/lab-sandbox/12-workflow-graph/checkpoints/audit-atlas.json"
+    },
+    {
+     "t_ms": 187,
+     "src": "client",
+     "text": "  read back       : step 4, node awaiting_approval, 1 pending call, gate hold, 1 call, 30 tokens"
+    },
+    {
+     "t_ms": 187,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 187,
+     "src": "client",
+     "text": "resume 1, lesson 0011's way: rebuild from the trace, run the supervisor"
+    },
+    {
+     "t_ms": 187,
+     "src": "client",
+     "text": "  rebuilt         : turns operator, 1 call, 30 tokens"
+    },
+    {
+     "t_ms": 188,
+     "src": "client",
+     "text": "  result          : landed, 3 model calls, 110 tokens"
+    },
+    {
+     "t_ms": 188,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 188,
+     "src": "client",
+     "text": "resume 2, lesson 0018's way: continue from the checkpoint, same trace"
+    },
+    {
+     "t_ms": 189,
+     "src": "client",
+     "text": "  result          : landed, 2 model calls, 80 tokens"
+    },
+    {
+     "t_ms": 189,
+     "src": "client",
+     "text": "  whole trace     : job_started > call_started > reply > gate > approval > tool_result > call_started > reply > job_ended"
+    },
+    {
+     "t_ms": 189,
+     "src": "client",
+     "text": "  walked          : legal, complete"
+    },
+    {
+     "t_ms": 189,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 189,
+     "src": "client",
+     "text": "The trace dropped the unanswered ask and asked the model again: three calls. The checkpoint kept the ask and asked the operator again: two calls. Neither recovered the time the first wait took."
+    }
+   ],
+   "expect": [
+    {
+     "text": "step 4, node awaiting_approval",
+     "found": true
+    },
+    {
+     "text": "landed, 3 model calls, 110 tokens",
+     "found": true
+    },
+    {
+     "text": "landed, 2 model calls, 80 tokens",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "13test",
+   "steps": [
+    16
+   ],
+   "lab": "13-graph-orchestration",
+   "cwd": "hermes-sdk-lab/13-graph-orchestration",
+   "cmd": "pnpm test",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 1418,
+   "lines": [
+    {
+     "t_ms": 285,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 285,
+     "src": "client",
+     "text": " RUN  v3.2.7 /tmp/claude-1000/s/164102618619/scratchpad/lab-sandbox/13-graph-orchestration"
+    },
+    {
+     "t_ms": 285,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 740,
+     "src": "client",
+     "text": " ✓ ../12-workflow-graph/tests/walker.test.ts (8 tests) 4ms"
+    },
+    {
+     "t_ms": 740,
+     "src": "client",
+     "text": " ✓ ../12-workflow-graph/tests/checkpoint.test.ts (5 tests) 5ms"
+    },
+    {
+     "t_ms": 742,
+     "src": "client",
+     "text": " ✓ ../12-workflow-graph/tests/workflow-graph.test.ts (12 tests) 5ms"
+    },
+    {
+     "t_ms": 743,
+     "src": "client",
+     "text": " ✓ ../12-workflow-graph/tests/queue.test.ts (7 tests) 5ms"
+    },
+    {
+     "t_ms": 776,
+     "src": "client",
+     "text": " ✓ tests/graph-for-spec.test.ts (19 tests) 10ms"
+    },
+    {
+     "t_ms": 784,
+     "src": "client",
+     "text": " ✓ ../12-workflow-graph/tests/recorded-runs.test.ts (12 tests) 10ms"
+    },
+    {
+     "t_ms": 888,
+     "src": "client",
+     "text": " ✓ ../12-workflow-graph/tests/interpreter.test.ts (7 tests) 40ms"
+    },
+    {
+     "t_ms": 893,
+     "src": "client",
+     "text": " ✓ ../12-workflow-graph/tests/park.test.ts (3 tests) 37ms"
+    },
+    {
+     "t_ms": 906,
+     "src": "client",
+     "text": " ✓ tests/bound.test.ts (2 tests) 72ms"
+    },
+    {
+     "t_ms": 918,
+     "src": "client",
+     "text": " ✓ tests/port.test.ts (2 tests) 30ms"
+    },
+    {
+     "t_ms": 926,
+     "src": "client",
+     "text": " ✓ tests/native-resume.test.ts (5 tests) 74ms"
+    },
+    {
+     "t_ms": 948,
+     "src": "client",
+     "text": " ✓ tests/job-graph-run.test.ts (5 tests) 56ms"
+    },
+    {
+     "t_ms": 953,
+     "src": "client",
+     "text": " ✓ ../12-workflow-graph/tests/parked-run.test.ts (7 tests) 76ms"
+    },
+    {
+     "t_ms": 1047,
+     "src": "client",
+     "text": " ✓ ../12-workflow-graph/tests/graph-run.test.ts (13 tests) 156ms"
+    },
+    {
+     "t_ms": 1055,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 1056,
+     "src": "client",
+     "text": " Test Files  14 passed (14)"
+    },
+    {
+     "t_ms": 1056,
+     "src": "client",
+     "text": "      Tests  107 passed (107)"
+    },
+    {
+     "t_ms": 1056,
+     "src": "client",
+     "text": "   Start at  11:59:23"
+    },
+    {
+     "t_ms": 1056,
+     "src": "client",
+     "text": "   Duration  770ms (transform 1.15s, setup 0ms, collect 3.85s, tests 581ms, environment 2ms, prepare 1.32s)"
+    },
+    {
+     "t_ms": 1056,
+     "src": "client",
+     "text": ""
+    }
+   ],
+   "expect": [
+    {
+     "text": "Tests  107 passed",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "13a",
+   "steps": [
+    16
+   ],
+   "lab": "13-graph-orchestration",
+   "cwd": "hermes-sdk-lab/13-graph-orchestration",
+   "cmd": "pnpm job a",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 614,
+   "lines": [
+    {
+     "t_ms": 264,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 264,
+     "src": "client",
+     "text": "=== A. The audit on StateGraph: same report, two checkpoint records ==="
+    },
+    {
+     "t_ms": 288,
+     "src": "client",
+     "text": "result                 : landed, 2 calls, 80 tokens, tools: graph_health → ran"
+    },
+    {
+     "t_ms": 288,
+     "src": "client",
+     "text": "trace                  : job_started > call_started > reply > gate > tool_result > call_started > reply > job_ended"
+    },
+    {
+     "t_ms": 288,
+     "src": "client",
+     "text": "walks                  : {\"ok\":true,\"path\":[\"started\",\"calling\",\"replied\",\"gating\",\"tool_ran\",\"calling\",\"replied\",\"landed\"],\"complete\":true,\"edgesTaken\":[\"started>calling\",\"calling>replied\",\"replied>gating\",\"gating>tool_ran\",\"tool_ran>calling\",\"calling>replied\",\"replied>landed\"]}"
+    },
+    {
+     "t_ms": 288,
+     "src": "client",
+     "text": "lab 12 checkpoints     : 7 (one per move)"
+    },
+    {
+     "t_ms": 290,
+     "src": "client",
+     "text": "framework checkpoints  : 10 (one per framework step, plus the input)"
+    }
+   ],
+   "expect": [
+    {
+     "text": "landed, 2 calls, 80 tokens",
+     "found": true
+    },
+    {
+     "text": "lab 12 checkpoints     : 7",
+     "found": true
+    },
+    {
+     "text": "framework checkpoints  : 10",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "13b",
+   "steps": [
+    17
+   ],
+   "lab": "13-graph-orchestration",
+   "cwd": "hermes-sdk-lab/13-graph-orchestration",
+   "cmd": "pnpm job b",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 715,
+   "lines": [
+    {
+     "t_ms": 342,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 342,
+     "src": "client",
+     "text": "=== B. A held call paused by interrupt(), resumed by Command ==="
+    },
+    {
+     "t_ms": 367,
+     "src": "client",
+     "text": "paused                 : parked at awaiting_approval, step 4, 1 model call"
+    },
+    {
+     "t_ms": 370,
+     "src": "client",
+     "text": "framework says waiting : [\"awaiting_approval\"]"
+    },
+    {
+     "t_ms": 370,
+     "src": "client",
+     "text": "lab 12 queue says      : Audit the atlas graph at step 4"
+    },
+    {
+     "t_ms": 379,
+     "src": "client",
+     "text": "resumed                : landed, 2 calls, 80 tokens, tools: graph_health → ran (approved)"
+    },
+    {
+     "t_ms": 379,
+     "src": "client",
+     "text": "trace                  : 9 lines, {\"ok\":true,\"path\":[\"started\",\"calling\",\"replied\",\"gating\",\"awaiting_approval\",\"tool_ran\",\"calling\",\"replied\",\"landed\"],\"complete\":true,\"edgesTaken\":[\"started>calling\",\"calling>replied\",\"replied>gating\",\"gating>awaiting_approval\",\"awaiting_approval>tool_ran\",\"tool_ran>calling\",\"calling>replied\",\"replied>landed\"]}"
+    },
+    {
+     "t_ms": 379,
+     "src": "client",
+     "text": "lab 12 checkpoint steps: 1, 2, 3, 4, 4, 5, 6, 7, 8"
+    },
+    {
+     "t_ms": 384,
+     "src": "client",
+     "text": "framework checkpoints  : 11"
+    },
+    {
+     "t_ms": 384,
+     "src": "client",
+     "text": "lab 12 queue after     : 0 waiting (latest checkpoint at landed)"
+    }
+   ],
+   "expect": [
+    {
+     "text": "parked at awaiting_approval, step 4",
+     "found": true
+    },
+    {
+     "text": "landed, 2 calls, 80 tokens",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "13c",
+   "steps": [
+    17
+   ],
+   "lab": "13-graph-orchestration",
+   "cwd": "hermes-sdk-lab/13-graph-orchestration",
+   "cmd": "pnpm job c",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 665,
+   "lines": [
+    {
+     "t_ms": 321,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 321,
+     "src": "client",
+     "text": "=== C. A resume value the verdict schema refuses ==="
+    },
+    {
+     "t_ms": 345,
+     "src": "client",
+     "text": "refused                : $ZodError, invalid_value: Invalid option: expected one of \"approved\"|\"denied\""
+    },
+    {
+     "t_ms": 345,
+     "src": "client",
+     "text": "trace                  : 4 lines, unchanged"
+    },
+    {
+     "t_ms": 346,
+     "src": "client",
+     "text": "framework says waiting : [\"awaiting_approval\"]"
+    }
+   ],
+   "expect": [
+    {
+     "text": "invalid_value",
+     "found": true
+    },
+    {
+     "text": "framework says waiting : [\"awaiting_approval\"]",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "13d",
+   "steps": [
+    19
+   ],
+   "lab": "13-graph-orchestration",
+   "cwd": "hermes-sdk-lab/13-graph-orchestration",
+   "cmd": "pnpm job d",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 615,
+   "lines": [
+    {
+     "t_ms": 258,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 258,
+     "src": "client",
+     "text": "=== D. Three specs, three job graphs ==="
+    },
+    {
+     "t_ms": 258,
+     "src": "client",
+     "text": "full graph             : 13 nodes, 26 edges, 6 guards"
+    },
+    {
+     "t_ms": 259,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 259,
+     "src": "client",
+     "text": "audit                  : 11 nodes, 17 edges, 3 guards"
+    },
+    {
+     "t_ms": 259,
+     "src": "client",
+     "text": "  cut by approvalRequired: node awaiting_approval, 5 edge(s), because no tool is held for approval, so the gate never answers hold"
+    },
+    {
+     "t_ms": 259,
+     "src": "client",
+     "text": "  cut by evidenceQueries : node grounded, 4 edge(s), because no evidence is asked for, so no pack can ground the job"
+    },
+    {
+     "t_ms": 259,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 259,
+     "src": "client",
+     "text": "held                   : 12 nodes, 22 edges, 6 guards"
+    },
+    {
+     "t_ms": 259,
+     "src": "client",
+     "text": "  cut by evidenceQueries : node grounded, 4 edge(s), because no evidence is asked for, so no pack can ground the job"
+    },
+    {
+     "t_ms": 259,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 259,
+     "src": "client",
+     "text": "grounded               : 12 nodes, 20 edges, 3 guards"
+    },
+    {
+     "t_ms": 259,
+     "src": "client",
+     "text": "  cut by approvalRequired: node awaiting_approval, 5 edge(s), because no tool is held for approval, so the gate never answers hold"
+    },
+    {
+     "t_ms": 259,
+     "src": "client",
+     "text": "  cut by evidenceQueries : 1 edge(s), because evidence is asked for, so no model call may start before it is used"
+    }
+   ],
+   "expect": [
+    {
+     "text": "11 nodes, 17 edges, 3 guards",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "13e",
+   "steps": [
+    19
+   ],
+   "lab": "13-graph-orchestration",
+   "cwd": "hermes-sdk-lab/13-graph-orchestration",
+   "cmd": "pnpm job e",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 866,
+   "lines": [
+    {
+     "t_ms": 537,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 537,
+     "src": "client",
+     "text": "=== E. Runs under a job graph, on lab 12's interpreter ==="
+    },
+    {
+     "t_ms": 540,
+     "src": "client",
+     "text": "audit, dispatched      : landed, 2 calls, 80 tokens, tools: graph_health → ran"
+    },
+    {
+     "t_ms": 540,
+     "src": "client",
+     "text": "walks its job graph    : {\"ok\":true,\"path\":[\"started\",\"calling\",\"replied\",\"gating\",\"tool_ran\",\"calling\",\"replied\",\"landed\"],\"complete\":true,\"edgesTaken\":[\"started>calling\",\"calling>replied\",\"replied>gating\",\"gating>tool_ran\",\"tool_ran>calling\",\"calling>replied\",\"replied>landed\"]}"
+    },
+    {
+     "t_ms": 541,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 541,
+     "src": "client",
+     "text": "hold on audit's graph  : refused: no_edge gating > awaiting_approval at step 4"
+    },
+    {
+     "t_ms": 541,
+     "src": "client",
+     "text": "  model calls made     : 1 of the 2 the script held"
+    },
+    {
+     "t_ms": 541,
+     "src": "client",
+     "text": "  trace                : job_started > call_started > reply > gate"
+    },
+    {
+     "t_ms": 541,
+     "src": "client",
+     "text": "  last checkpoint      : step 3, node gating"
+    },
+    {
+     "t_ms": 541,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 541,
+     "src": "client",
+     "text": "no pack, grounded graph: refused: no_edge started > calling at step 1, 0 model calls"
+    },
+    {
+     "t_ms": 543,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 543,
+     "src": "client",
+     "text": "parked-audit.jsonl     : 9 lines"
+    },
+    {
+     "t_ms": 543,
+     "src": "client",
+     "text": "  on the held graph    : {\"ok\":true,\"path\":[\"started\",\"calling\",\"replied\",\"gating\",\"awaiting_approval\",\"tool_ran\",\"calling\",\"replied\",\"landed\"],\"complete\":true,\"edgesTaken\":[\"started>calling\",\"calling>replied\",\"replied>gating\",\"gating>awaiting_approval\",\"awaiting_approval>tool_ran\",\"tool_ran>calling\",\"calling>replied\",\"replied>landed\"]}"
+    },
+    {
+     "t_ms": 544,
+     "src": "client",
+     "text": "  on the audit's graph : {\"ok\":false,\"line\":5,\"from\":\"gating\",\"to\":\"awaiting_approval\",\"reason\":\"no edge gating > awaiting_approval\"}"
+    }
+   ],
+   "expect": [
+    {
+     "text": "refused: no_edge gating > awaiting_approval",
+     "found": true
+    },
+    {
+     "text": "refused: no_edge started > calling",
+     "found": true
+    }
+   ]
+  }
+ ]
+}

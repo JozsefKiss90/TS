@@ -1,0 +1,1031 @@
+{
+ "meta": {
+  "recorded_at": "2026-12-21T14:28:28+00:00",
+  "node": "v22.23.5",
+  "pnpm": "12.25.1",
+  "git_head": "c45721e",
+  "mock_port": 8790,
+  "sandbox": "copy of hermes-sdk-lab and of ADR 0005; the repo is not touched",
+  "note": "Real output of each command. Timestamps are ms from the start of the run. No run used the mock or the GPU; the live series are read from committed files."
+ },
+ "runs": [
+  {
+   "id": "17test",
+   "steps": [
+    3,
+    10
+   ],
+   "lab": "17-local-gateway",
+   "cwd": "hermes-sdk-lab/17-local-gateway",
+   "cmd": "pnpm test",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 815,
+   "lines": [
+    {
+     "t_ms": 141,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 141,
+     "src": "client",
+     "text": " RUN  v3.2.7 /tmp/claude-1000/s/164102618619/scratchpad/rec-p5/lab-sandbox/17-local-gateway"
+    },
+    {
+     "t_ms": 141,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 324,
+     "src": "client",
+     "text": " ✓ tests/wire-recorder.test.ts (2 tests) 7ms"
+    },
+    {
+     "t_ms": 356,
+     "src": "client",
+     "text": " ✓ tests/gpu-meter.test.ts (3 tests) 4ms"
+    },
+    {
+     "t_ms": 359,
+     "src": "client",
+     "text": " ✓ tests/verify-server.test.ts (7 tests) 9ms"
+    },
+    {
+     "t_ms": 374,
+     "src": "client",
+     "text": " ✓ tests/fixtures.test.ts (8 tests) 17ms"
+    },
+    {
+     "t_ms": 395,
+     "src": "client",
+     "text": " ✓ tests/gateway.test.ts (26 tests) 22ms"
+    },
+    {
+     "t_ms": 418,
+     "src": "client",
+     "text": " ✓ tests/live-evidence.test.ts (6 tests) 6ms"
+    },
+    {
+     "t_ms": 424,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 425,
+     "src": "client",
+     "text": " Test Files  6 passed (6)"
+    },
+    {
+     "t_ms": 425,
+     "src": "client",
+     "text": "      Tests  52 passed (52)"
+    },
+    {
+     "t_ms": 425,
+     "src": "client",
+     "text": "   Start at  15:28:28"
+    },
+    {
+     "t_ms": 425,
+     "src": "client",
+     "text": "   Duration  283ms (transform 234ms, setup 0ms, collect 475ms, tests 65ms, environment 1ms, prepare 319ms)"
+    },
+    {
+     "t_ms": 425,
+     "src": "client",
+     "text": ""
+    }
+   ],
+   "expect": [
+    {
+     "text": "52 passed",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "17fixtures",
+   "steps": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "lab": "17-local-gateway",
+   "cwd": "hermes-sdk-lab/17-local-gateway",
+   "cmd": "pnpm exec vitest run tests/fixtures.test.ts --reporter verbose",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 715,
+   "lines": [
+    {
+     "t_ms": 131,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 131,
+     "src": "client",
+     "text": " RUN  v3.2.7 /tmp/claude-1000/s/164102618619/scratchpad/rec-p5/lab-sandbox/17-local-gateway"
+    },
+    {
+     "t_ms": 131,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 344,
+     "src": "client",
+     "text": " ✓ tests/fixtures.test.ts > real llama-server bytes, replayed through the adapter > plain gives the recorded result 9ms"
+    },
+    {
+     "t_ms": 344,
+     "src": "client",
+     "text": " ✓ tests/fixtures.test.ts > real llama-server bytes, replayed through the adapter > tool-ask gives the recorded result 2ms"
+    },
+    {
+     "t_ms": 344,
+     "src": "client",
+     "text": " ✓ tests/fixtures.test.ts > real llama-server bytes, replayed through the adapter > tool-answer gives the recorded result 1ms"
+    },
+    {
+     "t_ms": 344,
+     "src": "client",
+     "text": " ✓ tests/fixtures.test.ts > real llama-server bytes, replayed through the adapter > unauthorized gives the recorded result 1ms"
+    },
+    {
+     "t_ms": 344,
+     "src": "client",
+     "text": " ✓ tests/fixtures.test.ts > real llama-server bytes, replayed through the adapter > cancelled: an abort during reasoning keeps no partial text 1ms"
+    },
+    {
+     "t_ms": 344,
+     "src": "client",
+     "text": " ✓ tests/fixtures.test.ts > real llama-server bytes, replayed through the adapter > sends the same request body the live run sent 1ms"
+    },
+    {
+     "t_ms": 344,
+     "src": "client",
+     "text": " ✓ tests/fixtures.test.ts > the recordings replay at the port > answers the recorded request and refuses a changed one 1ms"
+    },
+    {
+     "t_ms": 344,
+     "src": "client",
+     "text": " ✓ tests/fixtures.test.ts > the wire recorder > marks a stream the gateway read to [DONE] as complete 1ms"
+    },
+    {
+     "t_ms": 352,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 352,
+     "src": "client",
+     "text": " Test Files  1 passed (1)"
+    },
+    {
+     "t_ms": 352,
+     "src": "client",
+     "text": "      Tests  8 passed (8)"
+    },
+    {
+     "t_ms": 352,
+     "src": "client",
+     "text": "   Start at  15:28:29"
+    },
+    {
+     "t_ms": 353,
+     "src": "client",
+     "text": "   Duration  221ms (transform 43ms, setup 0ms, collect 59ms, tests 19ms, environment 0ms, prepare 46ms)"
+    },
+    {
+     "t_ms": 353,
+     "src": "client",
+     "text": ""
+    }
+   ],
+   "expect": [
+    {
+     "text": "plain gives the recorded result",
+     "found": true
+    },
+    {
+     "text": "tool-ask gives the recorded result",
+     "found": true
+    },
+    {
+     "text": "tool-answer gives the recorded result",
+     "found": true
+    },
+    {
+     "text": "unauthorized gives the recorded result",
+     "found": true
+    },
+    {
+     "text": "cancelled: an abort during reasoning keeps no partial text",
+     "found": true
+    },
+    {
+     "text": "answers the recorded request and refuses a changed one",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "17evidence",
+   "steps": [
+    12
+   ],
+   "lab": "17-local-gateway",
+   "cwd": "hermes-sdk-lab/17-local-gateway",
+   "cmd": "pnpm exec vitest run tests/live-evidence.test.ts --reporter verbose",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 765,
+   "lines": [
+    {
+     "t_ms": 134,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 134,
+     "src": "client",
+     "text": " RUN  v3.2.7 /tmp/claude-1000/s/164102618619/scratchpad/rec-p5/lab-sandbox/17-local-gateway"
+    },
+    {
+     "t_ms": 134,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 383,
+     "src": "client",
+     "text": " ✓ tests/live-evidence.test.ts > lesson 0029 live evidence > every series ran the frozen benchmark on the pinned profile 1ms"
+    },
+    {
+     "t_ms": 383,
+     "src": "client",
+     "text": " ✓ tests/live-evidence.test.ts > lesson 0029 live evidence > series 2 and 3 pass ADR 0005's rule against series 1, at the owner's 0.05 2ms"
+    },
+    {
+     "t_ms": 383,
+     "src": "client",
+     "text": " ✓ tests/live-evidence.test.ts > lesson 0029 live evidence > the committed live baseline is that rule, and every series passes it 1ms"
+    },
+    {
+     "t_ms": 383,
+     "src": "client",
+     "text": " ✓ tests/live-evidence.test.ts > lesson 0029 live evidence > a series with a new failing grader in two runs is refused 1ms"
+    },
+    {
+     "t_ms": 383,
+     "src": "client",
+     "text": " ✓ tests/live-evidence.test.ts > reports_tool_output reads the tool output word for word > passes the fake model's reply, which copies the string 0ms"
+    },
+    {
+     "t_ms": 383,
+     "src": "client",
+     "text": " ✓ tests/live-evidence.test.ts > reports_tool_output reads the tool output word for word > fails Qwen's reply, which states all three numbers in its own words 0ms"
+    },
+    {
+     "t_ms": 390,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 390,
+     "src": "client",
+     "text": " Test Files  1 passed (1)"
+    },
+    {
+     "t_ms": 390,
+     "src": "client",
+     "text": "      Tests  6 passed (6)"
+    },
+    {
+     "t_ms": 390,
+     "src": "client",
+     "text": "   Start at  15:28:29"
+    },
+    {
+     "t_ms": 390,
+     "src": "client",
+     "text": "   Duration  256ms (transform 70ms, setup 0ms, collect 109ms, tests 5ms, environment 0ms, prepare 43ms)"
+    },
+    {
+     "t_ms": 390,
+     "src": "client",
+     "text": ""
+    }
+   ],
+   "expect": [
+    {
+     "text": "every series ran the frozen benchmark on the pinned profile",
+     "found": true
+    },
+    {
+     "text": "fails Qwen's reply, which states all three numbers in its own words",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "16livegate",
+   "steps": [
+    13
+   ],
+   "lab": "16-benchmark",
+   "cwd": "hermes-sdk-lab/16-benchmark",
+   "cmd": "pnpm live-gate baselines/benchmark-v1.live-qwen38.json ../17-local-gateway/evidence/2026-12-16/series-3.json",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 514,
+   "lines": [
+    {
+     "t_ms": 157,
+     "src": "client",
+     "text": "PASSED live gate"
+    }
+   ],
+   "expect": [
+    {
+     "text": "PASSED live gate",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "16livepromote",
+   "steps": [
+    13
+   ],
+   "lab": "16-benchmark",
+   "cwd": "hermes-sdk-lab/16-benchmark",
+   "cmd": "pnpm live-gate --promote --adr docs/adr/0005-promotion-rule-for-a-live-baseline.md --new-failure-frequency 0.05 --output promoted.json ../17-local-gateway/evidence/2026-12-16/series-1.json ../17-local-gateway/evidence/2026-12-16/series-2.json ../17-local-gateway/evidence/2026-12-16/series-3.json",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 464,
+   "lines": [
+    {
+     "t_ms": 120,
+     "src": "client",
+     "text": "PROMOTED live baseline: promoted.json"
+    }
+   ],
+   "expect": [
+    {
+     "text": "PROMOTED live baseline",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "18offline",
+   "steps": [
+    14
+   ],
+   "lab": "18-agent-sdk",
+   "cwd": "hermes-sdk-lab/18-agent-sdk",
+   "cmd": "pnpm exec vitest run tests/offline-benchmark.test.ts --reporter verbose",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 4371,
+   "lines": [
+    {
+     "t_ms": 132,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 132,
+     "src": "client",
+     "text": " RUN  v3.2.7 /tmp/claude-1000/s/164102618619/scratchpad/rec-p5/lab-sandbox/18-agent-sdk"
+    },
+    {
+     "t_ms": 132,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 3195,
+     "src": "client",
+     "text": "2026-12-21 15:28:34 [ERROR] [ProcessTransport] CLI process exited with code 53"
+    },
+    {
+     "t_ms": 3979,
+     "src": "client",
+     "text": " ✓ tests/offline-benchmark.test.ts > benchmark-v1 through the real Qwen Code CLI, offline > earns lab 12's grades on the fake's replies, with every model call in the trace 3506ms"
+    },
+    {
+     "t_ms": 3987,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 3987,
+     "src": "client",
+     "text": " Test Files  1 passed (1)"
+    },
+    {
+     "t_ms": 3987,
+     "src": "client",
+     "text": "      Tests  1 passed (1)"
+    },
+    {
+     "t_ms": 3987,
+     "src": "client",
+     "text": "   Start at  15:28:31"
+    },
+    {
+     "t_ms": 3987,
+     "src": "client",
+     "text": "   Duration  3.85s (transform 100ms, setup 0ms, collect 200ms, tests 3.51s, environment 0ms, prepare 49ms)"
+    },
+    {
+     "t_ms": 3987,
+     "src": "client",
+     "text": ""
+    }
+   ],
+   "expect": [
+    {
+     "text": "earns lab 12's grades on the fake's replies, with every model call in the trace",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "18wire",
+   "steps": [
+    15
+   ],
+   "lab": "18-agent-sdk",
+   "cwd": "hermes-sdk-lab/18-agent-sdk",
+   "cmd": "pnpm exec vitest run tests/wire-proxy.test.ts --reporter verbose",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 765,
+   "lines": [
+    {
+     "t_ms": 128,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 128,
+     "src": "client",
+     "text": " RUN  v3.2.7 /tmp/claude-1000/s/164102618619/scratchpad/rec-p5/lab-sandbox/18-agent-sdk"
+    },
+    {
+     "t_ms": 128,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 367,
+     "src": "client",
+     "text": " ✓ tests/wire-proxy.test.ts > the recording wire proxy > forwards a chat call byte for byte and judges the reply with lab 17's parser 20ms"
+    },
+    {
+     "t_ms": 367,
+     "src": "client",
+     "text": " ✓ tests/wire-proxy.test.ts > the recording wire proxy > forwards a broken stream unchanged and records it as a protocol failure 5ms"
+    },
+    {
+     "t_ms": 367,
+     "src": "client",
+     "text": " ✓ tests/wire-proxy.test.ts > the recording wire proxy > records a call whose upstream is unreachable, answers 502, and stops the GPU meter 2ms"
+    },
+    {
+     "t_ms": 367,
+     "src": "client",
+     "text": " ✓ tests/wire-proxy.test.ts > the recording wire proxy > passes other requests through and records only model calls 2ms"
+    },
+    {
+     "t_ms": 374,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 374,
+     "src": "client",
+     "text": " Test Files  1 passed (1)"
+    },
+    {
+     "t_ms": 374,
+     "src": "client",
+     "text": "      Tests  4 passed (4)"
+    },
+    {
+     "t_ms": 374,
+     "src": "client",
+     "text": "   Start at  15:28:35"
+    },
+    {
+     "t_ms": 374,
+     "src": "client",
+     "text": "   Duration  246ms (transform 63ms, setup 0ms, collect 87ms, tests 30ms, environment 0ms, prepare 41ms)"
+    },
+    {
+     "t_ms": 374,
+     "src": "client",
+     "text": ""
+    }
+   ],
+   "expect": [
+    {
+     "text": "forwards a chat call byte for byte and judges the reply with lab 17's parser",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "18settings",
+   "steps": [
+    16
+   ],
+   "lab": "18-agent-sdk",
+   "cwd": "hermes-sdk-lab/18-agent-sdk",
+   "cmd": "pnpm exec vitest run tests/sdk-settings.test.ts --reporter verbose",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 715,
+   "lines": [
+    {
+     "t_ms": 125,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 125,
+     "src": "client",
+     "text": " RUN  v3.2.7 /tmp/claude-1000/s/164102618619/scratchpad/rec-p5/lab-sandbox/18-agent-sdk"
+    },
+    {
+     "t_ms": 125,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 324,
+     "src": "client",
+     "text": " ✓ tests/sdk-settings.test.ts > sdkSettings > turns off what the CLI would do unasked, pins sampling, and holds the spec's held tools 1ms"
+    },
+    {
+     "t_ms": 324,
+     "src": "client",
+     "text": " ✓ tests/sdk-settings.test.ts > sdkSettings > asks for nothing when the spec holds nothing 0ms"
+    },
+    {
+     "t_ms": 331,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 332,
+     "src": "client",
+     "text": " Test Files  1 passed (1)"
+    },
+    {
+     "t_ms": 332,
+     "src": "client",
+     "text": "      Tests  2 passed (2)"
+    },
+    {
+     "t_ms": 332,
+     "src": "client",
+     "text": "   Start at  15:28:36"
+    },
+    {
+     "t_ms": 332,
+     "src": "client",
+     "text": "   Duration  206ms (transform 53ms, setup 0ms, collect 70ms, tests 1ms, environment 0ms, prepare 41ms)"
+    },
+    {
+     "t_ms": 332,
+     "src": "client",
+     "text": ""
+    }
+   ],
+   "expect": [
+    {
+     "text": "turns off what the CLI would do unasked, pins sampling, and holds the spec's held tools",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "18gate",
+   "steps": [
+    17
+   ],
+   "lab": "16-benchmark",
+   "cwd": "hermes-sdk-lab/16-benchmark",
+   "cmd": "pnpm live-gate baselines/benchmark-v1.live-qwen38.json ../18-agent-sdk/evidence/2026-12-17/series-1.json",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 1,
+   "client_start_ms": 0,
+   "duration_ms": 464,
+   "lines": [
+    {
+     "t_ms": 119,
+     "src": "client",
+     "text": "REFUSED: new_failure:grounded-audit:ends_as_expected, new_failure:grounded-audit:within_ceiling"
+    }
+   ],
+   "expect": [
+    {
+     "text": "REFUSED: new_failure:grounded-audit:ends_as_expected, new_failure:grounded-audit:within_ceiling",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "18evidence",
+   "steps": [
+    17
+   ],
+   "lab": "18-agent-sdk",
+   "cwd": "hermes-sdk-lab/18-agent-sdk",
+   "cmd": "pnpm exec vitest run tests/live-evidence.test.ts --reporter verbose",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 767,
+   "lines": [
+    {
+     "t_ms": 136,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 136,
+     "src": "client",
+     "text": " RUN  v3.2.7 /tmp/claude-1000/s/164102618619/scratchpad/rec-p5/lab-sandbox/18-agent-sdk"
+    },
+    {
+     "t_ms": 136,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 395,
+     "src": "client",
+     "text": " ✓ tests/live-evidence.test.ts > lesson 0030 live evidence > ran the frozen benchmark on the pinned profile, through the SDK loop 1ms"
+    },
+    {
+     "t_ms": 395,
+     "src": "client",
+     "text": " ✓ tests/live-evidence.test.ts > lesson 0030 live evidence > every call on the wire parsed and has a reply line in its trace 1ms"
+    },
+    {
+     "t_ms": 395,
+     "src": "client",
+     "text": " ✓ tests/live-evidence.test.ts > lesson 0030 live evidence > the live gate refuses the series, on grounded-audit's two new failing graders 1ms"
+    },
+    {
+     "t_ms": 395,
+     "src": "client",
+     "text": " ✓ tests/live-evidence.test.ts > lesson 0030 live evidence > grounded-audit went over its 2,000-token ceiling in every trial, and lab 12 never did 0ms"
+    },
+    {
+     "t_ms": 395,
+     "src": "client",
+     "text": " ✓ tests/live-evidence.test.ts > lesson 0030 live evidence > each task cost the SDK loop about twice lab 12's tokens 0ms"
+    },
+    {
+     "t_ms": 395,
+     "src": "client",
+     "text": " ✓ tests/live-evidence.test.ts > lesson 0030 live evidence > per-call usage, read from the recordings > sums to the committed per-trial totals of both series 1ms"
+    },
+    {
+     "t_ms": 395,
+     "src": "client",
+     "text": " ✓ tests/live-evidence.test.ts > lesson 0030 live evidence > per-call usage, read from the recordings > the first grounded-audit call costs the SDK about 870 input tokens, against lab 12's 390 0ms"
+    },
+    {
+     "t_ms": 402,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 402,
+     "src": "client",
+     "text": " Test Files  1 passed (1)"
+    },
+    {
+     "t_ms": 402,
+     "src": "client",
+     "text": "      Tests  7 passed (7)"
+    },
+    {
+     "t_ms": 402,
+     "src": "client",
+     "text": "   Start at  15:28:37"
+    },
+    {
+     "t_ms": 402,
+     "src": "client",
+     "text": "   Duration  266ms (transform 82ms, setup 0ms, collect 120ms, tests 6ms, environment 0ms, prepare 51ms)"
+    },
+    {
+     "t_ms": 402,
+     "src": "client",
+     "text": ""
+    }
+   ],
+   "expect": [
+    {
+     "text": "grounded-audit went over its 2,000-token ceiling in every trial, and lab 12 never did",
+     "found": true
+    },
+    {
+     "text": "each task cost the SDK loop about twice lab 12's tokens",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "18park",
+   "steps": [
+    18
+   ],
+   "lab": "18-agent-sdk",
+   "cwd": "hermes-sdk-lab/18-agent-sdk",
+   "cmd": "pnpm exec vitest run tests/park-probe.test.ts --reporter verbose",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 11087,
+   "lines": [
+    {
+     "t_ms": 124,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 124,
+     "src": "client",
+     "text": " RUN  v3.2.7 /tmp/claude-1000/s/164102618619/scratchpad/rec-p5/lab-sandbox/18-agent-sdk"
+    },
+    {
+     "t_ms": 124,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 2724,
+     "src": "client",
+     "text": " ✓ tests/park-probe.test.ts > parking a held call through the SDK, real CLI, offline > ends retry_later, and the CLI still sends a model call the trace never sees 2226ms"
+    },
+    {
+     "t_ms": 4967,
+     "src": "client",
+     "text": " ✓ tests/park-probe.test.ts > parking a held call through the SDK, real CLI, offline > leaves a second record of the job, the CLI's own session file, with the call cancelled 2242ms"
+    },
+    {
+     "t_ms": 7954,
+     "src": "client",
+     "text": " ✓ tests/park-probe.test.ts > parking a held call through the SDK, real CLI, offline > a resumed session with the operator's approval does not run the held tool 2987ms"
+    },
+    {
+     "t_ms": 10700,
+     "src": "client",
+     "text": " ✓ tests/park-probe.test.ts > parking a held call through the SDK, real CLI, offline > continueLastTurn() refuses, because the CLI already finished the turn 2846ms"
+    },
+    {
+     "t_ms": 10709,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 10709,
+     "src": "client",
+     "text": " Test Files  1 passed (1)"
+    },
+    {
+     "t_ms": 10709,
+     "src": "client",
+     "text": "      Tests  4 passed (4)"
+    },
+    {
+     "t_ms": 10709,
+     "src": "client",
+     "text": "   Start at  15:28:38"
+    },
+    {
+     "t_ms": 10709,
+     "src": "client",
+     "text": "   Duration  10.58s (transform 67ms, setup 0ms, collect 148ms, tests 10.30s, environment 0ms, prepare 42ms)"
+    },
+    {
+     "t_ms": 10709,
+     "src": "client",
+     "text": ""
+    }
+   ],
+   "expect": [
+    {
+     "text": "ends retry_later, and the CLI still sends a model call the trace never sees",
+     "found": true
+    },
+    {
+     "text": "leaves a second record of the job, the CLI's own session file, with the call cancelled",
+     "found": true
+    },
+    {
+     "text": "a resumed session with the operator's approval does not run the held tool",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "18deadline",
+   "steps": [
+    19
+   ],
+   "lab": "18-agent-sdk",
+   "cwd": "hermes-sdk-lab/18-agent-sdk",
+   "cmd": "pnpm exec vitest run tests/deadline-probe.test.ts --reporter verbose",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 10345,
+   "lines": [
+    {
+     "t_ms": 128,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 128,
+     "src": "client",
+     "text": " RUN  v3.2.7 /tmp/claude-1000/s/164102618619/scratchpad/rec-p5/lab-sandbox/18-agent-sdk"
+    },
+    {
+     "t_ms": 128,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 9939,
+     "src": "client",
+     "text": " ✓ tests/deadline-probe.test.ts > a deadline stop through the SDK, real CLI, offline > ends the Hermes job on time, but leaves the CLI running and the model request open 9529ms"
+    },
+    {
+     "t_ms": 9949,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 9949,
+     "src": "client",
+     "text": " Test Files  1 passed (1)"
+    },
+    {
+     "t_ms": 9949,
+     "src": "client",
+     "text": "      Tests  1 passed (1)"
+    },
+    {
+     "t_ms": 9949,
+     "src": "client",
+     "text": "   Start at  15:28:49"
+    },
+    {
+     "t_ms": 9950,
+     "src": "client",
+     "text": "   Duration  9.82s (transform 59ms, setup 0ms, collect 142ms, tests 9.53s, environment 0ms, prepare 50ms)"
+    },
+    {
+     "t_ms": 9950,
+     "src": "client",
+     "text": ""
+    }
+   ],
+   "expect": [
+    {
+     "text": "ends the Hermes job on time, but leaves the CLI running and the model request open",
+     "found": true
+    }
+   ]
+  },
+  {
+   "id": "18adr",
+   "steps": [
+    20
+   ],
+   "lab": "18-agent-sdk",
+   "cwd": "hermes-sdk-lab/18-agent-sdk",
+   "cmd": "pnpm exec vitest run tests/adr-0006.test.ts --reporter verbose",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 766,
+   "lines": [
+    {
+     "t_ms": 159,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 159,
+     "src": "client",
+     "text": " RUN  v3.2.7 /tmp/claude-1000/s/164102618619/scratchpad/rec-p5/lab-sandbox/18-agent-sdk"
+    },
+    {
+     "t_ms": 159,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 395,
+     "src": "client",
+     "text": " ✓ tests/adr-0006.test.ts > ADR 0006: the kept route against the live gate > lab 12's loop passes in all three live series of lesson 0029 3ms"
+    },
+    {
+     "t_ms": 395,
+     "src": "client",
+     "text": " ✓ tests/adr-0006.test.ts > ADR 0006: the kept route against the live gate > the SDK loop's live series of lesson 0030 is refused, on the same profile and benchmark 1ms"
+    },
+    {
+     "t_ms": 402,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 402,
+     "src": "client",
+     "text": " Test Files  1 passed (1)"
+    },
+    {
+     "t_ms": 402,
+     "src": "client",
+     "text": "      Tests  2 passed (2)"
+    },
+    {
+     "t_ms": 402,
+     "src": "client",
+     "text": "   Start at  15:29:00"
+    },
+    {
+     "t_ms": 402,
+     "src": "client",
+     "text": "   Duration  242ms (transform 66ms, setup 0ms, collect 93ms, tests 5ms, environment 0ms, prepare 47ms)"
+    },
+    {
+     "t_ms": 402,
+     "src": "client",
+     "text": ""
+    }
+   ],
+   "expect": [
+    {
+     "text": "lab 12's loop passes in all three live series of lesson 0029",
+     "found": true
+    },
+    {
+     "text": "the SDK loop's live series of lesson 0030 is refused, on the same profile and benchmark",
+     "found": true
+    }
+   ]
+  }
+ ]
+}

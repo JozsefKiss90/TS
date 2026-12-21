@@ -9,8 +9,9 @@ Every time a symbol appears is computed, not typed in:
     commit added a file of that name to the phase's labs.
   - flow view: the phase's nodes from dataflow-generator/dataflow.py, each timed by the
     high-level card it matches. Recorded runs show as handoffs between lanes; each handoff is
-    matched from one recorded line by a pattern in HANDOFF.
-Used by animated_p1.py.
+    matched from one recorded line by a pattern in the phase's cfg["handoff"].
+Phase-specific settings (labs, columns, handoff patterns, lane names) come in cfg.
+Used by animated_p0.py, animated_p1.py and animated_p2.py.
 """
 import json
 import os
@@ -44,9 +45,13 @@ def _lesson(subject, fallback):
 class Timeline:
     """Maps lessons and evidence citations onto the page's steps."""
 
-    def __init__(self, steps):
+    def __init__(self, steps, skip=0):
+        """skip: the first steps only recap the previous phase (Phase 2: steps 1-2), so their lesson
+        citations do not date this phase's symbols."""
         self.first, self.cited = {}, {}
         for i, st in enumerate(steps, 1):
+            if i <= skip:
+                continue
             for les in st["les"]:
                 self.first.setdefault(les[:4], i)
             for e in st["ev"]:
@@ -60,24 +65,32 @@ class Timeline:
 
 
 # ------------------------------------------------------------------ class view
-def class_data(tl, labs, lab_first_lesson, last_lesson):
+def class_data(tl, labs, lab_first_lesson, last_lesson, per_lab=False, min_lesson=None):
+    """per_lab=False (Phase 1): labs build on each other, so one type name is one box, dated by its
+    first declaration in any lab. per_lab=True (Phase 0): each lab is a separate copy, so each
+    lab's declaration is its own box, dated within that lab, and boxes group by lab and file."""
     pat = re.compile(r"hermes-sdk-lab/(" + "|".join(labs) + r")-[^/]+/src/([^/]+\.ts)$")
     by_label = {}
     for n in GRAPH["nodes"]:
         m = pat.search(n.get("source_file") or "")
         if m and n.get("_callable_class"):
-            by_label.setdefault(n["label"], []).append((m.group(1), n))
+            key = f'{m.group(1)}:{n["label"]}' if per_lab else n["label"]
+            by_label.setdefault(key, []).append((m.group(1), n))
     byid = {n["id"]: n for n in GRAPH["nodes"]}
     out, left_out = {}, []
-    for label, ns in by_label.items():
+    for key, ns in by_label.items():
         ns.sort(key=lambda x: x[0])
         first_lab, rep = ns[0][0], ns[-1][1]
+        label = rep["label"]
         log = git("log", "--reverse", "--format=%h|%s", "-G", rf"(interface|type|class) {label}\b", "--",
-                  *[f"hermes-sdk-lab/{lb}-*/src/*.ts" for lb in labs]).splitlines()
+                  *[f"hermes-sdk-lab/{lb}-*/src/*.ts" for lb in ([first_lab] if per_lab else labs)]).splitlines()
         h, subj = log[0].split("|", 1) if log else ("", "")
         les = _lesson(subj, lab_first_lesson[first_lab])
+        fb = {"fblab": first_lab} if not re.search(r"[Ll]esson \d", subj) else {}
+        if min_lesson and les < min_lesson:   # an earlier phase's type, drawn on that phase's page
+            continue
         if les > last_lesson:
-            left_out.append(dict(label=label, lesson=les))
+            left_out.append(dict(label=label, lesson=les, lab=first_lab))
             continue
         path = rep["source_file"]
         line = int((rep.get("source_location") or "L1")[1:])
@@ -87,10 +100,11 @@ def class_data(tl, labs, lab_first_lesson, last_lesson):
         members = [byid[lk["target"]]["label"] for lk in GRAPH["links"]
                    if lk["source"] == rep["id"] and lk["relation"] == "method" and lk["target"] in byid][:3]
         fields = list((rep.get("_ts_fields") or rep.get("_ts_property_shape") or {}).keys())[:3]
-        out[label] = dict(label=label, kind=kind, file=path, base=Path(path).name, line=line, href=vscode(path, line),
+        base = f"{first_lab} · {Path(path).name}" if per_lab else Path(path).name
+        out[key] = dict(label=label, kind=kind, file=path, base=base, line=line, href=vscode(path, line),
                           lesson=les, commit=h, subject=subj[:90], step=tl.step_for(les, label),
-                          members=members, fields=fields, ids=[n["id"] for _, n in ns])
-    id2label = {i: lb for lb, d in out.items() for i in d["ids"]}
+                          members=members, fields=fields, ids=[n["id"] for _, n in ns], **fb)
+    id2label = {i: k for k, d in out.items() for i in d["ids"]}
     edges = set()
     for lk in GRAPH["links"]:
         if lk.get("confidence") != "EXTRACTED" or lk["relation"] not in ("implements", "references", "extends"):
@@ -108,18 +122,22 @@ def class_svg(classes, edges, columns):
     for col in columns:
         y = 10
         for base in col:
-            items = sorted([c for c in classes.values() if c["base"] == base], key=lambda c: (c["step"], c["label"]))
+            items = sorted([(k, c) for k, c in classes.items() if c["base"] == base], key=lambda kc: (kc[1]["step"], kc[1]["label"]))
             if not items:
                 continue
             h = PADT + len(items) * (BH + GAP) + 4
-            first = min(c["step"] for c in items)
+            first = min(c["step"] for _, c in items)
             o.append(f'<g class="el pop" data-from="{first}"><rect x="{x}" y="{y}" width="{BW + 16}" height="{h}" rx="6" '
                      f'fill="rgba(45,49,66,.035)" stroke="var(--rule)"/><text class="eyebrow-t" x="{x + 8}" y="{y + 18}">{escape(base)}</text></g>')
             yy = y + PADT
-            for c in items:
-                pos[c["label"]] = (x + 8, yy)
-                sub = " · ".join(c["members"] or c["fields"])
-                o.append(f'<g class="el pop vi" data-from="{c["step"]}" data-vi="c:{escape(c["label"])}">'
+            for k, c in items:
+                pos[k] = (x + 8, yy)
+                parts = c["members"] or c["fields"]
+                sub = " · ".join(parts)
+                while len(sub) > 40 and len(parts) > 1:   # a cut line ran past the box: keep whole members only
+                    parts = parts[:-1]
+                    sub = " · ".join(parts)
+                o.append(f'<g class="el pop vi" data-from="{c["step"]}" data-vi="c:{escape(k)}">'
                          f'<rect class="hit" x="{x + 8}" y="{yy}" width="{BW}" height="{BH}" rx="4" fill="#fff" stroke="var(--ink)" stroke-width=".9"/>'
                          f'<text class="role" x="{x + 14}" y="{yy + 12}" fill="var(--muted)">{c["kind"].upper()} · LESSON {c["lesson"]}</text>'
                          f'<text class="name" x="{x + 14}" y="{yy + 26}" style="font-size:10px">{escape(c["label"])}</text>'
@@ -146,7 +164,7 @@ def class_svg(classes, edges, columns):
         dash = ' stroke-dasharray="4,3"' if rel == "implements" else ""
         mk = "varh" if rel == "implements" else "var"
         lines.append(f'<g class="el pop" data-from="{step}"><path d="{d}" fill="none" stroke="var(--muted)" stroke-width=".9" opacity=".7"{dash} marker-end="url(#{mk})">'
-                     f'<title>{escape(a)} {rel} {escape(b)}</title></path></g>')
+                     f'<title>{escape(classes[a]["label"])} {rel} {escape(classes[b]["label"])}</title></path></g>')
     return x, height + 10, "\n".join(lines + o)
 
 
@@ -155,7 +173,12 @@ IMPORT = re.compile(r'(import|export)\s+(type\s+)?([^;]*?)\s*from\s+"([^"]+)"', 
 EXPORT = re.compile(r"^export\s+(?:async\s+)?(?:function|class|interface|type|const|abstract class)\s+(\w+)", re.M)
 
 
-def module_data(tl, lab_dirs, lab_first_lesson, done_grep):
+def module_data(tl, lab_dirs, lab_first_lesson, done_grep, date_by_path=False, foreign=False):
+    """date_by_path=False (Phase 1): a module is dated by the first commit that added a file of its
+    name to any of the phase's labs. date_by_path=True (Phase 0, separate labs that share file
+    names): by the first commit that added that exact path. foreign=True (Phase 2): a lab of this
+    phase imports a module of an earlier phase's lab; that module is drawn from step 1, marked as
+    earlier, and its own imports are not followed."""
     commit, subj = git("log", "-1", "--format=%h|%s", f"--grep={done_grep}").strip().split("|", 1)
     files = [f for d in lab_dirs for f in git("ls-tree", "-r", "--name-only", commit, f"hermes-sdk-lab/{d}/src").split()
              if f.endswith(".ts") and not f.endswith(".test.ts")]
@@ -177,20 +200,27 @@ def module_data(tl, lab_dirs, lab_first_lesson, done_grep):
                 default = re.sub(r"\{.*\}", "", spec, flags=re.S).strip().strip(",").strip()
                 to = (not default) and bool(b) and all(x.strip().startswith("type ") for x in b.group(1).split(",") if x.strip())
             edges[(rel, t)] = edges.get((rel, t), True) and to
+        where = [f] if date_by_path else [f"hermes-sdk-lab/{lb}-*/src/{Path(f).name}" for lb in lab_first_lesson]
         added = [x for x in git("log", "--reverse", "--diff-filter=A", "--format=@%h|%s", "--name-only", "--",
-                                *[f"hermes-sdk-lab/{lb}-*/src/{Path(f).name}" for lb in lab_first_lesson]).split("\n") if x.strip()]
+                                *where).split("\n") if x.strip()]
         h, s = added[0][1:].split("|", 1)
         first_file = next(x for x in added[1:] if not x.startswith("@"))
         lab = re.search(r"hermes-sdk-lab/(\d\d)-", first_file).group(1)
         les = _lesson(s, lab_first_lesson[lab])
+        fb = {"fblab": lab} if not re.search(r"[Ll]esson \d", s) else {}
         mods[rel] = dict(id=rel, name=Path(rel).stem, lab=rel[:2], lesson=les, commit=h, subject=s[:90],
-                         step=tl.first[les], exports=EXPORT.findall(src)[:6], href=vscode("hermes-sdk-lab/" + rel))
+                         step=tl.first[les], exports=EXPORT.findall(src)[:6], href=vscode("hermes-sdk-lab/" + rel), **fb)
     for (a, t) in list(edges):
         if t.startswith("npm:") and t not in mods:
             mods[t] = dict(id=t, name=t[4:], lab="npm", lesson="", commit="", subject="", step=99, exports=[], href="")
     for (a, t) in edges:
         if t.startswith("npm:"):
             mods[t]["step"] = min(mods[t]["step"], mods[a]["step"])
+    if foreign:
+        for (_, t) in edges:
+            if t not in mods and not t.startswith("npm:"):
+                mods[t] = dict(id=t, name=Path(t).stem, lab=t[:2], lesson="", commit="", subject="", step=1, exports=[],
+                               href=vscode("hermes-sdk-lab/" + t), foreign=True)
     missing = {t for (_, t) in edges if t not in mods}
     assert not missing, f"imports point at files absent at {commit}: {missing}"
     return mods, edges, dict(commit=commit, subject=subj)
@@ -209,15 +239,20 @@ def module_svg(mods, edges):
     rows = {}
     for m in mods:
         rows.setdefault(rank[m], []).append(m)
-    BW, BH, RH, W = 132, 40, 76, 1000
+    BW, BH, RH, W, PER = 132, 40, 76, 1000, 7          # a rank with more than PER modules wraps onto more lines
     top = max(rows)
     pos, o, lines = {}, [], []
+    start, ly = {}, 14                                  # the top line of each rank, from the highest rank down
+    for rk in range(top, -1, -1):
+        start[rk] = ly
+        ly += RH * max(1, -(-len(rows.get(rk, [])) // PER))   # an empty rank keeps its line, as before
     for rk, ms in rows.items():
         ms.sort(key=lambda m: (mods[m]["lab"], mods[m]["name"]))
-        y = 14 + (top - rk) * RH
-        span = W / len(ms)
-        for i, m in enumerate(ms):
-            pos[m] = (span * i + (span - BW) / 2, y)
+        for c in range(0, len(ms), PER):
+            chunk = ms[c:c + PER]
+            span = W / len(chunk)
+            for i, m in enumerate(chunk):
+                pos[m] = (span * i + (span - BW) / 2, start[rk] + (c // PER) * RH)
     for (a, t), typeonly in sorted(edges.items()):
         (ax, ay), (bx, by) = pos[a], pos[t]
         x1, y1, x2, y2 = ax + BW / 2, ay + BH, bx + BW / 2, by
@@ -228,19 +263,21 @@ def module_svg(mods, edges):
                      f'<title>{escape(a)} imports {escape(t)}{" (types only)" if typeonly else ""}</title></path></g>')
     for m, (x, y) in pos.items():
         d = mods[m]
-        npm = d["lab"] == "npm"
-        sub = "npm package" if npm else f'lab {d["lab"]} · lesson {d["lesson"]}'
-        stroke_dash = ' stroke-dasharray="2,2"' if npm else ""
+        npm, old = d["lab"] == "npm", d.get("foreign", False)
+        sub = "npm package" if npm else f'lab {d["lab"]} · earlier phase' if old else f'lab {d["lab"]} · lesson {d["lesson"]}'
+        stroke_dash = ' stroke-dasharray="2,2"' if npm or old else ""
+        fit = f' textLength="{BW - 14}" lengthAdjust="spacingAndGlyphs"' if len(d["name"]) > 21 else ""   # a long package name
         o.append(f'<g class="el pop vi" data-from="{d["step"]}" data-vi="m:{escape(m)}">'
                  f'<rect class="hit" x="{x:.0f}" y="{y}" width="{BW}" height="{BH}" rx="4" fill="{"#eef0f3" if npm else "#fff"}" '
                  f'stroke="var(--ink)" stroke-width=".9"{stroke_dash}/>'
-                 f'<text class="name" x="{x + 8:.0f}" y="{y + 17}" style="font-size:10.5px">{escape(d["name"])}</text>'
+                 f'<text class="name" x="{x + 8:.0f}" y="{y + 17}" style="font-size:10.5px"{fit}>{escape(d["name"])}</text>'
                  f'<text class="sub" x="{x + 8:.0f}" y="{y + 30}">{sub}</text></g>')
-    return W, 14 + (top + 1) * RH, "\n".join(lines + o)
+    return W, ly, "\n".join(lines + o)
 
 
 # ------------------------------------------------------------------ flow view
-HANDOFF = [  # (source, regex on the recorded line, from lane, to lane, label template)
+# Phase 1's handoff patterns. Each phase passes its own list as cfg["handoff"]:
+HANDOFF_P1 = [  # (source, regex on the recorded line, from lane, to lane, label template)
     ("mock", r"^POST /v1/messages\s+\((\S+)\)", "HRM", "SVC", "request {0}"),
     ("mock", r"^\s+(\S+) ⋯ message_delta \(stop_reason=(\w+)\)", "SVC", "HRM", "reply {0} · {1}"),
     ("mock", r"^\s+(\S+) → 200 stop_reason=(\w+)", "SVC", "HRM", "reply {0} · {1}"),
@@ -256,11 +293,11 @@ HANDOFF = [  # (source, regex on the recorded line, from lane, to lane, label te
 ]
 
 
-def handoffs(run):
+def handoffs(run, table):
     out = []
     for t, src, text, _mark, prompt in run["lines"]:
         kind = "prompt" if prompt else src
-        for hsrc, pat, a, b, tmpl in HANDOFF:
+        for hsrc, pat, a, b, tmpl in table:
             if hsrc != kind:
                 continue
             m = re.search(pat, text)
@@ -270,7 +307,9 @@ def handoffs(run):
     return out
 
 
-def flow_svg(phase_i, node_steps, arrow_steps, old_nodes, overrides):
+def flow_svg(phase_i, node_steps, arrow_steps, old_nodes, overrides, label_right=(), lane_heads=None):
+    """label_right: arrows whose label sits right of their vertical segment, below the lane line,
+    where the default spot would cross the segment and the target box."""
     ph = DF.PHASES[phase_i]
     LW, SLOT, HEAD, LH, NW, NH = DF.LABEL_W, DF.SLOT, DF.HEAD, DF.LANE_H, DF.NW, DF.NH
     RX0 = LW + 6 * SLOT + 40
@@ -278,6 +317,7 @@ def flow_svg(phase_i, node_steps, arrow_steps, old_nodes, overrides):
     W, H = RX1 + 16, HEAD + 4 * LH + 10
     o = []
     for k, (key, lab) in enumerate(DF.LANES):
+        lab = (lane_heads or {}).get(key, lab)
         y = HEAD + k * LH
         fill = "rgba(45,49,66,.035)" if k % 2 == 0 else "none"
         o.append(f'<rect x="0" y="{y}" width="{W}" height="{LH}" fill="{fill}"/>'
@@ -299,8 +339,9 @@ def flow_svg(phase_i, node_steps, arrow_steps, old_nodes, overrides):
                 f'<text class="name" x="{x + 7}" y="{y + 17}" style="font-size:10px">{escape(n["title"])}</text>'
                 f'<text class="sub" x="{x + 7}" y="{y + 31}">{escape(n["sub"])}</text>'
                 f'<text class="sub strong" x="{x + 7}" y="{y + 52}">{escape(n["tool"])}</text></g>')
-    for n in old_nodes:
-        o.append(box(n, 1, 1, old=True))
+    for n in old_nodes:   # a node, shown at step 1 only, or (node, last step)
+        n, to = n if isinstance(n, tuple) else (n, 1)
+        o.append(box(n, 1, to, old=True))
     for a, b, style, lab in ph["arrows"]:
         na, nb = nodes[a], nodes[b]
         ax, ay = DF.cx(na["step"]), DF.ymid(DF.LIX[na["lane"]])
@@ -316,7 +357,8 @@ def flow_svg(phase_i, node_steps, arrow_steps, old_nodes, overrides):
         dash = ' stroke-dasharray="4,3"' if style == "trigger" else ""
         mk = "vara" if style == "accent" else "var"
         step = arrow_steps.get((a, b), max(node_steps[a], node_steps[b]))
-        lbl = f'<text class="arrow-label" x="{(ax + bx) / 2 - 20}" y="{(ay + by) / 2 - 5}" fill="var(--accent)">{lab}</text>' if lab else ""
+        lx, ly = ((sx + ex) / 2 + 5, (ay + by) / 2 + 3) if (a, b) in label_right and ax != bx else ((ax + bx) / 2 - 20, (ay + by) / 2 - 5)
+        lbl = f'<text class="arrow-label" x="{lx}" y="{ly}" fill="var(--accent)">{lab}</text>' if lab else ""
         o.append(f'<g class="el pop" data-from="{step}"><path d="{d}" fill="none" stroke="{stroke}" stroke-width="1.1"{dash} marker-end="url(#{mk})"/>{lbl}</g>')
     for key, n in nodes.items():
         o.append(box(n, node_steps[key]))
@@ -398,16 +440,18 @@ function viewInfo(k){
       `<h3>Where it is declared</h3><p><a href="${c.href}">${esc(c.file)} · L${c.line}</a></p>` +
       (c.members.length ? `<h3>Methods</h3><p><code>${c.members.map(esc).join('</code>, <code>')}</code></p>` : '') +
       (c.fields.length ? `<h3>Fields</h3><p><code>${c.fields.map(esc).join('</code>, <code>')}</code></p>` : '') +
-      `<h3>Why at step ${c.step}</h3><p>Commit <code>${c.commit}</code> first declared it: “${esc(c.subject)}”. That dates it to lesson ${c.lesson}.` +
+      `<h3>Why at step ${c.step}</h3><p>Commit <code>${c.commit}</code> first declared it: “${esc(c.subject)}”. ` +
+      (c.fblab ? `That message names no lesson, so the date is lab ${c.fblab}'s first lesson, ${c.lesson}.` : `That dates it to lesson ${c.lesson}.`) +
       (VD.cited[c.label] === c.step ? ` Step ${c.step} is the first step that cites it as evidence.` : ` Step ${c.step} is the first step of that lesson.`) + '</p>';
   } else if(kind === 'm'){ const m = VD.modules[id];
     const imp = VD.medges.filter(e => e[0] === id).map(e => esc(e[1]) + (e[2] ? ' (types only)' : ''));
     const by = VD.medges.filter(e => e[1] === id).map(e => esc(e[0]));
     h += `<p class="kind">module · appears at step ${m.step}</p><h2>${esc(m.name)}</h2>` +
       (m.href ? `<h3>File</h3><p><a href="${m.href}">hermes-sdk-lab/${esc(m.id)}</a></p>` : '<p>An npm package. It appears with the first module that imports it.</p>') +
-      (m.exports.length ? `<h3>Exports when Phase 1 ended</h3><p><code>${m.exports.map(esc).join('</code>, <code>')}</code></p>` : '') +
+      (m.exports.length ? `<h3>Exports when ${VD.phase} ended</h3><p><code>${m.exports.map(esc).join('</code>, <code>')}</code></p>` : '') +
       `<h3>Imports</h3><p>${imp.join('<br>') || 'none'}</p><h3>Imported by</h3><p>${by.join('<br>') || 'none'}</p>` +
-      (m.commit ? `<h3>Why at step ${m.step}</h3><p>Commit <code>${m.commit}</code> added the file: “${esc(m.subject)}”. That dates it to lesson ${m.lesson}, whose first step is ${m.step}.</p>` : '');
+      (m.commit ? `<h3>Why at step ${m.step}</h3><p>Commit <code>${m.commit}</code> added the file: “${esc(m.subject)}”. ` +
+        (m.fblab ? `That message names no lesson, so the date is lab ${m.fblab}'s first lesson, ${m.lesson}. Its first step is ${m.step}.</p>` : `That dates it to lesson ${m.lesson}, whose first step is ${m.step}.</p>`) : '');
   } else { const f = VD.flow[id];
     h += `<p class="kind">data-flow node · appears at step ${f.step}</p><h2>${esc(f.title)}</h2>` +
       `<p>${esc(f.sub)}. Code: <code>${esc(f.tool)}</code>.</p><h3>Why at step ${f.step}</h3><p>It matches the high-level card “${esc(D.info[f.card].t)}”, which appears at step ${f.step}.</p>`;
@@ -454,22 +498,25 @@ if(H.get('run') && RD.runs[H.get('run')]) playRun(H.get('run'));
 
 def build(steps, info, runs_blob, cfg):
     """Returns (svg markup for the three views, data <script> tag, stats for the footer and build log)."""
-    tl = Timeline(steps)
-    classes, cedges, left_out = class_data(tl, cfg["labs"], cfg["lab_first_lesson"], cfg["last_lesson"])
+    tl = Timeline(steps, cfg.get("timeline_skip", 0))
+    classes, cedges, left_out = class_data(tl, cfg["labs"], cfg["lab_first_lesson"], cfg["last_lesson"], cfg.get("class_per_lab", False),
+                                         cfg.get("class_min_lesson"))
     placed = {c["base"] for c in classes.values()}
     assert placed <= {b for col in cfg["class_columns"] for b in col}, f"class files with no column: {placed}"
     cw, ch, cbody = class_svg(classes, cedges, cfg["class_columns"])
-    mods, medges, done = module_data(tl, cfg["lab_dirs"], cfg["lab_first_lesson"], cfg["done_grep"])
+    mods, medges, done = module_data(tl, cfg["lab_dirs"], cfg["lab_first_lesson"], cfg["done_grep"], cfg.get("module_date_by_path", False),
+                                     cfg.get("module_foreign", False))
     mw, mh, mbody = module_svg(mods, medges)
-    node_steps = {k: info[card]["step"] for k, card in cfg["flow_cards"].items()}
+    node_steps = {k: info[card]["step"] for k, card in cfg["flow_cards"].items()} | cfg.get("flow_steps", {})
     arrow_steps = {k: info[card]["step"] for k, card in cfg["flow_arrow_cards"].items()}
-    fw, fh, fbody, geo, fnodes = flow_svg(cfg["phase_i"], node_steps, arrow_steps, cfg["old_flow"], cfg.get("flow_overrides", {}))
+    fw, fh, fbody, geo, fnodes = flow_svg(cfg["phase_i"], node_steps, arrow_steps, cfg["old_flow"], cfg.get("flow_overrides", {}),
+                                          cfg.get("flow_label_right", ()), cfg.get("lane_heads"))
     flow = {k: dict(title=n["title"], sub=n["sub"], tool=n["tool"], step=node_steps[k], card=cfg["flow_cards"][k])
             for k, n in fnodes.items()}
-    hand = {rid: handoffs(r) for rid, r in runs_blob["runs"].items()}
+    hand = {rid: handoffs(r, cfg["handoff"]) for rid, r in runs_blob["runs"].items()}
     data = dict(classes=classes, modules=mods, medges=[[a, t, v] for (a, t), v in sorted(medges.items())], flow=flow,
-                cited={k: v for k, v in tl.cited.items() if k in classes}, hand=hand, flowgeo=geo,
-                lanename={"OPR": "operator", "HRM": "Hermes", "SVC": "model", "RDR": "reader"})
+                cited={k: v for k, v in tl.cited.items() if k in {c["label"] for c in classes.values()}}, hand=hand, flowgeo=geo,
+                lanename=cfg["lanename"], phase=cfg["phase"])
     svgs = (svg_wrap("vw-class", cw, ch, cbody) + svg_wrap("vw-mod", mw, mh, mbody)
             + svg_wrap("vw-flow", fw, fh, fbody))
     stats = dict(classes=len(classes), cedges=len(cedges), left_out=left_out, modules=len(mods), medges=len(medges),

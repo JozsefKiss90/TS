@@ -23,6 +23,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import animated_p0 as P0  # noqa: E402  (shared lookups, card helpers, CSS)
 import animated_p1 as P1  # noqa: E402  (ev_edge with a file filter, frame/texts/note/arrow, phase-neutral JS)
+import dock  # noqa: E402  (terminal dock: recorded runs, lesson-vs-recording notes)
+import views  # noqa: E402  (class, module and data-flow views on the same steps)
+import embed  # noqa: E402  (embed mode: one component, controlled by a framing page)
 
 ROOT, REL, GRAPH, NODES = P0.ROOT, P0.REL, P0.GRAPH, P0.NODES
 W, H = 1000, 540
@@ -656,9 +659,75 @@ CSS = P1.CSS
 JS = P1.JS
 
 
+REC = Path(__file__).resolve().parent.parent / "recordings" / "p3.json"
+
+# Lesson values the recording reports differently. Step 14's 19-second gap is an operator's wait:
+# the recorder runs part j right after part i, so it has no comparable line and no diff.
+DIFFS = [
+    dict(step=16, run="13test", what="Tests run in lab 13", needle="Lab 12's 74 tests passed on the framework",
+         lesson="74 tests", src="0020", pattern=r"Tests\s+(\d+) passed",
+         fmt="{} tests: lab 12's 74 and lab 13's own, after lesson 0021 added tests"),
+]
+for _d in DIFFS:
+    _d["map"] = lessons(_d["src"])[0]["map"]
+
+LANDED = r"^\s*(?:result|resumed|audit, dispatched)\s+: landed, (\d+) (?:model )?calls, (\d+) tokens"
+HANDOFF_P3 = [  # (source, regex on the recorded line, from lane, to lane, label template)
+    ("client", r"^\s+(\S+)\.jsonl\s+legal, complete, (\d+) events", "RDR", "RDR", "walk {0} · {1} events"),
+    ("client", r"^(\d+) of (\d+) edges taken", "RDR", "RDR", "{0} of {1} edges taken"),
+    ("client", r"^\s+kind: '(\w+)'", "HRM", "OPR", "refused · {0}"),
+    ("client", r"kind: 'parked', step: (\d+)", "HRM", "OPR", "parked at step {0}"),
+    ("client", r"^\s*last checkpoint\s*: (step \d+, node \w+)", "HRM", "HRM", "last checkpoint · {0}"),
+    ("client", r"^\s+crashed\s+: (.+)", "HRM", "HRM", "{0}"),
+    ("client", r"^\s+read back\s+: (step \d+, node \w+)", "HRM", "HRM", "read back · {0}"),
+    ("client", r"^\s+checkpoint file\s+: \S+/(\S+\.json)", "HRM", "HRM", "saved {0}"),
+    ("client", r"^\s+(\S+\.json)\s+step \d+, node (\w+), verdict (\w+)", "OPR", "OPR", "queue reads {0} · {1}"),
+    ("client", r"^(\d+) waiting for an operator", "HRM", "OPR", "{0} waiting"),
+    ("client", r"^\s+after\s+: .*verdict (\w+)", "OPR", "HRM", "verdict {0} written"),
+    ("client", LANDED, "HRM", "OPR", "landed · {0} calls, {1} tokens"),
+    ("client", r"^\s+tool runs\s+: (\S+) → ran \((\w+)\)", "HRM", "HRM", "{0} ran · {1}"),
+    ("client", r"^\s+walked\s+: (legal, complete)", "HRM", "RDR", "trace {0}"),
+    ("client", r"^paused\s+: parked at (\w+), step (\d+)", "HRM", "OPR", "paused at {0}"),
+    ("client", r"^(lab 12|framework) checkpoints\s+: (\d+)", "HRM", "HRM", "{0} checkpoints · {1}"),
+    ("client", r"^refused\s+: (\$ZodError)", "HRM", "OPR", "resume value refused"),
+    ("client", r"^(audit|held|grounded)\s+: (\d+) nodes, (\d+) edges", "OPR", "HRM", "{0} job graph · {1} nodes"),
+    ("client", r"refused: no_edge (\w+) > (\w+)", "HRM", "OPR", "no_edge {0} > {1}"),
+    ("client", r"^ ✓ (?:\.\./12-workflow-graph/)?tests/(\S+)", "RDR", "RDR", "{0} passed"),
+]
+VIEWS = dict(
+    labs=["12", "13"], lab_dirs=["12-workflow-graph", "13-graph-orchestration"],
+    lab_first_lesson={"12": "0017", "13": "0020"}, last_lesson="0021",
+    done_grep="Phase 3 complete",               # 9c19ec4, lesson 0021 and ADR 0001
+    class_per_lab=True, module_date_by_path=True,
+    module_foreign=True,                        # lab 12 imports the loop and trace from 07-tool-loop (Phase 1)
+    timeline_skip=2,                            # steps 1-2 recap Phase 2 and cite its lessons only as pointers
+    class_columns=[["12 · workflow-graph.ts", "12 · walker.ts"], ["12 · interpreter.ts"],
+                   ["12 · handlers.ts", "12 · checkpoint.ts", "12 · job-state.ts", "12 · queue.ts"],
+                   ["13 · langgraph-runner.ts", "13 · job-thread.ts", "13 · graph-for-spec.ts"]],
+    phase_i=3,
+    # data-flow node -> the high-level card whose step it shares
+    flow_cards={"OPR1": "tasks", "HRM1": "spec", "SVC2": "mcp", "HRM3": "ev", "SVC4": "mg", "HRM5": "parked",
+                "OPR5": "ap", "HRM6": "cp", "RDR6": "tp"},
+    flow_arrow_cards={},
+    old_flow=[],
+    flow_overrides={"OPR1": {"tool": "specs/*.json · 06"}},
+    flow_label_right={("OPR5", "HRM6")},
+    handoff=HANDOFF_P3,
+    lanename={"OPR": "operator", "HRM": "Hermes", "SVC": "model or evidence", "RDR": "reader"},
+    phase="Phase 3",
+)
+
+
 def page():
     data = json.dumps(data_blob(), ensure_ascii=False).replace("</", "<\\/")
     temp = ", ".join(str(i) for i, s in enumerate(STEPS, 1) if any(v["step"] == i and v["kind"] == "temporary mark" for v in INFO.values()))
+    svg = build_svg()
+    rec = dock.load(REC)
+    diffs = dock.resolve_diffs(rec, DIFFS, svg + data)
+    runs_blob = dock.blob(rec, len(STEPS), diffs)
+    dockdata = dock.data_tag(runs_blob)
+    vsvgs, viewdata, vs = views.build(STEPS, INFO, runs_blob, VIEWS)
+    left = ", ".join(f'<code>{x["label"]}</code> (lesson {x["lesson"]})' for x in vs["left_out"]) or "none"
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -668,7 +737,7 @@ def page():
 <meta name="claude:search" content="Animated high-level diagram of Phase 3 of the Hermes SDK lab, built in {len(STEPS)} steps, with a one-minute summary, a step list, selectable cards, Graphify evidence and wiki links.">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-{CSS}
+{CSS}{dock.CSS}{views.CSS}{embed.CSS}
 </style>
 </head>
 <body>
@@ -676,18 +745,28 @@ def page():
 <main>
 <div><p class="eyebrow">High-level · Labs 12–13 · built in {len(STEPS)} steps</p>
 <h1>{TITLE}</h1>
-<p class="lede">The diagram starts from Phase 2's last picture and builds in the order the lessons did. Each step adds or changes one group of symbols. A dashed box shows one measured run and disappears at the next step.</p></div>
+<p class="lede">The diagram starts from Phase 2's last picture and builds in the order the lessons did. Each step adds or changes one group of symbols. A dashed box shows one measured run and disappears at the next step. At steps with a recorded run, the dock under the diagram replays the real output of that run.</p></div>
 <div class="controls">
 <button id="prev" aria-label="previous step">◀</button><button id="play" class="primary">▶ play</button><button id="next" aria-label="next step">▶</button>
 <button id="all">show all</button><span class="counter" id="counter"></span>
 <div class="ticks" id="ticks"></div>
 </div>
-<div class="stage">{build_svg()}</div>
+{views.HTML_TABS}
+<div class="stage">{svg}{vsvgs}</div>{views.DEFS_SVG}
+{views.HTML_BELOW}
 <p class="caption" id="caption"></p>
+{dock.HTML}
 <footer>
-<p>Layout follows <code>highlevel-generator/highlevel.py</code>, Phase 3. This version adds a marker for the graph file, two engine markers, a guard tag, a checkpoint card with its SAVE line, and dotted Phase 4 outlines. Steps {temp} show one measured run each.</p>
+<p>Layout follows <code>highlevel-generator/highlevel.py</code>, Phase 3. This version adds a marker for the graph file, two engine markers and a guard tag. It also adds a checkpoint card with its SAVE line, and dotted Phase 4 outlines. Steps {temp} show one measured run each.</p>
 <p>Corrections to the static diagram. The spec source is <code>specs/*.json</code>, not <code>tasks/*.json</code>. The queue card names <code>parkedJobs</code> and <code>answerParked</code> from <code>queue.ts</code>. <code>CheckpointPort</code> is the save port in <code>interpreter.ts</code>, so it sits on the checkpoint card. The static caption says runGraph replaces runTask. Lab 07's runTask is unchanged and still runs labs 08 and 11, while runGraph runs the jobs of labs 12 and 13.</p>
 <p>Evidence comes from <code>graphify-out/graph.json</code> at the repo root. Only EXTRACTED edges are cited, and the build fails if one is missing. Term definitions are read from <code>wiki/terms/</code> when the page is built. Measured numbers come from the lesson maps for lessons 0017 to 0021. Code links open in VS Code at the cited line. Generator: <code>highlevel-generator/animated_p3.py</code>.</p>
+<p>The dock replays output that <code>recorder/record_p3.py</code> captured on {rec["meta"]["recorded_at"][:10]}, at commit <code>{rec["meta"]["git_head"]}</code>. Each run used a copy of <code>hermes-sdk-lab</code>. No run needed the mock, because labs 12 and 13 use scripted replies. Lines keep their recorded timing. The path of the copy is shown as <code>hermes-sdk-lab</code>.</p>
+<p>Parts G, H, J, I and J of lab 12 ran in that order, as in lesson 0019. The recorder ran each part right after the last one. Step 14's gap of 19 seconds was an operator's wait, so the recording has no value to compare with it.</p>
+<p>Yellow lines carry a number from a lesson map. Red lines carry a number that differs from it, and a note above the terminals gives both.</p>
+<p>The tabs above the diagram switch to three more views on the same steps. The class view draws {vs["classes"]} types from the graph, with {vs["cedges"]} EXTRACTED edges between them, grouped by lab and file.</p>
+<p>A type appears at the first step that cites it, or else at the first step of the lesson whose commit first declared it. Types declared after Phase 3 are left out: {left}.</p>
+<p>The module view shows {vs["modules"]} modules and packages with the imports at commit <code>{vs["done"]["commit"]}</code>, which completed Phase 3. Dashed grey boxes are lab 07 modules from Phase 1 that lab 12 imports. A dashed import carries types only.</p>
+<p>The data-flow view takes its nodes from <code>dataflow-generator/dataflow.py</code>. Each node appears with the high-level card it matches. Green arrows on its right replay the recorded run. Each arrow comes from one recorded line, matched by a pattern in <code>highlevel-generator/animated_p3.py</code>. The recording yields {vs["handoffs"]} such handoffs.</p>
 {P0.LINKMODE}
 </footer>
 </main>
@@ -698,7 +777,9 @@ def page():
 </div>
 <script type="application/json" id="data">{data}</script>
 {P0.wiki_tag()}
-<script>{JS}</script>
+{dockdata}
+{viewdata}
+<script>{JS}{dock.JS}{views.JS}{embed.JS}</script>
 </body>
 </html>
 """

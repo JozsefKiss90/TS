@@ -22,6 +22,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import animated_p0 as P0  # noqa: E402  (shared lookups, card helpers, CSS, page JS)
 import animated_p1 as P1  # noqa: E402  (frame, texts, note, arrow, el, ev_edge with a file filter)
+import dock  # noqa: E402  (terminal dock: recorded runs, lesson-vs-recording notes)
+import views  # noqa: E402  (class, module and data-flow views on the same steps)
+import embed  # noqa: E402  (embed mode: one component, controlled by a framing page)
 
 ROOT, REL = P0.ROOT, P0.REL
 W, H = 1000, 544
@@ -660,9 +663,99 @@ def data_blob():
 
 CSS = P1.CSS
 
+REC = Path(__file__).resolve().parent.parent / "recordings" / "p5.json"
+
+# Lesson values the recording reports differently. The live runs need the GPU, so the recorder repeats
+# only the offline runs: tests, and lab 16's live gate on the committed series files. A test prints its
+# name, not the numbers it checks, so most box numbers are checked but not printed. One differs: lesson
+# 0031's 60 s watch ran once by hand, and the deadline probe watches 5 s.
+DIFFS = [
+    dict(step=19, run="18deadline", what="How long the open request was watched",
+         needle="its request stayed open for the 60 s watched. The abort", lesson="60 s, watched once by hand",
+         src="0031", pattern=r"model request open (\d+)ms$",
+         fmt="5 s in the probe test, which then stops the CLI; the whole test took {} ms"),
+]
+for _d in DIFFS:
+    _d["map"] = lessons(_d["src"])[0]["map"]
+
+SHORT_LABELS = {
+    "17test": "17 · pnpm test", "17fixtures": "17 · fixtures test", "17evidence": "17 · live-evidence test",
+    "16livegate": "16 · live-gate · series 3", "16livepromote": "16 · live-gate --promote",
+    "18offline": "18 · offline benchmark test", "18wire": "18 · wire-proxy test", "18settings": "18 · sdk-settings test",
+    "18gate": "16 · live-gate · SDK series", "18evidence": "18 · live-evidence test",
+    "18park": "18 · park probe", "18deadline": "18 · deadline probe", "18adr": "18 · ADR 0006 test",
+}
+
+T = r"^ ✓ tests/\S+ > .* > .*?"   # one vitest test, verbose reporter; the phrase may sit anywhere in its name
+HANDOFF_P5 = [  # (source, regex on the recorded line, from lane, to lane, label template)
+    ("client", T + r"(plain|tool-ask|tool-answer|unauthorized) gives the recorded result", "SVC", "HRM", "{0} · recorded result"),
+    ("client", T + r"cancelled: an abort", "HRM", "SVC", "abort · no partial text"),
+    ("client", T + r"sends the same request body", "HRM", "SVC", "same request body as live"),
+    ("client", T + r"answers the recorded request and refuses a changed one", "SVC", "HRM", "replay refuses a changed call"),
+    ("client", T + r"every series ran the frozen benchmark", "RDR", "RDR", "frozen benchmark, pinned profile"),
+    ("client", T + r"series 2 and 3 pass", "RDR", "RDR", "series 2 and 3 pass ADR 0005"),
+    ("client", T + r"the committed live baseline is that rule", "RDR", "RDR", "committed baseline is the rule"),
+    ("client", T + r"a series with a new failing grader in two runs is refused", "RDR", "OPR", "new failing grader refused"),
+    ("client", T + r"fails Qwen's reply", "RDR", "RDR", "reports_tool_output fails Qwen"),
+    ("client", T + r"earns lab 12's grades", "SVC", "HRM", "CLI earns lab 12's grades"),
+    ("client", T + r"forwards a chat call byte for byte", "SVC", "SVC", "proxy forwards, lab 17 judges"),
+    ("client", T + r"forwards a broken stream unchanged", "SVC", "SVC", "broken stream · protocol failure"),
+    ("client", T + r"turns off what the CLI would do unasked", "HRM", "SVC", "settings turn defaults off"),
+    ("client", T + r"refuses to run when the CLI offers", "HRM", "SVC", "foreign tool refused"),
+    ("client", T + r"the live gate refuses the series", "RDR", "OPR", "live gate refuses SDK series"),
+    ("client", T + r"about 870 input tokens", "RDR", "RDR", "first call · about 870 tokens in"),
+    ("client", T + r"over its 2,000-token ceiling", "RDR", "RDR", "grounded-audit over 2,000 tokens"),
+    ("client", T + r"about twice lab 12's tokens", "RDR", "RDR", "SDK · about twice the tokens"),
+    ("client", T + r"ends retry_later", "HRM", "OPR", "held call · retry_later"),
+    ("client", T + r"session file, with the call cancelled", "SVC", "HRM", "session file · call cancelled"),
+    ("client", T + r"does not run the held tool", "OPR", "SVC", "resume · tool not run"),
+    ("client", T + r"continueLastTurn\(\) refuses", "OPR", "SVC", "continueLastTurn refused"),
+    ("client", T + r"ends the Hermes job on time", "HRM", "OPR", "job ends on time, CLI runs on"),
+    ("client", T + r"lab 12's loop passes in all three", "RDR", "RDR", "lab 12 loop · 3 series pass"),
+    ("client", T + r"the SDK loop's live series .* is refused", "RDR", "OPR", "SDK series refused"),
+    ("client", r"^ ✓ tests/(\S+) \((\d+) tests\)", "RDR", "RDR", "{0} · {1} tests"),
+    ("client", r"^PASSED live gate", "RDR", "OPR", "live gate passed"),
+    ("client", r"^REFUSED: (\w+):([\w-]+)", "RDR", "OPR", "refused · {0} in {1}"),
+    ("client", r"^PROMOTED live baseline", "RDR", "OPR", "live baseline promoted"),
+]
+VIEWS = dict(
+    labs=["16", "17", "18"], lab_dirs=["17-local-gateway", "18-agent-sdk"],
+    lab_first_lesson={"16": "0025", "17": "0028", "18": "0030"}, last_lesson="0031",
+    done_grep="Ship lesson 0031",               # def8ad7, lesson 0031 and ADR 0006
+    class_per_lab=True, class_min_lesson="0028",  # lab 16's live-baseline.ts types; its older types are on Phase 4's page
+    module_date_by_path=True,
+    module_foreign=True,                        # labs 17 and 18 import labs 07, 12, 16 and 17
+    timeline_skip=1,                            # step 1 recaps Phase 4
+    class_columns=[["17 · openai-compat-gateway.ts", "17 · wire-recorder.ts"],
+                   ["17 · recording-gateway.ts", "17 · gpu-meter.ts"],
+                   ["16 · live-baseline.ts"],
+                   ["18 · sdk-loop.ts", "18 · wire-proxy.ts"]],
+    phase_i=5,
+    # data-flow node -> the high-level card whose step it shares
+    flow_cards={"RDR1": "bench", "HRM1": "spec", "SVC2": "mcp", "HRM3": "ev", "SVC4": "chip-oai", "HRM5": "gate",
+                "OPR5": "queue", "HRM6": "land", "RDR6": "bench"},
+    flow_steps={"RDR6": 13},                    # the live gate joins the benchmark bar at step 13
+    flow_arrow_cards={},
+    old_flow=[(views.DF.SVC4, 2), (views.DF.RDR6_4, 12)],   # Phase 4's nodes, until the new ones replace them
+    flow_overrides={},
+    flow_label_right={("SVC4", "HRM5")},       # LIVE REPLY would cross its own vertical segment
+    handoff=HANDOFF_P5,
+    lanename={"OPR": "operator", "HRM": "Hermes", "SVC": "model or evidence", "RDR": "reader or bench"},
+    phase="Phase 5",
+)
+
 
 def page():
     data = json.dumps(data_blob(), ensure_ascii=False).replace("</", "<\\/")
+    svg = build_svg()
+    rec = dock.load(REC)
+    diffs = dock.resolve_diffs(rec, DIFFS, svg + data)
+    labels = {r["id"]: dock._label(r) for r in rec["runs"]} | SHORT_LABELS   # test runs share one command shape
+    runs_blob = dock.blob(rec, len(STEPS), diffs, labels)
+    dockdata = dock.data_tag(runs_blob)
+    vsvgs, viewdata, vs = views.build(STEPS, INFO, runs_blob, VIEWS)
+    left = ", ".join(f'<code>{x["label"]}</code> (lesson {x["lesson"]})' for x in vs["left_out"]) or "none"
+    nrun = len(rec["runs"])
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -672,7 +765,7 @@ def page():
 <meta name="claude:search" content="Animated high-level diagram of Phase 5 of the Hermes SDK lab, built in 21 steps, with a one-minute summary, a step list, selectable cards, Graphify evidence and wiki links.">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-{CSS}
+{CSS}{dock.CSS}{views.CSS}{embed.CSS}
 </style>
 </head>
 <body>
@@ -680,18 +773,28 @@ def page():
 <main>
 <div><p class="eyebrow">High-level · Labs 17–18 · built in {len(STEPS)} steps</p>
 <h1>Phase 5 · a local model behind the same port</h1>
-<p class="lede">The diagram starts from Phase 4's last picture and builds in the order the lessons did. Each step adds or changes one group of symbols. A dashed box shows one measured run and disappears at the next step.</p></div>
+<p class="lede">The diagram starts from Phase 4's last picture and builds in the order the lessons did. Each step adds or changes one group of symbols. A dashed box shows one measured run and disappears at the next step. At steps with a recorded run, the dock under the diagram replays the real output of that run.</p></div>
 <div class="controls">
 <button id="prev" aria-label="previous step">◀</button><button id="play" class="primary">▶ play</button><button id="next" aria-label="next step">▶</button>
 <button id="all">show all</button><span class="counter" id="counter"></span>
 <div class="ticks" id="ticks"></div>
 </div>
-<div class="stage">{build_svg()}</div>
+{views.HTML_TABS}
+<div class="stage">{svg}{vsvgs}</div>{views.DEFS_SVG}
+{views.HTML_BELOW}
 <p class="caption" id="caption"></p>
+{dock.HTML}
 <footer>
-<p>Layout follows <code>highlevel-generator/highlevel.py</code>, Phase 5. This version adds three adapter markers under the port, a profile tag under llama-server, an ADR 0006 tag on the workflow graph bar, and one dotted Phase 6 outline on the benchmark bar. Phase 6 gets no box in the loop: no Phase 6 lesson has shipped, and ROADMAP.md opens that phase only on benchmark evidence. The lab 18 route appears from step 14 to step 19 and is gone at step 20, because ADR 0006 keeps every job in the lab 12 loop. Steps 5, 6, 7, 8, 12, 13, 16, 17, 18 and 19 show one measured run each.</p>
-<p>One precision change: the task source names <code>tasks/benchmark-v1.json</code>, the one file both live runners read (in lab 16), where <code>highlevel.py</code> writes <code>tasks/*.json</code>. The other Phase 5 labels in <code>highlevel.py</code> were checked against the lab source and found correct. Step 1 draws the last picture of <code>animated_p4.py</code>, faded where Phase 5 changes it: the spec source names <code>specs/*.json</code> and lab 16's <code>tasks/*.json</code>, and the seeded fake marker hangs under the port. The TaskSpec and queue subtitles follow <code>highlevel.py</code>, so they differ in wording from the Phase 4 page.</p>
+<p>Layout follows <code>highlevel-generator/highlevel.py</code>, Phase 5. This version adds three adapter markers under the port and a profile tag under llama-server. It also adds an ADR 0006 tag on the workflow graph bar and one dotted Phase 6 outline on the benchmark bar. Phase 6 gets no box in the loop: no Phase 6 lesson has shipped, and ROADMAP.md opens that phase only on benchmark evidence. The lab 18 route appears from step 14 to step 19 and is gone at step 20, because ADR 0006 keeps every job in the lab 12 loop. Steps 5, 6, 7, 8, 12, 13, 16, 17, 18 and 19 show one measured run each.</p>
+<p>One precision change: the task source names <code>tasks/benchmark-v1.json</code>, the one file both live runners read (in lab 16), where <code>highlevel.py</code> writes <code>tasks/*.json</code>. The other Phase 5 labels in <code>highlevel.py</code> were checked against the lab source and found correct. Step 1 draws the last picture of <code>animated_p4.py</code>, faded where Phase 5 changes it. There, the spec source names <code>specs/*.json</code> and lab 16's <code>tasks/*.json</code>, and the seeded fake marker hangs under the port. The TaskSpec and queue subtitles follow <code>highlevel.py</code>, so they differ in wording from the Phase 4 page.</p>
 <p>Evidence comes from <code>graphify-out/graph.json</code> at the repo root. Only EXTRACTED edges are cited, and the build fails if one is missing. Term definitions are read from <code>wiki/terms/</code> when the page is built. Measured numbers come from the lesson maps for lessons 0028 to 0031 and the READMEs of labs 17 and 18. Code links open in VS Code at the cited line. Generator: <code>highlevel-generator/animated_p5.py</code>.</p>
+<p>The dock replays output that <code>recorder/record_p5.py</code> captured on {rec["meta"]["recorded_at"][:10]}, at commit <code>{rec["meta"]["git_head"]}</code>. Each run used a copy of <code>hermes-sdk-lab</code>. Lines keep their recorded timing. The path of the copy is shown as <code>hermes-sdk-lab</code>.</p>
+<p>The live series need llama-server on the GPU, so no live run was repeated. The {nrun} recorded runs are the offline ones. Lab 16's live gate reads the committed series files of labs 17 and 18. The lab 17 tests replay the five fixtures through the adapter. The lab 18 tests start the real Qwen Code CLI against a local scripted server.</p>
+<p>A test prints its name, not the numbers it checks. So most numbers in the dashed boxes are checked by a passing test, but they do not appear on screen. One red line marks a difference: lesson 0031 watched the open request for 60 s once by hand, and the probe test watches 5 s.</p>
+<p>The tabs above the diagram switch to three more views on the same steps. The class view draws {vs["classes"]} types from the graph, with {vs["cedges"]} EXTRACTED edges between them, grouped by lab and file. Lab 16's older types are on the Phase 4 page. Its two live-baseline types arrived in Phase 5, so they appear here.</p>
+<p>A type appears at the first step that cites it, or else at the first step of the lesson whose commit first declared it. Types declared after Phase 5: {left}.</p>
+<p>The module view shows {vs["modules"]} modules and packages with the imports at commit <code>{vs["done"]["commit"]}</code>, which completed Phase 5. Dashed grey boxes are modules from earlier labs that labs 17 and 18 import. A dashed import carries types only.</p>
+<p>The data-flow view takes its nodes from <code>dataflow-generator/dataflow.py</code>. The Phase 4 model node and grading node stay until steps 3 and 13 replace them. Green arrows on the right replay the recorded run. Each arrow comes from one recorded line, matched by a pattern in <code>highlevel-generator/animated_p5.py</code>. The recording yields {vs["handoffs"]} such handoffs.</p>
 {P0.LINKMODE}
 </footer>
 </main>
@@ -702,7 +805,9 @@ def page():
 </div>
 <script type="application/json" id="data">{data}</script>
 {P0.wiki_tag()}
-<script>{P1.JS}</script>
+{dockdata}
+{viewdata}
+<script>{P1.JS}{dock.JS}{views.JS}{embed.JS}</script>
 </body>
 </html>
 """

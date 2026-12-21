@@ -24,6 +24,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import animated_p0 as P0  # noqa: E402  (shared lookups, card helpers, CSS, JS)
 import animated_p1 as P1  # noqa: E402  (frame, texts, note, arrow, el, ev_edge with a file filter)
+import dock  # noqa: E402  (terminal dock: recorded runs, lesson-vs-recording notes)
+import views  # noqa: E402  (class, module and data-flow views on the same steps)
+import embed  # noqa: E402  (embed mode: one component, controlled by a framing page)
 
 ROOT, REL = P0.ROOT, P0.REL
 W, H = 1000, 500
@@ -593,9 +596,76 @@ CSS = P1.CSS + """
 JS = P1.JS
 
 
+# ------------------------------------------------------------------ terminal dock and views
+REC = Path(__file__).resolve().parent.parent / "recordings" / "p2.json"
+# Numbers the page quotes from a lesson map that today's recording does not reproduce.
+DIFFS = [
+    dict(step=6, run="10test", what="Tests in lab 10", needle="18 tests passed", lesson="18 tests", src="0014",
+         pattern=r"Tests\s+(\d+) passed", fmt="{} tests, after lessons 0015 and 0016 added theirs"),
+    dict(step=7, run="10client", what="Time to connect", needle="864 ms", lesson="864 ms", src="0015",
+         pattern=r"connected to \S+ in (\d+ ms)"),
+    dict(step=8, run="10test", what="Five in-memory tests", needle="141 ms", lesson="141 ms", src="0015",
+         pattern=r"server-in-memory\.test\.ts \(5 tests\) (\d+ms)", fmt="{} (vitest's time for the file)"),
+    dict(step=8, run="10test", what="One test over a pipe", needle="1,130 ms", lesson="1,130 ms", src="0015",
+         pattern=r"client-stdio\.test\.ts \(1 test\) (\d+ms)", fmt="{} (vitest's time for the file)"),
+]
+for _d in DIFFS:
+    _d["map"] = lessons(_d["src"])[0]["map"]
+
+HANDOFF_P2 = [  # (source, regex on the recorded line, from lane, to lane, label template)
+    ("client", r'^\{"result".*"id":(\d+)\}\s*$', "SVC", "HRM", "answer to frame {0}"),
+    ("client", r'^\{"jsonrpc":"2\.0","id":(\d+),"error"', "SVC", "HRM", "protocol error, frame {0}"),
+    ("client", r"^connected to (\S+) in (\d+ ms)", "HRM", "SVC", "connect · {1}"),
+    ("client", r'^search "(\w+)": (\d+) item', "SVC", "HRM", 'search "{0}" · {1} items'),
+    ("client", r"^resource (\S+):", "SVC", "HRM", "resource {0}"),
+    ("client", r"^recorded (\S+): (\d+) item", "SVC", "RDR", "fixture {0}"),
+    ("client", r'^\s+query "(\w+)" → (\d+) item', "SVC", "HRM", 'query "{0}" · {1} item'),
+    ("client", r"^chars\s+: (\d+)", "HRM", "HRM", "pack admitted · {0} chars"),
+    ("client", r"^\s+(nothing matched|two snapshots|one id twice|confirmed on one source)\s+→", "HRM", "HRM", "refused · {0}"),
+    ("client", r"^(no pack at all|a pack for other qs|a spec that asked none)\s*: no_evidence", "HRM", "OPR", "no_evidence · {0}"),
+    ("client", r"^(grounded|ungrounded)\s*: ", "HRM", "OPR", "{0} result"),
+    ("client", r'^\s+\+\s+0 ms\s+job "', "HRM", "RDR", "reader opens the trace"),
+    ("client", r"^\s+\+\s+\d+ ms\s+evidence: (\d+) item", "RDR", "RDR", "evidence line · {0} items"),
+    ("client", r"^\s+\+\s+\d+ ms\s+job ended: (\w+), \d+ calls, (\d+) tokens", "RDR", "RDR", "ended {0} · {1} tokens"),
+    ("client", r"^ ✓ tests/(\S+)", "RDR", "RDR", "{0} passed"),
+    ("mock", r"^POST /v1/messages\s+\((\S+)\)", "HRM", "SVC", "request {0}"),
+    ("mock", r"^\s+(\S+) ⋯ message_delta \(stop_reason=(\w+)\)", "SVC", "HRM", "reply {0} · {1}"),
+]
+
+VIEWS = dict(
+    labs=["09", "10", "11"], lab_dirs=["09-mcp-server", "10-graph-evidence", "11-evidence-in-the-loop"],
+    lab_first_lesson={"09": "0013", "10": "0014", "11": "0016"}, last_lesson="0016",
+    done_grep="Phase 2 complete",               # d13ba8d, lesson 0016 and lab 11
+    class_per_lab=True, module_date_by_path=True,   # labs 09 and 10 are separate servers that share file names
+    module_foreign=True,                        # lab 11 imports the loop from 07-tool-loop (Phase 1)
+    timeline_skip=2,                            # steps 1-2 recap Phase 1 and cite lesson 0016 only as a pointer
+    class_columns=[["09 · graph.ts"], ["10 · evidence.ts", "10 · graph-port.ts"],
+                   ["10 · export-adapter.ts", "10 · fake-graph.ts", "10 · fixtures.ts"],
+                   ["11 · context-pack.ts", "11 · mcp-evidence.ts"]],
+    phase_i=2,
+    # data-flow node -> the high-level card whose step it shares
+    flow_cards={"OPR1": "tasks", "HRM1": "task", "SVC2": "mcp-card", "HRM3": "ev", "SVC4": "mg", "HRM5": "gate",
+                "OPR5": "ap", "HRM6": "old-tp", "RDR6": "old-tp"},
+    flow_arrow_cards={("HRM3", "SVC4"): "ev2mg"},
+    old_flow=[],
+    flow_overrides={"OPR1": {"tool": "specs/*.json · 06"}},
+    flow_label_right={("SVC2", "HRM3")},
+    handoff=HANDOFF_P2,
+    lanename={"OPR": "operator", "HRM": "Hermes", "SVC": "model or evidence", "RDR": "reader"},
+    phase="Phase 2",
+)
+
+
 def page():
     data = json.dumps(data_blob(), ensure_ascii=False).replace("</", "<\\/")
     temp_steps = sorted({v["step"] for v in INFO.values() if v["kind"] == "temporary mark"})
+    svg = build_svg()
+    rec = dock.load(REC)
+    diffs = dock.resolve_diffs(rec, DIFFS, svg + data)
+    runs_blob = dock.blob(rec, len(STEPS), diffs)
+    dockdata = dock.data_tag(runs_blob)
+    vsvgs, viewdata, vs = views.build(STEPS, INFO, runs_blob, VIEWS)
+    left = ", ".join(f'<code>{x["label"]}</code> (lesson {x["lesson"]})' for x in vs["left_out"]) or "none"
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -605,7 +675,7 @@ def page():
 <meta name="claude:search" content="Animated high-level diagram of Phase 2 of the Hermes SDK lab, built in {len(STEPS)} steps, with a one-minute summary, a step list, selectable cards, Graphify evidence and wiki links.">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-{CSS}
+{CSS}{dock.CSS}{views.CSS}{embed.CSS}
 </style>
 </head>
 <body>
@@ -613,18 +683,27 @@ def page():
 <main>
 <div><p class="eyebrow">High-level · Labs 09–11 · built in {len(STEPS)} steps</p>
 <h1>Phase 2 · evidence enters through a port</h1>
-<p class="lede">The diagram starts from Phase 1's last picture and builds in the order the labs did. Each step adds or changes one group of symbols. A dashed box shows one measured run and disappears at the next step.</p></div>
+<p class="lede">The diagram starts from Phase 1's last picture and builds in the order the labs did. Each step adds or changes one group of symbols. A dashed box shows one measured run and disappears at the next step. At steps with a recorded run, the dock under the diagram replays the real output of that run.</p></div>
 <div class="controls">
 <button id="prev" aria-label="previous step">◀</button><button id="play" class="primary">▶ play</button><button id="next" aria-label="next step">▶</button>
 <button id="all">show all</button><span class="counter" id="counter"></span>
 <div class="ticks" id="ticks"></div>
 </div>
-<div class="stage">{build_svg()}</div>
+{views.HTML_TABS}
+<div class="stage">{svg}{vsvgs}</div>{views.DEFS_SVG}
+{views.HTML_BELOW}
 <p class="caption" id="caption"></p>
+{dock.HTML}
 <footer>
 <p>Layout follows <code>highlevel-generator/highlevel.py</code>, Phase 2. This version keeps Phase 1's two adapter markers and exit tags, adds a fifth exit, <code>no_evidence</code>, and draws dotted Phase 3 outlines. TaskSpec and TracePort subtitles name what lab 11 added to them. Steps {", ".join(map(str, temp_steps))} show one measured run each.</p>
 <p>Two corrections to <code>highlevel.py</code>. Its loop bar reads "admits the context pack", but <code>admitContextPack</code> runs inside <code>assembleContextPack</code>, before <code>runTask</code>; <code>runTask</code> only checks the admitted pack with <code>packFault</code>. The spec source is <code>specs/*.json</code>, not <code>tasks/*.json</code>. Lab 11 changes the loop in <code>07-tool-loop/src</code> (spec, supervisor and trace), which it imports; "lab 11" on those cards names the exercise. Lab 09's tool is <code>search_nodes</code>; <code>search_evidence</code> arrives in lab 10.</p>
 <p>Evidence comes from <code>graphify-out/graph.json</code> at the repo root. Only EXTRACTED edges are cited, and the build fails if one is missing. Term definitions are read from <code>wiki/terms/</code> when the page is built. Measured numbers come from the lesson maps for lessons 0013 to 0016 and the READMEs of labs 09, 10 and 11. Token counts come from the mock, which estimates one token per four characters. Code links open in VS Code at the cited line. Generator: <code>highlevel-generator/animated_p2.py</code>.</p>
+<p>The dock replays output that <code>recorder/record_p2.py</code> captured on {rec["meta"]["recorded_at"][:10]}, at commit <code>{rec["meta"]["git_head"]}</code>. Each run used a copy of <code>hermes-sdk-lab</code>. The run that needs a model used a fresh mock on port {rec["meta"]["mock_port"]}. Lines keep their recorded timing. The path of the copy is shown as <code>hermes-sdk-lab</code>.</p>
+<p>Yellow lines carry a number from a lesson map. Red lines carry a number that differs from it, and a note above the terminals gives both.</p>
+<p>The tabs above the diagram switch to three more views on the same steps. The class view draws {vs["classes"]} types from the graph, with {vs["cedges"]} EXTRACTED edges between them, grouped by lab and file.</p>
+<p>A type appears at the first step that cites it, or else at the first step of the lesson whose commit first declared it. Types declared after Phase 2 are left out: {left}.</p>
+<p>The module view shows {vs["modules"]} modules and packages with the imports at commit <code>{vs["done"]["commit"]}</code>, which completed Phase 2. Dashed grey boxes are lab 07 modules from Phase 1 that lab 11 imports. A dashed import carries types only.</p>
+<p>The data-flow view takes its nodes from <code>dataflow-generator/dataflow.py</code>. Each node appears with the high-level card it matches. Green arrows on its right replay the recorded run. Each arrow comes from one recorded line, matched by a pattern in <code>highlevel-generator/animated_p2.py</code>. The recording yields {vs["handoffs"]} such handoffs.</p>
 {P0.LINKMODE}
 </footer>
 </main>
@@ -635,7 +714,9 @@ def page():
 </div>
 <script type="application/json" id="data">{data}</script>
 {P0.wiki_tag()}
-<script>{JS}</script>
+{dockdata}
+{viewdata}
+<script>{JS}{dock.JS}{views.JS}{embed.JS}</script>
 </body>
 </html>
 """

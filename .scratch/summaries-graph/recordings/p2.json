@@ -1,0 +1,1173 @@
+{
+ "meta": {
+  "recorded_at": "2026-12-21T10:47:19+00:00",
+  "node": "v22.23.5",
+  "pnpm": "12.25.1",
+  "git_head": "c45721e",
+  "mock_port": 8790,
+  "sandbox": "copy of hermes-sdk-lab; the repo is not touched",
+  "note": "Real output of each command. Timestamps are ms from the start of the run, mock start included."
+ },
+ "runs": [
+  {
+   "id": "09probe",
+   "steps": [
+    4
+   ],
+   "lab": "09-mcp-server",
+   "cwd": "hermes-sdk-lab/09-mcp-server",
+   "cmd": "npx tsx src/server.ts < probe.jsonl",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 820,
+   "lines": [
+    {
+     "t_ms": 420,
+     "src": "client",
+     "text": "dev-graph-mini serving on stdio"
+    },
+    {
+     "t_ms": 452,
+     "src": "client",
+     "text": "{\"result\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{\"tools\":{\"listChanged\":true},\"resources\":{\"listChanged\":true}},\"serverInfo\":{\"name\":\"dev-graph-mini\",\"version\":\"0.1.0\"}},\"jsonrpc\":\"2.0\",\"id\":1}"
+    },
+    {
+     "t_ms": 452,
+     "src": "client",
+     "text": "{\"result\":{\"tools\":[{\"name\":\"search_nodes\",\"description\":\"Search the knowledge graph by substring. Returns matching node ids, titles and statuses. Read-only.\",\"inputSchema\":{\"type\":\"object\",\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"properties\":{\"query\":{\"type\":\"string\",\"minLength\":1,\"description\":\"Substring to match against node ids and titles\"},\"limit\":{\"default\":5,\"type\":\"integer\",\"minimum\":1,\"maximum\":20}},\"required\":[\"query\"]}}]},\"jsonrpc\":\"2.0\",\"id\":2}"
+    },
+    {
+     "t_ms": 453,
+     "src": "client",
+     "text": "{\"result\":{\"contents\":[{\"uri\":\"graph://node/taskspec\",\"mimeType\":\"application/json\",\"text\":\"{\\n  \\\"id\\\": \\\"taskspec\\\",\\n  \\\"type\\\": \\\"contract\\\",\\n  \\\"title\\\": \\\"TaskSpec schema\\\",\\n  \\\"status\\\": \\\"implemented\\\",\\n  \\\"dependsOn\\\": []\\n}\"}]},\"jsonrpc\":\"2.0\",\"id\":5}"
+    },
+    {
+     "t_ms": 453,
+     "src": "client",
+     "text": "{\"jsonrpc\":\"2.0\",\"id\":6,\"error\":{\"code\":-32603,\"message\":\"no node with id \\\"nope\\\"\"}}"
+    },
+    {
+     "t_ms": 453,
+     "src": "client",
+     "text": "{\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Input validation error: Invalid arguments for tool search_nodes: query: Invalid input: expected string, received number\"}],\"isError\":true},\"jsonrpc\":\"2.0\",\"id\":4}"
+    },
+    {
+     "t_ms": 454,
+     "src": "client",
+     "text": "{\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"gateway · ModelGateway port · implemented\\nfake-gateway · FakeModelGateway · implemented\\napproval-gate · Approval gate · implemented\"}]},\"jsonrpc\":\"2.0\",\"id\":3}"
+    }
+   ],
+   "expect": [
+    {
+     "text": "\"id\":2",
+     "found": true
+    },
+    {
+     "text": "\"id\":6",
+     "found": true
+    },
+    {
+     "text": "isError",
+     "found": true
+    }
+   ],
+   "stdin_file": "probe.jsonl"
+  },
+  {
+   "id": "10test",
+   "steps": [
+    6,
+    8
+   ],
+   "lab": "10-graph-evidence",
+   "cwd": "hermes-sdk-lab/10-graph-evidence",
+   "cmd": "pnpm test",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 916,
+   "lines": [
+    {
+     "t_ms": 166,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 166,
+     "src": "client",
+     "text": " RUN  v3.2.7 /tmp/claude-1000/s/164102618619/scratchpad/lab-sandbox/10-graph-evidence"
+    },
+    {
+     "t_ms": 166,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 363,
+     "src": "client",
+     "text": " ✓ tests/evidence.test.ts (10 tests) 6ms"
+    },
+    {
+     "t_ms": 371,
+     "src": "client",
+     "text": " ✓ tests/fake-graph.test.ts (3 tests) 4ms"
+    },
+    {
+     "t_ms": 372,
+     "src": "client",
+     "text": " ✓ tests/export-adapter.test.ts (8 tests) 7ms"
+    },
+    {
+     "t_ms": 434,
+     "src": "client",
+     "text": " ✓ tests/server-in-memory.test.ts (5 tests) 33ms"
+    },
+    {
+     "t_ms": 435,
+     "src": "client",
+     "text": " ✓ tests/fixtures.test.ts (5 tests) 27ms"
+    },
+    {
+     "t_ms": 535,
+     "src": "client",
+     "text": " ✓ tests/client-stdio.test.ts (1 test) 148ms"
+    },
+    {
+     "t_ms": 541,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 541,
+     "src": "client",
+     "text": " Test Files  6 passed (6)"
+    },
+    {
+     "t_ms": 541,
+     "src": "client",
+     "text": "      Tests  32 passed (32)"
+    },
+    {
+     "t_ms": 541,
+     "src": "client",
+     "text": "   Start at  11:47:20"
+    },
+    {
+     "t_ms": 541,
+     "src": "client",
+     "text": "   Duration  375ms (transform 141ms, setup 0ms, collect 430ms, tests 225ms, environment 1ms, prepare 326ms)"
+    },
+    {
+     "t_ms": 541,
+     "src": "client",
+     "text": ""
+    }
+   ],
+   "expect": [
+    {
+     "text": "32 passed",
+     "found": true
+    },
+    {
+     "text": "6 passed",
+     "found": true
+    }
+   ],
+   "stdin_file": null
+  },
+  {
+   "id": "10client",
+   "steps": [
+    7
+   ],
+   "lab": "10-graph-evidence",
+   "cwd": "hermes-sdk-lab/10-graph-evidence",
+   "cmd": "pnpm client",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 664,
+   "lines": [
+    {
+     "t_ms": 290,
+     "src": "client",
+     "text": "dev-graph-evidence serving on stdio"
+    },
+    {
+     "t_ms": 301,
+     "src": "client",
+     "text": "connected to dev-graph-evidence in 134 ms"
+    },
+    {
+     "t_ms": 303,
+     "src": "client",
+     "text": "tool search_evidence: outputSchema present"
+    },
+    {
+     "t_ms": 315,
+     "src": "client",
+     "text": "search \"gate\": 3 item(s) from JsonExportAdapter@dev-graph-2026-09-09"
+    },
+    {
+     "t_ms": 315,
+     "src": "client",
+     "text": "  MOD-001 [confirmed] 2 source(s)"
+    },
+    {
+     "t_ms": 315,
+     "src": "client",
+     "text": "  MOD-003 [single-source] 1 source(s)"
+    },
+    {
+     "t_ms": 315,
+     "src": "client",
+     "text": "  MOD-005 [single-source] 1 source(s)"
+    },
+    {
+     "t_ms": 316,
+     "src": "client",
+     "text": "search \"kubernetes\": 0 item(s) from JsonExportAdapter@dev-graph-2026-09-09"
+    },
+    {
+     "t_ms": 317,
+     "src": "client",
+     "text": "resource MOD-001: application/json, 504 bytes"
+    },
+    {
+     "t_ms": 322,
+     "src": "client",
+     "text": "closed; the server process ends with the pipe"
+    }
+   ],
+   "expect": [
+    {
+     "text": "gate",
+     "found": true
+    },
+    {
+     "text": "kubernetes",
+     "found": true
+    }
+   ],
+   "stdin_file": null
+  },
+  {
+   "id": "10record",
+   "steps": [
+    9
+   ],
+   "lab": "10-graph-evidence",
+   "cwd": "hermes-sdk-lab/10-graph-evidence",
+   "cmd": "pnpm record",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 564,
+   "lines": [
+    {
+     "t_ms": 205,
+     "src": "client",
+     "text": "recorded search-gate.json: 3 item(s)"
+    },
+    {
+     "t_ms": 206,
+     "src": "client",
+     "text": "recorded search-kubernetes.json: 0 item(s)"
+    },
+    {
+     "t_ms": 206,
+     "src": "client",
+     "text": "recorded search-trace-limit-1.json: 1 item(s)"
+    }
+   ],
+   "expect": [
+    {
+     "text": "recorded search-gate.json: 3 item(s)",
+     "found": true
+    },
+    {
+     "text": "search-kubernetes.json: 0 item(s)",
+     "found": true
+    }
+   ],
+   "stdin_file": null
+  },
+  {
+   "id": "11a",
+   "steps": [
+    12
+   ],
+   "lab": "11-evidence-in-the-loop",
+   "cwd": "hermes-sdk-lab/11-evidence-in-the-loop",
+   "cmd": "pnpm job a",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 1116,
+   "lines": [
+    {
+     "t_ms": 468,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 468,
+     "src": "client",
+     "text": "=== A. The pack, assembled over stdio ==="
+    },
+    {
+     "t_ms": 474,
+     "src": "client",
+     "text": "evidenceQueries: supervisor, trace"
+    },
+    {
+     "t_ms": 474,
+     "src": "client",
+     "text": "evidenceLimit  : 3"
+    },
+    {
+     "t_ms": 732,
+     "src": "client",
+     "text": "dev-graph-evidence serving on stdio"
+    },
+    {
+     "t_ms": 759,
+     "src": "client",
+     "text": "  query \"supervisor\" → 1 item(s) from dev-graph-2026-09-09"
+    },
+    {
+     "t_ms": 759,
+     "src": "client",
+     "text": "  query \"trace\" → 1 item(s) from dev-graph-2026-09-09"
+    },
+    {
+     "t_ms": 768,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 768,
+     "src": "client",
+     "text": "EVIDENCE from dev-graph-2026-09-09, 2 item(s) for: supervisor (1), trace (1)"
+    },
+    {
+     "t_ms": 768,
+     "src": "client",
+     "text": "[MOD-004] Job supervisor loop is implemented (module). (confirmed; code:07-tool-loop/src/supervisor.ts, code:08-tested-adapters/tests/supervisor.test.ts)"
+    },
+    {
+     "t_ms": 768,
+     "src": "client",
+     "text": "[MOD-006] JSON Lines trace is implemented (module). (confirmed; code:07-tool-loop/src/trace.ts, code:08-tested-adapters/tests/trace.test.ts)"
+    },
+    {
+     "t_ms": 768,
+     "src": "client",
+     "text": "Cite an id from this list for every claim you make about the graph."
+    },
+    {
+     "t_ms": 768,
+     "src": "client",
+     "text": "If the list does not answer the question, say so instead of guessing."
+    },
+    {
+     "t_ms": 768,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 768,
+     "src": "client",
+     "text": "ids      : MOD-004, MOD-006"
+    },
+    {
+     "t_ms": 768,
+     "src": "client",
+     "text": "snapshot : dev-graph-2026-09-09"
+    },
+    {
+     "t_ms": 768,
+     "src": "client",
+     "text": "chars    : 509"
+    },
+    {
+     "t_ms": 768,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 768,
+     "src": "client",
+     "text": "The supervisor gets those five fields. It never sees an item, a source kind or a confidence label."
+    }
+   ],
+   "expect": [
+    {
+     "text": "509",
+     "found": true
+    },
+    {
+     "text": "MOD-004",
+     "found": true
+    },
+    {
+     "text": "MOD-006",
+     "found": true
+    },
+    {
+     "text": "dev-graph-2026-09-09",
+     "found": true
+    }
+   ],
+   "stdin_file": null
+  },
+  {
+   "id": "11d",
+   "steps": [
+    13
+   ],
+   "lab": "11-evidence-in-the-loop",
+   "cwd": "hermes-sdk-lab/11-evidence-in-the-loop",
+   "cmd": "pnpm job d",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 565,
+   "lines": [
+    {
+     "t_ms": 244,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 244,
+     "src": "client",
+     "text": "=== D. The pack's rules, each broken on purpose ==="
+    },
+    {
+     "t_ms": 245,
+     "src": "client",
+     "text": "  nothing matched          → items: [too_small] Too small: expected array to have >=1 items"
+    },
+    {
+     "t_ms": 246,
+     "src": "client",
+     "text": "  two snapshots            → assembledFrom: [custom] a pack must be assembled from one snapshot of the graph"
+    },
+    {
+     "t_ms": 246,
+     "src": "client",
+     "text": "  one id twice             → items: [custom] a pack may cite each id once"
+    },
+    {
+     "t_ms": 246,
+     "src": "client",
+     "text": "  confirmed on one source  → items.0.provenance.confidence: [custom] confirmed needs at least two sources"
+    },
+    {
+     "t_ms": 246,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 246,
+     "src": "client",
+     "text": "one good pack renders as 293 characters."
+    }
+   ],
+   "expect": [
+    {
+     "text": "too_small",
+     "found": true
+    },
+    {
+     "text": "one snapshot",
+     "found": true
+    },
+    {
+     "text": "each id once",
+     "found": true
+    },
+    {
+     "text": "confirmed needs at least two sources",
+     "found": true
+    }
+   ],
+   "stdin_file": null
+  },
+  {
+   "id": "11b",
+   "steps": [
+    14
+   ],
+   "lab": "11-evidence-in-the-loop",
+   "cwd": "hermes-sdk-lab/11-evidence-in-the-loop",
+   "cmd": "pnpm job b",
+   "mock": true,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 101,
+   "duration_ms": 6056,
+   "lines": [
+    {
+     "t_ms": 76,
+     "src": "mock",
+     "text": "mock Messages API listening on http://localhost:8790"
+    },
+    {
+     "t_ms": 76,
+     "src": "mock",
+     "text": "POST /v1/messages — Ctrl+C to stop"
+    },
+    {
+     "t_ms": 310,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 310,
+     "src": "client",
+     "text": "=== B. The same job, grounded and ungrounded (mock running) ==="
+    },
+    {
+     "t_ms": 434,
+     "src": "client",
+     "text": "dev-graph-evidence serving on stdio"
+    },
+    {
+     "t_ms": 449,
+     "src": "client",
+     "text": "  query \"supervisor\" → 1 item(s) from dev-graph-2026-09-09"
+    },
+    {
+     "t_ms": 450,
+     "src": "client",
+     "text": "  query \"trace\" → 1 item(s) from dev-graph-2026-09-09"
+    },
+    {
+     "t_ms": 470,
+     "src": "mock",
+     "text": ""
+    },
+    {
+     "t_ms": 470,
+     "src": "mock",
+     "text": "POST /v1/messages  (req_mock_0001)"
+    },
+    {
+     "t_ms": 471,
+     "src": "mock",
+     "text": "  req_mock_0001 → 200 text/event-stream — the response is now a process"
+    },
+    {
+     "t_ms": 873,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ message_start (skeleton: content=[], stop_reason=null)"
+    },
+    {
+     "t_ms": 873,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ ping (on the wire — but will your client ever see it?)"
+    },
+    {
+     "t_ms": 993,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \"I\""
+    },
+    {
+     "t_ms": 1113,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" need\""
+    },
+    {
+     "t_ms": 1233,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" the\""
+    },
+    {
+     "t_ms": 1354,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" graph\""
+    },
+    {
+     "t_ms": 1474,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" health\""
+    },
+    {
+     "t_ms": 1595,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" report\""
+    },
+    {
+     "t_ms": 1715,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ content_block_delta \" first.\""
+    },
+    {
+     "t_ms": 1836,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ input_json_delta \"{\\\"grap\""
+    },
+    {
+     "t_ms": 1957,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ input_json_delta \"h\\\":\\\"at\""
+    },
+    {
+     "t_ms": 2078,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ input_json_delta \"las\\\"}\""
+    },
+    {
+     "t_ms": 2078,
+     "src": "mock",
+     "text": "  req_mock_0001 ⋯ message_delta (stop_reason=tool_use) → message_stop — 10 deltas over ~1600 ms"
+    },
+    {
+     "t_ms": 2084,
+     "src": "mock",
+     "text": ""
+    },
+    {
+     "t_ms": 2084,
+     "src": "mock",
+     "text": "POST /v1/messages  (req_mock_0002)"
+    },
+    {
+     "t_ms": 2084,
+     "src": "mock",
+     "text": "  req_mock_0002 → 200 text/event-stream — the response is now a process"
+    },
+    {
+     "t_ms": 2485,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ message_start (skeleton: content=[], stop_reason=null)"
+    },
+    {
+     "t_ms": 2485,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ ping (on the wire — but will your client ever see it?)"
+    },
+    {
+     "t_ms": 2605,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ content_block_delta \"Audit complete.\""
+    },
+    {
+     "t_ms": 2726,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ content_block_delta \" The tool\""
+    },
+    {
+     "t_ms": 2846,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ content_block_delta \" reported: graph=atlas\""
+    },
+    {
+     "t_ms": 2966,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ content_block_delta \" nodes=1284 orphans=3\""
+    },
+    {
+     "t_ms": 3086,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ content_block_delta \" stale_edges=2\""
+    },
+    {
+     "t_ms": 3087,
+     "src": "mock",
+     "text": "  req_mock_0002 ⋯ message_delta (stop_reason=end_turn) → message_stop — 5 deltas over ~1000 ms"
+    },
+    {
+     "t_ms": 3088,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 3088,
+     "src": "client",
+     "text": "grounded  : {"
+    },
+    {
+     "t_ms": 3088,
+     "src": "client",
+     "text": "  outcome: 'landed',"
+    },
+    {
+     "t_ms": 3088,
+     "src": "client",
+     "text": "  modelCalls: 2,"
+    },
+    {
+     "t_ms": 3088,
+     "src": "client",
+     "text": "  tokensSpent: 494,"
+    },
+    {
+     "t_ms": 3088,
+     "src": "client",
+     "text": "  evidenceIds: [ 'MOD-004', 'MOD-006' ]"
+    },
+    {
+     "t_ms": 3088,
+     "src": "client",
+     "text": "}"
+    },
+    {
+     "t_ms": 3090,
+     "src": "mock",
+     "text": ""
+    },
+    {
+     "t_ms": 3090,
+     "src": "mock",
+     "text": "POST /v1/messages  (req_mock_0003)"
+    },
+    {
+     "t_ms": 3090,
+     "src": "mock",
+     "text": "  req_mock_0003 → 200 text/event-stream — the response is now a process"
+    },
+    {
+     "t_ms": 3490,
+     "src": "mock",
+     "text": "  req_mock_0003 ⋯ message_start (skeleton: content=[], stop_reason=null)"
+    },
+    {
+     "t_ms": 3490,
+     "src": "mock",
+     "text": "  req_mock_0003 ⋯ ping (on the wire — but will your client ever see it?)"
+    },
+    {
+     "t_ms": 3610,
+     "src": "mock",
+     "text": "  req_mock_0003 ⋯ content_block_delta \"I\""
+    },
+    {
+     "t_ms": 3731,
+     "src": "mock",
+     "text": "  req_mock_0003 ⋯ content_block_delta \" need\""
+    },
+    {
+     "t_ms": 3852,
+     "src": "mock",
+     "text": "  req_mock_0003 ⋯ content_block_delta \" the\""
+    },
+    {
+     "t_ms": 3972,
+     "src": "mock",
+     "text": "  req_mock_0003 ⋯ content_block_delta \" graph\""
+    },
+    {
+     "t_ms": 4093,
+     "src": "mock",
+     "text": "  req_mock_0003 ⋯ content_block_delta \" health\""
+    },
+    {
+     "t_ms": 4213,
+     "src": "mock",
+     "text": "  req_mock_0003 ⋯ content_block_delta \" report\""
+    },
+    {
+     "t_ms": 4334,
+     "src": "mock",
+     "text": "  req_mock_0003 ⋯ content_block_delta \" first.\""
+    },
+    {
+     "t_ms": 4454,
+     "src": "mock",
+     "text": "  req_mock_0003 ⋯ input_json_delta \"{\\\"grap\""
+    },
+    {
+     "t_ms": 4574,
+     "src": "mock",
+     "text": "  req_mock_0003 ⋯ input_json_delta \"h\\\":\\\"at\""
+    },
+    {
+     "t_ms": 4695,
+     "src": "mock",
+     "text": "  req_mock_0003 ⋯ input_json_delta \"las\\\"}\""
+    },
+    {
+     "t_ms": 4695,
+     "src": "mock",
+     "text": "  req_mock_0003 ⋯ message_delta (stop_reason=tool_use) → message_stop — 10 deltas over ~1600 ms"
+    },
+    {
+     "t_ms": 4700,
+     "src": "mock",
+     "text": ""
+    },
+    {
+     "t_ms": 4700,
+     "src": "mock",
+     "text": "POST /v1/messages  (req_mock_0004)"
+    },
+    {
+     "t_ms": 4700,
+     "src": "mock",
+     "text": "  req_mock_0004 → 200 text/event-stream — the response is now a process"
+    },
+    {
+     "t_ms": 5101,
+     "src": "mock",
+     "text": "  req_mock_0004 ⋯ message_start (skeleton: content=[], stop_reason=null)"
+    },
+    {
+     "t_ms": 5101,
+     "src": "mock",
+     "text": "  req_mock_0004 ⋯ ping (on the wire — but will your client ever see it?)"
+    },
+    {
+     "t_ms": 5220,
+     "src": "mock",
+     "text": "  req_mock_0004 ⋯ content_block_delta \"Audit complete.\""
+    },
+    {
+     "t_ms": 5341,
+     "src": "mock",
+     "text": "  req_mock_0004 ⋯ content_block_delta \" The tool\""
+    },
+    {
+     "t_ms": 5461,
+     "src": "mock",
+     "text": "  req_mock_0004 ⋯ content_block_delta \" reported: graph=atlas\""
+    },
+    {
+     "t_ms": 5582,
+     "src": "mock",
+     "text": "  req_mock_0004 ⋯ content_block_delta \" nodes=1284 orphans=3\""
+    },
+    {
+     "t_ms": 5702,
+     "src": "mock",
+     "text": "  req_mock_0004 ⋯ content_block_delta \" stale_edges=2\""
+    },
+    {
+     "t_ms": 5702,
+     "src": "mock",
+     "text": "  req_mock_0004 ⋯ message_delta (stop_reason=end_turn) → message_stop — 5 deltas over ~1000 ms"
+    },
+    {
+     "t_ms": 5703,
+     "src": "client",
+     "text": "ungrounded: { outcome: 'landed', modelCalls: 2, tokensSpent: 236, evidenceIds: [] }"
+    },
+    {
+     "t_ms": 5703,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 5703,
+     "src": "client",
+     "text": "The pack added 509 characters and 258 tokens to the same job. Evidence is charged as input, on every call."
+    },
+    {
+     "t_ms": 5703,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 5703,
+     "src": "client",
+     "text": "input tokens per call, from the two traces:"
+    },
+    {
+     "t_ms": 5705,
+     "src": "client",
+     "text": "  grounded  : 162 then 248"
+    },
+    {
+     "t_ms": 5706,
+     "src": "client",
+     "text": "  ungrounded: 33 then 119"
+    },
+    {
+     "t_ms": 5706,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 5706,
+     "src": "client",
+     "text": "the trace, told back (/tmp/claude-1000/s/164102618619/scratchpad/lab-sandbox/11-evidence-in-the-loop/traces/audit-atlas-grounded.jsonl):"
+    },
+    {
+     "t_ms": 5706,
+     "src": "client",
+     "text": "  +    0 ms  job \"Audit the atlas graph\" for themis, ceiling 2000 tokens"
+    },
+    {
+     "t_ms": 5706,
+     "src": "client",
+     "text": "  +    0 ms  evidence: 2 item(s) from dev-graph-2026-09-09 for [supervisor, trace], 509 chars in the first turn"
+    },
+    {
+     "t_ms": 5706,
+     "src": "client",
+     "text": "           MOD-004, MOD-006"
+    },
+    {
+     "t_ms": 5706,
+     "src": "client",
+     "text": "  +    0 ms  model call 1 started"
+    },
+    {
+     "t_ms": 5706,
+     "src": "client",
+     "text": "  + 1626 ms  call 1 replied: stop=wants_tool, 162+42 tokens, request req_mock_0001, asks for graph_health"
+    },
+    {
+     "t_ms": 5706,
+     "src": "client",
+     "text": "  + 1626 ms  gate: graph_health → auto"
+    },
+    {
+     "t_ms": 5706,
+     "src": "client",
+     "text": "  + 1627 ms  tool graph_health → ok: graph=atlas nodes=1284 orphans=3 stale_edges=2"
+    },
+    {
+     "t_ms": 5706,
+     "src": "client",
+     "text": "  + 1627 ms  model call 2 started"
+    },
+    {
+     "t_ms": 5706,
+     "src": "client",
+     "text": "  + 2633 ms  call 2 replied: stop=completed, 248+42 tokens, request req_mock_0002"
+    },
+    {
+     "t_ms": 5706,
+     "src": "client",
+     "text": "  + 2633 ms  job ended: landed, 2 calls, 494 tokens"
+    },
+    {
+     "t_ms": 5706,
+     "src": "client",
+     "text": "           stop: completed"
+    },
+    {
+     "t_ms": 5706,
+     "src": "client",
+     "text": "           request: req_mock_0002"
+    },
+    {
+     "t_ms": 5706,
+     "src": "client",
+     "text": "           answer: Audit complete. The tool reported: graph=atlas nodes=1284 orphans=3 stale_edges=2"
+    },
+    {
+     "t_ms": 5706,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 5706,
+     "src": "client",
+     "text": "The evidence line names ids and a snapshot. The claims are not in the trace: read them back from the graph."
+    }
+   ],
+   "expect": [
+    {
+     "text": "tokensSpent: 494",
+     "found": true
+    },
+    {
+     "text": "tokensSpent: 236",
+     "found": true
+    },
+    {
+     "text": "162 then 248",
+     "found": true
+    },
+    {
+     "text": "33 then 119",
+     "found": true
+    }
+   ],
+   "stdin_file": null
+  },
+  {
+   "id": "11c",
+   "steps": [
+    15
+   ],
+   "lab": "11-evidence-in-the-loop",
+   "cwd": "hermes-sdk-lab/11-evidence-in-the-loop",
+   "cmd": "pnpm job c",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 564,
+   "lines": [
+    {
+     "t_ms": 240,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 240,
+     "src": "client",
+     "text": "=== C. No pack, no dispatch (no mock, no server) ==="
+    },
+    {
+     "t_ms": 244,
+     "src": "client",
+     "text": "no pack at all        : no_evidence - spec asks for evidence on supervisor, trace and no admitted pack arrived"
+    },
+    {
+     "t_ms": 244,
+     "src": "client",
+     "text": "a pack for other qs   : no_evidence - the pack answers [kubernetes] and the spec asks for [supervisor, trace]"
+    },
+    {
+     "t_ms": 244,
+     "src": "client",
+     "text": "a spec that asked none: no_evidence - the pack answers [kubernetes] and the spec asks for [nothing]"
+    },
+    {
+     "t_ms": 244,
+     "src": "client",
+     "text": ""
+    },
+    {
+     "t_ms": 244,
+     "src": "client",
+     "text": "the fake recorded 0 model calls across all three."
+    },
+    {
+     "t_ms": 244,
+     "src": "client",
+     "text": "The spec decides which questions a job may be grounded in. Absent means denied, and so does mismatched."
+    }
+   ],
+   "expect": [
+    {
+     "text": "no_evidence",
+     "found": true
+    },
+    {
+     "text": "0 model calls",
+     "found": true
+    }
+   ],
+   "stdin_file": null
+  },
+  {
+   "id": "11trace",
+   "steps": [
+    16
+   ],
+   "lab": "11-evidence-in-the-loop",
+   "cwd": "hermes-sdk-lab/11-evidence-in-the-loop",
+   "cmd": "pnpm trace traces/audit-atlas-grounded.jsonl",
+   "mock": false,
+   "answer": null,
+   "prep": null,
+   "exit": 0,
+   "client_start_ms": 0,
+   "duration_ms": 667,
+   "lines": [
+    {
+     "t_ms": 313,
+     "src": "client",
+     "text": "  +    0 ms  job \"Audit the atlas graph\" for themis, ceiling 2000 tokens"
+    },
+    {
+     "t_ms": 313,
+     "src": "client",
+     "text": "  +    0 ms  evidence: 2 item(s) from dev-graph-2026-09-09 for [supervisor, trace], 509 chars in the first turn"
+    },
+    {
+     "t_ms": 313,
+     "src": "client",
+     "text": "           MOD-004, MOD-006"
+    },
+    {
+     "t_ms": 313,
+     "src": "client",
+     "text": "  +    0 ms  model call 1 started"
+    },
+    {
+     "t_ms": 313,
+     "src": "client",
+     "text": "  + 1626 ms  call 1 replied: stop=wants_tool, 162+42 tokens, request req_mock_0001, asks for graph_health"
+    },
+    {
+     "t_ms": 313,
+     "src": "client",
+     "text": "  + 1626 ms  gate: graph_health → auto"
+    },
+    {
+     "t_ms": 313,
+     "src": "client",
+     "text": "  + 1627 ms  tool graph_health → ok: graph=atlas nodes=1284 orphans=3 stale_edges=2"
+    },
+    {
+     "t_ms": 313,
+     "src": "client",
+     "text": "  + 1627 ms  model call 2 started"
+    },
+    {
+     "t_ms": 313,
+     "src": "client",
+     "text": "  + 2633 ms  call 2 replied: stop=completed, 248+42 tokens, request req_mock_0002"
+    },
+    {
+     "t_ms": 313,
+     "src": "client",
+     "text": "  + 2633 ms  job ended: landed, 2 calls, 494 tokens"
+    },
+    {
+     "t_ms": 313,
+     "src": "client",
+     "text": "           stop: completed"
+    },
+    {
+     "t_ms": 313,
+     "src": "client",
+     "text": "           request: req_mock_0002"
+    },
+    {
+     "t_ms": 313,
+     "src": "client",
+     "text": "           answer: Audit complete. The tool reported: graph=atlas nodes=1284 orphans=3 stale_edges=2"
+    }
+   ],
+   "expect": [
+    {
+     "text": "evidence: 2 item(s) from dev-graph-2026-09-09",
+     "found": true
+    },
+    {
+     "text": "MOD-004, MOD-006",
+     "found": true
+    },
+    {
+     "text": "509 chars",
+     "found": true
+    }
+   ],
+   "stdin_file": null
+  }
+ ]
+}

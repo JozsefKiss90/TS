@@ -167,6 +167,9 @@ def record(run):
                 lines.append(dict(t_ms=round((time.monotonic() - t0) * 1000), src="stdin", text=run["answer"]))
             cli.stdin.write((run["answer"] + "\n").encode())
             cli.stdin.flush()
+    if run.get("stdin_file"):                              # a lab that pipes a file in, as `cmd < file` does
+        cli.stdin.write((cwd / run["stdin_file"]).read_bytes())
+        cli.stdin.flush()
     cli.stdin.close()
     try:
         code = cli.wait(180)

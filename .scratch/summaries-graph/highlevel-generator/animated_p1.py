@@ -20,6 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import animated_p0 as P0  # noqa: E402  (shared lookups, card helpers, CSS)
 import dock  # noqa: E402  (terminal dock: recorded runs, lesson-vs-recording notes)
 import views  # noqa: E402  (class, module and data-flow views on the same steps)
+import embed  # noqa: E402  (embed mode: one component, controlled by a framing page)
 
 ROOT, REL, GRAPH, NODES = P0.ROOT, P0.REL, P0.GRAPH, P0.NODES
 W, H = 1000, 500
@@ -690,6 +691,9 @@ VIEWS = dict(
     flow_arrow_cards={("HRM1", "SVC4"): "spec2mg"},
     old_flow=[views.DF.HRM3_0, views.DF.SVC4_0, views.DF.HRM5_0],
     flow_overrides={"OPR1": {"tool": "specs/*.json · 06"}},
+    handoff=views.HANDOFF_P1,
+    lanename={"OPR": "operator", "HRM": "Hermes", "SVC": "model", "RDR": "reader"},
+    phase="Phase 1",
 )
 
 
@@ -711,7 +715,7 @@ def page():
 <meta name="claude:search" content="Animated high-level diagram of Phase 1 of the Hermes SDK lab, built in 21 steps, with a one-minute summary, a step list, selectable cards, Graphify evidence and wiki links.">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-{CSS}{dock.CSS}{views.CSS}
+{CSS}{dock.CSS}{views.CSS}{embed.CSS}
 </style>
 </head>
 <body>
@@ -747,7 +751,7 @@ def page():
 {P0.wiki_tag()}
 {dockdata}
 {viewdata}
-<script>{JS}{dock.JS}{views.JS}</script>
+<script>{JS}{dock.JS}{views.JS}{embed.JS}</script>
 </body>
 </html>
 """

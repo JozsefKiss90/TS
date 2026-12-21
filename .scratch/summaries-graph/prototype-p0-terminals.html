@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<!--
+  PROTOTYPE · throwaway · wipe me.
+  Question: where do mock terminals live in the animated Phase 0 diagram, and how do they tie to its steps?
+  Plan: three structurally different wireframe layouts of the same page, switchable via ?variant=A|B|C
+  and the floating bar at the bottom. Host page: lab-highlevel-p0-animated.html (same folder).
+  Transcripts are ILLUSTRATIVE: line formats copied from the console.log calls in
+  hermes-sdk-lab/0[1-4]-*/src/*.ts; request ids, timings and fixture text are filled in, not captured.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROTOTYPE · Phase 0 with mock terminals · wireframes</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f4f4f2;--ink:#222;--mid:#777;--line:#bbb;--box:#fff;--hl:#ffe9a8;--term:#1e1f22;--tink:#d6d6d6;--srv:#7fb2ff;--cli:#9be39b;--err:#ff8f8f}
+body{font:14px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--ink);height:100vh;overflow:hidden}
+.wf{border:1.5px dashed var(--line);border-radius:6px;background:var(--box);position:relative}
+.tag{position:absolute;top:-9px;left:10px;background:var(--bg);padding:0 5px;font:600 10px ui-monospace,monospace;letter-spacing:.08em;color:var(--mid);text-transform:uppercase}
+.note{font:12px/1.4 ui-monospace,monospace;color:var(--mid)}
+h1{font-size:18px;font-weight:600}
+button{font:12px ui-monospace,monospace;border:1px solid #999;background:#fff;border-radius:4px;padding:4px 8px;cursor:pointer}
+button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* terminal */
+.term{background:var(--term);color:var(--tink);border-radius:6px;display:flex;flex-direction:column;min-height:0;overflow:hidden;font:12px/1.5 ui-monospace,monospace}
+.term .bar{display:flex;align-items:center;gap:6px;padding:5px 8px;background:#2b2d31;color:#aaa;font-size:11px}
+.term .dot{width:8px;height:8px;border-radius:50%}
+.term .bar .t{flex:1}
+.term .bar button{background:#3a3d42;color:#ddd;border-color:#555;padding:1px 6px;font-size:10px}
+.term pre{flex:1;overflow:auto;padding:8px 10px;white-space:pre-wrap;margin:0}
+.term .cmd{color:#fff}.term .cmd::before{content:"$ ";color:var(--cli)}
+.term .cwd{color:#888}
+.term .err{color:var(--err)}.term .ok{color:var(--cli)}.term .dim{color:#888}
+.term .idle{color:#777;font-style:italic}
+.term.srv .dot{background:var(--srv)}.term.cli .dot{background:var(--cli)}
+.term.pulse{box-shadow:0 0 0 2px var(--hl)}
+/* mini diagram */
+svg.dia{width:100%;height:100%;display:block}
+svg.dia rect{fill:#fff;stroke:#999;stroke-width:1.2;stroke-dasharray:4 3}
+svg.dia .on rect{stroke:#222;stroke-dasharray:none}
+svg.dia .hot rect{fill:var(--hl)}
+svg.dia .ghost rect{stroke:#ccc}
+svg.dia text{font:11px ui-monospace,monospace;fill:#444}
+svg.dia line,svg.dia path{stroke:#999;stroke-width:1.2;fill:none}
+svg.dia .run circle{fill:var(--cli)}
+/* steps */
+.steps{display:flex;gap:3px;flex-wrap:wrap}
+.steps button{width:28px;padding:3px 0}
+.steps button.has::after{content:"▸";font-size:8px;color:#2a8a2a;margin-left:1px}
+.stepcopy{font-size:13px}
+.stepcopy b{display:block;font-size:14px}
+/* switcher */
+#sw{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#111;color:#fff;border-radius:999px;padding:6px 8px;display:flex;gap:8px;align-items:center;box-shadow:0 4px 18px rgba(0,0,0,.35);z-index:99;font:12px ui-monospace,monospace}
+#sw button{background:#333;color:#fff;border:none;border-radius:999px;width:28px;height:28px}
+#state{position:fixed;bottom:14px;right:14px;background:#fff;border:1px solid #999;border-radius:6px;padding:6px 8px;font:11px/1.4 ui-monospace,monospace;color:#444;z-index:99;max-width:300px}
+/* variant layouts */
+.v{display:none;height:100vh;padding:14px 14px 64px;gap:12px}
+.v.show{display:grid}
+#A{grid-template-columns:1fr 300px;grid-template-rows:auto 1fr 240px}
+#A .head{grid-column:1/3}
+#A .side{grid-row:2/4;grid-column:2}
+#A .terms{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-height:0}
+#B{grid-template-rows:auto 1fr}
+#B .canvas{position:relative;overflow:hidden}
+#B .float{position:absolute;width:340px;height:200px}
+#B .drawer{position:absolute;right:0;top:0;bottom:0;width:250px;border-left:1.5px dashed var(--line);background:#fafafa;padding:14px 12px;transform:translateX(220px);transition:transform .25s}
+#B .drawer:hover{transform:none}
+#C{grid-template-columns:230px 1fr 300px;grid-template-rows:auto 1fr}
+#C .head{grid-column:1/4}
+#C .center{display:grid;grid-template-rows:auto 1fr;min-height:0}
+#C .tabs{display:flex;gap:4px;margin-bottom:-1px}
+#C .tabs button{border-radius:5px 5px 0 0}
+#C .pane{min-height:0;display:grid}
+#C .code{background:#fff;border:1px solid #999;font:12px/1.6 ui-monospace,monospace;padding:10px;overflow:auto;white-space:pre}
+#C .code .hl{background:var(--hl);display:block}
+#C ol{list-style:none;overflow:auto}
+#C ol li{padding:5px 4px;border-bottom:1px dotted #ccc;cursor:pointer;font-size:12.5px}
+#C ol li.cur{background:var(--hl)}
+#C ol li .run{color:#2a8a2a;font:10px ui-monospace,monospace}
+.col{display:flex;flex-direction:column;gap:10px;min-height:0;padding:14px 12px}
+</style>
+</head>
+<body>
+
+<!-- ============ VARIANT A · stacked: diagram above, terminal pair below ============ -->
+<section class="v" id="A" data-name="Stacked: diagram over terminal pair">
+  <div class="head" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+    <h1>Phase 0 · a client and a schema</h1>
+    <div class="steps" data-steps></div><button data-play>▶ play</button>
+  </div>
+  <div class="wf" style="min-height:0"><span class="tag">diagram (existing animated SVG)</span><div data-dia style="height:100%;padding:14px"></div></div>
+  <div class="terms">
+    <div class="term srv" data-term="server"></div>
+    <div class="term cli" data-term="client"></div>
+  </div>
+  <div class="wf side col"><span class="tag">side panel (existing)</span>
+    <div class="note">one-minute summary / selected card</div>
+    <div class="stepcopy" data-copy></div>
+    <div class="note" style="margin-top:auto">Terminals sit under the diagram, one per process. The server terminal keeps its history. The client terminal clears for each run.</div>
+  </div>
+</section>
+
+<!-- ============ VARIANT B · terminals docked to the cards they run ============ -->
+<section class="v" id="B" data-name="Terminals docked to cards">
+  <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+    <h1>Phase 0 · a client and a schema</h1>
+    <div class="steps" data-steps></div><button data-play>▶ play</button>
+    <span class="stepcopy" data-copy style="flex:1;min-width:280px"></span>
+  </div>
+  <div class="wf canvas"><span class="tag">full-width diagram · terminals float beside the card that runs them</span>
+    <div data-dia style="position:absolute;inset:14px 260px 230px 14px"></div>
+    <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none" data-leaders></svg>
+    <div class="float term srv" data-term="server" style="left:14px;bottom:14px"></div>
+    <div class="float term cli" data-term="client" style="left:380px;bottom:14px"></div>
+    <div class="drawer"><div class="note">◀ hover: side panel drawer<br><br>summary · card info · step list collapse here, so the canvas and terminals get the width.</div></div>
+  </div>
+</section>
+
+<!-- ============ VARIANT C · run console: steps | terminal+code | mini-map ============ -->
+<section class="v" id="C" data-name="Run console (IDE-like)">
+  <div class="head" style="display:flex;gap:16px;align-items:center"><h1>Phase 0 · run console</h1><button data-play>▶ play</button><span class="note">execution first, diagram as a mini-map</span></div>
+  <div class="wf col"><span class="tag">steps</span><ol data-steplist></ol></div>
+  <div class="center">
+    <div class="tabs" data-tabs></div>
+    <div class="pane" data-pane></div>
+  </div>
+  <div class="col wf"><span class="tag">mini-map + why</span>
+    <div data-dia style="height:190px"></div>
+    <div class="stepcopy" data-copy></div>
+  </div>
+</section>
+
+<div id="sw"><button id="prevV">◀</button><span id="vlabel"></span><button id="nextV">▶</button></div>
+<div id="state"></div>
+
+<script>
+{
+/* ---------- step data: shared by every variant ---------- */
+const L = (lab) => `hermes-sdk-lab/${lab}`;
+const S = [
+ {t:"The five stage columns", dia:[], run:null},
+ {t:"Two zones", dia:[], run:null},
+ {t:"The mock server comes first", dia:["mock"], run:{cwd:L("01-raw-http"), server:{cmd:"pnpm mock", out:["mock Messages API listening on http://localhost:8787","POST /v1/messages — Ctrl+C to stop"]}}},
+ {t:"A client with raw fetch", dia:["mock","client"], run:{cwd:L("01-raw-http"), client:{cmd:null, out:["(client.ts written · not run yet)"], idle:true}},
+  code:{file:"01-raw-http/src/client.ts", at:48}},
+ {t:"The wire between them", dia:["mock","client","wire"], hot:"wire", run:{cwd:L("01-raw-http"),
+  server:{out:["","POST /v1/messages  (req_01)","  req_01 → 200 stop_reason=end_turn input_tokens=11"]},
+  client:{cmd:"pnpm request", out:["Request ID: req_01","Stop Reason: end_turn","First Content Block: Hello from the mock. These bytes have the…"]}}, code:{file:"01-raw-http/src/client.ts", at:109}},
+ {t:"Six responsibilities, by hand", dia:["mock","client","wire","pips"], hot:"pips", run:{cwd:L("01-raw-http"),
+  server:{out:["","POST /v1/messages  (req_02)","  req_02 → 401 authentication_error: x-api-key header is required"]},
+  client:{cmd:"ANTHROPIC_API_KEY= pnpm request", out:[["err","401 authentication_error"],["err","Request ID: req_02"]]}}, code:{file:"01-raw-http/src/client.ts", at:97}},
+ {t:"The SDK takes over", dia:["mock","client","wire","pips"], hot:"client", run:{cwd:L("02-model-client-sdk"),
+  server:{out:["","POST /v1/messages  (req_03)","  req_03 → 200 stop_reason=end_turn input_tokens=11"]},
+  client:{cmd:"pnpm request", out:["Request ID: req_03","Stop Reason: end_turn","First Content Block: Hello from the mock. These bytes have the…",["dim","# same 102-byte body as lab 01: the mock cannot tell them apart"]]}}, code:{file:"02-model-client-sdk/src/client.ts", at:43}},
+ {t:"Retries, measured", dia:["mock","client","wire","pips"], hot:"wire", run:{cwd:L("02-model-client-sdk"),
+  server:{out:["","POST /v1/messages  (req_04)","  req_04 → 429 rate_limit_error: Number of requests has exceeded your rate limit (simulated by x-mock-scenario)",
+   "","POST /v1/messages  (req_05)","  req_05 → 429 rate_limit_error: …","","POST /v1/messages  (req_06)","  req_06 → 429 rate_limit_error: …"], delay:1200},
+  client:{cmd:"pnpm request   # with x-mock-scenario: rate-limit", out:[["dim","… waiting (retry-after: 5) …"],["dim","… waiting (retry-after: 5) …"],["err","RateLimitError 429 after 3 attempts · 10.1 s"]], delay:1600}}, code:{file:"02-model-client-sdk/src/client.ts", at:64}},
+ {t:"The reply becomes a stream", dia:["mock","client","wire","pips","stream"], hot:"wire", run:{cwd:L("03-streaming-and-cancellation"),
+  server:{out:["","POST /v1/messages  (req_07)","  req_07 → 200 text/event-stream — the response is now a process","  req_07 ⋯ message_start (skeleton: content=[], stop_reason=null)","  req_07 ⋯ ping (on the wire — but will your client ever see it?)",'  req_07 ⋯ content_block_delta "Hello from the mock."','  req_07 ⋯ content_block_delta " These bytes have the"',"  req_07 ⋯ … 6 more deltas …"], delay:160},
+  client:{cmd:"pnpm request", out:["=== A. Raw events — create({ ..., stream: true }) ===","event: message_start","event: content_block_start","event: content_block_delta",'  text delta: "Hello from the mock."',"event: content_block_delta",'  text delta: " These bytes have the"',"…","event: message_delta","  stop_reason: end_turn","  output_tokens: 42","event: message_stop"], delay:160}}, code:{file:"03-streaming-and-cancellation/src/client.ts", at:30}},
+ {t:"Abort in the middle", dia:["mock","client","wire","pips","stream","cut"], hot:"cut", run:{cwd:L("03-streaming-and-cancellation"),
+  server:{out:["","POST /v1/messages  (req_08)","  req_08 → 200 text/event-stream — the response is now a process",'  req_08 ⋯ content_block_delta "Hello from the mock."','  req_08 ⋯ content_block_delta " These bytes have the"',["err","  req_08 → client aborted the request mid-flight (⑥)"]], delay:250},
+  client:{cmd:"pnpm request", out:["=== C. Cancellation — abort mid-stream ===",["dim","held 41 of 164 chars at 700 ms"],["err","Caught: APIUserAbortError"]], delay:350}}, code:{file:"03-streaming-and-cancellation/src/client.ts", at:94}},
+ {t:"A 200 with a wrong body", dia:["mock","client","wire","pips","drift"], hot:"drift", run:{cwd:L("04-validate-the-boundary"),
+  server:{out:["","POST /v1/messages  (req_09)",["err",'  req_09 → 200 DRIFTED — output_tokens: "42" (a string), stop_reason: end-turn — will any layer notice?']]},
+  client:{cmd:"pnpm request", out:["=== A. The assertion — exercise 01's pipeline, drifted wire ===","stop_reason: end-turn","output_tokens: 42","typeof output_tokens (TS says number): string","ledger — tokens spent this run: 1142","typeof spent (TS says number): string",["err","over the 1000-token ceiling? true"]]}}, code:{file:"04-validate-the-boundary/src/client.ts", at:70}},
+ {t:"MessageSchema, the focal box", dia:["mock","client","wire","pips","schema"], hot:"schema", run:null, code:{file:"04-validate-the-boundary/src/client.ts", at:98}},
+ {t:"The reply goes through the schema", dia:["mock","client","wire","pips","schema","reply"], hot:"reply", run:{cwd:L("04-validate-the-boundary"),
+  server:{out:["","POST /v1/messages  (req_10)",["err",'  req_10 → 200 DRIFTED — output_tokens: "42" (a string), stop_reason: end-turn — will any layer notice?']]},
+  client:{cmd:"pnpm request", out:["=== B. The parse — same drifted wire, checked at the boundary ===","Validation failed with issues: 2",["err","Path: stop_reason, Code: invalid_value, Message: …"],["err","Path: usage.output_tokens, Code: invalid_type, Message: …"]]}}, code:{file:"04-validate-the-boundary/src/client.ts", at:118}},
+ {t:"Proof or refusal, as data", dia:["mock","client","wire","pips","schema","reply","outcomes"], hot:"outcomes", run:{cwd:L("04-validate-the-boundary"),
+  server:{out:["","POST /v1/messages  (req_11)","  req_11 → 200 stop_reason=end_turn input_tokens=11"]},
+  client:{cmd:"pnpm request", out:["=== C. The inversion — clean wire, no assertion anywhere ===",["ok","ledger — tokens spent this run: 53"],["ok","typeof spent (TS says number): number"],["ok","over the 1000-token ceiling? false"],"wire keys: [ 9 keys ]","validated keys: [ 7 keys ]"]}}, code:{file:"04-validate-the-boundary/src/client.ts", at:138}},
+ {t:"What Phase 1 fills in", dia:["mock","client","wire","pips","schema","reply","outcomes","ghosts"], run:null},
+];
+const N = S.length;
+const CODE = { // tiny excerpts, illustrative, line numbers from the graph
+ "01-raw-http/src/client.ts":["async function main() {","  const res = await fetch(`${BASE_URL}/v1/messages`, {","    method: \"POST\", headers, body: JSON.stringify(body),","  });","  if (!res.ok) { /* ⑤ errors by hand */ }","  const data = (await res.json()) as MessageResponse;","  console.log(\"Request ID:\", res.headers.get(\"request-id\"));"],
+ "02-model-client-sdk/src/client.ts":["const client = new Anthropic({","  baseURL: process.env[\"ANTHROPIC_BASE_URL\"] ?? \"http://localhost:8787\",","});","const message = await client.messages.create(params);","console.log(\"Request ID:\", message._request_id);"],
+ "03-streaming-and-cancellation/src/client.ts":["const stream = await client.messages.create({ ...params, stream: true });","for await (const event of stream) {","  console.log(\"event:\", event.type);","}","const abortTimer = setTimeout(() => controller.abort(), 700);"],
+ "04-validate-the-boundary/src/client.ts":["const data = body as MessageResponse;      // A: the assertion","const MessageSchema = z.object({ … });     // the runtime shape","type Message = z.infer<typeof MessageSchema>;","const result = MessageSchema.safeParse(body); // B: the parse","if (!result.success) for (const issue of result.error.issues) …"],
+};
+
+/* ---------- wireframe mini diagram (stand-in for the real animated SVG) ---------- */
+function dia(s){
+  const on = new Set(S[s-1]?.dia || []), hot = S[s-1]?.hot;
+  const box = (k,x,y,w,h,label,cls="") => `<g class="${on.has(k)?'on':''} ${hot===k?'hot':''} ${cls}" style="opacity:${on.has(k)||cls?1:.25}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/><text x="${x+8}" y="${y+18}">${label}</text></g>`;
+  const run = S[s-1]?.run;
+  return `<svg class="dia" viewBox="0 0 640 260" preserveAspectRatio="xMidYMid meet">
+   <g style="opacity:${s>=1?1:.2}">${["SOURCES","ADMIT","CALL","DECIDE","RECORD"].map((c,i)=>`<rect x="${i*128}" y="0" width="124" height="18" style="fill:#ddd;stroke:none"/><text x="${i*128+6}" y="13">${c}</text>`).join("")}</g>
+   ${box("mock",6,60,116,46,"mock server")}
+   ${box("client",262,60,116,46,"model client")}
+   ${on.has("wire")?`<line x1="122" y1="83" x2="262" y2="83" style="stroke:${hot==='wire'?'#222':'#999'};stroke-dasharray:${on.has('stream')?'3 4':'none'}"/>`:""}
+   ${on.has("pips")?[0,1,2,3,4,5].map(i=>`<circle cx="${280+i*16}" cy="122" r="5" style="fill:${s>=7?'#444':'#fff'};stroke:#444"/>`).join(""):""}
+   ${on.has("cut")?`<text x="180" y="78" style="font-size:16px">✂</text>`:""}
+   ${on.has("drift")?`<line x1="378" y1="83" x2="520" y2="83" style="stroke-dasharray:5 4"/>${box("drift",520,60,112,46,'ledger "1142"')}`:""}
+   ${box("schema",392,60,116,46,"MessageSchema")}
+   ${on.has("reply")?`<line x1="378" y1="90" x2="392" y2="90" style="stroke:#222"/>`:""}
+   ${on.has("outcomes")?box("outcomes",392,128,116,40,"ok | issues"):""}
+   ${on.has("ghosts")?`<g class="ghost">${box("ghosts",134,140,116,40,"TaskSpec","ghost")}${box("ghosts",520,60,112,46,"TracePort","ghost")}</g>`:""}
+   ${run?`<g class="run">${run.server?'<circle cx="16" cy="100" r="4"/>':''}${run.client?'<circle cx="272" cy="100" r="4"/>':''}</g><text x="6" y="250" style="fill:#2a8a2a">▸ this step runs: ${[run.server&&'server',run.client&&!run.client.idle&&'client'].filter(Boolean).join(' + ')||'nothing yet'}</text>`:`<text x="6" y="250" style="fill:#999">no execution at this step</text>`}
+  </svg>`;
+}
+
+/* ---------- terminals: server keeps history, client clears per run ---------- */
+const term = {server:{lines:[], cwd:""}, client:{lines:[], cwd:""}};
+let timers = [], cur = 0, playing = null, tab = "client";
+function lineHTML(l){ const [c,t] = Array.isArray(l)?l:["",l]; return `<div class="${c}">${t.replace(/[<>&]/g,m=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[m]))||'&nbsp;'}</div>`; }
+function drawTerms(){
+  document.querySelectorAll(".v.show [data-term]").forEach(el => {
+    const k = el.dataset.term, T = term[k];
+    el.innerHTML = `<div class="bar"><span class="dot"></span><span class="t">${k==='server'?'mock server':'client'} · ${T.cwd||'—'}</span><button data-replay="${k}">replay</button></div>` +
+      `<pre>${T.lines.length?T.lines.join(""):'<div class="idle">idle · nothing has run in this terminal yet</div>'}</pre>`;
+    const pre = el.querySelector("pre"); pre.scrollTop = pre.scrollHeight;
+  });
+  document.querySelectorAll(".v.show [data-replay]").forEach(b => b.onclick = () => runStep(cur, b.dataset.replay));
+}
+function runStep(s, only){
+  timers.forEach(clearTimeout); timers = [];
+  const r = S[s-1]?.run; if(!r) { drawTerms(); return; }
+  ["server","client"].forEach(k => {
+    if(only && only!==k) return;
+    const R = r[k]; if(!R) return;
+    const T = term[k];
+    if(k==="client" || T.cwd !== r.cwd || only) { T.lines = []; }   // client: fresh run; server: restart when lab folder changes
+    if(T.cwd !== r.cwd || (k==="client") || only) T.lines.push(`<div class="cwd">~/${r.cwd}</div>`);
+    T.cwd = r.cwd;
+    if(R.cmd) T.lines.push(`<div class="cmd">${R.cmd}</div>`);
+    R.out.forEach((l,i) => timers.push(setTimeout(() => {
+      T.lines.push(R.idle?`<div class="idle">${l}</div>`:lineHTML(l)); drawTerms();
+      document.querySelectorAll(`.v.show [data-term="${k}"]`).forEach(e=>{e.classList.add("pulse");setTimeout(()=>e.classList.remove("pulse"),180)});
+    }, 300 + i*(R.delay||110) + (k==="client"?250:0))));
+  });
+  drawTerms();
+}
+function rebuildServerTo(s){ // jumping: replay server history silently up to s-1 so the log is consistent
+  term.server = {lines:[], cwd:""}; term.client = {lines:[], cwd:""};
+  for(let i=1;i<s;i++){ const r=S[i-1].run; if(!r||!r.server) continue;
+    if(term.server.cwd!==r.cwd){ term.server.lines=[`<div class="cwd">~/${r.cwd}</div>`]; term.server.cwd=r.cwd; }
+    if(r.server.cmd) term.server.lines.push(`<div class="cmd">${r.server.cmd}</div>`);
+    r.server.out.forEach(l=>term.server.lines.push(lineHTML(l))); }
+}
+
+/* ---------- step + variant rendering ---------- */
+function go(s){
+  s = Math.max(0, Math.min(N, s)); rebuildServerTo(s); cur = s;
+  const st = S[s-1];
+  document.querySelectorAll("[data-dia]").forEach(e => e.innerHTML = dia(s));
+  document.querySelectorAll("[data-copy]").forEach(e => e.innerHTML = st ? `<b>${s} · ${st.t}</b>${st.run?'<span class="note">▸ runs in the terminals</span>':'<span class="note">no execution at this step</span>'}` : '<span class="note">step 0 · press play</span>');
+  document.querySelectorAll("[data-steps]").forEach(e => e.innerHTML = S.map((x,i)=>`<button class="${i+1===s?'on':''} ${x.run&&!x.run.client?.idle?'has':''}" data-go="${i+1}" title="${x.t}">${i+1}</button>`).join(""));
+  document.querySelectorAll("[data-steplist]").forEach(e => e.innerHTML = S.map((x,i)=>`<li class="${i+1===s?'cur':''}" data-go="${i+1}">${i+1}. ${x.t} ${x.run&&!x.run.client?.idle?'<span class="run">▸ run</span>':''}</li>`).join(""));
+  document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { stop(); go(+b.dataset.go); });
+  drawC(); runStep(s); leaders(); state();
+}
+function drawC(){
+  const tabs = document.querySelector("#C [data-tabs]"), pane = document.querySelector("#C [data-pane]");
+  const st = S[cur-1];
+  tabs.innerHTML = ["client","server","code"].map(k=>`<button class="${tab===k?'on':''}" data-tab="${k}">${k==='code'?'source'+(st?.code?' · '+st.code.file:''):k+' terminal'}</button>`).join("");
+  tabs.querySelectorAll("button").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;drawC();drawTerms();});
+  if(tab==="code"){
+    const c = st?.code, lines = c ? CODE[c.file] : null;
+    pane.innerHTML = `<div class="code">${lines ? `<span class="note">${c.file} · cited line ${c.at} (excerpt)</span>\n` + lines.map((l,i)=>`<span class="${i===Math.min(lines.length-1, cur%lines.length)?'hl':''}">${l.replace(/</g,'&lt;')}</span>`).join("\n") : '<span class="note">no source cited at this step</span>'}</div>`;
+  } else pane.innerHTML = `<div class="term ${tab==='server'?'srv':'cli'}" data-term="${tab}"></div>`;
+}
+function leaders(){ // variant B: lines from terminals up to their cards
+  const svg = document.querySelector("#B.show [data-leaders]"); if(!svg) return;
+  const cv = svg.getBoundingClientRect(), r = S[cur-1]?.run;
+  const pt = sel => { const e=document.querySelector(sel); if(!e) return null; const b=e.getBoundingClientRect(); return [b.left-cv.left+b.width/2, b.top-cv.top]; };
+  const dia = document.querySelector("#B [data-dia] svg").getBoundingClientRect(), sx = dia.width/640, sy = dia.height/260;
+  const k = Math.min(sx,sy), ox = dia.left-cv.left+(dia.width-640*k)/2, oy = dia.top-cv.top+(dia.height-260*k)/2;
+  const card = (x,y) => [ox+x*k, oy+y*k];
+  const ls = [];
+  if(r?.server){ const a=pt('#B [data-term="server"]'), b=card(64,106); a&&ls.push([a,b,'#7fb2ff']); }
+  if(r?.client && !r.client.idle){ const a=pt('#B [data-term="client"]'), b=card(320,106); a&&ls.push([a,b,'#2a8a2a']); }
+  svg.innerHTML = ls.map(([a,b,c])=>`<path d="M${a[0]} ${a[1]} C${a[0]} ${a[1]-60} ${b[0]} ${b[1]+60} ${b[0]} ${b[1]}" stroke="${c}" stroke-width="2" stroke-dasharray="5 4" fill="none"/>`).join("");
+}
+function state(){
+  const r = S[cur-1]?.run;
+  document.getElementById("state").innerHTML = `<b>state</b> · variant ${V} · step ${cur}/${N}<br>runs: ${r?[r.server&&'server',r.client&&!r.client.idle&&'client'].filter(Boolean).join(' + ')||'none':'none'} · cwd: ${r?.cwd?.split('/')[1]||'—'}<br>server log: ${term.server.lines.length} lines (kept) · client: cleared per run<br><span style="color:#999">transcripts illustrative · J/K steps · ←/→ variants</span>`;
+}
+function stop(){ clearInterval(playing); playing=null; document.querySelectorAll("[data-play]").forEach(b=>b.textContent="▶ play"); }
+document.querySelectorAll("[data-play]").forEach(b => b.onclick = () => {
+  if(playing) return stop();
+  if(cur>=N) go(0);
+  document.querySelectorAll("[data-play]").forEach(x=>x.textContent="❚❚ pause");
+  go(cur+1); playing = setInterval(()=>{ if(cur>=N) return stop(); go(cur+1); }, 4500);
+});
+
+/* ---------- variant switcher (?variant=) ---------- */
+const VS = ["A","B","C"];
+let V = new URLSearchParams(location.search).get("variant"); if(!VS.includes(V)) V = "A";
+function showV(v){
+  V = v; document.querySelectorAll(".v").forEach(e => e.classList.toggle("show", e.id===v));
+  const u = new URL(location.href); u.searchParams.set("variant", v); history.replaceState(null,"",u);
+  document.getElementById("vlabel").textContent = `${v} (${document.getElementById(v).dataset.name})`;
+  go(cur);
+}
+document.getElementById("prevV").onclick = () => showV(VS[(VS.indexOf(V)+VS.length-1)%VS.length]);
+document.getElementById("nextV").onclick = () => showV(VS[(VS.indexOf(V)+1)%VS.length]);
+addEventListener("keydown", e => {
+  if(e.target.closest("input,textarea,[contenteditable]")) return;
+  if(e.key==="ArrowLeft") document.getElementById("prevV").click();
+  else if(e.key==="ArrowRight") document.getElementById("nextV").click();
+  else if(e.key==="j") { stop(); go(cur+1); } else if(e.key==="k") { stop(); go(cur-1); }
+});
+addEventListener("resize", leaders);
+const st0 = +(new URLSearchParams(location.search).get("step")||0);
+cur = st0; showV(V);
+}
+</script>
+</body>
+</html>

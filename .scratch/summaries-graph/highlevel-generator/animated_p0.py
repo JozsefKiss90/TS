@@ -19,6 +19,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import wikinotes  # noqa: E402  (wiki notes drawn in the side panel)
+import dock  # noqa: E402  (terminal dock: recorded runs, lesson-vs-recording notes)
+import views  # noqa: E402  (class, module and data-flow views on the same steps)
+import embed  # noqa: E402  (embed mode: one component, controlled by the meta page)
 
 ROOT = Path(__file__).resolve().parents[3]          # /home/jozsef/Code/TS
 REL = "../../"                                      # page sits in .scratch/summaries-graph/
@@ -732,8 +735,107 @@ if(H.get('sel') && D.info[H.get('sel')]) select(H.get('sel'));
 """ + wikinotes.js(REL)
 
 
+# ------------------------------------------------------------------ terminal dock
+# Page assembly only: CSS and JS above stay dock-free, because phases 1 to 5 import them.
+REC = Path(__file__).resolve().parent.parent / "recordings" / "p0.json"
+# Every run of a lab uses the same command, so each button names the edit instead.
+RUN_LABELS = {
+    "01a": ("01 · shipped client", None),
+    "01-no-key": ("01 · no x-api-key", "the x-api-key header line deleted from src/client.ts"),
+    "01-no-version": ("01 · no anthropic-version", "the anthropic-version header line deleted from src/client.ts"),
+    "01-no-max-tokens": ("01 · no max_tokens", "the max_tokens line deleted from the body in src/client.ts"),
+    "01-mesages": ("01 · mesages typo", "the body key messages renamed to mesages in src/client.ts"),
+    "01-rate-limit": ("01 · rate-limit scenario", "header x-mock-scenario: rate-limit added in src/client.ts"),
+    "01-abort": ("01 · abort after 100 ms", "the 100 ms controller.abort() line uncommented in src/client.ts"),
+    "02a": ("02 · abort and timeout off", "the 100 ms abort and timeout: 200 commented out in src/client.ts"),
+    "02-shipped": ("02 · shipped client, aborts", None),
+    "02-retry": ("02 · rate limit, default retries", "abort and timeout commented out, the rate-limit header uncommented"),
+    "02-no-retry": ("02 · rate limit, maxRetries 0", "as the default-retries run, plus maxRetries: 0 uncommented"),
+    "02-timeout": ("02 · timeout 200 ms", "the 100 ms abort commented out, timeout: 200 kept"),
+    "03a": ("03 · parts A, B and C", None),
+    "04a": ("04 · parts A, B and C", None),
+}
+# Shown first at its step: the clean SDK call, then the shipped client, which aborts.
+RUN_ORDER = ["01a", "01-no-key", "01-no-version", "01-no-max-tokens", "01-mesages", "01-rate-limit", "01-abort",
+             "02a", "02-shipped", "02-retry", "02-no-retry", "02-timeout", "03a", "04a"]
+# Numbers the page quotes from a lesson map that today's recording does not reproduce.
+# The recorded value is pulled from the recording by `pattern` (and `ref`); `needle` must still be on the page.
+DIFFS = [
+    dict(step=3, run="01a", what="Mock port", needle="on port 8787",
+         lesson="mock-server.ts localhost:8787", src="0002",
+         pattern=r"listening on http://localhost:(\d+)",
+         fmt="port {0}, chosen by the recorder"),
+    dict(step=7, run="02a", what="Lab 02's request body", needle="the same 102 bytes",
+         lesson="the SDK's body is byte-for-byte the raw client's 102 bytes", src="0003",
+         pattern=r"(?:input_tokens=|^Usage: )(\d+)",
+         ref=("01a", r"input_tokens=(\d+)"),
+         fmt="input_tokens={0}; lab 01's run at step {2}: input_tokens={1}"),
+    dict(step=8, run="02-retry", what="Client silence before the RateLimitError", needle="It waited 10.1 seconds",
+         lesson="10.1 seconds of client silence", src="0003",
+         pattern=r"^Rate limit error: 429", since=["client", r"^POST /v1/messages\s+\("],
+         fmt="{0} s from client start, {1} s from the first request"),
+]
+for _d in DIFFS:
+    _d["map"] = lessons(_d["src"])[0]["map"]
+
+
+def load_rec():
+    rec = dock.load(REC)
+    byid = {r["id"]: r for r in rec["runs"]}
+    assert set(byid) == set(RUN_ORDER) == set(RUN_LABELS), "recording runs and RUN_LABELS differ"
+    rec["runs"] = [byid[i] for i in RUN_ORDER]
+    for r in rec["runs"]:
+        assert bool(r["edits"]) == bool(RUN_LABELS[r["id"]][1]), f"{r['id']}: edits and label disagree"
+        r["prep"] = RUN_LABELS[r["id"]][1]
+    return rec
+
+
+HANDOFF_P0 = [  # (source, regex on the recorded line, from lane, to lane, label template)
+    ("mock", r"^POST /v1/messages\s+\((\S+)\)", "HRM", "SVC", "request {0}"),
+    ("mock", r"^\s+(\S+) → 200 text/event-stream", "SVC", "HRM", "stream opens {0}"),
+    ("mock", r'^\s+(\S+) ⋯ content_block_delta "(.*)"$', "SVC", "HRM", "delta “{1}”"),
+    ("mock", r"^\s+(\S+) ⋯ message_delta \(stop_reason=(\w+)\)", "SVC", "HRM", "stream ends {0} · {1}"),
+    ("mock", r"^\s+(\S+) → 200 stop_reason=(\w+)", "SVC", "HRM", "reply {0} · {1}"),
+    ("mock", r"^\s+(\S+) → 200 DRIFTED", "SVC", "HRM", "drifted reply {0}"),
+    ("mock", r"^\s+(\S+) → ([45]\d\d) (\w+)", "SVC", "HRM", "{0} · {1} {2}"),
+    ("mock", r"^\s+(\S+) → client aborted", "HRM", "SVC", "abort {0}"),
+    ("client", r"^Validation failed with issues: (\d+)", "HRM", "HRM", "MessageSchema refuses the reply · {0} issues"),
+    ("client", r"^ledger — tokens spent this run: (\d+)", "HRM", "HRM", "ledger reads {0}"),
+]
+
+VIEWS = dict(
+    labs=["01", "02", "03", "04"],
+    lab_dirs=["01-raw-http", "02-model-client-sdk", "03-streaming-and-cancellation", "04-validate-the-boundary"],
+    lab_first_lesson={"01": "0002", "02": "0003", "03": "0004", "04": "0005"}, last_lesson="0005",
+    done_grep="^stop$",            # 6bb5580, the first commit that holds lab 04 and lesson 0005
+    class_per_lab=True, module_date_by_path=True,   # four separate labs that share file names
+    class_columns=[["01 · mock-server.ts"], ["01 · client.ts"], ["04 · client.ts"]],
+    phase_i=0,
+    flow_cards={"HRM3": "client", "SVC4": "mock", "HRM5": "schema"},
+    flow_arrow_cards={("HRM3", "SVC4"): "wire", ("SVC4", "HRM5"): "reply"},
+    old_flow=[],
+    flow_label_right={("SVC4", "HRM5")},
+    handoff=HANDOFF_P0,
+    lanename={"OPR": "operator", "HRM": "client code", "SVC": "mock", "RDR": "reader"},
+    lane_heads={"HRM": ["CLIENT", "CODE"], "SVC": ["MOCK", "SERVER"]},   # Phase 0 has no Hermes code or model yet
+    phase="Phase 0",
+)
+
+
 def page():
     data = json.dumps(data_blob(), ensure_ascii=False).replace("</", "<\\/")
+    svg = build_svg()
+    rec = load_rec()
+    diffs = dock.resolve_diffs(rec, DIFFS, svg + data)
+    runs_blob = dock.blob(rec, len(STEPS), diffs, labels={k: v[0] for k, v in RUN_LABELS.items()})
+    dockdata = dock.data_tag(runs_blob)
+    vsvgs, viewdata, vs = views.build(STEPS, INFO, runs_blob, VIEWS)
+    left = ", ".join(f'<code>{x["label"]}</code> in lab {x["lab"]} (lesson {x["lesson"]})' for x in vs["left_out"]) or "none"
+    have = [int(k) for k, v in runs_blob["bystep"].items() if v]
+    assert have == list(range(have[0], have[-1] + 1)), f"steps with runs are not contiguous: {have}"
+    rec_steps = f"{have[0]} to {have[-1]}"
+    cedges = (f'with {vs["cedges"]} EXTRACTED edges between them' if vs["cedges"] else
+              "No EXTRACTED edge of the graph joins two of them")
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -743,7 +845,7 @@ def page():
 <meta name="claude:search" content="Animated high-level diagram of Phase 0 of the Hermes SDK lab, built in 15 steps, with a one-minute summary, a step list, selectable cards, Graphify evidence and wiki links.">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-{CSS}
+{CSS}{dock.CSS}{views.CSS}{embed.CSS}
 </style>
 </head>
 <body>
@@ -751,17 +853,25 @@ def page():
 <main>
 <div><p class="eyebrow">High-level · Labs 01–04 · built in {len(STEPS)} steps</p>
 <h1>Phase 0 · a client and a schema, no loop yet</h1>
-<p class="lede">The diagram builds in the order the labs did. Each step adds or changes one group of symbols. A legend entry appears with its first symbol.</p></div>
+<p class="lede">The diagram builds in the order the labs did. Each step adds or changes one group of symbols. A legend entry appears with its first symbol. At steps with a recorded run, the dock under the diagram replays the real output of that run.</p></div>
 <div class="controls">
 <button id="prev" aria-label="previous step">◀</button><button id="play" class="primary">▶ play</button><button id="next" aria-label="next step">▶</button>
 <button id="all">show all</button><span class="counter" id="counter"></span>
 <div class="ticks" id="ticks"></div>
 </div>
-<div class="stage">{build_svg()}</div>
+{views.HTML_TABS}
+<div class="stage">{svg}{vsvgs}</div>{views.DEFS_SVG}
+{views.HTML_BELOW}
 <p class="caption" id="caption"></p>
+{dock.HTML}
 <footer>
 <p>Layout follows <code>highlevel-generator/highlevel.py</code>, Phase 0. This version adds the six responsibility markers, the two parse outcomes, and dotted Phase 1 outlines. Steps 8, 10 and 11 show temporary marks that disappear at the next step.</p>
 <p>Evidence comes from <code>graphify-out/graph.json</code> at the repo root. Only EXTRACTED edges are cited, and the build fails if one is missing. Term definitions are read from <code>wiki/terms/</code> when the page is built. Measured numbers come from the lesson maps for lessons 0003 to 0005. Code links open in VS Code at the cited line. Generator: <code>highlevel-generator/animated_p0.py</code>.</p>
+<p>The dock replays output that <code>recorder/record_p0.py</code> captured on {rec["meta"]["recorded_at"][:10]}, at commit <code>{rec["meta"]["git_head"]}</code>. Each run used a copy of <code>hermes-sdk-lab</code> and a fresh mock on port {rec["meta"]["mock_port"]}, not 8787. Steps {rec_steps} have runs. A run that breaks the request edits <code>src/client.ts</code> in the copy, and its first terminal line names the edit. Lines keep their recorded timing. The path of the copy is shown as <code>hermes-sdk-lab</code>.</p>
+<p>Yellow lines hold a value that a lesson map or lab README expects. Red lines hold a value that differs from the lesson, and a note above the terminals gives both. The mock counts input tokens from the length of the messages it receives, so equal bodies give equal counts.</p>
+<p>The tabs above the diagram switch to three more views on the same steps. The class view draws {vs["classes"]} types from the graph{" " + cedges if vs["cedges"] else ". " + cedges}. Each lab is a separate copy, so each lab's declaration gets its own box. A type appears at the first step that cites it, or else at the first step of the lesson whose commit first declared it. Types declared after Phase 0 are left out: {left}.</p>
+<p>The module view shows {vs["modules"]} modules and packages with the imports at commit <code>{vs["done"]["commit"]}</code>, the first commit that holds lab 04 and lesson 0005. That commit still has <code>cilent2.ts</code>, a second client file in lab 02 that a later commit deleted.</p>
+<p>The data-flow view takes its nodes from <code>dataflow-generator/dataflow.py</code>. Each node appears with the high-level card it matches. Green arrows on its right replay the recorded run. Each arrow comes from one recorded line, matched by a pattern in <code>HANDOFF_P0</code> in this generator. The recording yields {vs["handoffs"]} such handoffs.</p>
 {LINKMODE}
 </footer>
 </main>
@@ -772,7 +882,9 @@ def page():
 </div>
 <script type="application/json" id="data">{data}</script>
 {wiki_tag()}
-<script>{JS}</script>
+{dockdata}
+{viewdata}
+<script>{JS}{dock.JS}{views.JS}{embed.JS}</script>
 </body>
 </html>
 """
