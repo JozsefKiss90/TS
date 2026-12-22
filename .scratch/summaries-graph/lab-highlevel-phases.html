@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROTOTYPE · Hermes lab phases 0-5</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#08070E;overflow:hidden}
+.ph-frame{position:fixed;inset:0;width:100%;height:100%;border:0;display:none;background:#08070E}
+.ph-frame.on{display:block}
+
+.pg-toggle{position:fixed;left:12px;bottom:12px;z-index:50;display:flex;background:rgba(4,7,11,.82);border:1px solid #2B2746;
+  box-shadow:0 0 0 1px rgba(8,7,14,.6)}
+.pg-toggle a{display:flex;align-items:center;justify-content:center;width:32px;height:30px;color:#8F8AAD;text-decoration:none;
+  transition:color 160ms,background-color 160ms}
+.pg-toggle svg{display:block;width:16px;height:16px;flex:none}
+.pg-toggle a+a{border-left:1px solid #2B2746}
+.pg-toggle a:hover{color:#9D8CFF}
+.pg-toggle a[aria-current=page]{background:#9D8CFF;color:#0D0A1F}
+.pg-toggle a:focus-visible{outline:2px solid #9D8CFF;outline-offset:2px}
+</style>
+</head>
+<body>
+<nav class="pg-toggle" aria-label="Switch page"><a id="to-tower" href="prototype-tower-panes.html" title="Course tower"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2.2 14 4.8 8 7.4 2 4.8ZM2 8.2 8 10.8 14 8.2M2 11.4 8 14 14 11.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></a><a id="to-phases" href="lab-highlevel-phases.html" title="Phase pages, one at a time" aria-current="page"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="1.5" y="3.5" width="3.6" height="3.6" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="6.3" y="3.5" width="3.6" height="3.6" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="11.1" y="3.5" width="3.6" height="3.6" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="1.5" y="8.3" width="3.6" height="3.6" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="6.3" y="8.3" width="3.6" height="3.6" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="11.1" y="8.3" width="3.6" height="3.6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a></nav>
+<script>
+const frames = {}, N = 6;
+let cur = null;
+function show(n) {
+  n = Math.max(0, Math.min(N - 1, n | 0));
+  if (!frames[n]) {                           // loaded on first visit, then kept
+    const f = document.createElement('iframe');
+    f.className = 'ph-frame'; f.title = 'Phase ' + n; f.src = 'lab-highlevel-p' + n + '-animated.html';
+    document.body.prepend(f); frames[n] = f;
+  }
+  for (const k in frames) frames[k].classList.toggle('on', +k === n);
+  cur = n;
+  history.replaceState(null, '', '#phase=' + n);
+  document.getElementById('to-tower').href = 'prototype-tower-panes.html#open=' + n;   // the tower opens on this phase
+  frames[n].focus();
+}
+window.addEventListener('message', e => {
+  const m = e.data;
+  if (m && m.hermes === 'nav' && typeof m.phase === 'number') show(m.phase);
+});
+window.addEventListener('hashchange', () => { const p = new URLSearchParams(location.hash.slice(1)).get('phase'); if (p !== null && +p !== cur) show(+p); });
+show(+(new URLSearchParams(location.hash.slice(1)).get('phase') || 0));
+</script>
+</body>
+</html>

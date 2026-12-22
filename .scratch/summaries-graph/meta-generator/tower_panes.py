@@ -16,6 +16,9 @@ Builds on tower3d.py: same scene, same animation; only the panel section of its 
 Output: ../prototype-tower-panes.html
 Usage: python3 tower_panes.py
 """
+import re
+from pathlib import Path
+import phases_page
 import progress3d
 import tower3d
 
@@ -23,6 +26,8 @@ OUT = progress3d.M.SG / "prototype-tower-panes.html"
 EMBED = {n: f"lab-highlevel-p{n}-animated.html" for n in (0, 1, 2, 3, 4, 5)}   # pages built with embed.py
 
 CSS_ADD = """
+body{padding:0}main{max-width:none}
+.frame{border:0;min-height:100vh}
 .body{grid-template-columns:minmax(0,1fr) 560px}
 .panels{gap:8px}
 body.wide .body{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
@@ -37,6 +42,82 @@ body.wide .body{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
 .tabs button[aria-pressed=true]{background:var(--wire);color:#fff;border-color:var(--wire)}
 .sel{font:11px 'Geist Mono',monospace;color:var(--mid);font-weight:400}
 """
+
+# The Jarvis UI skin (roadmap/.scratch/holographic-galaxy-panel, its page shell, not its galaxy scene): dark violet
+# paper, JetBrains Mono, uppercase tracked labels, 1 px rims with a violet tick, square keys. Token values are the
+# Jarvis page's [data-theme=dark] set.
+JARVIS_FONT = (Path(__file__).parent / "jarvis-mono.css").read_text()
+JARVIS_CSS = """
+:root{--bg:#08070E;--panel:#0F0D1A;--sunk:#16132A;--line:#2B2746;--soft:#1D1A33;--ink:#ECE9F8;--mute:#8F8AAD;--faint:#3B3659;
+--mark:#9D8CFF;--mark-ink:#0D0A1F;--mark-soft:#231D4A;--hi:#AB9EFF;--flare:#FF8A3D;--need:#6E8DFF;
+--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--ease:cubic-bezier(.2,.7,.2,1);
+--glow:rgba(157,140,255,.17);--scan:rgba(236,233,248,.025);
+--wire:var(--ink);--mid:var(--mute);--light:var(--line);--fill:var(--soft);--hot:var(--mark);color-scheme:dark}
+html,body{background:var(--bg);color:var(--ink);font:13px/1.45 var(--mono);font-variant-ligatures:none}
+::selection{background:var(--mark);color:var(--mark-ink)}
+:focus-visible{outline:2px solid var(--mark);outline-offset:2px}
+.frame{background:var(--bg)}
+.bar{background:#04070B;border-bottom:0;box-shadow:inset 0 -1px 0 color-mix(in srgb,#A9BACB 45%,transparent);
+  font:600 11px/16px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#D6E0EA;gap:10px}
+.bar #crumb{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.bar #crumb::before{content:"";width:6px;height:6px;border-radius:50%;background:#DCE6EF;box-shadow:0 0 6px color-mix(in srgb,#A9BACB 70%,transparent)}
+.bar .m{color:#8494A4;font-weight:500;letter-spacing:.06em;text-transform:none;font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar button,.pn h3 button,.tabs button{display:inline-flex;align-items:center;gap:7px;height:26px;padding:0 10px;border:1px solid var(--line);background:transparent;
+  font:500 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);cursor:pointer;
+  transition:border-color 160ms var(--ease),color 160ms var(--ease),background-color 160ms var(--ease)}
+.bar button:hover,.pn h3 button:hover,.tabs button:hover{border-color:var(--mark);color:var(--mark)}
+#close{background:var(--mark);border-color:var(--mark);color:var(--mark-ink)}
+#close:hover{background:color-mix(in oklab,var(--mark),var(--ink) 18%);color:var(--mark-ink)}
+.scene{border-right:1px solid var(--line);background:radial-gradient(56% 50% at 50% 46%,var(--glow),transparent 72%),repeating-linear-gradient(0deg,var(--scan) 0 1px,transparent 1px 4px)}
+#sc{--paper:var(--panel);--ink:#ECE9F8;--muted:#8F8AAD;--soft:#4A4470;--rule:#1D1A33;--accent:#9D8CFF;--accent-tint:#231D4A;--link:#6E8DFF}
+svg text{font-family:var(--mono)}
+#sc .axl,#sc .axs,#sc .note,#sc .bandl,.master .l1,.master .l2,.spl{stroke:var(--bg)}
+.axl,.spl{letter-spacing:.16em}
+.spine{stroke:var(--faint)}
+#sc .plane{fill:rgba(157,140,255,.08)}
+#sc .node circle,#sc .master circle{fill:var(--panel)}
+#sc .node.done circle{fill:var(--mute);stroke:var(--mute)}
+#sc .node.cur circle{fill:var(--mark);stroke:var(--mark);filter:drop-shadow(0 0 5px var(--mark))}
+#sc .node text{font-family:var(--mono)}
+#sc .node.done text,#sc .node.cur text{fill:var(--mark-ink)}
+#sc{overflow:visible;margin-left:40px;width:calc(100% - 40px)}   /* the phase names run left of the viewBox */
+.master .l1{font:600 12px var(--mono);fill:var(--ink)}
+.master.open circle{stroke:var(--mark);filter:drop-shadow(0 0 6px var(--mark))}
+.legend{font:500 10px/16px var(--mono);letter-spacing:.12em;color:var(--mute)}
+.legend i{border-color:var(--mute)}
+.legend i.m{border-color:var(--ink)}
+.legend i.done{background:var(--mute)}
+.legend i.cur{background:var(--mark);border-color:var(--mark);box-shadow:0 0 6px var(--mark)}
+.legend i.plane{border-color:var(--mark);background:rgba(157,140,255,.08)}
+.panels{background:var(--bg);padding:8px}
+.pn{position:relative;background:var(--panel);border:1px solid var(--line);padding:0}
+.pn::before{content:"";position:absolute;left:-1px;top:-1px;width:2px;height:20px;background:var(--faint)}
+.pn.act{border-color:var(--line)}
+.pn.act::before{background:var(--mark)}
+.pn .hd{padding:10px 12px 8px 14px}
+.pn h3{font:600 11px/16px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);gap:10px}
+.pn h3 .a{border:1px solid var(--line);border-bottom-width:2px;padding:0 5px;font-size:10px;line-height:15px;letter-spacing:0;color:var(--ink)}
+.pn.act h3 .a{background:var(--mark);border-color:var(--mark);color:var(--mark-ink)}
+.pn h3 button{margin-left:auto;height:22px;padding:0 8px}
+.pn h3 button[aria-pressed=true]{color:var(--mark);border-color:var(--mark)}
+.pv{font:11px var(--mono);color:var(--mute);font-variant-numeric:tabular-nums;margin:4px 0 6px}
+.pb{height:4px;background:var(--soft)}.pb i{background:var(--mark)}
+.bd{margin:0;padding:0 12px 12px 14px}
+.rows{font-size:11.5px}
+.rows div{border-top:1px solid var(--soft);padding:3px 0}
+.rows div:hover{background:var(--sunk);color:var(--mark)}
+.rows .m{font:11px var(--mono);color:var(--mute)}
+.rows .d{border-color:var(--mute)}
+.rows .d.done{background:var(--mute)}.rows .d.cur{background:var(--mark);border-color:var(--mark)}
+.tabs{gap:0;margin-bottom:6px}
+.tabs button{height:24px;color:var(--mute)}
+.tabs button+button{border-left:0}
+.tabs button[aria-pressed=true]{background:var(--mark);border-color:var(--mark);color:var(--mark-ink)}
+.bd iframe{border:1px solid var(--line);background:var(--panel)}
+.sel{font:11px var(--mono);color:var(--mute)}
+*{scrollbar-width:thin;scrollbar-color:var(--faint) transparent}
+"""
+
 
 PANELS_JS = r"""// ---- panels: counts on top; for a phase whose page has embed mode, the page's own component below
 const EMBED = __EMBED__;
@@ -73,7 +154,7 @@ function rows(bd, list) {
 function frame(bd, p, comp) {                    // the phase page in embed mode, showing one component
   const f = document.createElement('iframe');
   f.title = 'Phase ' + p.n + ' · ' + comp;
-  f.src = EMBED[p.n] + '#embed=' + comp + '&step=' + cur[p.n] + (sel ? '&sel=' + encodeURIComponent(sel) : '');
+  f.src = EMBED[p.n] + '#theme=jarvis&embed=' + comp + '&step=' + cur[p.n] + (sel ? '&sel=' + encodeURIComponent(sel) : '');
   bd.append(f); frames[comp] = {win: f.contentWindow, ready: false};
 }
 function zFrame(bd, p) {
@@ -114,15 +195,18 @@ function panels() {
     document.getElementById('now').innerHTML = 'step ' + c + '/' + p.n0 + (s ? ' · ' + s.t : '') + (live ? ' <span class="sel">· focus: ' + (sel || 'none') + '</span>' : '');
   }
   built = key; hl(); fit();
+  document.getElementById('to-phases').href = 'lab-highlevel-phases.html#phase=' + (open === null ? 0 : open);   // the phase pages open on this phase
   if (!anim) history.replaceState(null, '', '#' + (open !== null ? 'open=' + open + '&' : '') + 'steps=' + cur.join('.'));
 }
-function fit() {                                  // the open panel fills the column down to the bottom of the scene
-  const h = document.querySelector('.scene').getBoundingClientRect().height;
+function fit() {                                  // the open panel fills the column down to the scene or the window, whichever is lower
+  const h = Math.max(document.querySelector('.scene').getBoundingClientRect().height,
+                     innerHeight - document.querySelector('.bar').offsetHeight);
   const heads = [...document.querySelectorAll('.pn')].reduce((a, o) => a + o.querySelector('.hd').offsetHeight + 26, 0);
   const tabs = document.querySelector('.pn.act .tabs'), fh = h - heads - 24 - (tabs ? tabs.offsetHeight + 4 : 0);
   document.querySelector('.panels').style.setProperty('--fh', Math.max(wide ? 640 : 320, fh) + 'px');
 }
 new ResizeObserver(fit).observe(document.querySelector('.scene'));
+addEventListener('resize', fit);
 window.addEventListener('message', e => {
   const m = e.data;
   if (!m || m.hermes !== 'state') return;
@@ -137,7 +221,7 @@ window.addEventListener('message', e => {
 
 
 def build():
-    css = tower3d.CSS + CSS_ADD
+    css = JARVIS_FONT + tower3d.CSS + CSS_ADD + JARVIS_CSS + phases_page.TOGGLE_CSS
     js = tower3d.JS
     a, b = js.index("// ---- panels"), js.index("// ---- the animation")
     js = js[:a] + PANELS_JS.replace("__EMBED__", str({k: v for k, v in EMBED.items()}).replace("'", '"')) + js[b:]
@@ -153,14 +237,15 @@ def build():
         tower3d.CSS, tower3d.JS = keep
     swaps = [
         ("<title>PROTOTYPE · Course tower, one scene</title>", "<title>PROTOTYPE · Course tower with live panels</title>"),
-        ("<h1>The course as a stack of phase graphs</h1>", "<h1>The course tower, with the phase page in its panels</h1>"),
-        ('<p class="lede">Each phase is the 3D graph of the progress prototype, folded into one master node. The six nodes stand on top of each other. Click a node and its phase unfolds. The other phases move apart, X stretches out, Z slides out, then Y rises. Click the node again to fold it back.</p>',
-         '<p class="lede">Open any phase on the tower. Each panel then holds one component of that phase page, the same components as the Phase 0 frame of the navigation page. X holds the high-level diagram, Y the terminal, and Z one view at a time. One panel is open at a time, and its axis is marked in the scene. A step set in the scene or in any panel reaches all of them. A node in the scene also opens its own panel, and a node on a Z rail opens that view.</p>'),
-        ("<footer><p>Built by <code>meta-generator/tower3d.py</code>.",
-         "<footer><p>Built by <code>meta-generator/tower_panes.py</code> on top of <code>meta-generator/tower3d.py</code>. Each panel frames the phase page in embed mode."),
-        ("<p>All six phases have recorded runs and views. Phase 5 records its offline runs only, because its live runs need the GPU.</p>",
-         "<p>All six phase pages have embed mode. Phase 5 records its offline runs only, because its live runs need the GPU.</p>"),
+        # Jarvis skin: the arrow marker carries its colour in the markup
+        ('<path d="M0 0L10 5L0 10z" fill="#888"/>', '<path d="M0 0L10 5L0 10z" fill="#8F8AAD"/>'),
+        # bottom left: the toggle between this page and the unified phase page
+        ('<section class="frame">', '<section class="frame">\n' + phases_page.toggle("tower")),
     ]
+    # Diagrams only: no tag, heading, lede or footer. The <title> still marks the page as a prototype.
+    for pat in (r'<span class="tag">.*?</span>\n', r"<h1>.*?</h1>\n", r'<p class="lede">.*?</p>\n', r"<footer>.*?</footer>\n"):
+        html, k = re.subn(pat, "", html, count=1, flags=re.S)
+        assert k == 1, pat
     for x, y in swaps:
         assert html.count(x) == 1, x[:50]
         html = html.replace(x, y)

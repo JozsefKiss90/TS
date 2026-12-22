@@ -768,7 +768,7 @@ def page():
 {CSS}{dock.CSS}{views.CSS}{embed.CSS}
 </style>
 </head>
-<body>
+<body class="jv">
 <div class="app">
 <main>
 <div><p class="eyebrow">High-level · Labs 17–18 · built in {len(STEPS)} steps</p>
