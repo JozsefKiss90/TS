@@ -60,8 +60,9 @@ jobs:
 
       - name: Refuse a local build
         # A page built with HL_LINKS=local holds the owner's home path and vscode:// links.
+        # Only the generated pages are checked; lessons and assets are hand-written.
         run: |
-          if grep -rlE '/home/|vscode://' _site; then
+          if grep -lE '/home/|vscode://' _site/scratch/summaries-graph/*.html; then
             echo "::error::A page above holds a local path. Rebuild it without HL_LINKS=local."
             exit 1
           fi

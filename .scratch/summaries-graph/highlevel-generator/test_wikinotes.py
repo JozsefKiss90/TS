@@ -25,8 +25,8 @@ class Wiki:
         p.write_text(textwrap.dedent(text).lstrip())
         return self
 
-    def build(self, *seeds):
-        return wikinotes.build_notes(list(seeds), root=self.root, rel="../../")
+    def build(self, *seeds, mode="local"):
+        return wikinotes.build_notes(list(seeds), root=self.root, rel="../../", mode=mode)
 
     def close(self):
         self._tmp.cleanup()
@@ -160,6 +160,12 @@ class BuildNotes(unittest.TestCase):
         self.w.note("terms/a.md", "---\nterm: A\n---\nSee [the roadmap](../../ROADMAP.md).\n")
         html = self.w.build("terms/a")["terms/a"]["html"]
         self.assertIn('<a href="obsidian://open?vault=TS&amp;file=ROADMAP" target="_blank">the roadmap</a>', html)
+
+    def test_a_published_markdown_file_outside_the_wiki_opens_on_github(self):
+        # a site visitor has no Obsidian vault, and GitHub renders Markdown
+        self.w.note("terms/a.md", "---\nterm: A\n---\nSee [the roadmap](../../ROADMAP.md#phase-2).\n")
+        html = self.w.build("terms/a", mode="publish")["terms/a"]["html"]
+        self.assertIn('<a href="https://github.com/JozsefKiss90/TS/blob/main/ROADMAP.md#phase-2" target="_blank">the roadmap</a>', html)
 
 
 if __name__ == "__main__":

@@ -84,8 +84,8 @@ WIKILINK = re.compile(r"\[\[([^\]|#\\]+)(?:#([^\]|\\]*))?(?:\\?\|([^\]]+))?\]\]"
 
 
 class _Ctx:
-    def __init__(self, nid, root, index, rel):
-        self.nid, self.root, self.index, self.rel, self.links = nid, root, index, rel, []
+    def __init__(self, nid, root, index, rel, mode=links.MODE):
+        self.nid, self.root, self.index, self.rel, self.mode, self.links = nid, root, index, rel, mode, []
 
     def wikilink(self, m):
         name, heading, text = m.group(1).strip(), (m.group(2) or "").strip(), (m.group(3) or m.group(1)).strip()
@@ -107,11 +107,12 @@ class _Ctx:
             assert nid in self.index.values(), f"wiki/{self.nid}.md: link to {url} names no note"
             self.links.append(nid)
             return f'<a class="wl" data-note="{nid}">{text}</a>'
-        if rel and rel.suffix == ".md":
+        if rel and rel.suffix == ".md" and self.mode == "local":
             # A repo Markdown file outside wiki/ (ROADMAP.md, docs/...): the browser would show its
-            # source, so it opens in Obsidian, whose vault is the repo root.
+            # source, so it opens in Obsidian, whose vault is the repo root. A published page has
+            # no vault, so there it falls through to GitHub, which renders Markdown.
             return f'<a href="{OBSIDIAN}{quote(str(rel.with_suffix("")), safe="")}" target="_blank">{text}</a>'
-        href = links.repo_href(str(rel), rel=self.rel) + (f"#{frag}" if frag else "") if rel else url
+        href = links.repo_href(str(rel), mode=self.mode, rel=self.rel) + (f"#{frag}" if frag else "") if rel else url
         return f'<a href="{href}" target="_blank">{text}</a>'
 
     def fence(self, lang, code):
@@ -229,24 +230,24 @@ def _list(lines, ctx):
     return f"<{tag}>{''.join(lis)}</{tag}>"
 
 
-def _note(nid, root, index, rel):
+def _note(nid, root, index, rel, mode):
     path = f"wiki/{nid}.md"
     fm, body = _split((root / path).read_text())
     title = fm.get("term") or fm.get("title") or Path(nid).name
     fields = [[k, _field(fm[k])] for k in FIELDS if fm.get(k) not in (None, "", [])]
-    ctx = _Ctx(nid, root, index, rel)
+    ctx = _Ctx(nid, root, index, rel, mode)
     html = _render(body, ctx)
     return dict(id=nid, title=str(title), path=path, fields=fields, html=html), ctx.links
 
 
-def build_notes(seeds, root=ROOT, rel="../../"):
+def build_notes(seeds, root=ROOT, rel="../../", mode=links.MODE):
     index, notes, todo = _index(root), {}, list(seeds)
     while todo:
         nid = todo.pop()
         if nid in notes:
             continue
-        notes[nid], links = _note(nid, root, index, rel)
-        todo += links
+        notes[nid], found = _note(nid, root, index, rel, mode)
+        todo += found
     return notes
 
 
@@ -275,6 +276,8 @@ def data_tag(root=ROOT, rel="../../"):
 LINKMODE = ('<div class="linkmode">wiki links open <select id="linkmode">'
             '<option value="page">beside the diagram</option>'
             '<option value="obsidian">in Obsidian (vault TS)</option></select></div>')
+if links.MODE != "local":   # a site visitor has no vault; the page script still reads the select, so hide it
+    LINKMODE = LINKMODE.replace('<div class="linkmode">', '<div class="linkmode" style="display:none">')
 
 CSS = """
 .note{font-size:.86rem;line-height:1.55}
@@ -301,7 +304,7 @@ CSS = """
 .notesrc{font:400 .66rem var(--mono);color:var(--muted);margin-top:1rem}"""
 
 
-def js(rel="../../"):
+def js(rel="../../", mode=links.MODE):
     """Appended to the page script. wikiA() draws the term, map and glossary anchors, and
     openNote() draws a note in #top with a route back."""
     return r"""
@@ -330,7 +333,9 @@ function renderNote(){
     `<button class="back" data-notehome>← ${esc(home)}</button></div>` +
     (n.fields.length ? '<dl class="nf">' + n.fields.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('') + '</dl>' : '') +
     `<div class="note">${n.html}</div>` +
-    `<p class="notesrc">${n.path} · <a href="${obsURL(n.path.slice(0, -3))}">open in Obsidian</a></p>`;
+    """ + (
+    "`<p class=\"notesrc\">${n.path} · <a href=\"${obsURL(n.path.slice(0, -3))}\">open in Obsidian</a></p>`;" if mode == "local" else
+    "`<p class=\"notesrc\">${n.path} · <a href=\"" + links.BLOB + "${n.path}\" target=\"_blank\">open on GitHub</a></p>`;") + r"""
   $('#top').scrollTop = 0;
   const m = $$('#top pre.mermaid');
   if(m.length) loadMermaid().then(mm => mm && mm.run({nodes: m}).catch(() => {}));
