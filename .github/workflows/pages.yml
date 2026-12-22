@@ -1,0 +1,76 @@
+# Publishes the course-tower pages to GitHub Pages: https://jozsefkiss90.github.io/TS/
+#
+# It deploys the committed HTML and does not rebuild it. The generators under
+# .scratch/summaries-graph/ read hermes-sdk-lab/, recordings/ and graphify-out/, which CI does not set up.
+#
+# Site layout. The phase pages sit two folders deep, as they do in the repo, so their relative
+# ../../lessons/ and ../../assets/ links work both locally and on the site:
+#   index.html                       redirect to the tower page
+#   <page>.html                      redirects from the first, flat URLs
+#   scratch/summaries-graph/*.html   the 8 pages
+#   lessons/, assets/                linked from the side panels (links.ON_SITE must list the same folders)
+name: Publish pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.scratch/summaries-graph/*.html'
+      - 'lessons/**'
+      - 'assets/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Assemble the site
+        run: |
+          set -eu
+          pages="prototype-tower-panes.html lab-highlevel-phases.html
+                 lab-highlevel-p0-animated.html lab-highlevel-p1-animated.html lab-highlevel-p2-animated.html
+                 lab-highlevel-p3-animated.html lab-highlevel-p4-animated.html lab-highlevel-p5-animated.html"
+          dir=scratch/summaries-graph
+          mkdir -p "_site/$dir"
+          cp -r lessons assets _site/
+          redirect() {  # $1 = file to write, $2 = target; the hash (#phase=, #theme=...) is kept
+            printf '<!doctype html><meta charset="utf-8"><title>Moved</title><link rel="icon" href="data:,">%s%s\n' \
+              "<script>location.replace('$2' + location.hash)</script>" "<a href=\"$2\">Moved here</a>" > "$1"
+          }
+          for p in $pages; do
+            cp ".scratch/summaries-graph/$p" "_site/$dir/"
+            redirect "_site/$p" "$dir/$p"
+          done
+          redirect _site/index.html "$dir/prototype-tower-panes.html"
+
+      - name: Refuse a local build
+        # A page built with HL_LINKS=local holds the owner's home path and vscode:// links.
+        run: |
+          if grep -rlE '/home/|vscode://' _site; then
+            echo "::error::A page above holds a local path. Rebuild it without HL_LINKS=local."
+            exit 1
+          fi
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

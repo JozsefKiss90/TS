@@ -52,7 +52,7 @@ assert (ROOT / "docs/adr/0001-skip-langgraph-js-keep-the-port.md").exists(), "AD
 
 
 def lessons(*ks):
-    return [dict(n=k, title=LESSONS[k][0], href=REL + LESSONS[k][1], map=REL + LESSONS[k][2], obs=LESSONS[k][2][:-3]) for k in ks]
+    return [dict(n=k, title=LESSONS[k][0], href=P0.links.repo_href(LESSONS[k][1]), map=P0.links.repo_href(LESSONS[k][2]), obs=LESSONS[k][2][:-3]) for k in ks]
 
 
 L12, L13 = "12-workflow-graph/", "13-graph-orchestration/"
@@ -732,6 +732,7 @@ def page():
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Phase 3, built step by step · Hermes lab high-level diagram</title>
 <meta name="claude:search" content="Animated high-level diagram of Phase 3 of the Hermes SDK lab, built in {len(STEPS)} steps, with a one-minute summary, a step list, selectable cards, Graphify evidence and wiki links.">

@@ -12,6 +12,8 @@ from urllib.parse import quote
 
 import yaml
 
+import links
+
 ROOT = Path(__file__).resolve().parents[3]
 FIELDS = ["aliases", "lesson", "phase", "category", "status"]
 OBSIDIAN = "obsidian://open?vault=TS&amp;file="   # the vault is the repo root, named TS
@@ -109,7 +111,7 @@ class _Ctx:
             # A repo Markdown file outside wiki/ (ROADMAP.md, docs/...): the browser would show its
             # source, so it opens in Obsidian, whose vault is the repo root.
             return f'<a href="{OBSIDIAN}{quote(str(rel.with_suffix("")), safe="")}" target="_blank">{text}</a>'
-        href = self.rel + str(rel) + (f"#{frag}" if frag else "") if rel else url
+        href = links.repo_href(str(rel), rel=self.rel) + (f"#{frag}" if frag else "") if rel else url
         return f'<a href="{href}" target="_blank">{text}</a>'
 
     def fence(self, lang, code):

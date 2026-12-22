@@ -24,8 +24,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "dataflow-generator"))
 import dataflow as DF  # noqa: E402
+sys.path.insert(0, str(HERE))
+import links  # noqa: E402  (GitHub when published, VS Code with HL_LINKS=local)
 
-ROOT = Path("/home/jozsef/Code/TS")
+ROOT = links.ROOT
 GRAPH = json.loads((ROOT / "graphify-out/graph.json").read_text())
 
 
@@ -33,8 +35,8 @@ def git(*a):
     return subprocess.run(["git", "-C", str(ROOT), *a], capture_output=True, text=True, check=True).stdout
 
 
-def vscode(path, line=1):
-    return f"vscode://file/{ROOT}/{path}:{line}"
+def vscode(path, line=1, ref="main"):
+    return links.source_href(path, line, ref=ref)
 
 
 def _lesson(subject, fallback):
@@ -209,7 +211,7 @@ def module_data(tl, lab_dirs, lab_first_lesson, done_grep, date_by_path=False, f
         les = _lesson(s, lab_first_lesson[lab])
         fb = {"fblab": lab} if not re.search(r"[Ll]esson \d", s) else {}
         mods[rel] = dict(id=rel, name=Path(rel).stem, lab=rel[:2], lesson=les, commit=h, subject=s[:90],
-                         step=tl.first[les], exports=EXPORT.findall(src)[:6], href=vscode("hermes-sdk-lab/" + rel), **fb)
+                         step=tl.first[les], exports=EXPORT.findall(src)[:6], href=vscode("hermes-sdk-lab/" + rel, ref=commit), **fb)
     for (a, t) in list(edges):
         if t.startswith("npm:") and t not in mods:
             mods[t] = dict(id=t, name=t[4:], lab="npm", lesson="", commit="", subject="", step=99, exports=[], href="")
@@ -220,7 +222,7 @@ def module_data(tl, lab_dirs, lab_first_lesson, done_grep, date_by_path=False, f
         for (_, t) in edges:
             if t not in mods and not t.startswith("npm:"):
                 mods[t] = dict(id=t, name=Path(t).stem, lab=t[:2], lesson="", commit="", subject="", step=1, exports=[],
-                               href=vscode("hermes-sdk-lab/" + t), foreign=True)
+                               href=vscode("hermes-sdk-lab/" + t, ref=commit), foreign=True)
     missing = {t for (_, t) in edges if t not in mods}
     assert not missing, f"imports point at files absent at {commit}: {missing}"
     return mods, edges, dict(commit=commit, subject=subj)

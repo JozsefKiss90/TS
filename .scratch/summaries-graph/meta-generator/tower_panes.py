@@ -237,6 +237,8 @@ def build():
         tower3d.CSS, tower3d.JS = keep
     swaps = [
         ("<title>PROTOTYPE · Course tower, one scene</title>", "<title>PROTOTYPE · Course tower with live panels</title>"),
+        # an empty icon, so the browser does not request favicon.ico and log a 404
+        ('<meta charset="utf-8">', '<meta charset="utf-8"><link rel="icon" href="data:,">'),
         # Jarvis skin: the arrow marker carries its colour in the markup
         ('<path d="M0 0L10 5L0 10z" fill="#888"/>', '<path d="M0 0L10 5L0 10z" fill="#8F8AAD"/>'),
         # bottom left: the toggle between this page and the unified phase page

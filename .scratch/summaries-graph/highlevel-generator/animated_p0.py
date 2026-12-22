@@ -22,6 +22,7 @@ import wikinotes  # noqa: E402  (wiki notes drawn in the side panel)
 import dock  # noqa: E402  (terminal dock: recorded runs, lesson-vs-recording notes)
 import views  # noqa: E402  (class, module and data-flow views on the same steps)
 import embed  # noqa: E402  (embed mode: one component, controlled by the meta page)
+import links  # noqa: E402  (where links point: GitHub when published, local paths with HL_LINKS=local)
 
 ROOT = Path(__file__).resolve().parents[3]          # /home/jozsef/Code/TS
 REL = "../../"                                      # page sits in .scratch/summaries-graph/
@@ -64,8 +65,8 @@ def find_edge(a, rel, b):
 def src_href(path, loc):
     m = re.match(r"L(\d+)", loc or "")
     if m and re.search(r"\.(ts|json)$", path):
-        return f"vscode://file/{ROOT}/{path}:{m.group(1)}"
-    return REL + path
+        return links.source_href(path, m.group(1))
+    return links.repo_href(path)
 
 
 def ev_node(label, file_part=""):
@@ -78,7 +79,7 @@ def ev_edge(a, rel, b):
     e = find_edge(a, rel, b)
     return dict(kind="edge", a=NODES[e["source"]]["label"], rel=rel, b=NODES[e["target"]]["label"],
                 file=e.get("source_file") or "", loc=e.get("source_location") or "",
-                href=REL + (e.get("source_file") or ""))
+                href=links.repo_href(e.get("source_file") or ""))
 
 
 # ------------------------------------------------------------------ wiki lookups
@@ -99,7 +100,7 @@ def wiki_term(slug):
     d = escape(d)
     d = re.sub(r"`([^`]+)`", r"<code>\1</code>", d).replace("**", "")
     return dict(slug=slug, name=name, lesson=lesson, status=status, def_=d,
-                href=f"{REL}wiki/terms/{slug}.md", obs=f"wiki/terms/{slug}")
+                href=links.repo_href(f"wiki/terms/{slug}.md"), obs=f"wiki/terms/{slug}")
 
 
 LINKMODE = wikinotes.LINKMODE
@@ -121,7 +122,7 @@ for k, (_, l, m) in LESSONS.items():
 
 
 def lessons(*ks):
-    return [dict(n=k, title=LESSONS[k][0], href=REL + LESSONS[k][1], map=REL + LESSONS[k][2], obs=LESSONS[k][2][:-3]) for k in ks]
+    return [dict(n=k, title=LESSONS[k][0], href=links.repo_href(LESSONS[k][1]), map=links.repo_href(LESSONS[k][2]), obs=LESSONS[k][2][:-3]) for k in ks]
 
 
 LAB_P0 = "hermes-sdk-lab/0"
@@ -840,6 +841,7 @@ def page():
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Phase 0, built step by step · Hermes lab high-level diagram</title>
 <meta name="claude:search" content="Animated high-level diagram of Phase 0 of the Hermes SDK lab, built in 15 steps, with a one-minute summary, a step list, selectable cards, Graphify evidence and wiki links.">
