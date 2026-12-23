@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Evidence Reader · User manual</title>
+<style>
+*{box-sizing:border-box}
+body{background:#e2e8de;color:#18362e;margin:0;font:16px/1.48 system-ui,sans-serif}
+section{background:#fffdf6;margin:24px auto;padding:clamp(16px,5vw,56px);max-width:850px;overflow-wrap:anywhere}
+header{border-top:3px solid;display:flex;justify-content:space-between;padding:10px 0 16px;font:bold 12px monospace;text-transform:uppercase;letter-spacing:.06em}
+h1,h2{font:normal 36px/1.1 Georgia,serif;margin:0 0 16px}
+h3{font-size:18px;margin:20px 0 6px}
+p,ol,ul{margin:6px 0 12px}li{margin:5px 0}ol,ul{padding-left:22px}
+code{font: .92em monospace;color:#684210}
+a{color:#145944;font-weight:bold}
+img{width:100%;display:block;border:1px solid #acbbae;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:.94em}
+th,td{text-align:left;vertical-align:top;padding:8px 6px;border-bottom:1px solid #bbc9be}
+th{background:#e2eade}td:first-child{width:25%;font-weight:600}
+aside{border-left:4px solid #b4772b;background:#f4efe0;padding:12px 16px;margin:16px 0}
+@page{size:A4;margin:16mm}
+@media print{body{background:white;font-size:10.5pt}section{margin:0;padding:0;background:white;break-after:page;max-width:none}section:last-child{break-after:auto}h1,h2{font-size:24pt}h3{font-size:13pt}a{display:none}img{width:92%;margin:12px auto}}
+</style>
+<section>
+<header>Hermes · User manual<span>01 / 05</span></header>
+<h1>The Evidence Reader</h1>
+<p>Use the reader to answer three questions about an Atlas audit: <b>Can the job start? What information reaches the model? Which actions can it take?</b></p>
+<p>Open <code>knowledge-machine.html</code> in a browser. The reader works offline. No server, API key or installation is required. <a href="../knowledge-machine.html">Open the reader →</a></p>
+<img src="reader-start.png" alt="Starting screen. Two evidence cards sit under the scanner on the left. The call counter reads 00. The evidence and proposal menus, Run audit button and stage controls are on the right.">
+<h3>Run your first audit</h3>
+<ol>
+<li>Set <b>Evidence</b> to <b>Both answers</b> and <b>Scripted proposal</b> to <code>graph_health</code>.</li>
+<li>Select the left card, <b>MOD-004</b>. Read the claim and its two sources. Choose <b>Close</b> to return without changing it.</li>
+<li>Select <b>Run audit</b>. Watch the scanner cross the cards. The Pack and Job indicators turn green before the counter advances to <b>01</b>.</li>
+<li>At <b>Call 2</b>, expect <b>landed · 2 calls · 2 IDs · read ran</b>. Open <b>What reached the model?</b> to find the health counters under <b>TOOLS</b>.</li>
+<li>Select <b>Keep result for comparison</b>. Change <b>Evidence</b> to <b>Reversed questions</b> and run again. Both cards are present, but the counter stays at <b>00</b>. Page 3 explains why. Page 5 shows where to find this check in Tower Panes.</li>
+</ol>
+</section>
+<section>
+<header>Hermes · What the reader operates on<span>02 / 05</span></header>
+<h2>Three inputs with different jobs</h2>
+<h3>1. The job specification sets the rules</h3>
+<p>The fixed job is <b>Audit the atlas graph</b>. Its instruction asks for a three-point health summary with citations. The job specification (<code>TaskSpec</code>) requests <code>supervisor</code> first and <code>trace</code> second, with up to three items per query. It permits only <code>graph_health</code>. Neither menu changes these rules.</p>
+<h3>2. The cards describe the software</h3>
+<p>The teaching graph is a saved catalogue of software components. Each search matches a record’s ID, short name or title. In the original snapshot, <code>dev-graph-2026-09-09</code>, each query finds one claim.</p>
+<table>
+<tr><th>Card / query</th><th>Claim and supporting code in the lab</th></tr>
+<tr><td>MOD-004<br><code>supervisor</code></td><td>The job supervisor loop is implemented.<br><code>07-tool-loop/src/supervisor.ts</code><br><code>08-tested-adapters/tests/supervisor.test.ts</code></td></tr>
+<tr><td>MOD-006<br><code>trace</code></td><td>The JSON Lines trace is implemented.<br><code>07-tool-loop/src/trace.ts</code><br><code>08-tested-adapters/tests/trace.test.ts</code></td></tr>
+</table>
+<p>Each card shows its ID, query, source count and snapshot date. The short bars represent sources. Select a card for its full claim, confidence label and source references. An empty slot means the search returned no claim. The query itself is still recorded.</p>
+<h3>3. The proposal asks to act on Atlas</h3>
+<p>After admission, the scripted model requests the tool you selected. This is separate from looking up the software records above.</p>
+<ul>
+<li><code>graph_health</code> reads the simulated Atlas health counters: <b>1,284 nodes, 3 orphans and 2 stale edges</b>. These numbers come from the tool, not the cards.</li>
+<li><code>graph_writeback</code> proposes a patch to drop orphans. The supervisor refuses it because the audit is read-only. There is no approval override.</li>
+</ul>
+<aside><b>What is live?</b> You control playback of 12 prepared runs. The builder ran the lab’s TypeScript assembler and supervisor with an in-memory graph adapter and a scripted model. The browser does not call a live model, contact an MCP server or change Atlas. The final reply is “Acknowledged.” The exercise tests dispatch and permission, not report quality.</aside>
+</section>
+<section>
+<header>Hermes · Operating sequence<span>03 / 05</span></header>
+<h2>Follow a request through the reader</h2>
+<p>Use <b>Step →</b> to advance one stage, <b>←</b> to go back, or select a stage by name. These controls pause automatic playback. <b>Pause</b> and <b>Continue</b> control the timer. <b>Replay</b> starts the same case again. Only stages reached in this run appear.</p>
+<table>
+<tr><th>Stage</th><th>What happens</th><th>Counter</th></tr>
+<tr><td>Load</td><td>The slots show what each search returned. The bar is parked. Dark indicators mean the checks have not run.</td><td>00</td></tr>
+<tr><td>Pack</td><td>The scanner checks the context pack: the query rows, claims and source information. A rejection stops here.</td><td>00</td></tr>
+<tr><td>Job</td><td>The supervisor compares the query list with the job’s list, in order. If it matches, Hermes puts the pack before the instruction and logs the IDs.</td><td>00</td></tr>
+<tr><td>Call 1</td><td>The model receives the first turn and proposes the selected tool.</td><td>01</td></tr>
+<tr><td>Tool</td><td>Hermes checks permission. A read returns counters. A refused write returns a failed tool result. Neither action is a model call.</td><td>01</td></tr>
+<tr><td>Call 2</td><td>The model receives the conversation including the tool result. Its scripted acknowledgment ends the job.</td><td>02</td></tr>
+</table>
+<h3>Why two checks?</h3>
+<p><b>Pack</b> asks whether the records can be used together. The pack needs at least one query row and one item overall. Its rows must share a snapshot, IDs must be unique, and a claim labelled <code>confirmed</code> needs at least two sources. The assembler keeps the first occurrence of a repeated ID.</p>
+<p><b>Job</b> asks whether the pack was assembled for these exact questions. The supervisor compares the ordered query names, not the number of claims. A missing answer can leave the correct query row in place. Reversing two successful rows changes the order and fails this check.</p>
+<aside><b>Reading the instrument:</b> green means the check passed; red means it failed. <b>STOP</b> means no model call was made. <b>REFUSED</b> means a model call was made but the tool was denied. The counter measures model calls, not searches, claims, tools or tokens.</aside>
+</section>
+<section>
+<header>Hermes · Experiments and troubleshooting<span>04 / 05</span></header>
+<h2>Check your result</h2>
+<p>Choose an <b>Evidence</b> setting, then run either proposal. Selecting a different setting resets playback. You can also select a slot and choose a change. Each change starts from the original pair; changes do not accumulate. Select <b>Both answers</b> to reset the evidence.</p>
+<table>
+<tr><th>Evidence</th><th>Expected result</th><th>Calls / IDs used</th></tr>
+<tr><td>Both answers</td><td>Both checks pass. Both claims reach the model.</td><td>2 / 2</td></tr>
+<tr><td>Trace missing</td><td>Both checks pass. The trace row has zero matches. Only MOD-004 reaches the model.</td><td>2 / 1</td></tr>
+<tr><td>No matches</td><td>Pack stops: there are no claims at all.</td><td>0 / 0</td></tr>
+<tr><td>One source removed</td><td>Pack stops: MOD-004 still says confirmed but has only one source.</td><td>0 / 0</td></tr>
+<tr><td>Mixed snapshots</td><td>Pack stops: the two rows describe different versions of the graph.</td><td>0 / 0</td></tr>
+<tr><td>Reversed questions</td><td>Pack passes. Job stops: trace precedes supervisor.</td><td>0 / 0</td></tr>
+</table>
+<h3>Why does the screen say “landed” after a refusal?</h3>
+<p><code>landed</code> describes the conversation finishing. To check the action, open <b>What did the supervisor record?</b> at the final stage. Find <code>gate</code> and <code>tool_result</code>. A read shows <code>auto</code> and <code>failed: false</code>. A write shows <code>not_permitted</code> and <code>failed: true</code>. A stopped job reports <code>no_evidence</code> and has no tool request.</p>
+<h3>Where are the facts and the final reply?</h3>
+<p><b>What reached the model?</b> shows the input to the current call. At Call 2, look under <b>OPERATOR</b> for the evidence and <b>TOOLS</b> for the result. The final reply appears in the last <code>reply</code> event of the supervisor log. Token values are scripted placeholders.</p>
+<h3>Why can’t I save a comparison?</h3>
+<p>Finish the run first. Keep one result, change a setting and finish again. The saved line stays below the new result. Choose <b>Clear comparison</b> before keeping a different result. Reloading the page clears the saved line.</p>
+</section>
+<section>
+<header>Hermes · Using both tools<span>05 / 05</span></header>
+<h2>Use Tower Panes with the Evidence Reader</h2>
+<p>Use <b>Tower Panes</b> to locate a rule in the TypeScript workflow. Use the <b>Evidence Reader</b> to change one input and see what the rule does. Return to the Tower’s terminal to compare the result with a recorded lab run.</p>
+<p>Open <code>prototype-tower-panes.html</code> and <code>knowledge-machine.html</code> in separate windows. In the Tower, select <b>Phase 2 · Graph RAG through MCP</b>. Use the previous and next buttons to reach step 13 of 18. The two windows advance independently.</p>
+<p><a target="_blank" rel="noopener" href="../prototype-tower-panes.html#open=2&amp;steps=0.0.13.0.0.0">Open Tower at Phase 2, step 13 ↗</a> <a target="_blank" rel="noopener" href="../knowledge-machine.html">Open reader ↗</a></p>
+<h3>Try it: why did the counter stay at zero?</h3>
+<ol>
+<li><b>Tower, step 13.</b> Open <b>X · High-level diagram</b> and locate the pack check. In <b>Y · Terminal</b>, find the line about two snapshots in run <code>11d</code>. Predict which indicator will turn red.</li>
+<li><b>Reader.</b> Choose <b>Mixed snapshots</b> and <code>graph_health</code>. Select <b>Step →</b>. Pack turns red. Job stays dark because the first check stopped the run. Keep this result for comparison.</li>
+<li><b>Reader.</b> Choose <b>Reversed questions</b>. Step through Pack and Job. This time Pack passes and Job turns red. Both runs show zero calls. Which part of the controller explains the difference?</li>
+<li><b>Tower, step 15.</b> In <b>X</b>, look for the supervisor’s check against the job specification. In <b>Y</b>, run <code>11c</code> shows a pack for different questions. The reader reverses their order instead. Both fail the same ordered comparison.</li>
+</ol>
+<h3>Where to look next</h3>
+<table>
+<tr><th>Tower location</th><th>Connect it to the reader</th></tr>
+<tr><td>Phase 2 · 11–12</td><td>Open <b>Z · Views → data flow</b>. Follow the query and answer. Compare the IDs in <b>Y</b> at step 12 (<code>11a</code>) with the two original cards.</td></tr>
+<tr><td>Phase 2 · 14–16</td><td>Run <b>Both answers</b>. Compare the first turn at step 14 with the reader’s model input. At step 16, find the same IDs in <code>11trace</code> and the reader’s <code>evidence_used</code> event.</td></tr>
+<tr><td>Phase 1 · 14</td><td>Keep the evidence and request <code>graph_writeback</code>. Find <code>gateToolCall</code> in <b>X</b>. It explains why the reader can reach Call 1 and still refuse the write.</td></tr>
+</table>
+<p>Compare decisions and evidence IDs. The Tower recordings and the reader’s scripted runs use different setups, so timing, token counts and final wording can differ.</p>
+</section>
+</html>
