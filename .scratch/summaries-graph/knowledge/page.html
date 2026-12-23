@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hermes · The evidence reader</title>
+<style>
+/*kit*/
+*{box-sizing:border-box}
+body.iso{background:#f4f2e9;color:#18362e;max-width:1220px;margin:auto;padding:clamp(14px,3vw,42px);font:16px/1.5 system-ui;--rule:#b6c1b6;--anatomy-mid:#182f2b;--anatomy-shade-0:#192e2a;--anatomy-shade-1:#223e37;--anatomy-shade-2:#30473f;--anatomy-shade-3:#40554e}
+h1,h2,p{margin:0 0 .6rem}h1{font:normal clamp(38px,5vw,63px)/1.1 Georgia;letter-spacing:-.04em}h2{font:normal 29px/1.12 Georgia}
+small,code,pre,svg text,label{font-family:ui-monospace,monospace}
+small,label{font-size:12px;letter-spacing:.055em;text-transform:uppercase;font-weight:bold}
+header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{border-top:3px solid;padding:10px 0 18px}
+header small:last-child{color:#695a37}
+main{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(295px,1fr);margin:24px 0 15px;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:#fffcf4}
+figure{margin:0;background:radial-gradient(#f4f4e9,#d4ddd1);display:flex;flex-direction:column;justify-content:space-between;padding:18px;min-width:0}
+svg.iso-svg{filter:drop-shadow(0 11px 6px #19322538)}
+svg .bay{cursor:pointer;outline:none}
+.bay:is(:hover,:focus-visible) .paper .iso-top{fill:#fff}
+#head{transition:transform .65s cubic-bezier(.36,0,.2,1)}
+#head.scan{transform:translate(var(--scan))}#head.end{transform:translate(var(--end))}
+figcaption{font-size:14px}
+aside{padding:22px;display:grid;gap:13px;align-content:start;min-width:0}
+label{display:grid;gap:4px}
+button,select{font:inherit;font-size:15px;letter-spacing:normal;text-transform:none;font-weight:500;cursor:pointer;background:#fffcf4;color:inherit;padding:9px 11px;border:1px solid var(--rule);border-radius:6px;min-width:0}
+button:hover,select:hover{border-color:currentColor}button:disabled{opacity:.42;cursor:default}
+#play{background:#164f40;color:white;flex:1}
+.row{gap:7px}
+#panel{border-top:1px solid var(--rule);padding-top:12px}
+#panel small{display:block;color:#805016;margin-bottom:7px}
+#panel p{font-size:15px;min-height:4.5em}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{flex:auto;font:13px monospace;padding:7px 4px;background:transparent}
+nav [aria-current=step]{background:#214c40;color:white}
+details{padding:13px 0;border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:600}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;background:#e6eadf;padding:14px;border-radius:6px}
+footer{font-size:14px;color:#42574e;margin-top:18px}
+#compare{margin:12px 0;padding-left:12px;border-left:3px solid #ba7126}
+dialog{max-width:min(95vw,550px);background:#fffcf4;color:inherit;border:1px solid var(--rule);border-radius:12px;padding:24px}
+dialog::backdrop{background:#10241fa1}
+[hidden]{display:none}
+@media(max-width:820px){main{grid-template-columns:1fr}figure,aside{padding:13px}#panel p{min-height:0}aside{grid-template-columns:1fr 1fr}aside>*{grid-column:1/-1}label{grid-column:auto;min-width:0}select{font-size:13px;padding:9px 3px}}
+@media(prefers-reduced-motion:reduce){#head{transition:none}}
+</style>
+<body class="iso">
+<header><small>Hermes &nbsp; / &nbsp; Graph RAG through MCP</small><small>02 &nbsp; · &nbsp; Evidence in the loop</small></header>
+<h1>The evidence reader</h1>
+<p>Can Hermes start the Atlas audit? The job asks for <b>supervisor</b>, then <b>trace</b>. It permits only <code>graph_health</code>.</p>
+<main>
+<figure>
+<div class="row"><small>01 &nbsp; / &nbsp; Context pack</small><small id="count"></small></div>
+<svg class="iso-svg" viewBox="0 0 840 460" aria-label="Two evidence card slots, a scanning bar and a model call counter"><!--reader--></svg>
+<figcaption>Select a slot to inspect or change the evidence. <b>Pack</b> checks the records. <b>Job</b> checks the questions in order.</figcaption>
+</figure>
+<aside>
+<label>Evidence<select id="scenario"></select></label>
+<label>Scripted proposal<select id="proposal"><option>graph_health</option><option>graph_writeback</option></select></label>
+<div id="panel" aria-live="polite"><small id="tag"></small><h2 id="title"></h2><p id="reason"></p></div>
+<div class="row"><button id="back" aria-label="Previous event">←</button><button id="play">Run audit</button><button id="next">Step →</button></div>
+<nav aria-label="Inspect an event"></nav>
+</aside>
+</main>
+<div class="row"><span id="summary"></span><button id="pin">Keep result for comparison</button></div>
+<p id="compare" hidden></p>
+<details><summary>What reached the model?</summary><pre id="turn"></pre></details>
+<details><summary>What did the supervisor record?</summary><pre id="trace"></pre></details>
+<details><summary>How to read this experiment</summary>
+<p>Try <b>Trace missing</b>, then <b>Reversed questions</b>. Does having more claims always help? Next, keep both answers and switch the proposal to a write. Watch which check stops it.</p>
+<p>The reader replays offline runs of the lab’s TypeScript <code>assembleContextPack</code> and <code>runTask</code>. The graph export is a teaching fixture. The adapter runs in memory, and the scenario selector changes its answers or their order. The scanner represents validation, not elapsed time.</p>
+<p>A scripted gateway proposes the selected tool and acknowledges its result. Its token values are placeholders. The experiment shows which facts reach the model and which actions Hermes permits. It cannot infer whether a model used those facts correctly.</p>
+</details>
+<footer>Lab 11 · audit-atlas-grounded.json &nbsp; / &nbsp; Lessons 0014–0016</footer>
+<dialog><div class="row"><small id="slot"></small><button id="close">Close</button></div><h2 id="claim"></h2><pre id="refs"></pre>
+<p>Test one change against the original pair:</p><div id="edits" class="row"></div></dialog>
+<script>
+/*runs*/
+const $=id=>document.getElementById(id)
+const nav=document.querySelector('nav'),dialog=document.querySelector('dialog')
+const scenarios=runs.filter((_,i)=>i%2===0)
+scenarios.forEach(r=>$('scenario').add(new Option(r.label,r.key)))
+let run,steps,index,timer,pinned
+function sequence(r){
+  const stages=[['Load','EvidencePort.search','Will this pack pass?',r.hint,0]]
+  if(r.error){
+    const why={
+      empty:'Two searches ran, but neither returned a claim. A pack needs at least one item.',
+      weak:'MOD-004 claims confirmation with only one source. A confirmed claim needs at least two.',
+      mixed:'The claims come from different snapshots. Hermes cannot treat them as one version of the graph.'
+    }
+    stages.push(['Pack','ContextPackSchema','Pack rejected',why[r.key]+' The supervisor gets no pack.',0])
+    return stages
+  }
+  stages.push(['Pack','ContextPackSchema','Pack admitted',r.pack.ids.length===1?
+    'A search can miss. The empty row stays, and one supported claim is enough for the pack.':
+    'Both claims have distinct IDs, a shared snapshot and enough sources. The schema has not checked the job yet.',0])
+  if(!r.turns.length){
+    stages.push(['Job','runTask · no_evidence','Wrong query order',r.reason+'. The claims never enter a model turn.',0])
+    return stages
+  }
+  stages.push(['Job','runTask · packFault','Questions match','The rows match supervisor, then trace. Hermes puts the pack before the instruction and records '+r.ids.join(', ')+'.',0])
+  const result=r.turns[1].at(-1).results[0]
+  stages.push(['Call 1','ModelGateway.complete','The model proposes a tool',`The first turn contains ${r.ids.length} evidence ID${r.ids.length===1?'':'s'}. The scripted model requests ${r.name}.`,1])
+  stages.push(['Tool','gateToolCall · '+(result.failed?'not_permitted':'auto'),result.failed?'Write refused':'Read allowed',
+    result.failed?'Evidence does not grant permission. The audit excludes writes, so the model receives a failed tool result.':result.output,1])
+  stages.push(['Call 2','runTask · '+r.outcome,'The result returns',result.failed?
+    'The model acknowledges the refusal. The job finished, but the write never ran.':
+    'The second call sees the health counters alongside the original evidence. The scripted model acknowledges the result.',2])
+  return stages
+}
+function stop(){clearTimeout(timer);timer=null}
+function inspect(i){
+  stop();render()
+  const row=run.rows[i],item=row.items[0]
+  $('slot').textContent=`Slot ${i+1} · ${row.q}`
+  $('claim').textContent=item?item.claim:'No matching claim'
+  $('refs').textContent=row.snapshot+'\n\n'+(item?item.id+' · '+item.provenance.confidence+'\n'+item.provenance.sources.map(s=>s.kind+': '+s.ref).join('\n'):'The query is retained with matched: 0.')
+  const choices=row.q==='supervisor'?[['weak','Remove second source']]:[['partial','Remove trace claim'],['mixed','Change snapshot']]
+  choices.push(['order','Swap questions'],['intact','Restore both cards'])
+  $('edits').replaceChildren(...choices.filter(([key])=>key!==run.key).map(([key,textContent])=>
+    Object.assign(document.createElement('button'),{textContent,onclick:()=>{
+      dialog.close();$('scenario').value=key;load()
+    }})))
+  dialog.showModal()
+}
+$('close').onclick=()=>dialog.close()
+for(const i of [0,1]){
+  const bay=$('bay'+i)
+  bay.onclick=()=>inspect(i)
+  bay.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();inspect(i)}}
+}
+function load(){
+  stop()
+  run=runs[2*$('scenario').selectedIndex+$('proposal').selectedIndex]
+  steps=sequence(run);index=0
+  $('count').textContent=run.rows.reduce((n,r)=>n+r.items.length,0)+' / 2 claims'
+  run.rows.forEach(({q,items,snapshot},i)=>{
+    const bay=$('bay'+i),item=items[0]
+    bay.setAttribute('aria-label',`Inspect ${q}: ${item?.id||'no match'}`)
+    bay.querySelector('.paper').style.display=item?'':'none'
+    if(!item)return
+    const sources=item.provenance.sources.length
+    for(const [key,value] of Object.entries({ident:item.id,query:q,sources:sources+' source'+(sources===1?'':'s'),snapshot:snapshot==='alternate-snapshot'?'ALT SNAPSHOT':snapshot.slice(-10)}))
+      bay.querySelector('.'+key).textContent=value
+    bay.querySelector('.marks').innerHTML=Array.from({length:sources},(_,j)=>`<rect x="${12+j*56}" y="108" width="49" height="12" rx="2"/>`).join('')
+  })
+  nav.replaceChildren(...steps.map(([name],i)=>Object.assign(document.createElement('button'),{textContent:name,onclick:()=>jump(i)})))
+  render()
+}
+function render(){
+  const [stage,tag,title,reason,calls]=steps[index],done=index===steps.length-1
+  const failed=done&&!calls,gate=run.turns[1]?.at(-1).results[0]
+  const style=document.body.style,green='#8aefbb',red='#ff9a76',off='#62736b'
+  style.setProperty('--signal',failed||stage==='Tool'&&gate.failed?red:green)
+  style.setProperty('--led0',index===0?off:run.error?red:green)
+  style.setProperty('--led1',index<2?off:run.turns.length?green:red)
+  $('head').setAttribute('class',index===0?'':index===1?'scan':'end')
+  $('register').textContent=failed?'STOP':stage==='Tool'&&gate.failed?'REFUSED':done?'DONE':stage.toUpperCase()
+  $('digits').textContent=String(calls).padStart(2,'0')
+  $('tag').textContent=tag;$('title').textContent=title;$('reason').textContent=reason
+  $('play').textContent=timer?'Pause':done?'Replay':index?'Continue':'Run audit'
+  $('back').disabled=!index;$('next').disabled=done
+  Array.from(nav.children).forEach((el,i)=>el.setAttribute('aria-current',i===index?'step':'false'))
+  $('turn').textContent=calls?run.turns[calls-1].map(t=>t.from.toUpperCase()+'\n'+(t.text||JSON.stringify(t.calls||t.results,null,2))).join('\n\n'):failed?'No call was made.':'No call yet.'
+  $('trace').textContent=done?(run.error?'Before dispatch · '+run.error+'\n\n':'')+run.events.map(e=>JSON.stringify(e)).join('\n'):'The full event log opens at the last step.'
+  $('summary').textContent=done?`${run.outcome} · ${calls} calls · ${run.ids.length} ${run.ids.length===1?'ID':'IDs'} · ${!gate?'no tool request':gate.failed?'write refused':'read ran'}`:'Select a stage or run the sequence.'
+  $('pin').disabled=!done&&!pinned
+  $('compare').hidden=!pinned
+  $('compare').textContent=pinned?'Saved: '+pinned:''
+}
+function jump(i){stop();index=i;render()}
+function play(){
+  if(timer){stop();render();return}
+  if(index===steps.length-1)index=0
+  function advance(){
+    if(index===steps.length-1)stop()
+    else timer=setTimeout(()=>{index++;advance()},index?2900:850)
+    render()
+  }
+  advance()
+}
+$('play').onclick=play
+$('next').onclick=()=>jump(index+1)
+$('back').onclick=()=>jump(index-1)
+$('scenario').onchange=$('proposal').onchange=load
+$('pin').onclick=()=>{pinned=pinned?null:`${run.label} / ${run.name} · ${$('summary').textContent}`;$('pin').textContent=pinned?'Clear comparison':'Keep result for comparison';render()}
+document.onvisibilitychange=()=>{if(document.hidden){stop();render()}}
+load()
+</script></body></html>
