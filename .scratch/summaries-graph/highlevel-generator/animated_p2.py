@@ -220,14 +220,10 @@ STEPS = [
 ]
 
 SUMMARY = [
-    "Phase 2 covers labs 09 to 11 and lessons 0013 to 0016. It gives the loop evidence from a knowledge graph, read through a port.",
-    "Lab 09 serves a small graph over MCP. A client discovers the tool's schema at runtime. "
-    "Lab 10 adds provenance to every answer and puts the graph behind a KnowledgeGraph port. "
-    "A fake and recorded fixtures then test the whole server with no model.",
-    "Lab 11 adds EvidencePort to the loop. The spec names its questions, the answers become one Context Pack, and a parse admits the pack. "
-    "The pack goes into the first turn, and the trace names the evidence used.",
-    "The loop refuses a job whose pack is missing or answers other questions, with 0 model calls. "
-    "EvidencePort is the focal box, because every later phase reads evidence through it.",
+    "What should the agent know before it starts the Atlas audit? If the job requires facts from the graph, leaving the model to decide whether to look them up makes a required step optional.",
+    "The spec lists the questions the audit needs answered. Follow EvidencePort to the Context Pack, the bundle of answers and their sources that Hermes prepares for the first model call.",
+    "Suppose the pack is valid JSON but answers a different set of questions. How many model calls will appear in the trace?",
+    "Zero. Hermes checks the pack against this job’s questions before it starts the loop. With a matching pack, the model gets the answers and the trace identifies the evidence supplied. You can later check which facts the agent had available.",
 ]
 
 # ------------------------------------------------------------------ card information
@@ -696,15 +692,6 @@ def page():
 <p class="caption" id="caption"></p>
 {dock.HTML}
 <footer>
-<p>Layout follows <code>highlevel-generator/highlevel.py</code>, Phase 2. This version keeps Phase 1's two adapter markers and exit tags, adds a fifth exit, <code>no_evidence</code>, and draws dotted Phase 3 outlines. TaskSpec and TracePort subtitles name what lab 11 added to them. Steps {", ".join(map(str, temp_steps))} show one measured run each.</p>
-<p>Two corrections to <code>highlevel.py</code>. Its loop bar reads "admits the context pack", but <code>admitContextPack</code> runs inside <code>assembleContextPack</code>, before <code>runTask</code>; <code>runTask</code> only checks the admitted pack with <code>packFault</code>. The spec source is <code>specs/*.json</code>, not <code>tasks/*.json</code>. Lab 11 changes the loop in <code>07-tool-loop/src</code> (spec, supervisor and trace), which it imports; "lab 11" on those cards names the exercise. Lab 09's tool is <code>search_nodes</code>; <code>search_evidence</code> arrives in lab 10.</p>
-<p>Evidence comes from <code>graphify-out/graph.json</code> at the repo root. Only EXTRACTED edges are cited, and the build fails if one is missing. Term definitions are read from <code>wiki/terms/</code> when the page is built. Measured numbers come from the lesson maps for lessons 0013 to 0016 and the READMEs of labs 09, 10 and 11. Token counts come from the mock, which estimates one token per four characters. Code links open in VS Code at the cited line. Generator: <code>highlevel-generator/animated_p2.py</code>.</p>
-<p>The dock replays output that <code>recorder/record_p2.py</code> captured on {rec["meta"]["recorded_at"][:10]}, at commit <code>{rec["meta"]["git_head"]}</code>. Each run used a copy of <code>hermes-sdk-lab</code>. The run that needs a model used a fresh mock on port {rec["meta"]["mock_port"]}. Lines keep their recorded timing. The path of the copy is shown as <code>hermes-sdk-lab</code>.</p>
-<p>Yellow lines carry a number from a lesson map. Red lines carry a number that differs from it, and a note above the terminals gives both.</p>
-<p>The tabs above the diagram switch to three more views on the same steps. The class view draws {vs["classes"]} types from the graph, with {vs["cedges"]} EXTRACTED edges between them, grouped by lab and file.</p>
-<p>A type appears at the first step that cites it, or else at the first step of the lesson whose commit first declared it. Types declared after Phase 2 are left out: {left}.</p>
-<p>The module view shows {vs["modules"]} modules and packages with the imports at commit <code>{vs["done"]["commit"]}</code>, which completed Phase 2. Dashed grey boxes are lab 07 modules from Phase 1 that lab 11 imports. A dashed import carries types only.</p>
-<p>The data-flow view takes its nodes from <code>dataflow-generator/dataflow.py</code>. Each node appears with the high-level card it matches. Green arrows on its right replay the recorded run. Each arrow comes from one recorded line, matched by a pattern in <code>highlevel-generator/animated_p2.py</code>. The recording yields {vs["handoffs"]} such handoffs.</p>
 {P0.LINKMODE}
 </footer>
 </main>

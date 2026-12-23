@@ -250,14 +250,10 @@ STEPS = [
 ]
 
 SUMMARY = [
-    "Phase 1 covers labs 05 to 08 and lessons 0006 to 0012. It turns Phase 0's single call into a bounded loop with a gate at its centre.",
-    "Lab 05 puts the SDK behind a port that Hermes owns. An SDK adapter and a fake both implement it, so a failed call comes back as data. "
-    "Lab 06 adds a task spec, which is parsed before any token is spent.",
-    "Lab 07 grows over four lessons. A reply can ask for a tool, and runTask answers it. "
-    "The spec bounds the calls, the tokens and the time. gateToolCall decides each tool call: refuse it, run it, or hold it for the operator. "
-    "TracePort writes one line per decision.",
-    "Lab 08 replays recorded fixtures, so the whole loop runs in tests with nothing listening. "
-    "The focal box is gateToolCall, because it is where Hermes, not the model, decides what runs.",
+    "The agent spots a problem in Atlas and asks to fix it. The request is well formed. Should Hermes ask you for approval?",
+    "Follow the request to gateToolCall. The audit’s TaskSpec allows only graph_health. Hermes refuses graph_writeback outright. Asking for approval would suggest that an operator could turn a read-only audit into a repair.",
+    "Now try the repair job. Its spec allows graph_writeback and requires approval. The same request now waits for an operator. The model’s proposal stayed the same. The job’s rules changed.",
+    "Put those rules in your TypeScript controller. Each time runTask receives a tool request, it checks permission and records the decision. Limits on calls, tokens and time keep the model from asking indefinitely.",
 ]
 
 # ------------------------------------------------------------------ card information
@@ -736,10 +732,6 @@ def page():
 <p class="caption" id="caption"></p>
 {dock.HTML}
 <footer>
-<p>Layout follows <code>highlevel-generator/highlevel.py</code>, Phase 1. This version adds two adapter markers under the port, four exit tags on the loop bar, and dotted Phase 2 outlines. It labels the spec source <code>specs/*.json</code>, the folder the labs read. Steps 4, 7, 8, 11, 12, 13, 16, 18 and 19 show one measured run each.</p>
-<p>Evidence comes from <code>graphify-out/graph.json</code> at the repo root. Only EXTRACTED edges are cited, and the build fails if one is missing. Term definitions are read from <code>wiki/terms/</code> when the page is built. Measured numbers come from the lesson maps for lessons 0006 to 0012. Code links open in VS Code at the cited line. Generator: <code>highlevel-generator/animated_p1.py</code>.</p>
-<p>The dock replays output that <code>recorder/record_p1.py</code> captured on {rec["meta"]["recorded_at"][:10]}, at commit <code>{rec["meta"]["git_head"]}</code>. Each run used a copy of <code>hermes-sdk-lab</code> and a fresh mock on port {rec["meta"]["mock_port"]}. Lines keep their recorded timing. The path of the copy is shown as <code>hermes-sdk-lab</code>. Yellow lines carry a number from a lesson map. Red lines carry a number that differs from it, and a note above the terminals gives both.</p>
-<p>The tabs above the diagram switch to three more views on the same steps. The class view draws {vs["classes"]} types from the graph, with {vs["cedges"]} EXTRACTED edges between them. A type appears at the first step that cites it, or else at the first step of the lesson whose commit first declared it. Types declared after Phase 1 are left out: {left}. The module view shows {vs["modules"]} modules and packages with the imports at commit <code>{vs["done"]["commit"]}</code>, which completed Phase 1. A dashed import carries types only. The data-flow view takes its nodes from <code>dataflow-generator/dataflow.py</code>. Each node appears with the high-level card it matches. Green arrows on its right replay the recorded run. Each arrow comes from one recorded line, matched by a pattern in <code>highlevel-generator/views.py</code>. The recording yields {vs["handoffs"]} such handoffs.</p>
 {P0.LINKMODE}
 </footer>
 </main>

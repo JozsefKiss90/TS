@@ -254,13 +254,10 @@ STEPS = [
 ]
 
 SUMMARY = [
-    "Phase 4 covers labs 14 to 16 and lessons 0022 to 0027. It leaves the loop unchanged and builds readers of what the loop leaves behind.",
-    "Lab 14 reads one trace file and computes a span per model call and per tool run, with time, tokens and dollars. "
-    "Lab 15 exports the same spans as OTLP, and ADR 0002 keeps the trace file as the record.",
-    "Lab 14 then lands every run as one artifact folder. The function landTrace writes the cost report first and artifact.json last. "
-    "It is the focal box, because every later score reads what it wrote.",
-    "Lab 16 runs golden tasks through the loop and grades what landed. Seeded trials give a pass rate. "
-    "A regression gate compares each change with the frozen baseline of ADR 0003.",
+    "Two versions of the agent give the same Atlas audit report. One used twice as many tokens. Where would you look to find out which call made the difference?",
+    "The Context Pack tells you what evidence went into the audit. The trace gives you evidence about the run itself. A separate TypeScript reader turns trace entries into a timeline with timing and token counts for each model call.",
+    "Follow the trace to landTrace. It writes the cost report before it writes artifact.json. A reader that sees this final file knows the report is ready.",
+    "Keeping that record lets you ask new questions without running the agent again. To judge a change, run the same benchmark tasks on both versions and compare the saved results against the agreed limits.",
 ]
 
 # ------------------------------------------------------------------ card information
@@ -767,17 +764,6 @@ def page():
 <p class="caption" id="caption"></p>
 {dock.HTML}
 <footer>
-<p>Layout follows <code>highlevel-generator/highlevel.py</code>, Phase 4. This version adds an OTLP export marker for lab 15, a seeded-fake marker under the port, and dotted Phase 5 outlines. The static diagram leaves lab 15 out because it reads finished traces offline. Here it is a marker below landTrace, off the loop's path. Steps {tmp} show one measured run each.</p>
-<p>Step 1 copies the last picture of <code>animated_p3.py</code>. From step 2, Phase 3's own markers leave, as in <code>highlevel.py</code>'s Phase 4. They are the graph-file and engine chips, the wire label, the guard tag, graphForSpec, and the checkpoint card with its SAVE and PARKED lines. Their code is unchanged. The queue and TaskSpec cards keep Phase 3's subtitles, so the queue names <code>parkedJobs</code> from <code>queue.ts</code> and not <code>CheckpointPort</code>.</p>
-<p>Correction: <code>highlevel.py</code> labels the spec source <code>tasks/*.json</code>. The loop's spec files live in <code>specs/*.json</code> (labs 06, 07 and 11). Lab 16's <code>tasks/*.json</code> hold golden tasks, which nest a spec, so step 11 names both folders.</p>
-<p>Evidence comes from <code>graphify-out/graph.json</code> at the repo root. Only EXTRACTED edges are cited, and the build fails if one is missing. Term definitions are read from <code>wiki/terms/</code> when the page is built. Measured numbers come from the lesson maps for lessons 0022 to 0027 and the READMEs of labs 14 to 16. Every Phase 4 number measures the benchmark code on recordings and fakes, not a model. Code links open in VS Code at the cited line. Generator: <code>highlevel-generator/animated_p4.py</code>.</p>
-<p>The dock replays output that <code>recorder/record_p4.py</code> captured on {rec["meta"]["recorded_at"][:10]}, at commit <code>{rec["meta"]["git_head"]}</code>. Each run used a copy of <code>hermes-sdk-lab</code>. No run needed the mock, because labs 14 to 16 replay recorded traces. Lines keep their recorded timing. The path of the copy is shown as <code>hermes-sdk-lab</code>.</p>
-<p>Two runs at steps 19 and 20 change a file in the copy first, as the README's measurements did. One sets the audit weight from 9 to 3. The other sets ADR 0003's status back to proposed. Each change is undone after its run.</p>
-<p>Every number in the dashed boxes appears in the recording, so no line is red. Yellow lines carry a number from a lesson map.</p>
-<p>The tabs above the diagram switch to three more views on the same steps. The class view draws {vs["classes"]} types from the graph, with {vs["cedges"]} EXTRACTED edges between them, grouped by lab and file.</p>
-<p>A type appears at the first step that cites it, or else at the first step of the lesson whose commit first declared it. Types declared after Phase 4 are left out: {left}.</p>
-<p>The module view shows {vs["modules"]} modules and packages with the imports at commit <code>{vs["done"]["commit"]}</code>, which completed Phase 4. Dashed grey boxes are lab 07 and lab 12 modules from earlier phases that labs 14 and 16 import. A dashed import carries types only.</p>
-<p>The data-flow view takes its nodes from <code>dataflow-generator/dataflow.py</code>. Each node appears with the high-level card it matches. Green arrows on its right replay the recorded run. Each arrow comes from one recorded line, matched by a pattern in <code>highlevel-generator/animated_p4.py</code>. The recording yields {vs["handoffs"]} such handoffs.</p>
 {P0.LINKMODE}
 </footer>
 </main>

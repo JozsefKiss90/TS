@@ -249,12 +249,10 @@ STEPS = [
 ]
 
 SUMMARY = [
-    "Phase 3 covers labs 12 and 13 and lessons 0017 to 0021. The loop's control flow becomes data: a workflow graph of 13 nodes and 26 edges.",
-    "Lab 12 writes the graph, walks recorded traces against it, and then lets it drive the run. "
-    "The function runGraph runs a handler, asks the graph whether the move exists, and saves a checkpoint after every step.",
-    "A held call now parks the run. The parked-job queue is the set of checkpoints waiting at awaiting_approval, so another process can answer later.",
-    "Lab 13 runs the same graph on LangGraph.js and cuts each job's graph from its spec. ADR 0001 skips the framework and keeps the interpreter. "
-    "The focal box is the parked-job queue, because it lets a job wait without a process.",
+    "The Atlas audit found a problem. You start a separate repair job, but the person who can approve the write has gone home. Can you shut down the process without losing the request?",
+    "Follow the held call to the parked-job queue. The graph here describes the workflow itself. Each node represents a step, and each edge says which step may follow. The Atlas graph is the data the job works on.",
+    "After each step, runGraph checks the transition and saves a checkpoint. At awaiting_approval, that saved state tells another process which request still needs a decision.",
+    "The process can exit. Tomorrow an operator can answer the pending request. When a decision can outlast your program, give it a name in your TypeScript code and save enough state to resume it.",
 ]
 
 # ------------------------------------------------------------------ card information
@@ -758,16 +756,6 @@ def page():
 <p class="caption" id="caption"></p>
 {dock.HTML}
 <footer>
-<p>Layout follows <code>highlevel-generator/highlevel.py</code>, Phase 3. This version adds a marker for the graph file, two engine markers and a guard tag. It also adds a checkpoint card with its SAVE line, and dotted Phase 4 outlines. Steps {temp} show one measured run each.</p>
-<p>Corrections to the static diagram. The spec source is <code>specs/*.json</code>, not <code>tasks/*.json</code>. The queue card names <code>parkedJobs</code> and <code>answerParked</code> from <code>queue.ts</code>. <code>CheckpointPort</code> is the save port in <code>interpreter.ts</code>, so it sits on the checkpoint card. The static caption says runGraph replaces runTask. Lab 07's runTask is unchanged and still runs labs 08 and 11, while runGraph runs the jobs of labs 12 and 13.</p>
-<p>Evidence comes from <code>graphify-out/graph.json</code> at the repo root. Only EXTRACTED edges are cited, and the build fails if one is missing. Term definitions are read from <code>wiki/terms/</code> when the page is built. Measured numbers come from the lesson maps for lessons 0017 to 0021. Code links open in VS Code at the cited line. Generator: <code>highlevel-generator/animated_p3.py</code>.</p>
-<p>The dock replays output that <code>recorder/record_p3.py</code> captured on {rec["meta"]["recorded_at"][:10]}, at commit <code>{rec["meta"]["git_head"]}</code>. Each run used a copy of <code>hermes-sdk-lab</code>. No run needed the mock, because labs 12 and 13 use scripted replies. Lines keep their recorded timing. The path of the copy is shown as <code>hermes-sdk-lab</code>.</p>
-<p>Parts G, H, J, I and J of lab 12 ran in that order, as in lesson 0019. The recorder ran each part right after the last one. Step 14's gap of 19 seconds was an operator's wait, so the recording has no value to compare with it.</p>
-<p>Yellow lines carry a number from a lesson map. Red lines carry a number that differs from it, and a note above the terminals gives both.</p>
-<p>The tabs above the diagram switch to three more views on the same steps. The class view draws {vs["classes"]} types from the graph, with {vs["cedges"]} EXTRACTED edges between them, grouped by lab and file.</p>
-<p>A type appears at the first step that cites it, or else at the first step of the lesson whose commit first declared it. Types declared after Phase 3 are left out: {left}.</p>
-<p>The module view shows {vs["modules"]} modules and packages with the imports at commit <code>{vs["done"]["commit"]}</code>, which completed Phase 3. Dashed grey boxes are lab 07 modules from Phase 1 that lab 12 imports. A dashed import carries types only.</p>
-<p>The data-flow view takes its nodes from <code>dataflow-generator/dataflow.py</code>. Each node appears with the high-level card it matches. Green arrows on its right replay the recorded run. Each arrow comes from one recorded line, matched by a pattern in <code>highlevel-generator/animated_p3.py</code>. The recording yields {vs["handoffs"]} such handoffs.</p>
 {P0.LINKMODE}
 </footer>
 </main>

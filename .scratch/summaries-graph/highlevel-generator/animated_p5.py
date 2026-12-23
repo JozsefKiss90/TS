@@ -240,14 +240,10 @@ STEPS = [
 ]
 
 SUMMARY = [
-    "Phase 5 covers labs 17 and 18 and lessons 0028 to 0031. It puts a local model behind the same ModelGateway port, then tests an agent SDK against that route.",
-    "Lab 17 adds OpenAICompatGateway, an adapter for llama-server. Nothing above the port changes. "
-    "Five live exchanges were recorded, and they replay offline through the same adapter.",
-    "Lesson 0029 runs benchmark-v1 live, three times. Every series scored the same. "
-    "ADR 0005 adds a separate gate for live runs, and a live baseline was promoted under it.",
-    "Lab 18 lets the Qwen Code CLI run the whole loop. It used about twice the tokens and failed the live gate. "
-    "ADR 0006 keeps every job in the lab 12 loop.",
-    "The focal box is ModelGateway, because the port let a new model in with no change to the loop.",
+    "You can now run the audit with a local model. Should you also let its agent SDK run the workflow? These choices give the provider different responsibilities.",
+    "Find ModelGateway. This TypeScript interface describes one model call. An adapter translates that call for the local server. Hermes still decides when to call again, which tools may run and when to stop.",
+    "Now let the Qwen Code CLI drive the loop. Both versions recorded the same pass counts. Would you switch?",
+    "Check the grounded audit’s budget. Every SDK trial used 2,099 to 2,201 tokens against a limit of 2,000. Hermes kept its own loop. The spec gave you a rule for choosing between designs, and the run records gave you the evidence to apply it.",
 ]
 
 # ------------------------------------------------------------------ card information
@@ -786,16 +782,6 @@ def page():
 <p class="caption" id="caption"></p>
 {dock.HTML}
 <footer>
-<p>Layout follows <code>highlevel-generator/highlevel.py</code>, Phase 5. This version adds three adapter markers under the port and a profile tag under llama-server. It also adds an ADR 0006 tag on the workflow graph bar and one dotted Phase 6 outline on the benchmark bar. Phase 6 gets no box in the loop: no Phase 6 lesson has shipped, and ROADMAP.md opens that phase only on benchmark evidence. The lab 18 route appears from step 14 to step 19 and is gone at step 20, because ADR 0006 keeps every job in the lab 12 loop. Steps 5, 6, 7, 8, 12, 13, 16, 17, 18 and 19 show one measured run each.</p>
-<p>One precision change: the task source names <code>tasks/benchmark-v1.json</code>, the one file both live runners read (in lab 16), where <code>highlevel.py</code> writes <code>tasks/*.json</code>. The other Phase 5 labels in <code>highlevel.py</code> were checked against the lab source and found correct. Step 1 draws the last picture of <code>animated_p4.py</code>, faded where Phase 5 changes it. There, the spec source names <code>specs/*.json</code> and lab 16's <code>tasks/*.json</code>, and the seeded fake marker hangs under the port. The TaskSpec and queue subtitles follow <code>highlevel.py</code>, so they differ in wording from the Phase 4 page.</p>
-<p>Evidence comes from <code>graphify-out/graph.json</code> at the repo root. Only EXTRACTED edges are cited, and the build fails if one is missing. Term definitions are read from <code>wiki/terms/</code> when the page is built. Measured numbers come from the lesson maps for lessons 0028 to 0031 and the READMEs of labs 17 and 18. Code links open in VS Code at the cited line. Generator: <code>highlevel-generator/animated_p5.py</code>.</p>
-<p>The dock replays output that <code>recorder/record_p5.py</code> captured on {rec["meta"]["recorded_at"][:10]}, at commit <code>{rec["meta"]["git_head"]}</code>. Each run used a copy of <code>hermes-sdk-lab</code>. Lines keep their recorded timing. The path of the copy is shown as <code>hermes-sdk-lab</code>.</p>
-<p>The live series need llama-server on the GPU, so no live run was repeated. The {nrun} recorded runs are the offline ones. Lab 16's live gate reads the committed series files of labs 17 and 18. The lab 17 tests replay the five fixtures through the adapter. The lab 18 tests start the real Qwen Code CLI against a local scripted server.</p>
-<p>A test prints its name, not the numbers it checks. So most numbers in the dashed boxes are checked by a passing test, but they do not appear on screen. One red line marks a difference: lesson 0031 watched the open request for 60 s once by hand, and the probe test watches 5 s.</p>
-<p>The tabs above the diagram switch to three more views on the same steps. The class view draws {vs["classes"]} types from the graph, with {vs["cedges"]} EXTRACTED edges between them, grouped by lab and file. Lab 16's older types are on the Phase 4 page. Its two live-baseline types arrived in Phase 5, so they appear here.</p>
-<p>A type appears at the first step that cites it, or else at the first step of the lesson whose commit first declared it. Types declared after Phase 5: {left}.</p>
-<p>The module view shows {vs["modules"]} modules and packages with the imports at commit <code>{vs["done"]["commit"]}</code>, which completed Phase 5. Dashed grey boxes are modules from earlier labs that labs 17 and 18 import. A dashed import carries types only.</p>
-<p>The data-flow view takes its nodes from <code>dataflow-generator/dataflow.py</code>. The Phase 4 model node and grading node stay until steps 3 and 13 replace them. Green arrows on the right replay the recorded run. Each arrow comes from one recorded line, matched by a pattern in <code>highlevel-generator/animated_p5.py</code>. The recording yields {vs["handoffs"]} such handoffs.</p>
 {P0.LINKMODE}
 </footer>
 </main>

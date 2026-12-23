@@ -237,14 +237,10 @@ STEPS = [
 ]
 
 SUMMARY = [
-    "Phase 0 covers labs 01 to 04. It builds one model call and checks its reply. Nothing runs in a loop yet.",
-    "Lab 01 sends a hand-written fetch request to a local mock of the Messages API. Lab 02 sends the same bytes through the Anthropic SDK. "
-    "The SDK takes over six chores, such as headers, retries and cancellation. Lab 03 asks for a stream. "
-    "One reply now arrives as many events, and an abort can stop it halfway.",
-    "Lab 04 shows that a 200 response can carry a wrong body. The SDK's types never check bytes. "
-    "A Zod schema therefore parses each reply where it enters the code. "
-    "MessageSchema is the focal box, because the application keeps this check in every phase.",
-    "Most columns stay empty. Phase 1 fills them with a task spec, a loop, a gate and a trace.",
+    "You want an agent to audit the Atlas knowledge graph. It can look for problems, but it must leave the graph untouched. How would you automate that job in TypeScript?",
+    "You’ll build the Hermes Spec-to-Evidence Loop. A spec says what the job may do. The model suggests a next step. Your code checks the request, runs permitted tools and returns their results to the model until the job stops. A trace lets you check what actually happened.",
+    "Start with one reply. The server says HTTP 200, but a required field is missing. Would a TypeScript type catch that when the program runs?",
+    "Follow the reply to MessageSchema. TypeScript checks your code before it runs. The Zod schema checks the incoming data at runtime. Only a reply that passes this check can become a value the workflow uses.",
 ]
 
 # ------------------------------------------------------------------ card information
@@ -704,7 +700,12 @@ function go(n, fromPlay){
   }
   $$('#ticks button').forEach((b, i) => { b.classList.toggle('cur', i + 1 === n); b.classList.toggle('done', i + 1 < n); });
   $$('#steps li').forEach(li => { const k = +li.dataset.n; li.classList.toggle('cur', k === n); li.classList.toggle('future', k > n); });
-  const li = $(`#steps li[data-n="${n}"]`); li && li.scrollIntoView({block:'nearest', behavior:'smooth'});
+  const li = $(`#steps li[data-n="${n}"]`);   // keep the step in view inside its own box only: in the one-column
+  const box = li && li.closest('.box');          // layout the box does not scroll, and the page must not jump to it
+  if(box && box.scrollHeight > box.clientHeight + 1){
+    const r = li.getBoundingClientRect(), b = box.getBoundingClientRect();
+    if(r.top < b.top || r.bottom > b.bottom) box.scrollBy({top: r.top - b.top - 6, behavior: 'smooth'});   // open steps run taller than the box: show the top
+  }
   $('#counter').textContent = `Step ${n} of ${N}`;
   const s = D.steps[n-1];
   $('#caption').innerHTML = s ? `<b>${n} · ${s.t}.</b> ${s.what}` : 'Press play, or step through with the arrow keys. Each step adds one group of symbols.';
@@ -867,13 +868,6 @@ def page():
 <p class="caption" id="caption"></p>
 {dock.HTML}
 <footer>
-<p>Layout follows <code>highlevel-generator/highlevel.py</code>, Phase 0. This version adds the six responsibility markers, the two parse outcomes, and dotted Phase 1 outlines. Steps 8, 10 and 11 show temporary marks that disappear at the next step.</p>
-<p>Evidence comes from <code>graphify-out/graph.json</code> at the repo root. Only EXTRACTED edges are cited, and the build fails if one is missing. Term definitions are read from <code>wiki/terms/</code> when the page is built. Measured numbers come from the lesson maps for lessons 0003 to 0005. Code links open in VS Code at the cited line. Generator: <code>highlevel-generator/animated_p0.py</code>.</p>
-<p>The dock replays output that <code>recorder/record_p0.py</code> captured on {rec["meta"]["recorded_at"][:10]}, at commit <code>{rec["meta"]["git_head"]}</code>. Each run used a copy of <code>hermes-sdk-lab</code> and a fresh mock on port {rec["meta"]["mock_port"]}, not 8787. Steps {rec_steps} have runs. A run that breaks the request edits <code>src/client.ts</code> in the copy, and its first terminal line names the edit. Lines keep their recorded timing. The path of the copy is shown as <code>hermes-sdk-lab</code>.</p>
-<p>Yellow lines hold a value that a lesson map or lab README expects. Red lines hold a value that differs from the lesson, and a note above the terminals gives both. The mock counts input tokens from the length of the messages it receives, so equal bodies give equal counts.</p>
-<p>The tabs above the diagram switch to three more views on the same steps. The class view draws {vs["classes"]} types from the graph{" " + cedges if vs["cedges"] else ". " + cedges}. Each lab is a separate copy, so each lab's declaration gets its own box. A type appears at the first step that cites it, or else at the first step of the lesson whose commit first declared it. Types declared after Phase 0 are left out: {left}.</p>
-<p>The module view shows {vs["modules"]} modules and packages with the imports at commit <code>{vs["done"]["commit"]}</code>, the first commit that holds lab 04 and lesson 0005. That commit still has <code>cilent2.ts</code>, a second client file in lab 02 that a later commit deleted.</p>
-<p>The data-flow view takes its nodes from <code>dataflow-generator/dataflow.py</code>. Each node appears with the high-level card it matches. Green arrows on its right replay the recorded run. Each arrow comes from one recorded line, matched by a pattern in <code>HANDOFF_P0</code> in this generator. The recording yields {vs["handoffs"]} such handoffs.</p>
 {LINKMODE}
 </footer>
 </main>

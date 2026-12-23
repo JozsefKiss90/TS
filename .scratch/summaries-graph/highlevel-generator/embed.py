@@ -222,6 +222,7 @@ body.jv .phnav .ph-k.on{color:var(--mark-ink);box-shadow:0 0 10px rgba(157,140,2
 body.jv .phnav .ph-k.on small,body.jv .phnav .ph-k.on i{color:var(--mark-ink);background:var(--mark-ink)}
 body.jv .phnav .ph-k.on small{background:none}
 body.in-shell main{padding-bottom:3.6rem}
+footer:not(:has(> :not([style*="display:none"]))){border:0;padding:0}   /* only a hidden control left: no stray rule */
 @media (max-width:1100px){body:not(.embed) .hdr{grid-template-columns:1fr}body:not(.embed) .phnav{grid-column:1;grid-row:auto;width:auto}}
 """
 
